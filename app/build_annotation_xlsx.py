@@ -20,8 +20,8 @@ from openpyxl.worksheet.datavalidation import DataValidation
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SELECTED = ROOT / "week1/data/selected20.json"
-WORLDS_DIR = ROOT / "week1/results/worlds"
+SELECTED = ROOT / "project/archive/week1_pilot/data/selected20.json"
+WORLDS_DIR = ROOT / "project/archive/week1_pilot/results/worlds"
 OUTPUT = ROOT / "CiteFaith_Pilot20_标注模板.xlsx"
 
 NAVY = "17324D"

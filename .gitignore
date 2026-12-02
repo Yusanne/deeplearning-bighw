@@ -19,6 +19,9 @@ project/data/*.parquet
 week1/data/documents/
 week1/data/pages/
 week1/results/llm/
+project/archive/week1_pilot/data/documents/
+project/archive/week1_pilot/data/pages/
+project/archive/week1_pilot/results/llm/
 
 # Model weights and tokenizers
 project/models/

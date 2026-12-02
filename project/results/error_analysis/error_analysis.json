@@ -1,0 +1,331 @@
+{
+  "protocol": "S24 automatic retrieval error analysis",
+  "datasets": {
+    "MMLongBench-Doc": {
+      "n": 65,
+      "rank_breakdown": {
+        "rank-1": 42,
+        "rank-2-5": 10,
+        "miss-top5": 13
+      },
+      "by_document_length": [
+        {
+          "group": "long (>100)",
+          "n": 10,
+          "hit1": 0.4,
+          "hit5": 0.5
+        },
+        {
+          "group": "medium (21–100)",
+          "n": 30,
+          "hit1": 0.6333,
+          "hit5": 0.8333
+        },
+        {
+          "group": "short (≤20)",
+          "n": 25,
+          "hit1": 0.76,
+          "hit5": 0.88
+        }
+      ],
+      "by_evidence_count": [
+        {
+          "group": "2–4",
+          "n": 27,
+          "hit1": 0.5556,
+          "hit5": 0.7037
+        },
+        {
+          "group": "single",
+          "n": 35,
+          "hit1": 0.7143,
+          "hit5": 0.8857
+        },
+        {
+          "group": "≥5",
+          "n": 3,
+          "hit1": 0.6667,
+          "hit5": 0.6667
+        }
+      ],
+      "by_gold_page_length": [
+        {
+          "group": "long (>3k)",
+          "n": 28,
+          "hit1": 0.7143,
+          "hit5": 0.8929
+        },
+        {
+          "group": "medium (1k–3k)",
+          "n": 29,
+          "hit1": 0.6552,
+          "hit5": 0.8276
+        },
+        {
+          "group": "short (≤1k chars)",
+          "n": 8,
+          "hit1": 0.375,
+          "hit5": 0.375
+        }
+      ],
+      "generated_answer_refusal_n": 33
+    },
+    "QASPER-fixed": {
+      "n": 40,
+      "rank_breakdown": {
+        "rank-2-5": 8,
+        "miss-top5": 13,
+        "rank-1": 19
+      },
+      "by_document_length": [
+        {
+          "group": "long (>100)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "group": "medium (21–100)",
+          "n": 38,
+          "hit1": 0.5,
+          "hit5": 0.7105
+        },
+        {
+          "group": "short (≤20)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        }
+      ],
+      "by_evidence_count": [
+        {
+          "group": "2–4",
+          "n": 7,
+          "hit1": 0.2857,
+          "hit5": 0.7143
+        },
+        {
+          "group": "single",
+          "n": 33,
+          "hit1": 0.5152,
+          "hit5": 0.6667
+        }
+      ],
+      "by_gold_page_length": [
+        {
+          "group": "medium (1k–3k)",
+          "n": 8,
+          "hit1": 0.875,
+          "hit5": 1.0
+        },
+        {
+          "group": "short (≤1k chars)",
+          "n": 32,
+          "hit1": 0.375,
+          "hit5": 0.5938
+        }
+      ],
+      "generated_answer_refusal_n": 18
+    },
+    "QASPER-test-expanded": {
+      "n": 1241,
+      "rank_breakdown": {
+        "rank-2-5": 358,
+        "rank-1": 566,
+        "miss-top5": 317
+      },
+      "by_document_length": [
+        {
+          "group": "long (>100)",
+          "n": 40,
+          "hit1": 0.225,
+          "hit5": 0.45
+        },
+        {
+          "group": "medium (21–100)",
+          "n": 1116,
+          "hit1": 0.4525,
+          "hit5": 0.7437
+        },
+        {
+          "group": "short (≤20)",
+          "n": 85,
+          "hit1": 0.6118,
+          "hit5": 0.8941
+        }
+      ],
+      "by_evidence_count": [
+        {
+          "group": "2–4",
+          "n": 302,
+          "hit1": 0.4536,
+          "hit5": 0.7781
+        },
+        {
+          "group": "single",
+          "n": 859,
+          "hit1": 0.4424,
+          "hit5": 0.7253
+        },
+        {
+          "group": "≥5",
+          "n": 80,
+          "hit1": 0.6125,
+          "hit5": 0.825
+        }
+      ],
+      "by_gold_page_length": [
+        {
+          "group": "long (>3k)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "group": "medium (1k–3k)",
+          "n": 245,
+          "hit1": 0.4449,
+          "hit5": 0.7878
+        },
+        {
+          "group": "short (≤1k chars)",
+          "n": 995,
+          "hit1": 0.4583,
+          "hit5": 0.7337
+        }
+      ],
+      "generated_answer_refusal_n": 0
+    }
+  },
+  "split_summary": [
+    {
+      "dataset": "MMLongBench-Doc",
+      "split": "dev",
+      "n": 17,
+      "rank1": 14,
+      "rank2_5": 2,
+      "miss_top5": 1,
+      "refusal_n": 6
+    },
+    {
+      "dataset": "MMLongBench-Doc",
+      "split": "test",
+      "n": 48,
+      "rank1": 28,
+      "rank2_5": 8,
+      "miss_top5": 12,
+      "refusal_n": 27
+    },
+    {
+      "dataset": "QASPER-fixed",
+      "split": "dev",
+      "n": 20,
+      "rank1": 9,
+      "rank2_5": 4,
+      "miss_top5": 7,
+      "refusal_n": 9
+    },
+    {
+      "dataset": "QASPER-fixed",
+      "split": "test",
+      "n": 20,
+      "rank1": 10,
+      "rank2_5": 4,
+      "miss_top5": 6,
+      "refusal_n": 9
+    },
+    {
+      "dataset": "QASPER-test-expanded",
+      "split": "test",
+      "n": 1241,
+      "rank1": 566,
+      "rank2_5": 358,
+      "miss_top5": 317,
+      "refusal_n": 0
+    }
+  ],
+  "model_vs_rrf": {
+    "MMLongBench-Doc": {
+      "dev": {
+        "n": 17,
+        "counts": {
+          "model_recovers_top1": 6,
+          "same_hit1_hit5": 10,
+          "model_recovers_top5": 1
+        },
+        "model_loses_rrf_examples": []
+      },
+      "test": {
+        "n": 48,
+        "counts": {
+          "model_recovers_top1": 8,
+          "same_hit1_hit5": 33,
+          "model_loses_top1": 6,
+          "model_recovers_top5": 1
+        },
+        "model_loses_rrf_examples": [
+          {
+            "qid": "gen_ev::mm::test::698bba535087fa9a7f9009e172a7f763.pdf::howmanypagesdoeswebsitesaddressappeared?",
+            "gold": [
+              12,
+              11,
+              13,
+              15,
+              14,
+              16,
+              17,
+              18
+            ],
+            "model_top5": [
+              0,
+              7,
+              6,
+              2,
+              4
+            ],
+            "kind": "model_loses_rrf_hit5"
+          },
+          {
+            "qid": "gen_ev::mm::test::tacl_a_00660.pdf::doessection33citemorepapersthansection31",
+            "gold": [
+              1,
+              3,
+              7,
+              14
+            ],
+            "model_top5": [
+              16,
+              5,
+              19,
+              15,
+              4
+            ],
+            "kind": "model_loses_rrf_hit5"
+          }
+        ]
+      }
+    },
+    "QASPER-fixed": {
+      "dev": {
+        "n": 20,
+        "counts": {
+          "model_recovers_top5": 3,
+          "same_hit1_hit5": 15,
+          "model_loses_top1": 1,
+          "model_recovers_top1": 1
+        },
+        "model_loses_rrf_examples": []
+      },
+      "test": {
+        "n": 20,
+        "counts": {
+          "same_hit1_hit5": 13,
+          "model_recovers_top5": 2,
+          "model_recovers_top1": 5
+        },
+        "model_loses_rrf_examples": []
+      }
+    }
+  },
+  "n_rows": 1346
+}

@@ -224,7 +224,7 @@ function renderSidebar() {
   const list = $("questionList");
   $("loadedCount").textContent = state.rows.length;
   if (!state.rows.length) {
-    list.innerHTML = '<div class="empty-state compact">请先加载<br />week1/results/worlds</div>';
+    list.innerHTML = '<div class="empty-state compact">请先加载<br />project/archive/week1_pilot/results/worlds</div>';
     return;
   }
   list.innerHTML = state.rows.map((row, index) => {

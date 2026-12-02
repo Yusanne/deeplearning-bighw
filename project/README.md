@@ -22,12 +22,12 @@ python -c "import torch_npu; print('torch_npu ok')"
 
 ```bash
 PY=/home/iah_public/Yusanne/深度学习/.venv/bin/python
-W1=../week1/data            # samples.json / doc_list.json（week1 已下载的 16 篇 PDF 复用其 documents/）
+W1=archive/week1_pilot/data # samples.json / doc_list.json（复用 pilot 已下载的 16 篇 PDF）
 
 # 1 冻结划分（秒级）
 $PY -I scripts/s1_freeze_splits.py $W1/samples.json data_splits $W1/selected20.json
 
-# 2 下载全库 135 篇 PDF（week1 的 16 篇复用，其余由官方 GitHub 文档清单补齐）
+# 2 下载全库 135 篇 PDF（archive/week1_pilot 的 16 篇复用，其余由官方 GitHub 文档清单补齐）
 $PY -I scripts/s2_fetch_docs.py $W1/doc_list.json data/documents
 
 # 3 逐页文本抽取
@@ -135,11 +135,15 @@ $PY -I scripts/s19_bootstrap_ci.py \
 # 15 A2/A3/A6 低成本消融（已完成 pilot；API key 只走环境变量）
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
 OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
-  ../week1/results/worlds ../week1/results/llm \
+  archive/week1_pilot/results/worlds archive/week1_pilot/results/llm \
   results/raw/audit_candidates.json results/raw/ablation_a2_a3_a6
 # A2 会先检查冗余候选覆盖率；若为 0，报告 not estimable，不人工制造对照。
 # A3 复用已缓存的 qwen-plus pilot 输出；A6 在相同四种上下文上比较普通提示/拒答提示。
 # 结果：results/raw/ablation_a2_a3_a6/ablation_results.json
+
+# 16 自动误差分析（不新增人工标注）
+$PY -I scripts/s24_error_analysis.py
+# 结果：results/error_analysis/error_analysis.md、error_analysis.json、error_cases.csv
 ```
 
 ## 目录
@@ -149,7 +153,9 @@ OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
 - `data_splits/` 划分与审计清单（版本控制）
 - `data/` 原始文档与逐页文本（不入库，README 记录取得方式）
 - `results/raw|tables/` 原始输出与论文表格
+- `results/error_analysis/` 自动误差分类、分层统计和案例 CSV
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
+- `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示
 
 ## 证据干预案例文件（可选）
 

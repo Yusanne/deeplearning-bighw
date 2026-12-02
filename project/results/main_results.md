@@ -44,6 +44,10 @@
 
 A6 的 qwen-flash 成对结果不能与 qwen-plus 主结果直接合并；它回答的是“同一模型换一条提示是否改变行为”，而不是新的主模型比较。
 
+## 自动误差分析
+
+逐题分类和分层结果见 [`results/error_analysis/error_analysis.md`](error_analysis/error_analysis.md)。MMLongBench test 的混合模型有 12/48 题未进入 Top-5；长文档（>100 页）Hit@1=0.400，短文档（≤20 页）为 0.760。QASPER 官方扩展 test 中，长文档（>100 段）Hit@1=0.225，短文档（≤20 段）为 0.612。详细逐题记录在 `results/error_analysis/error_cases.csv`。
+
 ## 主结论口径
 
 - MMLongBench：混合模型赢 Hit@1，但 Dense 赢 Hit@5 和 MRR；不能宣称一个方法全面胜出。

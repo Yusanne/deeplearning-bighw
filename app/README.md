@@ -38,7 +38,7 @@ python3 app/merge_simple_annotation_xlsx.py \
 
 旧版的完整模板 `CiteFaith_Pilot20_标注模板.xlsx` 仍保留，但不建议直接发给不熟悉项目的人。
 
-这是一个无需后端、无需安装依赖的离线前端，用于查看 `week1/results/worlds/` 中的四种证据条件。页面使用“原始证据条件、证据删除条件、证据替换条件、无关证据添加条件”的术语；人工抽查最多 5 个案例，不是主实验前置条件。
+这是一个无需后端、无需安装依赖的离线前端，用于查看 `project/archive/week1_pilot/results/worlds/` 中的四种证据条件。页面使用“原始证据条件、证据删除条件、证据替换条件、无关证据添加条件”的术语；人工抽查最多 5 个案例，不是主实验前置条件。
 
 ## 使用方法
 
@@ -57,13 +57,13 @@ http://localhost:8000/app/
 点击“加载 worlds 文件夹”，选择：
 
 ```text
-week1/results/worlds/
+project/archive/week1_pilot/results/worlds/
 ```
 
 如果需要同时查看模型输出，再点击“可选：加载模型输出”，选择：
 
 ```text
-week1/results/llm/
+project/archive/week1_pilot/results/llm/
 ```
 
 浏览器会将标注自动保存到 `localStorage`。完成后点击“导出当前标注”或“导出全部标注”。

@@ -18,7 +18,7 @@ when qwen-plus quota is unavailable.
 Usage:
   OPENAI_API_KEY=... OPENAI_BASE_URL=... OPENAI_MODEL=qwen-flash \
     python3 project/scripts/s23_run_a2_a3_a6.py \
-      week1/results/worlds week1/results/llm \
+      project/archive/week1_pilot/results/worlds project/archive/week1_pilot/results/llm \
       project/results/raw/audit_candidates.json \
       project/results/raw/ablation_a2_a3_a6
 """

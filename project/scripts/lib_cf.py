@@ -159,7 +159,7 @@ def math_log10_ratio(v, g):
 
 
 def build_swap(page_text, answer):
-    """Same-page substitution (week1 v3). Returns (ok, rule, e_minus, replacement, reason)."""
+    """Same-page substitution (pilot v3). Returns (ok, rule, e_minus, replacement, reason)."""
     a = str(answer).strip()
     tmatch = re.fullmatch(r"(\d{1,2}):(\d{2})([ap]m)?", a.lower())
     for v in literal_variants(a):
