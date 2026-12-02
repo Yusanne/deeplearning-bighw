@@ -118,6 +118,19 @@ $PY -I scripts/s20_compare_eval_ci.py \
 
 # 13 表格转换（评测 CSV 全部由此生成 LaTeX，禁止手敲数字）
 $PY -I scripts/s9_csv_to_latex.py results/tables/main.csv results/tables/main.tex --bold-max
+
+# 14 QASPER 官方 test 扩展评测（不替换固定 20 题主实验）
+$PY -I scripts/s21_build_qasper_test_eval.py \
+  data/qasper_official/raw_test/qasper-test-v0.3.json data/qasper_pages \
+  data_splits/eval_qasper_test1241.json
+$PY -I scripts/s22_eval_expanded_reranker.py \
+  models/qasper_mmlongbench_mixed_v1/epoch2.pt \
+  data_splits/eval_qasper_test1241.json data/qasper_pages \
+  results/raw/formal_mixed_qasper_test1241_eval --device cuda
+$PY -I scripts/s19_bootstrap_ci.py \
+  results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json \
+  results/raw/formal_mixed_qasper_test1241_eval/bootstrap_ci.json 2000 rrf
+# 扩展评测使用 [NO_ANSWER] evidence-only slot；生成答案槽仍只在固定主实验中报告。
 ```
 
 ## 目录
