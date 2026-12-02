@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"5.00pm\", \"pages\": [6]}",
+  "usage": {
+    "completion_tokens": 16,
+    "prompt_tokens": 2268,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2284
+  }
+}

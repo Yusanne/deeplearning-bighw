@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"3.0\", \"pages\": [47]}",
+  "usage": {
+    "completion_tokens": 15,
+    "prompt_tokens": 6431,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6446
+  }
+}

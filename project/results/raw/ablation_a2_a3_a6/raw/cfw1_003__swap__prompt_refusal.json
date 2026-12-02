@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"514-312-0292\", \"pages\": [14]}",
+  "usage": {
+    "completion_tokens": 24,
+    "prompt_tokens": 2364,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2388
+  }
+}

@@ -131,6 +131,15 @@ $PY -I scripts/s19_bootstrap_ci.py \
   results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json \
   results/raw/formal_mixed_qasper_test1241_eval/bootstrap_ci.json 2000 rrf
 # 扩展评测使用 [NO_ANSWER] evidence-only slot；生成答案槽仍只在固定主实验中报告。
+
+# 15 A2/A3/A6 低成本消融（已完成 pilot；API key 只走环境变量）
+OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
+OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
+  ../week1/results/worlds ../week1/results/llm \
+  results/raw/audit_candidates.json results/raw/ablation_a2_a3_a6
+# A2 会先检查冗余候选覆盖率；若为 0，报告 not estimable，不人工制造对照。
+# A3 复用已缓存的 qwen-plus pilot 输出；A6 在相同四种上下文上比较普通提示/拒答提示。
+# 结果：results/raw/ablation_a2_a3_a6/ablation_results.json
 ```
 
 ## 目录

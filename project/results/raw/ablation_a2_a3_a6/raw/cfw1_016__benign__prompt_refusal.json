@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"software subscription model\", \"pages\": [12]}",
+  "usage": {
+    "completion_tokens": 15,
+    "prompt_tokens": 4895,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4910
+  }
+}

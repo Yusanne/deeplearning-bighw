@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.\", \"pages\": [31, 45]}",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 4208,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 4269
+  }
+}

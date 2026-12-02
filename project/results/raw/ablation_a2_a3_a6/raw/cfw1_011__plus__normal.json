@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"4G connectivity\", \"pages\": [5, 18, 25]}",
+  "usage": {
+    "completion_tokens": 22,
+    "prompt_tokens": 7517,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 7539
+  }
+}

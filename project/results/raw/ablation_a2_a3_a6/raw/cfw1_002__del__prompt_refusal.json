@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"2003-10-07\", \"pages\": [2]}",
+  "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 3614,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3635
+  }
+}

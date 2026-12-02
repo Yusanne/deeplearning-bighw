@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"2022-01-05\", \"pages\": [14, 15, 16]}",
+  "usage": {
+    "completion_tokens": 30,
+    "prompt_tokens": 2524,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2554
+  }
+}

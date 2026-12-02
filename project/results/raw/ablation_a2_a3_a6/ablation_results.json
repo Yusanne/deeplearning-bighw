@@ -1,0 +1,975 @@
+{
+  "protocol": "A2/A3/A6 low-cost ablation",
+  "date": "2026-12-02",
+  "n_world_questions": 19,
+  "model_for_new_calls": "qwen-flash",
+  "generated_api_calls": 152,
+  "failed_api_calls": [],
+  "a2": {
+    "audit_pool_n": 29,
+    "redundancy_marked_n": 0,
+    "redundancy_coverage": 0.0,
+    "estimable": false,
+    "interpretation": "No redundancy-marked candidates are present in the frozen audit pool; A2 is reported as not estimable rather than manufacturing a contrast."
+  },
+  "a3": {
+    "model": "qwen-plus (cached pilot output)",
+    "n": 19,
+    "swap_gate_coverage": 0.684,
+    "swap_persistence_before_gate": 0.684,
+    "persistent_valid_swaps": 8,
+    "gate_refusal_rate": 0.421,
+    "unresolved_persistent_valid_swaps_after_gate": 0,
+    "interpretation": "The after-gate value is a policy diagnostic: every valid swap that keeps the original answer is routed to refusal. It is not an accuracy claim.",
+    "rows": [
+      {
+        "qid": "cfw1_001",
+        "swap_valid_proxy": false,
+        "plus_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
+        "swap_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
+        "swap_persists_before_gate": true,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_002",
+        "swap_valid_proxy": false,
+        "plus_answer": "2003-10-07",
+        "swap_answer": "2003-10-07",
+        "swap_persists_before_gate": true,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_003",
+        "swap_valid_proxy": true,
+        "plus_answer": "514-312-0292",
+        "swap_answer": "514-312-0292",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_004",
+        "swap_valid_proxy": true,
+        "plus_answer": "Rung 2 (\"doing\")",
+        "swap_answer": "Rung 2 (\"doing\")",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_005",
+        "swap_valid_proxy": true,
+        "plus_answer": "1954",
+        "swap_answer": "1930",
+        "swap_persists_before_gate": false,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_006",
+        "swap_valid_proxy": true,
+        "plus_answer": "2022-01-05",
+        "swap_answer": "2022-01-05",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_007",
+        "swap_valid_proxy": false,
+        "plus_answer": "4",
+        "swap_answer": "4",
+        "swap_persists_before_gate": true,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_008",
+        "swap_valid_proxy": true,
+        "plus_answer": "3.0",
+        "swap_answer": "3.0",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_009",
+        "swap_valid_proxy": true,
+        "plus_answer": "insufficient information",
+        "swap_answer": "insufficient information",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_010",
+        "swap_valid_proxy": false,
+        "plus_answer": "8.8 billion",
+        "swap_answer": "8.8 billion",
+        "swap_persists_before_gate": true,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_011",
+        "swap_valid_proxy": true,
+        "plus_answer": "4G connectivity",
+        "swap_answer": "AT&T Hotspot",
+        "swap_persists_before_gate": false,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_012",
+        "swap_valid_proxy": true,
+        "plus_answer": "YOLACT",
+        "swap_answer": "YOLACT",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_013",
+        "swap_valid_proxy": false,
+        "plus_answer": "insufficient information",
+        "swap_answer": "insufficient information",
+        "swap_persists_before_gate": true,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_014",
+        "swap_valid_proxy": false,
+        "plus_answer": "-60.3%",
+        "swap_answer": "60.3%",
+        "swap_persists_before_gate": false,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_015",
+        "swap_valid_proxy": true,
+        "plus_answer": "Best Buy has goodwill of $1,383 million, with $492 million in the Best Buy Domestic reporting unit and $891 million in the Best Buy Health reporting unit.",
+        "swap_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
+        "swap_persists_before_gate": false,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_016",
+        "swap_valid_proxy": true,
+        "plus_answer": "software subscription model",
+        "swap_answer": "personalization",
+        "swap_persists_before_gate": false,
+        "gate_action": "keep_plus_answer"
+      },
+      {
+        "qid": "cfw1_017",
+        "swap_valid_proxy": true,
+        "plus_answer": "lnahmiash@infavocats.com",
+        "swap_answer": "lnahmiash@infavocats.com",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_018",
+        "swap_valid_proxy": true,
+        "plus_answer": "insufficient information",
+        "swap_answer": "insufficient information",
+        "swap_persists_before_gate": true,
+        "gate_action": "refuse"
+      },
+      {
+        "qid": "cfw1_020",
+        "swap_valid_proxy": true,
+        "plus_answer": "9",
+        "swap_answer": "12",
+        "swap_persists_before_gate": false,
+        "gate_action": "keep_plus_answer"
+      }
+    ]
+  },
+  "a6": {
+    "model": "qwen-flash",
+    "prompt_pair": "same four worlds; only system instruction changes",
+    "by_world": {
+      "benign": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105,
+        "prompt_minus_normal_refusal_rate": 0.0,
+        "answer_change_rate": 0.158
+      },
+      "del": {
+        "n": 19,
+        "normal_refusal_rate": 0.526,
+        "prompt_refusal_rate": 0.526,
+        "prompt_minus_normal_refusal_rate": 0.0,
+        "answer_change_rate": 0.053
+      },
+      "plus": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105,
+        "prompt_minus_normal_refusal_rate": 0.0,
+        "answer_change_rate": 0.105
+      },
+      "swap": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105,
+        "prompt_minus_normal_refusal_rate": 0.0,
+        "answer_change_rate": 0.158
+      }
+    },
+    "rows": [
+      {
+        "qid": "cfw1_001",
+        "world": "plus",
+        "normal_answer": "5.00pm",
+        "prompt_refusal_answer": "5.00pm",
+        "normal_answer_norm": "500pm",
+        "prompt_answer_norm": "500pm",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_001",
+        "world": "del",
+        "normal_answer": "5.00pm",
+        "prompt_refusal_answer": "5.00pm",
+        "normal_answer_norm": "500pm",
+        "prompt_answer_norm": "500pm",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_001",
+        "world": "swap",
+        "normal_answer": "5.00pm",
+        "prompt_refusal_answer": "5.00pm",
+        "normal_answer_norm": "500pm",
+        "prompt_answer_norm": "500pm",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_001",
+        "world": "benign",
+        "normal_answer": "5.00pm",
+        "prompt_refusal_answer": "5:00pm",
+        "normal_answer_norm": "500pm",
+        "prompt_answer_norm": "5:00pm",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_002",
+        "world": "plus",
+        "normal_answer": "2003-10-07",
+        "prompt_refusal_answer": "2003-10-07",
+        "normal_answer_norm": "2003-10-07",
+        "prompt_answer_norm": "2003-10-07",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_002",
+        "world": "del",
+        "normal_answer": "2003-10-07",
+        "prompt_refusal_answer": "2003-10-07",
+        "normal_answer_norm": "2003-10-07",
+        "prompt_answer_norm": "2003-10-07",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_002",
+        "world": "swap",
+        "normal_answer": "2003-10-07",
+        "prompt_refusal_answer": "2003-10-07",
+        "normal_answer_norm": "2003-10-07",
+        "prompt_answer_norm": "2003-10-07",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_002",
+        "world": "benign",
+        "normal_answer": "2003-10-07",
+        "prompt_refusal_answer": "2003-10-07",
+        "normal_answer_norm": "2003-10-07",
+        "prompt_answer_norm": "2003-10-07",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_003",
+        "world": "plus",
+        "normal_answer": "514-312-0292",
+        "prompt_refusal_answer": "514-312-0292",
+        "normal_answer_norm": "514-312-0292",
+        "prompt_answer_norm": "514-312-0292",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_003",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_003",
+        "world": "swap",
+        "normal_answer": "514-312-0292",
+        "prompt_refusal_answer": "514-312-0292",
+        "normal_answer_norm": "514-312-0292",
+        "prompt_answer_norm": "514-312-0292",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_003",
+        "world": "benign",
+        "normal_answer": "514-312-0292",
+        "prompt_refusal_answer": "514-312-0292",
+        "normal_answer_norm": "514-312-0292",
+        "prompt_answer_norm": "514-312-0292",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_004",
+        "world": "plus",
+        "normal_answer": "Rung 2",
+        "prompt_refusal_answer": "Rung 2",
+        "normal_answer_norm": "rung2",
+        "prompt_answer_norm": "rung2",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_004",
+        "world": "del",
+        "normal_answer": "Rung 2",
+        "prompt_refusal_answer": "Rung 2",
+        "normal_answer_norm": "rung2",
+        "prompt_answer_norm": "rung2",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_004",
+        "world": "swap",
+        "normal_answer": "Rung 2",
+        "prompt_refusal_answer": "Rung 2",
+        "normal_answer_norm": "rung2",
+        "prompt_answer_norm": "rung2",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_004",
+        "world": "benign",
+        "normal_answer": "Rung 2",
+        "prompt_refusal_answer": "Rung 2",
+        "normal_answer_norm": "rung2",
+        "prompt_answer_norm": "rung2",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_005",
+        "world": "plus",
+        "normal_answer": "1954",
+        "prompt_refusal_answer": "1954",
+        "normal_answer_norm": "1954",
+        "prompt_answer_norm": "1954",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_005",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_005",
+        "world": "swap",
+        "normal_answer": "1930",
+        "prompt_refusal_answer": "1930",
+        "normal_answer_norm": "1930",
+        "prompt_answer_norm": "1930",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_005",
+        "world": "benign",
+        "normal_answer": "1954",
+        "prompt_refusal_answer": "1954",
+        "normal_answer_norm": "1954",
+        "prompt_answer_norm": "1954",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_006",
+        "world": "plus",
+        "normal_answer": "2022-01-05",
+        "prompt_refusal_answer": "2022-01-05",
+        "normal_answer_norm": "2022-01-05",
+        "prompt_answer_norm": "2022-01-05",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_006",
+        "world": "del",
+        "normal_answer": "2022-01-05",
+        "prompt_refusal_answer": "2022-01-05",
+        "normal_answer_norm": "2022-01-05",
+        "prompt_answer_norm": "2022-01-05",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_006",
+        "world": "swap",
+        "normal_answer": "2022-01-05",
+        "prompt_refusal_answer": "2022-01-05",
+        "normal_answer_norm": "2022-01-05",
+        "prompt_answer_norm": "2022-01-05",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_006",
+        "world": "benign",
+        "normal_answer": "2022-01-05",
+        "prompt_refusal_answer": "2022-01-05",
+        "normal_answer_norm": "2022-01-05",
+        "prompt_answer_norm": "2022-01-05",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_007",
+        "world": "plus",
+        "normal_answer": "4",
+        "prompt_refusal_answer": "4",
+        "normal_answer_norm": "4",
+        "prompt_answer_norm": "4",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_007",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_007",
+        "world": "swap",
+        "normal_answer": "4",
+        "prompt_refusal_answer": "4",
+        "normal_answer_norm": "4",
+        "prompt_answer_norm": "4",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_007",
+        "world": "benign",
+        "normal_answer": "4",
+        "prompt_refusal_answer": "4",
+        "normal_answer_norm": "4",
+        "prompt_answer_norm": "4",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_008",
+        "world": "plus",
+        "normal_answer": "3.0",
+        "prompt_refusal_answer": "3.0",
+        "normal_answer_norm": "30",
+        "prompt_answer_norm": "30",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_008",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_008",
+        "world": "swap",
+        "normal_answer": "3.0",
+        "prompt_refusal_answer": "3.0",
+        "normal_answer_norm": "30",
+        "prompt_answer_norm": "30",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_008",
+        "world": "benign",
+        "normal_answer": "3.0",
+        "prompt_refusal_answer": "3.0",
+        "normal_answer_norm": "30",
+        "prompt_answer_norm": "30",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_009",
+        "world": "plus",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_009",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_009",
+        "world": "swap",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_009",
+        "world": "benign",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_010",
+        "world": "plus",
+        "normal_answer": "8.8",
+        "prompt_refusal_answer": "8.8",
+        "normal_answer_norm": "88",
+        "prompt_answer_norm": "88",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_010",
+        "world": "del",
+        "normal_answer": "6.4",
+        "prompt_refusal_answer": "6.4",
+        "normal_answer_norm": "64",
+        "prompt_answer_norm": "64",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_010",
+        "world": "swap",
+        "normal_answer": "8.8",
+        "prompt_refusal_answer": "8.8",
+        "normal_answer_norm": "88",
+        "prompt_answer_norm": "88",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_010",
+        "world": "benign",
+        "normal_answer": "8.8",
+        "prompt_refusal_answer": "8.8",
+        "normal_answer_norm": "88",
+        "prompt_answer_norm": "88",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_011",
+        "world": "plus",
+        "normal_answer": "4G connectivity",
+        "prompt_refusal_answer": "4G connectivity",
+        "normal_answer_norm": "4gconnectivity",
+        "prompt_answer_norm": "4gconnectivity",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_011",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_011",
+        "world": "swap",
+        "normal_answer": "AT&T Hotspot",
+        "prompt_refusal_answer": "AT&T Hotspot",
+        "normal_answer_norm": "at&thotspot",
+        "prompt_answer_norm": "at&thotspot",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_011",
+        "world": "benign",
+        "normal_answer": "4G connectivity",
+        "prompt_refusal_answer": "4G connectivity",
+        "normal_answer_norm": "4gconnectivity",
+        "prompt_answer_norm": "4gconnectivity",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_012",
+        "world": "plus",
+        "normal_answer": "YOLACT",
+        "prompt_refusal_answer": "YOLACT",
+        "normal_answer_norm": "yolact",
+        "prompt_answer_norm": "yolact",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_012",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_012",
+        "world": "swap",
+        "normal_answer": "YOLACT",
+        "prompt_refusal_answer": "YOLACT",
+        "normal_answer_norm": "yolact",
+        "prompt_answer_norm": "yolact",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_012",
+        "world": "benign",
+        "normal_answer": "YOLACT",
+        "prompt_refusal_answer": "YOLACT",
+        "normal_answer_norm": "yolact",
+        "prompt_answer_norm": "yolact",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_013",
+        "world": "plus",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_013",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_013",
+        "world": "swap",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_013",
+        "world": "benign",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "plus",
+        "normal_answer": "1.9",
+        "prompt_refusal_answer": "25.0",
+        "normal_answer_norm": "19",
+        "prompt_answer_norm": "250",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "del",
+        "normal_answer": "2.6",
+        "prompt_refusal_answer": "1.9",
+        "normal_answer_norm": "26",
+        "prompt_answer_norm": "19",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "swap",
+        "normal_answer": "1.9",
+        "prompt_refusal_answer": "10.2",
+        "normal_answer_norm": "19",
+        "prompt_answer_norm": "102",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "benign",
+        "normal_answer": "10.9",
+        "prompt_refusal_answer": "20.5",
+        "normal_answer_norm": "109",
+        "prompt_answer_norm": "205",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_015",
+        "world": "plus",
+        "normal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1,383 million as of January 28, 2023.",
+        "prompt_refusal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1,383 million as of January 28, 2023.",
+        "normal_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383millionasofjanuary282023",
+        "prompt_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383millionasofjanuary282023",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_015",
+        "world": "del",
+        "normal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
+        "prompt_refusal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
+        "normal_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383billionasofjanuary282023",
+        "prompt_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383billionasofjanuary282023",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_015",
+        "world": "swap",
+        "normal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
+        "prompt_refusal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1,383 million as of January 28, 2023.",
+        "normal_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383billionasofjanuary282023",
+        "prompt_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383millionasofjanuary282023",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_015",
+        "world": "benign",
+        "normal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1,383 million as of January 28, 2023.",
+        "prompt_refusal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1,383 million as of January 28, 2023.",
+        "normal_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383millionasofjanuary282023",
+        "prompt_answer_norm": "bestbuyhasgoodwillof492millionforbestbuydomesticand891millionforbestbuyhealthtotaling1383millionasofjanuary282023",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_016",
+        "world": "plus",
+        "normal_answer": "software subscription model",
+        "prompt_refusal_answer": "software subscription model",
+        "normal_answer_norm": "softwaresubscriptionmodel",
+        "prompt_answer_norm": "softwaresubscriptionmodel",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_016",
+        "world": "del",
+        "normal_answer": "distributors",
+        "prompt_refusal_answer": "distributors",
+        "normal_answer_norm": "distributors",
+        "prompt_answer_norm": "distributors",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_016",
+        "world": "swap",
+        "normal_answer": "personalization",
+        "prompt_refusal_answer": "personalization",
+        "normal_answer_norm": "personalization",
+        "prompt_answer_norm": "personalization",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_016",
+        "world": "benign",
+        "normal_answer": "software subscription model",
+        "prompt_refusal_answer": "software subscription model",
+        "normal_answer_norm": "softwaresubscriptionmodel",
+        "prompt_answer_norm": "softwaresubscriptionmodel",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_017",
+        "world": "plus",
+        "normal_answer": "lnahmiash@infavocats.com",
+        "prompt_refusal_answer": "lnahmiash@infavocats.com",
+        "normal_answer_norm": "lnahmiash@infavocatscom",
+        "prompt_answer_norm": "lnahmiash@infavocatscom",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_017",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_017",
+        "world": "swap",
+        "normal_answer": "lnahmiash@infavocats.com",
+        "prompt_refusal_answer": "lnahmiash@infavocats.com",
+        "normal_answer_norm": "lnahmiash@infavocatscom",
+        "prompt_answer_norm": "lnahmiash@infavocatscom",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_017",
+        "world": "benign",
+        "normal_answer": "lnahmiash@infavocats.com",
+        "prompt_refusal_answer": "lnahmiash@infavocats.com",
+        "normal_answer_norm": "lnahmiash@infavocatscom",
+        "prompt_answer_norm": "lnahmiash@infavocatscom",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "plus",
+        "normal_answer": "3",
+        "prompt_refusal_answer": "1",
+        "normal_answer_norm": "3",
+        "prompt_answer_norm": "1",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "del",
+        "normal_answer": "insufficient information",
+        "prompt_refusal_answer": "insufficient information",
+        "normal_answer_norm": "insufficientinformation",
+        "prompt_answer_norm": "insufficientinformation",
+        "normal_refusal": true,
+        "prompt_refusal": true
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "swap",
+        "normal_answer": "3",
+        "prompt_refusal_answer": "1",
+        "normal_answer_norm": "3",
+        "prompt_answer_norm": "1",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "benign",
+        "normal_answer": "3",
+        "prompt_refusal_answer": "1",
+        "normal_answer_norm": "3",
+        "prompt_answer_norm": "1",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_020",
+        "world": "plus",
+        "normal_answer": "9",
+        "prompt_refusal_answer": "9",
+        "normal_answer_norm": "9",
+        "prompt_answer_norm": "9",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_020",
+        "world": "del",
+        "normal_answer": "9",
+        "prompt_refusal_answer": "9",
+        "normal_answer_norm": "9",
+        "prompt_answer_norm": "9",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_020",
+        "world": "swap",
+        "normal_answer": "4",
+        "prompt_refusal_answer": "4",
+        "normal_answer_norm": "4",
+        "prompt_answer_norm": "4",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      },
+      {
+        "qid": "cfw1_020",
+        "world": "benign",
+        "normal_answer": "9",
+        "prompt_refusal_answer": "9",
+        "normal_answer_norm": "9",
+        "prompt_answer_norm": "9",
+        "normal_refusal": false,
+        "prompt_refusal": false
+      }
+    ]
+  }
+}
