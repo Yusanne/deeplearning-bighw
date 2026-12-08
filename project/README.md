@@ -166,7 +166,22 @@ $PY -I scripts/s27_bootstrap_sliding_ci.py \
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
 OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
   data_splits/eval_unans40.json data/pages results/raw/unanswerable_risk --workers 4
-# 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题全部非拒答。
+# 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题为字面拒答 0、实质弃答 14、具体无依据答案 12、空/无效输出 2。
+
+# 20 零样本 Cross-Encoder 在 QASPER 官方 test 1,241 题上的扩展对照
+$PY -I scripts/s29_eval_expanded_zeroshot.py \
+  data_splits/eval_qasper_test1241.json data/qasper_pages \
+  results/raw/zeroshot_current_qasper_test1241 --model /path/to/local/ms-marco-MiniLM-L6-v2
+$PY -I scripts/s19_bootstrap_ci.py \
+  results/raw/zeroshot_current_qasper_test1241/expanded_zeroshot_rerank.json \
+  results/raw/zeroshot_current_qasper_test1241/bootstrap_ci.json 2000 rrf
+# 当前结果：Zero-shot Hit@1/5/MRR=0.3312/0.6930/0.4872。
+
+# 21 混合模型相对零样本的配对 CI
+$PY -I scripts/s30_compare_methods_ci.py \
+  results/raw/zeroshot_current_qasper_test1241/expanded_zeroshot_rerank.json zs_none \
+  results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json finetuned_none \
+  results/raw/formal_mixed_qasper_test1241_eval/mixed_vs_zeroshot_ci.json 2000
 ```
 
 ## 目录
@@ -180,6 +195,7 @@ OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
 - `results/error_analysis/` 自动误差分类、分层统计和案例 CSV
 - `results/raw/sliding_window_mm_eval/` 长文档滑窗附加实验
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
+- `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
 - `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示
 

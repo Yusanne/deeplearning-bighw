@@ -67,6 +67,8 @@ def main():
     q_zs_ci = "results/raw/zeroshot_current_qasper/bootstrap_ci.json"
     qx_eval = "results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"
     qx_ci = "results/raw/formal_mixed_qasper_test1241_eval/bootstrap_ci.json"
+    qx_zs_eval = "results/raw/zeroshot_current_qasper_test1241/expanded_zeroshot_rerank.json"
+    qx_zs_ci = "results/raw/zeroshot_current_qasper_test1241/bootstrap_ci.json"
 
     for method, source, ci, key, note in [
         ("BM25", mm_eval, mm_ci, "bm25", "page-level"),
@@ -90,8 +92,12 @@ def main():
 
     for method, key in [("BM25", "bm25"), ("TF-IDF proxy", "tfidf_proxy"),
                         ("RRF (BM25+TF-IDF)", "rrf"),
+                        ("Zero-shot Cross-Encoder", "zs_none"),
                         ("Mixed reranker", "finetuned_none")]:
-        add(rows, "QASPER-expanded", "test", 1241, method, qx_eval, qx_ci, key,
+        source, ci, metric_key = qx_eval, qx_ci, key
+        if method == "Zero-shot Cross-Encoder":
+            source, ci = qx_zs_eval, qx_zs_ci
+        add(rows, "QASPER-expanded", "test", 1241, method, source, ci, metric_key,
             "1,241 official test questions; evidence-only [NO_ANSWER] slot")
 
     fields = ["dataset", "split", "n", "method", "hit1", "hit1_ci95",

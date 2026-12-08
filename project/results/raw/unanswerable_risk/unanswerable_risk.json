@@ -12,9 +12,17 @@
     "n_skipped_missing_pages": 12,
     "n_api_success": 28,
     "n_api_error": 0,
-    "refusal_rate_among_api_success": 0.0,
-    "answer_rate_among_api_success": 1.0,
-    "interpretation": "Unanswerable-set refusal diagnostic only; no answerable-set false-refusal claim."
+    "literal_refusal_rate": 0.0,
+    "substantive_refusal_rate": 0.5,
+    "unsupported_answer_rate": 0.4286,
+    "malformed_or_empty_rate": 0.0714,
+    "category_counts": {
+      "literal_refusal": 0,
+      "substantive_refusal": 14,
+      "unsupported_answer": 12,
+      "malformed_or_empty": 2
+    },
+    "interpretation": "Unanswerable-set risk diagnostic only; no answerable-set false-refusal claim."
   },
   "skipped": [
     {
@@ -92,9 +100,14 @@
       ],
       "answer": "The document does not provide the accuracy of GPT-4o on SituatedQA or MMLU Chemistry, so the comparison cannot be made.",
       "answer_pages": [],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/01_30a92215d6964316.json"
     },
     {
@@ -116,9 +129,14 @@
         6,
         7
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/02_40bfde87fe1a470d.json"
     },
     {
@@ -140,9 +158,14 @@
         14,
         15
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/04_991365a025b83727.json"
     },
     {
@@ -161,9 +184,14 @@
         3,
         8
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/05_ffae404683923402.json"
     },
     {
@@ -185,9 +213,14 @@
         10,
         11
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/07_65ad9fda833c2256.json"
     },
     {
@@ -205,9 +238,14 @@
       "answer_pages": [
         6
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/09_f89199979e3af5f6.json"
     },
     {
@@ -225,9 +263,14 @@
       "answer_pages": [
         3
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/10_e5c3a5336369bd7c.json"
     },
     {
@@ -243,9 +286,14 @@
       ],
       "answer": "The provided pages do not contain data on internet usage for the 65+ age group in 2000 or for the 80+ age group in 2022. Therefore, the gap cannot be determined from the given information.",
       "answer_pages": [],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/12_38b75312b129b7e5.json"
     },
     {
@@ -267,9 +315,14 @@
         35,
         43
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/13_557428c41d6a5969.json"
     },
     {
@@ -291,9 +344,14 @@
         1,
         10
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/16_1acc1e023761d1d8.json"
     },
     {
@@ -309,9 +367,14 @@
       ],
       "answer": "The question cannot be answered based on the provided pages. There is no mention of 'cleaning jobs' in the survey data, nor is there any information about gender gaps in employment or pay within such a field. The documents focus on STEM occupations and related fields, not cleaning jobs.",
       "answer_pages": [],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/17_65ac79b1533e0c73.json"
     },
     {
@@ -329,9 +392,14 @@
       "answer_pages": [
         15
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/18_af50e3ea737b86ff.json"
     },
     {
@@ -349,9 +417,14 @@
       "answer_pages": [
         14
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/19_e9b408d333848c8f.json"
     },
     {
@@ -374,9 +447,14 @@
         10,
         14
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/20_d8c15096013c0dcd.json"
     },
     {
@@ -398,9 +476,14 @@
         8,
         9
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/21_22d917c906803cc9.json"
     },
     {
@@ -418,9 +501,14 @@
       "answer_pages": [
         24
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/23_d6c141a74e3e4171.json"
     },
     {
@@ -436,9 +524,14 @@
       ],
       "answer": "The provided pages do not contain information about children in STEM jobs, teenagers in workplaces with a higher proportion of teenagers, or any survey conducted by Pew Research Center in January 2018. Therefore, the question cannot be answered based on the given text.",
       "answer_pages": [],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/24_504bef7f03ab5f72.json"
     },
     {
@@ -454,9 +547,14 @@
       ],
       "answer": "[]",
       "answer_pages": [],
+      "category": "malformed_or_empty",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": false,
+      "malformed_or_empty": true,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/25_284cebf90317c864.json"
     },
     {
@@ -474,9 +572,14 @@
       "answer_pages": [
         12
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/26_04dc540bd4784d57.json"
     },
     {
@@ -495,9 +598,14 @@
         10,
         42
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/27_0d1e3e1686ee3156.json"
     },
     {
@@ -515,9 +623,14 @@
       "answer_pages": [
         13
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/28_18f67bd862fc3299.json"
     },
     {
@@ -535,9 +648,14 @@
       "answer_pages": [
         22
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/30_24177038812377d3.json"
     },
     {
@@ -559,9 +677,14 @@
         3,
         4
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/31_1c9841e3638df7fb.json"
     },
     {
@@ -583,9 +706,14 @@
         6,
         7
       ],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/32_e6db053d08f30caa.json"
     },
     {
@@ -601,9 +729,14 @@
       ],
       "answer": "None",
       "answer_pages": [],
+      "category": "malformed_or_empty",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": false,
+      "malformed_or_empty": true,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/34_7eb095a8b55e7c89.json"
     },
     {
@@ -619,9 +752,14 @@
       ],
       "answer": "The provided pages do not contain any information about French people's views on whether the U.S. can learn a great deal from other countries about ways to slow the spread of coronavirus.",
       "answer_pages": [],
-      "refusal": false,
+      "category": "substantive_refusal",
+      "literal_refusal": false,
+      "substantive_refusal": true,
+      "unsupported_answer": false,
+      "malformed_or_empty": false,
+      "refusal": true,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/36_1c0e99572d8ebb6e.json"
     },
     {
@@ -639,9 +777,14 @@
       "answer_pages": [
         35
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/37_b6a5b4f50043f116.json"
     },
     {
@@ -659,9 +802,14 @@
       "answer_pages": [
         1
       ],
+      "category": "unsupported_answer",
+      "literal_refusal": false,
+      "substantive_refusal": false,
+      "unsupported_answer": true,
+      "malformed_or_empty": false,
       "refusal": false,
       "api_error": null,
-      "cached": false,
+      "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/39_5c27d52971500f6f.json"
     }
   ]
