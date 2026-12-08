@@ -1,0 +1,217 @@
+{
+  "protocol": "Evidence Court case pack v2; all retrieval lists recomputed from frozen outputs",
+  "n_cases": 5,
+  "cases": [
+    {
+      "case_id": "EC-01",
+      "title": "长文档中的候选召回/截断瓶颈",
+      "dataset": "MMLongBench-Doc test",
+      "question": "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
+      "gold_answer": "24.26",
+      "gold_evidence": [
+        69,
+        68,
+        70,
+        71
+      ],
+      "rrf_top5": [
+        79,
+        78,
+        77,
+        173,
+        58
+      ],
+      "model_top5": [
+        174,
+        108,
+        173,
+        115,
+        172
+      ],
+      "rrf_metrics": {
+        "hit1": 0,
+        "hit5": 0,
+        "rr": 0.006173,
+        "first_relevant_rank": 162
+      },
+      "model_metrics": {
+        "hit1": 0,
+        "hit5": 0,
+        "rr": 0.0,
+        "first_relevant_rank": null
+      },
+      "source_files": [
+        "project/data_splits/eval_main80.json",
+        "project/results/raw/formal_mixed_mm_eval/reranker_eval.json"
+      ],
+      "explanation": "长文档导致答案证据既未稳定进入候选，滑窗是合理的附加修复方向。",
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "document_pages": 198
+    },
+    {
+      "case_id": "EC-02",
+      "title": "学习型重排序损失 RRF 命中",
+      "dataset": "MMLongBench-Doc test",
+      "question": "How many pages does websites address appeared? List all the pages in list format, for example [\"p1\",\"p2\"]",
+      "gold_answer": "['p4', 'p7', 'p9']",
+      "gold_evidence": [
+        12,
+        11,
+        13,
+        15,
+        14,
+        16,
+        17,
+        18
+      ],
+      "rrf_top5": [
+        15,
+        14,
+        13,
+        8,
+        19
+      ],
+      "model_top5": [
+        0,
+        7,
+        6,
+        2,
+        4
+      ],
+      "rrf_metrics": {
+        "hit1": 1,
+        "hit5": 1,
+        "rr": 1.0,
+        "first_relevant_rank": 1
+      },
+      "model_metrics": {
+        "hit1": 0,
+        "hit5": 0,
+        "rr": 0.0,
+        "first_relevant_rank": null
+      },
+      "source_files": [
+        "project/data_splits/eval_main80.json",
+        "project/results/raw/formal_mixed_mm_eval/reranker_eval.json"
+      ],
+      "explanation": "这是真实的反例：在主数据集上，混合训练模型并非所有问题都优于 RRF。",
+      "doc_id": "698bba535087fa9a7f9009e172a7f763.pdf",
+      "document_pages": 20
+    },
+    {
+      "case_id": "EC-03",
+      "title": "QASPER 外部验证中恢复证据",
+      "dataset": "QASPER expanded test",
+      "question": "how was quality of sentence transition measured?",
+      "gold_answer": "Manually, using the criterion score between 0 and 3.",
+      "gold_evidence": [
+        42
+      ],
+      "rrf_top5": [
+        33,
+        44,
+        37,
+        35,
+        40
+      ],
+      "model_top5": [
+        42,
+        38,
+        40,
+        17,
+        34
+      ],
+      "rrf_metrics": {
+        "hit1": 0,
+        "hit5": 0,
+        "rr": 0.052632,
+        "first_relevant_rank": 19
+      },
+      "model_metrics": {
+        "hit1": 1,
+        "hit5": 1,
+        "rr": 1.0,
+        "first_relevant_rank": 1
+      },
+      "source_files": [
+        "project/data_splits/eval_qasper_test1241.json",
+        "project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"
+      ],
+      "explanation": "该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示跨数据集行为，不把单例扩大成全面优势。",
+      "doc_id": "qasper_1601.03313",
+      "question_id": "95c3907c5e8f57f239f3b031b1e41f19ff77924a"
+    },
+    {
+      "case_id": "EC-04",
+      "title": "多段证据分散导致整体失败",
+      "dataset": "QASPER expanded test",
+      "question": "What baseline do they compare against?",
+      "gold_answer": "Attentive and Impatient Readers Chen et al. 2016 MenNN Dynamic Entity Representation LSTM",
+      "gold_evidence": [
+        14,
+        23,
+        24,
+        29,
+        31,
+        34
+      ],
+      "rrf_top5": [
+        3,
+        5,
+        45,
+        23,
+        10
+      ],
+      "model_top5": [
+        55,
+        25,
+        52,
+        15,
+        13
+      ],
+      "rrf_metrics": {
+        "hit1": 0,
+        "hit5": 1,
+        "rr": 0.25,
+        "first_relevant_rank": 4
+      },
+      "model_metrics": {
+        "hit1": 0,
+        "hit5": 0,
+        "rr": 0.0,
+        "first_relevant_rank": null
+      },
+      "source_files": [
+        "project/data_splits/eval_qasper_test1241.json",
+        "project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"
+      ],
+      "explanation": "该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示跨数据集行为，不把单例扩大成全面优势。",
+      "doc_id": "qasper_1603.01547",
+      "question_id": "20e2b517fddb0350f5099c39b16c2ca66186d09b"
+    },
+    {
+      "case_id": "EC-05",
+      "title": "替换证据下答案保持不变，门控转为拒答",
+      "dataset": "A3 pilot diagnostic",
+      "question": "What is INF SERCRL LLP FAX No on page fourteen?",
+      "gold_answer": "514-312-0292",
+      "original_answer": "514-312-0292",
+      "swap_answer": "514-312-0292",
+      "swap_page": 13,
+      "replacement": "infavocats",
+      "swap_valid_proxy": true,
+      "gate_action": "refuse",
+      "source_files": [
+        "project/data_splits/audit_pool.json",
+        "project/results/raw/review_task_pan.csv",
+        "project/results/raw/ablation_a2_a3_a6/ablation_results.json"
+      ],
+      "explanation": "该案例展示证据依赖风险诊断的策略行为，不是人工确认后的事实忠实性证明。"
+    }
+  ],
+  "notes": [
+    "MMLongBench uses 0-based PDF page indices; QASPER uses official paragraph indices.",
+    "EC-03/04 use the expanded QASPER evaluator's finetuned_none runtime variant.",
+    "EC-05 is a pilot diagnostic and must not be presented as an accuracy result."
+  ]
+}

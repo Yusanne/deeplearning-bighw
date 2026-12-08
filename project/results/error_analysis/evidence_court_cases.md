@@ -1,66 +1,76 @@
-# Evidence Court：5 个可展示案例
+# Evidence Court：5 个可复核案例
 
-这些案例从已冻结的自动结果中挑选，只用于解释模型行为，不替代主指标，也不增加人工标注任务。页号/段落号均沿用程序内部的 0-based evidence 单位。
+本案例包由 `project/scripts/s32_build_evidence_case_pack.py` 从冻结结果自动生成。案例用于定性解释，不替代主指标，也不增加人工标注任务。MMLongBench 的页号、QASPER 的段落号均使用程序内部 0-based evidence 单位。
 
-## 案例 1：长文档中的截断失败
+## 案例总览
 
-- 数据集：MMLongBench-Doc test
-- 文档：`ACTIVISIONBLIZZARD_2019_10K.pdf`，198 页
-- 问题：What is the FY2019 fixed asset turnover ratio for Activision Blizzard?
-- 答案：`24.26`
-- 金标证据页：`[69, 68, 70, 71]`
-- RRF Top-5：`[79, 78, 77, 173, 58]`
-- 混合重排序 Top-5：`[174, 108, 173, 115, 172]`
-- 结果：两者均未进入 Top-5；模型生成答案为 `insufficient information`。
-- 解释：这是“证据没有被候选召回/页面表示被截断”的检索瓶颈，不宜解释成重排序器单独不会判断。它直接支持长页滑窗作为附加实验。
+| ID | 数据集 | 现象 | RRF Hit@1/5 | 模型 Hit@1/5 |
+| --- | --- | --- | ---: | ---: |
+| EC-01 | MMLongBench-Doc test | 长文档中的候选召回/截断瓶颈 | 0/0 | 0/0 |
+| EC-02 | MMLongBench-Doc test | 学习型重排序损失 RRF 命中 | 1/1 | 0/0 |
+| EC-03 | QASPER expanded test | QASPER 外部验证中恢复证据 | 0/0 | 1/1 |
+| EC-04 | QASPER expanded test | 多段证据分散导致整体失败 | 0/1 | 0/0 |
+| EC-05 | A3 pilot diagnostic | 替换证据下答案保持不变，门控转为拒答 | — | — |
 
-## 案例 2：学习型重排序反而损失 RRF 命中
+## EC-01：长文档中的候选召回/截断瓶颈
 
 - 数据集：MMLongBench-Doc test
-- 文档：`698bba535087fa9a7f9009e172a7f763.pdf`，20 页
-- 问题：How many pages does websites address appeared? List all the pages in list format, for example `["p1","p2"]`
-- 答案：`['p4', 'p7', 'p9']`
-- 金标证据页：`[11, 12, 13, 14, 15, 16, 17, 18]`
-- RRF Top-5：`[15, 14, 13, 8, 19]`
-- 混合重排序 Top-5：`[0, 7, 6, 2, 4]`
-- 结果：RRF Hit@1/Hit@5 为 `1/1`，混合模型为 `0/0`。
-- 解释：这是主表中“MM 上混合模型输给 RRF”的代表性反例，说明监督信号可能把候选中的表格/列表页重新排低，也说明混合模型并非全面胜出。
+- 问题：what is the FY2019 fixed asset turnover ratio for Activision Blizzard?
+- 参考答案：`24.26`
+- 金标证据：`[69, 68, 70, 71]`
+- RRF Top-5：`[79, 78, 77, 173, 58]`；Hit@1/Hit@5=`0/0`
+- 混合训练模型 Top-5：`[174, 108, 173, 115, 172]`；Hit@1/Hit@5=`0/0`
+- 文档页数：`198`
+- 解释：长文档导致答案证据既未稳定进入候选，滑窗是合理的附加修复方向。
+- 原始文件：`project/data_splits/eval_main80.json`, `project/results/raw/formal_mixed_mm_eval/reranker_eval.json`
 
-## 案例 3：QASPER 外部验证中恢复证据
+## EC-02：学习型重排序损失 RRF 命中
+
+- 数据集：MMLongBench-Doc test
+- 问题：How many pages does websites address appeared? List all the pages in list format, for example ["p1","p2"]
+- 参考答案：`['p4', 'p7', 'p9']`
+- 金标证据：`[12, 11, 13, 15, 14, 16, 17, 18]`
+- RRF Top-5：`[15, 14, 13, 8, 19]`；Hit@1/Hit@5=`1/1`
+- 混合训练模型 Top-5：`[0, 7, 6, 2, 4]`；Hit@1/Hit@5=`0/0`
+- 文档页数：`20`
+- 解释：这是真实的反例：在主数据集上，混合训练模型并非所有问题都优于 RRF。
+- 原始文件：`project/data_splits/eval_main80.json`, `project/results/raw/formal_mixed_mm_eval/reranker_eval.json`
+
+## EC-03：QASPER 外部验证中恢复证据
 
 - 数据集：QASPER expanded test
-- 文档：`qasper_1601.03313`
-- 问题：How was quality of sentence transition measured?
-- 答案：Manually, using the criterion score between 0 and 3.
-- 金标段落：`[42]`
-- RRF Top-5：`[33, 44, 37, 35, 40]`
-- 混合重排序 Top-5：`[42, 38, 40, 17, 34]`
-- 结果：RRF Hit@1/Hit@5 为 `0/0`，混合模型为 `1/1`。
-- 解释：这是扩展 QASPER 中监督重排序获得外部收益的直观例子；它与 1,241 题整体增益和 bootstrap CI 的方向一致。
+- 问题：how was quality of sentence transition measured?
+- 参考答案：`Manually, using the criterion score between 0 and 3.`
+- 金标证据：`[42]`
+- RRF Top-5：`[33, 44, 37, 35, 40]`；Hit@1/Hit@5=`0/0`
+- 混合训练模型 Top-5：`[42, 38, 40, 17, 34]`；Hit@1/Hit@5=`1/1`
+- 解释：该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示跨数据集行为，不把单例扩大成全面优势。
+- 原始文件：`project/data_splits/eval_qasper_test1241.json`, `project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json`
 
-## 案例 4：多段证据分散导致整体失败
+## EC-04：多段证据分散导致整体失败
 
 - 数据集：QASPER expanded test
-- 文档：`qasper_1603.01547`
 - 问题：What baseline do they compare against?
-- 答案：Attentive and Impatient Readers Chen et al. 2016 MenNN Dynamic Entity Representation LSTM
-- 金标段落：`[14, 23, 24, 29, 31, 34]`
-- RRF Top-5：`[3, 5, 45, 23, 10]`
-- 混合重排序 Top-5：`[55, 25, 52, 15, 13]`
-- 结果：RRF Hit@1/Hit@5 为 `0/1`，混合模型为 `0/0`。
-- 解释：金标证据分布在多个段落，单一局部相似度很难覆盖完整回答所需的证据集合。这是 QASPER 多证据子组仍需改进的案例，不应只用一个 Top-1 数字概括。
+- 参考答案：`Attentive and Impatient Readers Chen et al. 2016 MenNN Dynamic Entity Representation LSTM`
+- 金标证据：`[14, 23, 24, 29, 31, 34]`
+- RRF Top-5：`[3, 5, 45, 23, 10]`；Hit@1/Hit@5=`0/1`
+- 混合训练模型 Top-5：`[55, 25, 52, 15, 13]`；Hit@1/Hit@5=`0/0`
+- 解释：该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示跨数据集行为，不把单例扩大成全面优势。
+- 原始文件：`project/data_splits/eval_qasper_test1241.json`, `project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json`
 
-## 案例 5：替换证据下答案保持不变，门控转为拒答
+## EC-05：替换证据下答案保持不变，门控转为拒答
 
-- 来源：前期 20 题 pilot 的 A3 诊断，`cfw1_003`
+- 数据集：A3 pilot diagnostic
 - 问题：What is INF SERCRL LLP FAX No on page fourteen?
-- 原始答案：`514-312-0292`
-- 替换页：第 13 页；替换字符串：`infavocats`
-- qwen-plus 原始证据答案：`514-312-0292`
-- 替换证据答案：`514-312-0292`
-- A3 结果：该替换被程序判为有效代理，且答案在替换前后保持不变，因此 gate action=`refuse`。
-- 解释：该案例展示的是“证据依赖风险诊断”的策略行为，不是人工确认后的事实忠实性证明。A3 的 8/19 个持久有效替换进入拒答门控，必须以 pilot 诊断口径报告。
+- 参考答案：`514-312-0292`
+- 原始答案：`514-312-0292`；替换证据答案：`514-312-0292`
+- 替换页/替换字符串：`13` / `infavocats`
+- 有效替换代理：`True`；门控动作：`refuse`
+- 解释：该案例展示证据依赖风险诊断的策略行为，不是人工确认后的事实忠实性证明。
+- 原始文件：`project/data_splits/audit_pool.json`, `project/results/raw/review_task_pan.csv`, `project/results/raw/ablation_a2_a3_a6/ablation_results.json`
 
-## 汇报时的统一结论
+## 统一结论
 
-这 5 个案例分别覆盖：候选召回/长文档截断、模型退化、跨数据集恢复、多证据失败和证据依赖诊断。它们支持“监督证据重排序有总体收益，但收益依赖数据集、证据单位和文档长度”的结论，不支持“混合模型全面最好”或“已经证明了冗余感知忠实性”。
+这 5 个案例覆盖候选召回/长文档截断、学习型重排序退化、跨数据集恢复、多证据失败和证据依赖诊断。它们支持“监督证据重排序存在总体收益，但收益依赖数据集、证据单位和文档长度”的结论；不支持“混合模型全面最好”或“已经证明了冗余感知忠实性”。
+
+EC-05 只作为 pilot 级策略诊断，不能写成事实忠实性或准确率证明。
