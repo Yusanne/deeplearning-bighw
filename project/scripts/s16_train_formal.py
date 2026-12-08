@@ -126,7 +126,7 @@ def evaluate(model, tok, device, max_length=384):
                 if not corpus:
                     continue
                 gold, src = L.gold_pages_by_answer(pages, r["answer"], r["evidence_pages"])
-                if src != "answer-string" and name == "mm":
+                if not gold and name == "mm":
                     continue
                 bm, tf, rrf = L.retrieve(pages, r["question"])
                 cand = rrf[:20]

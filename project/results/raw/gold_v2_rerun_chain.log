@@ -1,0 +1,493 @@
+{
+  "model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "metrics": {
+    "dev": {
+      "bm25": {
+        "hit1": 0.529,
+        "hit5": 0.824,
+        "mrr": 0.674,
+        "n": 17
+      },
+      "tfidf": {
+        "hit1": 0.529,
+        "hit5": 0.706,
+        "mrr": 0.627,
+        "n": 17
+      },
+      "rrf": {
+        "hit1": 0.529,
+        "hit5": 0.765,
+        "mrr": 0.654,
+        "n": 17
+      },
+      "zs_oracle": {
+        "hit1": 0.647,
+        "hit5": 0.941,
+        "mrr": 0.799,
+        "n": 17
+      },
+      "zs_none": {
+        "hit1": 0.529,
+        "hit5": 0.882,
+        "mrr": 0.686,
+        "n": 17
+      },
+      "_meta": {
+        "skipped_missing_pages": 3
+      }
+    },
+    "test": {
+      "bm25": {
+        "hit1": 0.438,
+        "hit5": 0.708,
+        "mrr": 0.553,
+        "n": 48
+      },
+      "tfidf": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.565,
+        "n": 48
+      },
+      "rrf": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.556,
+        "n": 48
+      },
+      "zs_oracle": {
+        "hit1": 0.583,
+        "hit5": 0.771,
+        "mrr": 0.645,
+        "n": 48
+      },
+      "zs_none": {
+        "hit1": 0.604,
+        "hit5": 0.75,
+        "mrr": 0.652,
+        "n": 48
+      },
+      "_meta": {
+        "skipped_missing_pages": 12
+      }
+    }
+  }
+}
+{
+  "checkpoint": "models/formal_qasper_only/epoch2.pt",
+  "metrics": {
+    "dev": {
+      "bm25": {
+        "hit1": 0.529,
+        "hit5": 0.824,
+        "mrr": 0.674,
+        "n": 17
+      },
+      "tfidf_proxy": {
+        "hit1": 0.529,
+        "hit5": 0.706,
+        "mrr": 0.627,
+        "n": 17
+      },
+      "rrf": {
+        "hit1": 0.529,
+        "hit5": 0.765,
+        "mrr": 0.654,
+        "n": 17
+      },
+      "finetuned_none": {
+        "hit1": 0.647,
+        "hit5": 0.824,
+        "mrr": 0.739,
+        "n": 17
+      },
+      "finetuned_gen": {
+        "hit1": 0.765,
+        "hit5": 0.882,
+        "mrr": 0.827,
+        "n": 17
+      }
+    },
+    "test": {
+      "bm25": {
+        "hit1": 0.438,
+        "hit5": 0.708,
+        "mrr": 0.553,
+        "n": 48
+      },
+      "tfidf_proxy": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.565,
+        "n": 48
+      },
+      "rrf": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.556,
+        "n": 48
+      },
+      "finetuned_none": {
+        "hit1": 0.521,
+        "hit5": 0.75,
+        "mrr": 0.62,
+        "n": 48
+      },
+      "finetuned_gen": {
+        "hit1": 0.521,
+        "hit5": 0.75,
+        "mrr": 0.623,
+        "n": 48
+      }
+    }
+  }
+}
+{
+  "checkpoint": "models/formal_mixed/epoch2.pt",
+  "metrics": {
+    "dev": {
+      "bm25": {
+        "hit1": 0.529,
+        "hit5": 0.824,
+        "mrr": 0.674,
+        "n": 17
+      },
+      "tfidf_proxy": {
+        "hit1": 0.529,
+        "hit5": 0.706,
+        "mrr": 0.627,
+        "n": 17
+      },
+      "rrf": {
+        "hit1": 0.529,
+        "hit5": 0.765,
+        "mrr": 0.654,
+        "n": 17
+      },
+      "finetuned_none": {
+        "hit1": 0.706,
+        "hit5": 0.882,
+        "mrr": 0.795,
+        "n": 17
+      },
+      "finetuned_gen": {
+        "hit1": 0.706,
+        "hit5": 0.882,
+        "mrr": 0.8,
+        "n": 17
+      }
+    },
+    "test": {
+      "bm25": {
+        "hit1": 0.438,
+        "hit5": 0.708,
+        "mrr": 0.553,
+        "n": 48
+      },
+      "tfidf_proxy": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.565,
+        "n": 48
+      },
+      "rrf": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.556,
+        "n": 48
+      },
+      "finetuned_none": {
+        "hit1": 0.5,
+        "hit5": 0.729,
+        "mrr": 0.599,
+        "n": 48
+      },
+      "finetuned_gen": {
+        "hit1": 0.521,
+        "hit5": 0.75,
+        "mrr": 0.612,
+        "n": 48
+      }
+    }
+  }
+}
+dev: 10/20 questions
+dev: 20/20 questions
+test: 10/60 questions
+test: 30/60 questions
+test: 40/60 questions
+test: 50/60 questions
+test: 60/60 questions
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "metrics": {
+    "dev": {
+      "bm25": {
+        "hit1": 0.529,
+        "hit5": 0.824,
+        "mrr": 0.674,
+        "n": 17
+      },
+      "tfidf_proxy": {
+        "hit1": 0.529,
+        "hit5": 0.706,
+        "mrr": 0.627,
+        "n": 17
+      },
+      "rrf_tfidf": {
+        "hit1": 0.529,
+        "hit5": 0.765,
+        "mrr": 0.654,
+        "n": 17
+      },
+      "dense": {
+        "hit1": 0.353,
+        "hit5": 0.706,
+        "mrr": 0.535,
+        "n": 17
+      },
+      "rrf_dense": {
+        "hit1": 0.412,
+        "hit5": 0.765,
+        "mrr": 0.584,
+        "n": 17
+      }
+    },
+    "test": {
+      "bm25": {
+        "hit1": 0.438,
+        "hit5": 0.708,
+        "mrr": 0.553,
+        "n": 48
+      },
+      "tfidf_proxy": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.565,
+        "n": 48
+      },
+      "rrf_tfidf": {
+        "hit1": 0.417,
+        "hit5": 0.729,
+        "mrr": 0.556,
+        "n": 48
+      },
+      "dense": {
+        "hit1": 0.458,
+        "hit5": 0.812,
+        "mrr": 0.608,
+        "n": 48
+      },
+      "rrf_dense": {
+        "hit1": 0.375,
+        "hit5": 0.792,
+        "mrr": 0.569,
+        "n": 48
+      }
+    }
+  }
+}
+{
+  "metrics": {
+    "dev": {
+      "n": 17,
+      "hit1": 0.7059,
+      "hit5": 0.9412,
+      "mrr": 0.7995,
+      "short_le20": {
+        "n": 13,
+        "hit1": 0.7692,
+        "hit5": 0.9231
+      },
+      "medium_21_100": {
+        "n": 3,
+        "hit1": 0.3333,
+        "hit5": 1.0
+      },
+      "long_gt100": {
+        "n": 1,
+        "hit1": 1.0,
+        "hit5": 1.0
+      }
+    },
+    "test": {
+      "n": 48,
+      "hit1": 0.625,
+      "hit5": 0.7708,
+      "mrr": 0.6778,
+      "short_le20": {
+        "n": 12,
+        "hit1": 0.75,
+        "hit5": 0.9167
+      },
+      "medium_21_100": {
+        "n": 27,
+        "hit1": 0.7407,
+        "hit5": 0.8519
+      },
+      "long_gt100": {
+        "n": 9,
+        "hit1": 0.1111,
+        "hit5": 0.3333
+      }
+    }
+  },
+  "skipped_missing_pages": 15
+}
+{
+  "source": "results/raw/sliding_window_mm_eval/sliding_window_eval.json",
+  "n_boot": 2000,
+  "splits": {
+    "dev": {
+      "n": 17,
+      "absolute": {
+        "baseline_finetuned_gen": {
+          "hit1": {
+            "value": 0.7059,
+            "ci95": [
+              0.4706,
+              0.8824
+            ]
+          },
+          "hit5": {
+            "value": 0.8824,
+            "ci95": [
+              0.7059,
+              1.0
+            ]
+          },
+          "mrr": {
+            "value": 0.8,
+            "ci95": [
+              0.6392,
+              0.9412
+            ]
+          }
+        },
+        "sliding_finetuned_gen": {
+          "hit1": {
+            "value": 0.7059,
+            "ci95": [
+              0.4706,
+              0.8824
+            ]
+          },
+          "hit5": {
+            "value": 0.9412,
+            "ci95": [
+              0.8235,
+              1.0
+            ]
+          },
+          "mrr": {
+            "value": 0.7995,
+            "ci95": [
+              0.6324,
+              0.9412
+            ]
+          }
+        }
+      },
+      "delta_sliding_minus_baseline": {
+        "hit1": {
+          "value": 0.0,
+          "ci95": [
+            -0.2353,
+            0.2353
+          ]
+        },
+        "hit5": {
+          "value": 0.0588,
+          "ci95": [
+            -0.1176,
+            0.2353
+          ]
+        },
+        "mrr": {
+          "value": -0.0005,
+          "ci95": [
+            -0.1712,
+            0.1647
+          ]
+        }
+      }
+    },
+    "test": {
+      "n": 48,
+      "absolute": {
+        "baseline_finetuned_gen": {
+          "hit1": {
+            "value": 0.5208,
+            "ci95": [
+              0.375,
+              0.6458
+            ]
+          },
+          "hit5": {
+            "value": 0.75,
+            "ci95": [
+              0.625,
+              0.875
+            ]
+          },
+          "mrr": {
+            "value": 0.6118,
+            "ci95": [
+              0.4896,
+              0.7326
+            ]
+          }
+        },
+        "sliding_finetuned_gen": {
+          "hit1": {
+            "value": 0.625,
+            "ci95": [
+              0.4792,
+              0.75
+            ]
+          },
+          "hit5": {
+            "value": 0.7708,
+            "ci95": [
+              0.6458,
+              0.875
+            ]
+          },
+          "mrr": {
+            "value": 0.6778,
+            "ci95": [
+              0.5573,
+              0.7965
+            ]
+          }
+        }
+      },
+      "delta_sliding_minus_baseline": {
+        "hit1": {
+          "value": 0.1042,
+          "ci95": [
+            -0.0417,
+            0.2292
+          ]
+        },
+        "hit5": {
+          "value": 0.0208,
+          "ci95": [
+            0.0,
+            0.0625
+          ]
+        },
+        "mrr": {
+          "value": 0.066,
+          "ci95": [
+            -0.0271,
+            0.158
+          ]
+        }
+      }
+    }
+  }
+}
+{"rows": 1346, "out_dir": "/home/iah_public/Yusanne/深度学习/大作业/project/results/error_analysis"}
+{"cases": 5, "output": "/home/iah_public/Yusanne/深度学习/大作业/project/results/error_analysis"}
+wrote 17 rows

@@ -38,18 +38,27 @@ def corpus_pages(pages, min_chars=50):
 
 
 def gold_pages_by_answer(pages, answer, evidence_pages):
-    """Locate gold pages by normalized answer string; fall back to dataset field."""
+    """Official-evidence-first gold location (v2 caliber, 2026-12-08).
+
+    Primary: dataset evidence_pages with 0/1-base normalization (p and p-1 kept).
+    The dataset mixes both bases (verified on pilot), so both candidates are kept.
+    Fallback: normalized answer-string location, used only when the official field
+    is empty/unparseable; callers must treat "answer-string" gold as a secondary
+    caliber and disclose it.
+    """
+    cand = []
+    for p in evidence_pages:
+        for c in (p, p - 1):
+            if 0 <= c < len(pages) and c not in cand:
+                cand.append(c)
+    if cand:
+        return cand, "official"
     g = norm(answer)
     if g:
         hits = [i for i, t in pages.items() if g in norm(t)]
         if hits:
             return hits, "answer-string"
-    cand = []
-    for p in evidence_pages:
-        for c in (p, p - 1, p + 1):
-            if 0 <= c < len(pages) and c not in cand:
-                cand.append(c)
-    return cand, "field-fallback"
+    return [], "field-fallback"
 
 
 def tfidf_order(corpus, pages, query):

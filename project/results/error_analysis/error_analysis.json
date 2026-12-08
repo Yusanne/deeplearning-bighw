@@ -4,21 +4,21 @@
     "MMLongBench-Doc": {
       "n": 65,
       "rank_breakdown": {
-        "rank-1": 42,
-        "rank-2-5": 10,
-        "miss-top5": 13
+        "rank-1": 37,
+        "miss-top5": 14,
+        "rank-2-5": 14
       },
       "by_document_length": [
         {
           "group": "long (>100)",
           "n": 10,
-          "hit1": 0.4,
-          "hit5": 0.5
+          "hit1": 0.3,
+          "hit5": 0.4
         },
         {
           "group": "medium (21–100)",
           "n": 30,
-          "hit1": 0.6333,
+          "hit1": 0.5,
           "hit5": 0.8333
         },
         {
@@ -32,14 +32,14 @@
         {
           "group": "2–4",
           "n": 27,
-          "hit1": 0.5556,
-          "hit5": 0.7037
+          "hit1": 0.4444,
+          "hit5": 0.7407
         },
         {
           "group": "single",
           "n": 35,
-          "hit1": 0.7143,
-          "hit5": 0.8857
+          "hit1": 0.6571,
+          "hit5": 0.8286
         },
         {
           "group": "≥5",
@@ -52,20 +52,20 @@
         {
           "group": "long (>3k)",
           "n": 28,
-          "hit1": 0.7143,
+          "hit1": 0.6786,
           "hit5": 0.8929
         },
         {
           "group": "medium (1k–3k)",
           "n": 29,
-          "hit1": 0.6552,
-          "hit5": 0.8276
+          "hit1": 0.5172,
+          "hit5": 0.7586
         },
         {
           "group": "short (≤1k chars)",
           "n": 8,
           "hit1": 0.375,
-          "hit5": 0.375
+          "hit5": 0.5
         }
       ],
       "generated_answer_refusal_n": 33
@@ -202,17 +202,17 @@
       "dataset": "MMLongBench-Doc",
       "split": "dev",
       "n": 17,
-      "rank1": 14,
-      "rank2_5": 2,
-      "miss_top5": 1,
+      "rank1": 12,
+      "rank2_5": 3,
+      "miss_top5": 2,
       "refusal_n": 6
     },
     {
       "dataset": "MMLongBench-Doc",
       "split": "test",
       "n": 48,
-      "rank1": 28,
-      "rank2_5": 8,
+      "rank1": 25,
+      "rank2_5": 11,
       "miss_top5": 12,
       "refusal_n": 27
     },
@@ -249,18 +249,45 @@
       "dev": {
         "n": 17,
         "counts": {
-          "model_recovers_top1": 6,
+          "model_recovers_top1": 4,
           "same_hit1_hit5": 10,
+          "model_loses_top5": 1,
+          "model_loses_top1": 1,
           "model_recovers_top5": 1
         },
-        "model_loses_rrf_examples": []
+        "model_loses_rrf_examples": [
+          {
+            "qid": "gen_ev::mm::dev::2312.09390v1.pdf::forthepaperbylongouyangpublishedin2022ho",
+            "gold": [
+              1,
+              0,
+              2,
+              5,
+              4,
+              7,
+              6,
+              32,
+              31,
+              47,
+              46
+            ],
+            "model_top5": [
+              25,
+              24,
+              19,
+              23,
+              26
+            ],
+            "kind": "model_loses_rrf_hit5"
+          }
+        ]
       },
       "test": {
         "n": 48,
         "counts": {
-          "model_recovers_top1": 8,
-          "same_hit1_hit5": 33,
-          "model_loses_top1": 6,
+          "model_recovers_top1": 9,
+          "same_hit1_hit5": 34,
+          "model_loses_top1": 4,
           "model_recovers_top5": 1
         },
         "model_loses_rrf_examples": [
@@ -269,35 +296,16 @@
             "gold": [
               12,
               11,
-              13,
               15,
               14,
-              16,
               17,
-              18
+              16
             ],
             "model_top5": [
               0,
               7,
               6,
               2,
-              4
-            ],
-            "kind": "model_loses_rrf_hit5"
-          },
-          {
-            "qid": "gen_ev::mm::test::tacl_a_00660.pdf::doessection33citemorepapersthansection31",
-            "gold": [
-              1,
-              3,
-              7,
-              14
-            ],
-            "model_top5": [
-              16,
-              5,
-              19,
-              15,
               4
             ],
             "kind": "model_loses_rrf_hit5"

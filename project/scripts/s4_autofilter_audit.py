@@ -27,11 +27,13 @@ def main(pool_path, pages_dir, outdir):
             rows.append({**r, "status": "no_text_layer"})
             continue
         gold, gold_src = L.gold_pages_by_answer(pages, r["answer"], r["evidence_pages"])
-        if gold_src != "answer-string":
+        # v2 caliber: gold is official-evidence-first, so pages OUTSIDE gold that still
+        # contain the answer string are genuine redundancy candidates (no circularity).
+        g = L.norm(r["answer"])
+        if not gold:
             rows.append({**r, "status": "gold_not_located", "gold_src": gold_src})
             continue
-        g = L.norm(r["answer"])
-        redundant_pages = [i for i in corpus if i not in gold and g in L.norm(pages[i])]
+        redundant_pages = [i for i in corpus if i not in gold and g and g in L.norm(pages[i])]
         bm, tf, rrf = L.retrieve(pages, r["question"])
         swap_page = gold[0]
         ok, rule, e_minus, repl, reason = L.build_swap(pages[swap_page], r["answer"])

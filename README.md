@@ -1,6 +1,6 @@
 # deeplearning-bighw
 
-深度学习课程大作业：面向长文档问答的冗余感知证据忠实性评估与重排序。
+深度学习课程大作业：公开证据监督驱动的长文档问答证据重排序——跨数据集评测与引用依赖诊断。
 
 ## 项目内容
 
@@ -24,7 +24,7 @@
 
 ## 当前状态
 
-数据下载、证据对齐、零样本重排序、QASPER 训练对构造和答案生成已完成；QASPER-only 正式 GPU 训练、Dense baseline 和最终主表仍待运行。当前已有结果不得被表述为正式微调增益。
+实验已全部完成（2026-12-08）：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题扩展评测、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析与误差案例均已落盘；最终主表见 project/results/final_main_results.md（2026-12-08 起采用官方 evidence 页优先的 gold 口径 v2 重算）。当前结论：QASPER 域内监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder。
 
 ## 协作约定
 
