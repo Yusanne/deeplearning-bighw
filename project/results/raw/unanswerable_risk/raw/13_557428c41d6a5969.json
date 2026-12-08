@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The telephone number of Uber Taxi is not provided in the given pages.\", \"pages\": [42, 11, 16, 35, 43]}",
+  "usage": {
+    "completion_tokens": 41,
+    "prompt_tokens": 2568,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2609
+  }
+}

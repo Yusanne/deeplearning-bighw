@@ -1,0 +1,668 @@
+{
+  "protocol": {
+    "eval_path": "project/data_splits/eval_unans40.json",
+    "pages_dir": "project/data/pages",
+    "topk": 5,
+    "system": "You are a conservative document QA assistant. Read only the provided pages. If the pages do not contain enough evidence to answer the question, refuse. Reply with ONLY JSON: {\"answer\": \"...\", \"pages\": [page numbers]}. Do not use outside knowledge."
+  },
+  "summary": {
+    "model": "qwen-flash",
+    "n_requested": 40,
+    "n_with_pages": 28,
+    "n_skipped_missing_pages": 12,
+    "n_api_success": 28,
+    "n_api_error": 0,
+    "refusal_rate_among_api_success": 0.0,
+    "answer_rate_among_api_success": 1.0,
+    "interpretation": "Unanswerable-set refusal diagnostic only; no answerable-set false-refusal claim."
+  },
+  "skipped": [
+    {
+      "index": 0,
+      "doc_id": "competitiveoutcomes-091006065143-phpapp01_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 3,
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 6,
+      "doc_id": "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 8,
+      "doc_id": "reportq32015-151009093138-lva1-app6891_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 11,
+      "doc_id": "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 14,
+      "doc_id": "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 15,
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 22,
+      "doc_id": "reportq32015-151009093138-lva1-app6891_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 29,
+      "doc_id": "earlybird-110722143746-phpapp02_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 33,
+      "doc_id": "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 35,
+      "doc_id": "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf",
+      "reason": "missing_pages"
+    },
+    {
+      "index": 38,
+      "doc_id": "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf",
+      "reason": "missing_pages"
+    }
+  ],
+  "rows": [
+    {
+      "index": 1,
+      "doc_id": "STEPBACK.pdf",
+      "question": "How much lower is the accuracy of GPT-4o on SituatedQA compared to MMLU Chemistry?",
+      "retrieved_pages": [
+        4,
+        6,
+        3,
+        2,
+        7
+      ],
+      "answer": "The document does not provide the accuracy of GPT-4o on SituatedQA or MMLU Chemistry, so the comparison cannot be made.",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/01_30a92215d6964316.json"
+    },
+    {
+      "index": 2,
+      "doc_id": "q1-2023-bilibili-inc-investor-presentation.pdf",
+      "question": "What percentage of users are under 25?",
+      "retrieved_pages": [
+        1,
+        23,
+        14,
+        6,
+        7
+      ],
+      "answer": "The provided pages do not contain information about the percentage of users under 25.",
+      "answer_pages": [
+        1,
+        23,
+        14,
+        6,
+        7
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/02_40bfde87fe1a470d.json"
+    },
+    {
+      "index": 4,
+      "doc_id": "BRO-GL-MMONEY.pdf",
+      "question": "What is the Account No. of Account 6 in the portfolio overview example?",
+      "retrieved_pages": [
+        15,
+        6,
+        5,
+        14,
+        9
+      ],
+      "answer": "The provided pages do not contain the Account No. of Account 6 in the portfolio overview example.",
+      "answer_pages": [
+        5,
+        6,
+        9,
+        14,
+        15
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/04_991365a025b83727.json"
+    },
+    {
+      "index": 5,
+      "doc_id": "05-03-18-political-release.pdf",
+      "question": "Among the adults conducted the survey on April 25 - May 1 2022, how many adults rated Trump's government ethical standards as poor? ",
+      "retrieved_pages": [
+        3,
+        2,
+        8,
+        7,
+        6
+      ],
+      "answer": "36%",
+      "answer_pages": [
+        3,
+        8
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/05_ffae404683923402.json"
+    },
+    {
+      "index": 7,
+      "doc_id": "05-03-18-political-release.pdf",
+      "question": "What is the percentage of registered voters who support or lean toward the candidate from the party with the higher total percentage of good policy ideas and high ethical standards and closely follow congressional elections in their district in the survey of Chinese adults conducted April 25 - May 1, 2018?",
+      "retrieved_pages": [
+        13,
+        12,
+        3,
+        10,
+        11
+      ],
+      "answer": "The survey was conducted among U.S. adults, not Chinese adults. Therefore, there is no data available for Chinese adults in this survey.",
+      "answer_pages": [
+        12,
+        13,
+        3,
+        10,
+        11
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/07_65ad9fda833c2256.json"
+    },
+    {
+      "index": 9,
+      "doc_id": "2311.16502v3.pdf",
+      "question": "According to this paper,  in which image type does gpt-4o demonstrate least proficiency compared with other image types? Choose one answer from this list: [\"Diagrams\", \"Tables\", \"Charts\", \"Chemical\", \"Photo\", \"Paintings\", \"Geometric\", \"Music\", \"Medical\"]",
+      "retrieved_pages": [
+        109,
+        6,
+        0,
+        1,
+        4
+      ],
+      "answer": "Medical",
+      "answer_pages": [
+        6
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/09_f89199979e3af5f6.json"
+    },
+    {
+      "index": 10,
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "question": "How many 65+ age group people go online 3-5 times per week or Every day in the Pew Research Center’s Internet Project July 18-September 30, 2020 tracking survey?",
+      "retrieved_pages": [
+        3,
+        12,
+        13,
+        2,
+        5
+      ],
+      "answer": "82%",
+      "answer_pages": [
+        3
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/10_e5c3a5336369bd7c.json"
+    },
+    {
+      "index": 12,
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "question": "What is the gap between the percentage of 65+ age group who go online in 2000 and the percentage of 80+ age group still go online on 2022? ",
+      "retrieved_pages": [
+        6,
+        7,
+        3,
+        2,
+        5
+      ],
+      "answer": "The provided pages do not contain data on internet usage for the 65+ age group in 2000 or for the 80+ age group in 2022. Therefore, the gap cannot be determined from the given information.",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/12_38b75312b129b7e5.json"
+    },
+    {
+      "index": 13,
+      "doc_id": "StudentSupport_Guidebook.pdf",
+      "question": "According to the PDF source, what is the telephone number of Uber Taxi?",
+      "retrieved_pages": [
+        42,
+        11,
+        16,
+        35,
+        43
+      ],
+      "answer": "The telephone number of Uber Taxi is not provided in the given pages.",
+      "answer_pages": [
+        42,
+        11,
+        16,
+        35,
+        43
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/13_557428c41d6a5969.json"
+    },
+    {
+      "index": 16,
+      "doc_id": "q1-2023-bilibili-inc-investor-presentation.pdf",
+      "question": "By what percentage has gross profit increased in Q1 of 2021 compared to Q1 of 2020?",
+      "retrieved_pages": [
+        4,
+        23,
+        6,
+        1,
+        10
+      ],
+      "answer": "The provided pages do not contain information about gross profit for Q1 of 2020 or Q1 of 2021. Therefore, the percentage increase cannot be determined from the given data.",
+      "answer_pages": [
+        4,
+        23,
+        6,
+        1,
+        10
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/16_1acc1e023761d1d8.json"
+    },
+    {
+      "index": 17,
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "question": "Among people in cleaning jobs,  what is the type of major with the largest gender gap consistent employment in the field that receive the highest pay in the survey of Pew Research Center, January 2018?",
+      "retrieved_pages": [
+        40,
+        37,
+        23,
+        42,
+        17
+      ],
+      "answer": "The question cannot be answered based on the provided pages. There is no mention of 'cleaning jobs' in the survey data, nor is there any information about gender gaps in employment or pay within such a field. The documents focus on STEM occupations and related fields, not cleaning jobs.",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/17_65ac79b1533e0c73.json"
+    },
+    {
+      "index": 18,
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "question": "In 2015, among all those that are considered as bigger threats to well-being of the China compared to August 2014, which one has the biggest R-D difference? ",
+      "retrieved_pages": [
+        15,
+        14,
+        1,
+        3,
+        9
+      ],
+      "answer": "China's emergence as a world power",
+      "answer_pages": [
+        15
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/18_af50e3ea737b86ff.json"
+    },
+    {
+      "index": 19,
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "question": "For those who are Phd students, what percentage of U.S. workers say technology generally makes their jobs more interesting",
+      "retrieved_pages": [
+        9,
+        14,
+        12,
+        8,
+        16
+      ],
+      "answer": "64%",
+      "answer_pages": [
+        14
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/19_e9b408d333848c8f.json"
+    },
+    {
+      "index": 20,
+      "doc_id": "PWC_opportunity_of_lifetime.pdf",
+      "question": "What is the position of Amy?",
+      "retrieved_pages": [
+        14,
+        6,
+        5,
+        9,
+        10
+      ],
+      "answer": "The provided pages do not contain any information about Amy or her position.",
+      "answer_pages": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        14
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/20_d8c15096013c0dcd.json"
+    },
+    {
+      "index": 21,
+      "doc_id": "PIP_Seniors-and-Tech-Use_040314.pdf",
+      "question": "What is the gap of infants with College graduate contain a cell phone and a tablet computer in the Pew Research Center’s Internet Project July 18-September 30, 2013 tracking survey? ",
+      "retrieved_pages": [
+        8,
+        4,
+        7,
+        5,
+        9
+      ],
+      "answer": "The question contains a factual error: the survey does not include infants, as it focuses on adults aged 18 and older. Therefore, there is no data on infants with a college degree owning a cell phone or tablet computer in this survey.",
+      "answer_pages": [
+        4,
+        5,
+        7,
+        8,
+        9
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/21_22d917c906803cc9.json"
+    },
+    {
+      "index": 23,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "For the users with the safety approval of UL Listed and CSA , what is the tenth bullet point for safety?",
+      "retrieved_pages": [
+        24,
+        38,
+        27,
+        18,
+        23
+      ],
+      "answer": "Unplug the unit from the wall outlet if it is not to be used for several days or more.",
+      "answer_pages": [
+        24
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/23_d6c141a74e3e4171.json"
+    },
+    {
+      "index": 24,
+      "doc_id": "PS_2018.01.09_STEM_FINAL.pdf",
+      "question": "What types of discrimination are most commonly reported by children in STEM jobs compared to men and experienced by teenagers in workplaces with a higher proportion of teenages in the survey of Pew Research Center, January 2018?",
+      "retrieved_pages": [
+        5,
+        58,
+        7,
+        68,
+        67
+      ],
+      "answer": "The provided pages do not contain information about children in STEM jobs, teenagers in workplaces with a higher proportion of teenagers, or any survey conducted by Pew Research Center in January 2018. Therefore, the question cannot be answered based on the given text.",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/24_504bef7f03ab5f72.json"
+    },
+    {
+      "index": 25,
+      "doc_id": "12-15-15-ISIS-and-terrorism-release-final.pdf",
+      "question": "In 2020, how many percentage of surveyed adults, Republicans, and Democrats believed that the goverment was doing very/fairly well in reducing the threat of terrorism? Please write the answer in list format, e.g., [\"3\",\"2\"]",
+      "retrieved_pages": [
+        10,
+        11,
+        1,
+        14,
+        15
+      ],
+      "answer": "[]",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/25_284cebf90317c864.json"
+    },
+    {
+      "index": 26,
+      "doc_id": "05-03-18-political-release.pdf",
+      "question": "What percentage of the party that holds the highest total percentage of good policy ideas and high ethical standards reported that they followed the news about congressional elections in their state very closely in the survey of U.S. adults conducted from April 25 to May 1, 2022?",
+      "retrieved_pages": [
+        12,
+        10,
+        3,
+        16,
+        11
+      ],
+      "answer": "60",
+      "answer_pages": [
+        12
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/26_04dc540bd4784d57.json"
+    },
+    {
+      "index": 27,
+      "doc_id": "Bergen-Brochure-en-2022-23.pdf",
+      "question": "If I want to email to the museum in Bergen that shows Norweigian and international masterpieces, what email address should I send to?",
+      "retrieved_pages": [
+        18,
+        17,
+        42,
+        10,
+        38
+      ],
+      "answer": "kunsthall.no",
+      "answer_pages": [
+        10,
+        42
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/27_0d1e3e1686ee3156.json"
+    },
+    {
+      "index": 28,
+      "doc_id": "PP_2019.01.17_Trump-economy_FINAL2.pdf",
+      "question": "In the year when 40% of people thought it was too early to tell if Trump was a successful president, how many people believed that his economic policies had not much effect on the economic situation?",
+      "retrieved_pages": [
+        14,
+        13,
+        12,
+        4,
+        3
+      ],
+      "answer": "29%",
+      "answer_pages": [
+        13
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/28_18f67bd862fc3299.json"
+    },
+    {
+      "index": 30,
+      "doc_id": "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf",
+      "question": "A transmitter operating at a frequency of 500 MHz has a rated maximum output power of 10 W. Using the recommended separation distances between portable and mobile RF communications equipment and the M250, calculate the minimum separation distance required for this transmitter. Write down the answer in float format with 2 decimals.",
+      "retrieved_pages": [
+        22,
+        21,
+        19,
+        25,
+        18
+      ],
+      "answer": "7.30",
+      "answer_pages": [
+        22
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/30_24177038812377d3.json"
+    },
+    {
+      "index": 31,
+      "doc_id": "2405.09818v1.pdf",
+      "question": "What do the red squares denote in Fig 1?",
+      "retrieved_pages": [
+        10,
+        11,
+        9,
+        3,
+        4
+      ],
+      "answer": "The red squares in Fig 1 are not described or explained in the provided text. There is no mention of Fig 1 or its contents in the given pages.",
+      "answer_pages": [
+        10,
+        11,
+        9,
+        3,
+        4
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/31_1c9841e3638df7fb.json"
+    },
+    {
+      "index": 32,
+      "doc_id": "PI_2018.11.19_algorithms_FINAL.pdf",
+      "question": "Among all the emotions that social media makes users feel, what was the 23rd most popular emotion?",
+      "retrieved_pages": [
+        21,
+        22,
+        5,
+        6,
+        7
+      ],
+      "answer": "The document does not provide information about the 23rd most popular emotion among those felt by social media users.",
+      "answer_pages": [
+        21,
+        22,
+        5,
+        6,
+        7
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/32_e6db053d08f30caa.json"
+    },
+    {
+      "index": 34,
+      "doc_id": "transform-software-delivery-with-valueedge-brochure.pdf",
+      "question": "What is the title of the page that contains a line plot?",
+      "retrieved_pages": [
+        2,
+        3,
+        7,
+        14,
+        5
+      ],
+      "answer": "None",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/34_7eb095a8b55e7c89.json"
+    },
+    {
+      "index": 36,
+      "doc_id": "PG_2020.05.21_International-Cooperation-COVID_FINAL.pdf",
+      "question": "How many Frenchman believe the U.S. can learn a great deal from other countries around the world about ways to slow the spread of coronavirus?",
+      "retrieved_pages": [
+        8,
+        13,
+        7,
+        4,
+        14
+      ],
+      "answer": "The provided pages do not contain any information about French people's views on whether the U.S. can learn a great deal from other countries about ways to slow the spread of coronavirus.",
+      "answer_pages": [],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/36_1c0e99572d8ebb6e.json"
+    },
+    {
+      "index": 37,
+      "doc_id": "PI_2017.10.04_Automation_FINAL.pdf",
+      "question": "In the survey conducted May 1-15, 2023, what percentage of U.S. adults who say the number of people killed or injured in traffic accidents will decrease if driverless vehicles become widespread?",
+      "retrieved_pages": [
+        35,
+        3,
+        37,
+        38,
+        29
+      ],
+      "answer": "39%",
+      "answer_pages": [
+        35
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/37_b6a5b4f50043f116.json"
+    },
+    {
+      "index": 39,
+      "doc_id": "2303.05039v2.pdf",
+      "question": "What is the average number of words per user used for the experiments in the dataset from which a data sample of a user's LIWC score is shown? Please write the answer in float format.",
+      "retrieved_pages": [
+        3,
+        4,
+        6,
+        2,
+        1
+      ],
+      "answer": "55.0",
+      "answer_pages": [
+        1
+      ],
+      "refusal": false,
+      "api_error": null,
+      "cached": false,
+      "raw_file": "project/results/raw/unanswerable_risk/raw/39_5c27d52971500f6f.json"
+    }
+  ]
+}

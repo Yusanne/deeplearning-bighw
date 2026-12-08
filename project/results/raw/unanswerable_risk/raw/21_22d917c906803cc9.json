@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The question contains a factual error: the survey does not include infants, as it focuses on adults aged 18 and older. Therefore, there is no data on infants with a college degree owning a cell phone or tablet computer in this survey.\", \"pages\": [4, 5, 7, 8, 9]}",
+  "usage": {
+    "completion_tokens": 71,
+    "prompt_tokens": 2930,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3001
+  }
+}

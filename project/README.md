@@ -45,7 +45,9 @@ OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mod
 $PY -I scripts/s6_gen_train_answers.py results/raw/gen_manifest.jsonl results/raw/gen_answers.jsonl
 
 # 7 零样本 reranker 基线行（本地 CPU；需 transformers；模型已冻结为 MiniLM-L6）
-$PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_main80.json data/pages results/raw
+# 当前最终口径输出：results/raw/zeroshot_current_mm/zeroshot_rerank.json
+# 若机器无法联网，可将 RERANK_MODEL 指向本地 Hugging Face snapshot。
+$PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_main80.json data/pages results/raw/zeroshot_current_mm
 
 # 8 QASPER 官方证据版本：构造段落单位的 40 题外部验证切片
 $PY -I scripts/s11_prepare_qasper.py data/qasper_official/raw_train_dev/qasper-train-v0.3.json \
@@ -54,10 +56,10 @@ $PY -I scripts/s11_prepare_qasper.py data/qasper_official/raw_train_dev/qasper-t
       data/qasper_pages data_splits/eval_qasper40.json results/raw/qasper_stats.json
 
 # 9 在 QASPER 外部切片上跑同一套检索/重排序评测
-$PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_qasper40.json data/qasper_pages results/raw/qasper_zeroshot
+$PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_qasper40.json data/qasper_pages results/raw/zeroshot_current_qasper
 # 该切片现在 strict_evidence=true，只使用官方 evidence 段落，不扩展邻段。
-$PY -I scripts/s13_bootstrap_ci.py results/raw/qasper_zeroshot/zeroshot_rerank.json \
-      results/raw/qasper_zeroshot/bootstrap_ci.json 2000
+$PY -I scripts/s13_bootstrap_ci.py results/raw/zeroshot_current_qasper/zeroshot_rerank.json \
+      results/raw/zeroshot_current_qasper/bootstrap_ci.json 2000
 
 # 10 构造 QASPER train 的段落 evidence 对（已实测 2,097 题 / 40,630 对）
 $PY -I scripts/s12_build_qasper_pairs.py data/qasper_official/raw_train_dev/qasper-train-v0.3.json \
@@ -144,6 +146,27 @@ OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
 # 16 自动误差分析（不新增人工标注）
 $PY -I scripts/s24_error_analysis.py
 # 结果：results/error_analysis/error_analysis.md、error_analysis.json、error_cases.csv
+
+# 17 自动生成最终证据定位主表（点估计 + 95% bootstrap CI）
+$PY -I scripts/s25_build_final_results.py
+# 结果：results/final_main_results.csv、results/final_main_results.md
+# 当前机器无法访问 Hugging Face 时，不把旧的零样本 Cross-Encoder 结果混入 n=48 主表。
+
+# 18 长文档截断风险附加实验（不改冻结主表）
+$PY -I scripts/s26_eval_sliding_window.py \
+  models/formal_mixed/epoch2.pt models/msmarco_pilot \
+  data_splits/eval_main80.json data/pages \
+  results/raw/formal_mixed_mm_eval/reranker_eval.json \
+  results/raw/sliding_window_mm_eval --device cpu
+$PY -I scripts/s27_bootstrap_sliding_ci.py \
+  results/raw/sliding_window_mm_eval/sliding_window_eval.json \
+  results/raw/sliding_window_mm_eval/bootstrap_ci.json 2000
+
+# 19 不可回答题风险诊断（API key 只注入当前进程，不写入仓库）
+OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
+OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
+  data_splits/eval_unans40.json data/pages results/raw/unanswerable_risk --workers 4
+# 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题全部非拒答。
 ```
 
 ## 目录
@@ -153,7 +176,10 @@ $PY -I scripts/s24_error_analysis.py
 - `data_splits/` 划分与审计清单（版本控制）
 - `data/` 原始文档与逐页文本（不入库，README 记录取得方式）
 - `results/raw|tables/` 原始输出与论文表格
+- `results/final_main_results.csv|md` 自动生成的证据定位主表（含 CI）
 - `results/error_analysis/` 自动误差分类、分层统计和案例 CSV
+- `results/raw/sliding_window_mm_eval/` 长文档滑窗附加实验
+- `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
 - `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示
 

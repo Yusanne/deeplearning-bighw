@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain any information about Amy or her position.\", \"pages\": [5, 6, 7, 9, 10, 14]}",
+  "usage": {
+    "completion_tokens": 41,
+    "prompt_tokens": 1600,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1641
+  }
+}

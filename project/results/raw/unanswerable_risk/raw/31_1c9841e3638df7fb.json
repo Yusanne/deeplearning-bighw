@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The red squares in Fig 1 are not described or explained in the provided text. There is no mention of Fig 1 or its contents in the given pages.\", \"pages\": [10, 11, 9, 3, 4]}",
+  "usage": {
+    "completion_tokens": 57,
+    "prompt_tokens": 3291,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3348
+  }
+}

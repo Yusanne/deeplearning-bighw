@@ -1,0 +1,154 @@
+{
+  "source": "project/results/raw/sliding_window_mm_eval/sliding_window_eval.json",
+  "n_boot": 2000,
+  "splits": {
+    "dev": {
+      "n": 17,
+      "absolute": {
+        "baseline_finetuned_gen": {
+          "hit1": {
+            "value": 0.8235,
+            "ci95": [
+              0.6471,
+              1.0
+            ]
+          },
+          "hit5": {
+            "value": 0.9412,
+            "ci95": [
+              0.8235,
+              1.0
+            ]
+          },
+          "mrr": {
+            "value": 0.8824,
+            "ci95": [
+              0.7451,
+              1.0
+            ]
+          }
+        },
+        "sliding_finetuned_gen": {
+          "hit1": {
+            "value": 0.8235,
+            "ci95": [
+              0.5882,
+              1.0
+            ]
+          },
+          "hit5": {
+            "value": 0.9412,
+            "ci95": [
+              0.8235,
+              1.0
+            ]
+          },
+          "mrr": {
+            "value": 0.8725,
+            "ci95": [
+              0.7353,
+              1.0
+            ]
+          }
+        }
+      },
+      "delta_sliding_minus_baseline": {
+        "hit1": {
+          "value": 0.0,
+          "ci95": [
+            -0.1765,
+            0.1765
+          ]
+        },
+        "hit5": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "mrr": {
+          "value": -0.0098,
+          "ci95": [
+            -0.1176,
+            0.0882
+          ]
+        }
+      }
+    },
+    "test": {
+      "n": 48,
+      "absolute": {
+        "baseline_finetuned_gen": {
+          "hit1": {
+            "value": 0.5833,
+            "ci95": [
+              0.4375,
+              0.7083
+            ]
+          },
+          "hit5": {
+            "value": 0.75,
+            "ci95": [
+              0.625,
+              0.875
+            ]
+          },
+          "mrr": {
+            "value": 0.6552,
+            "ci95": [
+              0.5361,
+              0.7757
+            ]
+          }
+        },
+        "sliding_finetuned_gen": {
+          "hit1": {
+            "value": 0.6875,
+            "ci95": [
+              0.5625,
+              0.8125
+            ]
+          },
+          "hit5": {
+            "value": 0.8125,
+            "ci95": [
+              0.6875,
+              0.9167
+            ]
+          },
+          "mrr": {
+            "value": 0.7324,
+            "ci95": [
+              0.6106,
+              0.8507
+            ]
+          }
+        }
+      },
+      "delta_sliding_minus_baseline": {
+        "hit1": {
+          "value": 0.1042,
+          "ci95": [
+            -0.0208,
+            0.25
+          ]
+        },
+        "hit5": {
+          "value": 0.0625,
+          "ci95": [
+            0.0,
+            0.1458
+          ]
+        },
+        "mrr": {
+          "value": 0.0772,
+          "ci95": [
+            -0.0096,
+            0.1722
+          ]
+        }
+      }
+    }
+  }
+}

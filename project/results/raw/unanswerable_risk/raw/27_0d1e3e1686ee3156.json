@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"kunsthall.no\", \"pages\": [10, 42]}",
+  "usage": {
+    "completion_tokens": 21,
+    "prompt_tokens": 3525,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3546
+  }
+}

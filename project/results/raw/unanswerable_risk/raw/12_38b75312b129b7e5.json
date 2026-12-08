@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain data on internet usage for the 65+ age group in 2000 or for the 80+ age group in 2022. Therefore, the gap cannot be determined from the given information.\", \"pages\": []}",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 3110,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3171
+  }
+}

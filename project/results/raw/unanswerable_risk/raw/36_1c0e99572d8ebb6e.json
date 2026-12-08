@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain any information about French people's views on whether the U.S. can learn a great deal from other countries about ways to slow the spread of coronavirus.\", \"pages\": []}",
+  "usage": {
+    "completion_tokens": 45,
+    "prompt_tokens": 2115,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2160
+  }
+}

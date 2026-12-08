@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"Medical\", \"pages\": [6]}",
+  "usage": {
+    "completion_tokens": 12,
+    "prompt_tokens": 3657,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3669
+  }
+}

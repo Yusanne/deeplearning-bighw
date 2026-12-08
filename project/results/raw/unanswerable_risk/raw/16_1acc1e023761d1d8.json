@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain information about gross profit for Q1 of 2020 or Q1 of 2021. Therefore, the percentage increase cannot be determined from the given data.\", \"pages\": [4, 23, 6, 1, 10]}",
+  "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 1691,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1757
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"Unplug the unit from the wall outlet if it is not to be used for several days or more.\", \"pages\": [24]}",
+  "usage": {
+    "completion_tokens": 32,
+    "prompt_tokens": 2311,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2343
+  }
+}

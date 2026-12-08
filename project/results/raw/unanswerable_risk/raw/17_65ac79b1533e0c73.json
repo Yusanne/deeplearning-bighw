@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The question cannot be answered based on the provided pages. There is no mention of 'cleaning jobs' in the survey data, nor is there any information about gender gaps in employment or pay within such a field. The documents focus on STEM occupations and related fields, not cleaning jobs.\", \"pages\": []}",
+  "usage": {
+    "completion_tokens": 66,
+    "prompt_tokens": 2737,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2803
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"China's emergence as a world power\", \"pages\": [15]}",
+  "usage": {
+    "completion_tokens": 19,
+    "prompt_tokens": 2676,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2695
+  }
+}

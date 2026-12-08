@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain information about the percentage of users under 25.\", \"pages\": [1, 23, 14, 6, 7]}",
+  "usage": {
+    "completion_tokens": 41,
+    "prompt_tokens": 1516,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1557
+  }
+}

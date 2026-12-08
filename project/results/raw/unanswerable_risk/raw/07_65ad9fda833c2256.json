@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The survey was conducted among U.S. adults, not Chinese adults. Therefore, there is no data available for Chinese adults in this survey.\", \"pages\": [12, 13, 3, 10, 11]}",
+  "usage": {
+    "completion_tokens": 54,
+    "prompt_tokens": 2530,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2584
+  }
+}

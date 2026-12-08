@@ -1,6 +1,8 @@
-# CiteFaith 主结果表（截至 2026-12-02）
+# CiteFaith 主结果与收口说明（截至 2026-12-08）
 
 所有指标均为 Evidence Hit@1 / Hit@5 / MRR。MMLongBench 使用可复现文本层子集；QASPER 固定切片与扩展 test 分开报告。
+
+最新自动生成、带逐项 95% bootstrap CI 的证据定位表见 [`final_main_results.md`](final_main_results.md)，CSV 见 [`final_main_results.csv`](final_main_results.csv)。下文保留便于阅读的固定表和扩展表；零样本 Cross-Encoder 已用本机缓存模型按当前 n=48 口径重跑。
 
 ## 固定主实验
 
@@ -9,11 +11,13 @@
 | MMLongBench test（n=48） | BM25 | 0.500 | 0.750 | 0.605 |
 |  | Dense `all-MiniLM-L6-v2` | 0.542 | **0.833** | **0.661** |
 |  | RRF（BM25+TF-IDF） | 0.542 | 0.750 | 0.633 |
+|  | Zero-shot Cross-Encoder（no-answer slot） | **0.646** | 0.750 | **0.698** |
 |  | QASPER-only `finetuned_gen` | 0.562 | 0.729 | 0.649 |
 |  | 混合训练 `finetuned_gen` | **0.583** | 0.750 | 0.655 |
 | QASPER fixed test（n=20） | BM25 | 0.250 | 0.500 | 0.385 |
 |  | Dense `all-MiniLM-L6-v2` | 0.150 | 0.600 | 0.350 |
 |  | RRF（BM25+TF-IDF） | 0.250 | 0.500 | 0.380 |
+|  | Zero-shot Cross-Encoder（no-answer slot） | 0.350 | 0.700 | 0.502 |
 |  | QASPER-only `finetuned_gen` | **0.500** | **0.750** | 0.585 |
 |  | 混合训练 `finetuned_gen` | **0.500** | 0.700 | **0.599** |
 
@@ -46,10 +50,29 @@ A6 的 qwen-flash 成对结果不能与 qwen-plus 主结果直接合并；它回
 
 ## 自动误差分析
 
-逐题分类和分层结果见 [`results/error_analysis/error_analysis.md`](error_analysis/error_analysis.md)。MMLongBench test 的混合模型有 12/48 题未进入 Top-5；长文档（>100 页）Hit@1=0.400，短文档（≤20 页）为 0.760。QASPER 官方扩展 test 中，长文档（>100 段）Hit@1=0.225，短文档（≤20 段）为 0.612。详细逐题记录在 `results/error_analysis/error_cases.csv`。
+逐题分类和分层结果见 [`error_analysis/error_analysis.md`](error_analysis/error_analysis.md)。MMLongBench test 的混合模型有 12/48 题未进入 Top-5；长文档（>100 页）Hit@1=0.400，短文档（≤20 页）为 0.760。QASPER 官方扩展 test 中，长文档（>100 段）Hit@1=0.225，短文档（≤20 段）为 0.612。详细逐题记录在 `error_analysis/error_cases.csv`。
+
+## 长文档滑窗附加实验
+
+为验证“页面前 512 token 截断”是否是长文档失败的主要来源，在不改变候选召回和训练模型的情况下，对 RRF Top-20 候选页使用 1,200 字符窗口、900 字符步长，并以窗口分数 max-pool 为页分数。MMLongBench test 的混合模型从 `0.583/0.750/0.655` 提升到 `0.6875/0.8125/0.7324`；paired bootstrap 增量为 Hit@1 `+0.1042`（95% CI `[-0.0208,+0.2500]`）、Hit@5 `+0.0625`（`[0,+0.1458]`）、MRR `+0.0772`（`[-0.0096,+0.1722]`）。该结果支持把截断作为误差来源，但区间较宽，只放附录/误差分析，不替换冻结主表。
+
+原始结果：`results/raw/sliding_window_mm_eval/sliding_window_eval.json` 和 `bootstrap_ci.json`；脚本：`scripts/s26_eval_sliding_window.py`、`scripts/s27_bootstrap_sliding_ci.py`。
+
+## Evidence Court 案例与不可回答风险
+
+5 个可展示案例已经整理在 [`results/error_analysis/evidence_court_cases.md`](error_analysis/evidence_court_cases.md)，覆盖长文档截断、模型退化、QASPER 外部恢复、多证据失败和 A3 证据依赖诊断。
+
+不可回答集 40 题中只有 28 题在本地有页面；qwen-flash 成功调用 28 题且拒答率为 `0/28`，另 12 题因页面缺失未评测。这个结果不是成功，而是一个重要风险发现：当前生成侧在“无证据”条件下倾向于回答，报告中应写成 Unsupported Answer 风险和数据资产缺失，不应称为拒答准确率。
+
+原始结果：`results/raw/unanswerable_risk/unanswerable_risk.md/json`。
+
+## 生成质量表的边界
+
+B1 Direct、B4 Hybrid、B6 Prompt-Refusal 和 Ours 若要放在第二张“生成质量表”，必须在同一问题集、同一生成模型、同一答案评分协议下统一跑 EM/F1、拒答率和成本。目前 A6 只有 pilot 级拒答诊断，不能和证据定位指标混表；因此本版不虚构生成质量数字。论文可以先提交证据定位主表、扩展 QASPER CI、滑窗附加结果、错误案例和风险发现。
 
 ## 主结论口径
 
-- MMLongBench：混合模型赢 Hit@1，但 Dense 赢 Hit@5 和 MRR；不能宣称一个方法全面胜出。
-- QASPER：监督重排序优势在固定 20 题和扩展 1,241 题上都保持，扩展结果提供更稳定的外部证据。
+- MMLongBench：零样本 Cross-Encoder 的 Hit@1/MRR 为 0.646/0.698，高于混合模型的 0.583/0.655；监督训练没有在该跨数据集页级任务上超过零样本模型，说明存在证据单位/领域迁移损失。
+- QASPER：监督重排序相较零样本和 RRF 的优势在固定 20 题及扩展 1,241 题上保持；扩展结果提供更稳定的外部证据。
 - A3 与 A6 已完成 pilot 级诊断；A2 因当前自动审计池没有冗余标记样本而不可估计。报告中应把 A2 写成覆盖率/可估计性限制，不把它伪装成零差异实验。
+- 题目和贡献口径应写成“公开证据监督驱动的证据重排序 + 跨数据集评测 + 引用依赖诊断”，不要把“冗余感知”写成已经被 A2/A3 充分证明的新算法。

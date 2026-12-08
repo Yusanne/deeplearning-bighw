@@ -1,0 +1,17 @@
+dataset,split,n,method,hit1,hit1_ci95,hit5,hit5_ci95,mrr,mrr_ci95,note
+MMLongBench-Doc,test,48,BM25,0.5,"[0.3542, 0.6458]",0.75,"[0.625, 0.875]",0.605,"[0.4825, 0.7228]",page-level
+MMLongBench-Doc,test,48,Dense MiniLM,0.542,"[0.3958, 0.6667]",0.833,"[0.7292, 0.9375]",0.661,"[0.5554, 0.7642]",all-MiniLM-L6-v2; page-level
+MMLongBench-Doc,test,48,RRF (BM25+TF-IDF),0.542,"[0.3958, 0.6875]",0.75,"[0.625, 0.875]",0.633,"[0.5113, 0.753]",page-level
+MMLongBench-Doc,test,48,Zero-shot Cross-Encoder,0.646,"[0.5, 0.7708]",0.75,"[0.625, 0.8542]",0.698,"[0.5735, 0.8121]",MS MARCO initialization; no target fine-tuning; page-level
+MMLongBench-Doc,test,48,QASPER-only reranker,0.562,"[0.4375, 0.7083]",0.729,"[0.6042, 0.8542]",0.649,"[0.5307, 0.7694]",generated-answer slot; page-level
+MMLongBench-Doc,test,48,Mixed reranker,0.583,"[0.4375, 0.7083]",0.75,"[0.625, 0.8542]",0.655,"[0.5354, 0.775]",generated-answer slot; page-level
+QASPER-fixed,test,20,BM25,0.25,"[0.1, 0.45]",0.5,"[0.3, 0.7]",0.385,"[0.2265, 0.5652]",official evidence paragraphs
+QASPER-fixed,test,20,Dense MiniLM,0.15,"[0.0, 0.3]",0.6,"[0.4, 0.8]",0.35,"[0.227, 0.4957]",all-MiniLM-L6-v2; official evidence paragraphs
+QASPER-fixed,test,20,RRF (BM25+TF-IDF),0.25,"[0.05, 0.45]",0.5,"[0.3, 0.7]",0.38,"[0.217, 0.5626]",official evidence paragraphs
+QASPER-fixed,test,20,Zero-shot Cross-Encoder,0.35,"[0.15, 0.55]",0.7,"[0.5, 0.9]",0.502,"[0.335, 0.6917]",MS MARCO initialization; no target fine-tuning; official evidence paragraphs
+QASPER-fixed,test,20,QASPER-only reranker,0.5,"[0.3, 0.7]",0.75,"[0.55, 0.95]",0.585,"[0.3967, 0.7833]",generated-answer slot; official evidence paragraphs
+QASPER-fixed,test,20,Mixed reranker,0.5,"[0.3, 0.7]",0.7,"[0.5, 0.9]",0.599,"[0.4071, 0.8]",generated-answer slot; official evidence paragraphs
+QASPER-expanded,test,1241,BM25,0.2063,"[0.1837, 0.228]",0.5455,"[0.5181, 0.5729]",0.365,"[0.3466, 0.3845]","1,241 official test questions; evidence-only [NO_ANSWER] slot"
+QASPER-expanded,test,1241,TF-IDF proxy,0.2095,"[0.1869, 0.2337]",0.5439,"[0.5157, 0.5745]",0.3661,"[0.3467, 0.3856]","1,241 official test questions; evidence-only [NO_ANSWER] slot"
+QASPER-expanded,test,1241,RRF (BM25+TF-IDF),0.2143,"[0.1918, 0.2369]",0.5576,"[0.5302, 0.585]",0.3704,"[0.3512, 0.3889]","1,241 official test questions; evidence-only [NO_ANSWER] slot"
+QASPER-expanded,test,1241,Mixed reranker,0.4561,"[0.4295, 0.4843]",0.7446,"[0.7204, 0.7695]",0.5816,"[0.5591, 0.605]","1,241 official test questions; evidence-only [NO_ANSWER] slot"

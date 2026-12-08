@@ -55,8 +55,15 @@ def main(eval_path, pages_dir, outdir):
     for split in ("dev", "test"):
         qs = ev.get(split) or ev["questions"]
         m = {"bm25": [], "tfidf": [], "rrf": [], "zs_oracle": [], "zs_none": []}
+        skipped = 0
         for r in qs:
             pages = L.load_pages(pages_dir, r["doc_id"])
+            # The frozen MMLongBench-Doc split contains a small number of
+            # scanned/missing page files. Keep the denominator aligned with
+            # the formal reranker and dense evaluations by skipping them.
+            if not pages or not L.corpus_pages(pages):
+                skipped += 1
+                continue
             corpus = L.corpus_pages(pages)
             if ev.get("strict_evidence"):
                 gold = [int(p) for p in r["evidence_pages"] if int(p) in pages]
@@ -83,8 +90,10 @@ def main(eval_path, pages_dir, outdir):
                          "zs_oracle_top5": zs_or[:5], "zs_none_top5": zs_no[:5]})
         agg[split] = {name: {"hit1": round(sum(x[0] for x in v) / len(v), 3),
                              "hit5": round(sum(x[1] for x in v) / len(v), 3),
-                             "mrr": round(sum(x[2] for x in v) / len(v), 3)}
+                             "mrr": round(sum(x[2] for x in v) / len(v), 3),
+                             "n": len(v)}
                       for name, v in m.items()}
+        agg[split]["_meta"] = {"skipped_missing_pages": skipped}
         if "questions" in ev and "dev" not in ev:
             break
     os.makedirs(outdir, exist_ok=True)

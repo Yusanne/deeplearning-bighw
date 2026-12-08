@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The document does not provide the accuracy of GPT-4o on SituatedQA or MMLU Chemistry, so the comparison cannot be made.\", \"pages\": []}",
+  "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 3789,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3828
+  }
+}

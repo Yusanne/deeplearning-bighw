@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain the Account No. of Account 6 in the portfolio overview example.\", \"pages\": [5, 6, 9, 14, 15]}",
+  "usage": {
+    "completion_tokens": 44,
+    "prompt_tokens": 1388,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1432
+  }
+}

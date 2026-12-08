@@ -1,0 +1,11 @@
+{
+  "raw": "{\"answer\": \"The provided pages do not contain information about children in STEM jobs, teenagers in workplaces with a higher proportion of teenagers, or any survey conducted by Pew Research Center in January 2018. Therefore, the question cannot be answered based on the given text.\", \"pages\": []}",
+  "usage": {
+    "completion_tokens": 61,
+    "prompt_tokens": 3092,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 3153
+  }
+}
