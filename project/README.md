@@ -194,6 +194,7 @@ $PY -I scripts/s30_compare_methods_ci.py \
 - `results/final_main_results.csv|md` 自动生成的证据定位主表（含 CI）
 - `results/error_analysis/` 自动误差分类、分层统计和案例 CSV
 - `results/raw/sliding_window_mm_eval/` 长文档滑窗附加实验
+- `results/raw/sliding_window_mm_zero/` 零样本滑窗对照（用于判断滑窗是否为通用收益）
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）

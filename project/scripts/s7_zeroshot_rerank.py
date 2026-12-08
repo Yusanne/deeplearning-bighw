@@ -31,6 +31,13 @@ def hit_metrics(order, gold):
     return hit(1), hit(5), mrr
 
 
+def eval_qid(ev, split, row):
+    """Use the same stable question IDs as the formal evaluator (S17)."""
+    if ev.get("strict_evidence") or row.get("question_id"):
+        return f"gen_ev::qasper::{split}::{row['doc_id']}::{row['question_id']}"
+    return f"gen_ev::mm::{split}::{row['doc_id']}::{L.norm(row['question'])[:40]}"
+
+
 def main(eval_path, pages_dir, outdir):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -82,7 +89,7 @@ def main(eval_path, pages_dir, outdir):
                                 ("zs_oracle", zs_or), ("zs_none", zs_no)):
                 m[name].append(hit_metrics(order, gold))
             rows.append({"split": split,
-                         "qid": r.get("doc_id", "")[:20] + "|" + r["question"][:40],
+                         "qid": eval_qid(ev, split, r),
                          "gold": gold, "gold_src": src,
                          "metrics": {name: hit_metrics(order, gold) for name, order in
                                      (("bm25", bm), ("tfidf", tf), ("rrf", rrf),

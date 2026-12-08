@@ -63,6 +63,8 @@ A6 的 qwen-flash 成对结果不能与 qwen-plus 主结果直接合并；它回
 
 原始结果：`results/raw/sliding_window_mm_eval/sliding_window_eval.json` 和 `bootstrap_ci.json`；脚本：`scripts/s26_eval_sliding_window.py`、`scripts/s27_bootstrap_sliding_ci.py`。
 
+为判断这是不是普适的截断收益，同样对零样本 Cross-Encoder 做了滑窗对照：test 从 `0.6458/0.7500/0.6979` 变为 `0.6042/0.7917/0.6817`，paired 增量为 Hit@1 `-0.0417`（95% CI `[-0.1250,+0.0417]`）、Hit@5 `+0.0417`（`[0,+0.1042]`）、MRR `-0.0162`（`[-0.0682,+0.0283]`）。因此滑窗不是通用的“必然增益”，更适合作为“训练模型与输入分块策略存在交互”的附录发现。
+
 ## Evidence Court 案例与不可回答风险
 
 5 个可展示案例已经整理在 [`results/error_analysis/evidence_court_cases.md`](error_analysis/evidence_court_cases.md)，覆盖长文档截断、模型退化、QASPER 外部恢复、多证据失败和 A3 证据依赖诊断。

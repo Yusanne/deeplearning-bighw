@@ -57,22 +57,29 @@ def main():
     ap.add_argument("--topk", type=int, default=20)
     ap.add_argument("--window-chars", type=int, default=1200)
     ap.add_argument("--stride-chars", type=int, default=900)
+    ap.add_argument("--baseline-method", default="finetuned_gen",
+                    help="method key used in baseline_json for paired comparison")
     args = ap.parse_args()
 
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
     torch.set_num_threads(min(8, os.cpu_count() or 1))
-    tok = AutoTokenizer.from_pretrained(args.base_model, local_files_only=True)
-    net = AutoModelForSequenceClassification.from_pretrained(args.base_model, local_files_only=True)
     checkpoint = args.checkpoint
-    if os.path.isdir(checkpoint):
+    if os.path.isdir(checkpoint) and os.path.exists(os.path.join(checkpoint, "config.json")):
+        # Also support a plain local HF directory for the zero-shot control.
+        tok = AutoTokenizer.from_pretrained(checkpoint, local_files_only=True)
+        net = AutoModelForSequenceClassification.from_pretrained(checkpoint, local_files_only=True)
+    else:
+        tok = AutoTokenizer.from_pretrained(args.base_model, local_files_only=True)
+        net = AutoModelForSequenceClassification.from_pretrained(args.base_model, local_files_only=True)
+    if os.path.isdir(checkpoint) and not os.path.exists(os.path.join(checkpoint, "config.json")):
         pts = glob.glob(os.path.join(checkpoint, "epoch*.pt"))
         checkpoint = max(pts, key=lambda p: int(re.search(r"epoch(\d+)", p).group(1)))
-    state = torch.load(checkpoint, map_location="cpu")
-    if isinstance(state, dict) and "state_dict" in state:
-        state = state["state_dict"]
-    net.load_state_dict(state)
+        state = torch.load(checkpoint, map_location="cpu")
+        if isinstance(state, dict) and "state_dict" in state:
+            state = state["state_dict"]
+        net.load_state_dict(state)
     net.to(args.device).eval()
 
     @torch.no_grad()
@@ -119,7 +126,7 @@ def main():
                 "gold": gold,
                 "gold_src": gold_src,
                 "document_pages": len(pages),
-                "metrics": {"baseline_finetuned_gen": base_rows.get(qid(split, r), {}).get("metrics", {}).get("finetuned_gen"),
+                "metrics": {"baseline_finetuned_gen": base_rows.get(qid(split, r), {}).get("metrics", {}).get(args.baseline_method),
                              "sliding_finetuned_gen": hit_metrics(order, gold)},
                 "sliding_top5": order[:5],
                 "candidate_pages": cand,
