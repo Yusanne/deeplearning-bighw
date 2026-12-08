@@ -46,3 +46,7 @@ project/results/raw/mixed_train_pairs.jsonl
 # Temporary local output directories
 project/results/tables/
 project/results/raw/longdocurl_check/
+
+# Private keys — never commit
+*.pem
+*.ppk
