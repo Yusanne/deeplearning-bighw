@@ -7,6 +7,10 @@ import re
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+# Gold base-mode sensitivity switch (default "dual": keep p and p-1 for every official
+# evidence page).  Set GOLD_BASE_MODE=strict0 / strict1 for the sensitivity appendix.
+GOLD_BASE_MODE = os.environ.get("GOLD_BASE_MODE", "dual")
+
 
 def norm(s):
     return re.sub(r"[%$€£'\"\s(),.]+", "", str(s)).lower()
@@ -48,7 +52,9 @@ def gold_pages_by_answer(pages, answer, evidence_pages):
     """
     cand = []
     for p in evidence_pages:
-        for c in (p, p - 1):
+        offs = (1, 0) if GOLD_BASE_MODE == "dual" else ((1,) if GOLD_BASE_MODE == "strict1" else (0,))
+        for off in offs:
+            c = p - off
             if 0 <= c < len(pages) and c not in cand:
                 cand.append(c)
     if cand:

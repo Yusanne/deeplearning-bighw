@@ -17,7 +17,7 @@
 - 数据集：MMLongBench-Doc test
 - 问题：what is the FY2019 fixed asset turnover ratio for Activision Blizzard?
 - 参考答案：`24.26`
-- 金标证据：`[69, 68, 70, 71]`
+- 金标证据：`[68, 69, 70]`
 - RRF Top-5：`[79, 78, 77, 173, 58]`；Hit@1/Hit@5=`0/0`
 - 混合训练模型 Top-5：`[174, 108, 173, 115, 172]`；Hit@1/Hit@5=`0/0`
 - 文档页数：`198`
@@ -29,7 +29,7 @@
 - 数据集：MMLongBench-Doc test
 - 问题：How many pages does websites address appeared? List all the pages in list format, for example ["p1","p2"]
 - 参考答案：`['p4', 'p7', 'p9']`
-- 金标证据：`[12, 11, 13, 15, 14, 16, 17, 18]`
+- 金标证据：`[11, 12, 14, 15, 16, 17]`
 - RRF Top-5：`[15, 14, 13, 8, 19]`；Hit@1/Hit@5=`1/1`
 - 混合训练模型 Top-5：`[0, 7, 6, 2, 4]`；Hit@1/Hit@5=`0/0`
 - 文档页数：`20`

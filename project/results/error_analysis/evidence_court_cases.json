@@ -9,10 +9,9 @@
       "question": "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
       "gold_answer": "24.26",
       "gold_evidence": [
-        69,
         68,
-        70,
-        71
+        69,
+        70
       ],
       "rrf_top5": [
         79,
@@ -55,14 +54,12 @@
       "question": "How many pages does websites address appeared? List all the pages in list format, for example [\"p1\",\"p2\"]",
       "gold_answer": "['p4', 'p7', 'p9']",
       "gold_evidence": [
-        12,
         11,
-        13,
-        15,
+        12,
         14,
+        15,
         16,
-        17,
-        18
+        17
       ],
       "rrf_top5": [
         15,

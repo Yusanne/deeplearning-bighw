@@ -63,7 +63,7 @@ def main(samples_path, splits_dir, audit_path, pages_dir, outdir):
         gold, src = L.gold_pages_by_answer(pages, ans, [int(p) for p in
                                                         L.parse_maybe_list(it.get("evidence_pages", "[]"))
                                                         if str(p).lstrip("-").isdigit()])
-        if src != "answer-string" or not gold:
+        if src not in ("answer-string", "official") or not gold:
             skipped["gold_not_located"] += 1
             continue
         bm, tf, rrf = L.retrieve(pages, it["question"])

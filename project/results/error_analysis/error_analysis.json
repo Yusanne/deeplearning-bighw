@@ -259,17 +259,17 @@
           {
             "qid": "gen_ev::mm::dev::2312.09390v1.pdf::forthepaperbylongouyangpublishedin2022ho",
             "gold": [
-              1,
               0,
+              1,
               2,
-              5,
               4,
-              7,
+              5,
               6,
-              32,
+              7,
               31,
-              47,
-              46
+              32,
+              46,
+              47
             ],
             "model_top5": [
               25,
@@ -294,12 +294,12 @@
           {
             "qid": "gen_ev::mm::test::698bba535087fa9a7f9009e172a7f763.pdf::howmanypagesdoeswebsitesaddressappeared?",
             "gold": [
-              12,
               11,
-              15,
+              12,
               14,
-              17,
-              16
+              15,
+              16,
+              17
             ],
             "model_top5": [
               0,

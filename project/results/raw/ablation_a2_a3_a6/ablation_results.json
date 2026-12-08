@@ -1,16 +1,17 @@
 {
-  "protocol": "A2/A3/A6 low-cost ablation",
+  "protocol": "A2/A3/A6 low-cost ablation | A2 于 2026-12-08 按 gold 口径 v2 更新。",
   "date": "2026-12-02",
   "n_world_questions": 19,
   "model_for_new_calls": "qwen-flash",
   "generated_api_calls": 152,
   "failed_api_calls": [],
   "a2": {
-    "audit_pool_n": 29,
-    "redundancy_marked_n": 0,
-    "redundancy_coverage": 0.0,
-    "estimable": false,
-    "interpretation": "No redundancy-marked candidates are present in the frozen audit pool; A2 is reported as not estimable rather than manufacturing a contrast."
+    "audit_pool_n": 53,
+    "redundancy_marked_n": 23,
+    "redundancy_coverage": 0.434,
+    "estimable": true,
+    "gold_caliber": "official-v2",
+    "interpretation": "v2 口径（官方 evidence 页优先，2026-12-08 重算）：53 候选中 23 例存在官方证据页之外的答案串冗余支持。冗余过滤剔除这 23 例后，8 个低冗余候选进入严格审计；若不过滤，CCF 类指标会把文档自身重复误判为模型不忠实。v1 口径的冗余标记 0 系检测逻辑循环定义所致，已废弃。"
   },
   "a3": {
     "model": "qwen-plus (cached pilot output)",

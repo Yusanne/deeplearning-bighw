@@ -74,8 +74,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf|Who is the defendant of this case?",
    "gold": [
-    1,
-    0
+    0,
+    1
    ],
    "gold_src": "official",
    "metrics": {
@@ -125,8 +125,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf|The document represents which judges' op",
    "gold": [
-    1,
     0,
+    1,
     2,
     3,
     4,
@@ -189,8 +189,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf|Write the filling id and case number in ",
    "gold": [
-    1,
-    0
+    0,
+    1
    ],
    "gold_src": "official",
    "metrics": {
@@ -240,8 +240,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "f8d3a162ab9507e021d83dd109118b60.pdf|How many quizzes are there in the entire",
    "gold": [
-    15,
     14,
+    15,
     16
    ],
    "gold_src": "official",
@@ -292,8 +292,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "f8d3a162ab9507e021d83dd109118b60.pdf|How to prepare for Tomorrow's Workplace ",
    "gold": [
-    16,
-    15
+    15,
+    16
    ],
    "gold_src": "official",
    "metrics": {
@@ -343,13 +343,13 @@
    "dataset": "mmlongbench_doc",
    "qid": "f8d3a162ab9507e021d83dd109118b60.pdf|How many critical thinking case studies ",
    "gold": [
-    3,
     2,
+    3,
     4,
-    7,
     6,
-    15,
-    14
+    7,
+    14,
+    15
    ],
    "gold_src": "official",
    "metrics": {
@@ -399,8 +399,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "0e94b4197b10096b1f4c699701570fbf.pdf|Where was Gestalt psychology concieved?",
    "gold": [
-    2,
-    1
+    1,
+    2
    ],
    "gold_src": "official",
    "metrics": {
@@ -448,8 +448,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "0e94b4197b10096b1f4c699701570fbf.pdf|How does this document define the law of",
    "gold": [
-    11,
-    10
+    10,
+    11
    ],
    "gold_src": "official",
    "metrics": {
@@ -497,8 +497,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "stereo_headset.pdf|What if the USB AC adaptor supplies an o",
    "gold": [
-    19,
-    18
+    18,
+    19
    ],
    "gold_src": "official",
    "metrics": {
@@ -548,17 +548,17 @@
    "dataset": "mmlongbench_doc",
    "qid": "2312.09390v1.pdf|For the paper by Long Ouyang published i",
    "gold": [
-    1,
     0,
+    1,
     2,
-    5,
     4,
-    7,
+    5,
     6,
-    32,
+    7,
     31,
-    47,
-    46
+    32,
+    46,
+    47
    ],
    "gold_src": "official",
    "metrics": {
@@ -608,10 +608,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "PH_2016.06.08_Economy-Final.pdf|Among all 12 references in this report, ",
    "gold": [
-    2,
     1,
-    22,
-    21
+    2,
+    21,
+    22
    ],
    "gold_src": "official",
    "metrics": {
@@ -661,8 +661,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "afe620b9beac86c1027b96d31d396407.pdf|As the Chairman of the Board who serves ",
    "gold": [
-    9,
     8,
+    9,
     10
    ],
    "gold_src": "official",
@@ -713,8 +713,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "afe620b9beac86c1027b96d31d396407.pdf|Who are the non-executive and independen",
    "gold": [
-    9,
-    8
+    8,
+    9
    ],
    "gold_src": "official",
    "metrics": {
@@ -764,8 +764,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "afe620b9beac86c1027b96d31d396407.pdf|What was the value of absolute percentag",
    "gold": [
-    1,
-    0
+    0,
+    1
    ],
    "gold_src": "official",
    "metrics": {
@@ -815,8 +815,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "3276a5b991c49cf5f9a4af0f7d6fce67.pdf|What are the amounts on checks issued to",
    "gold": [
-    11,
-    10
+    10,
+    11
    ],
    "gold_src": "official",
    "metrics": {
@@ -866,8 +866,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "efd88e41c5f2606c57929cac6c1c0605.pdf|Which individual lead this program?",
    "gold": [
-    14,
-    13
+    13,
+    14
    ],
    "gold_src": "official",
    "metrics": {
@@ -917,8 +917,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2005.12872v3.pdf|What's the AP50 value of DETR with L1 lo",
    "gold": [
-    13,
-    12
+    12,
+    13
    ],
    "gold_src": "official",
    "metrics": {
@@ -968,8 +968,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2305.13186v3.pdf|How many USD dollars will the author spe",
    "gold": [
-    4,
-    3
+    3,
+    4
    ],
    "gold_src": "official",
    "metrics": {
@@ -1019,8 +1019,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "ACTIVISIONBLIZZARD_2019_10K.pdf|what is the FY2019 fixed asset turnover ",
    "gold": [
-    69,
     68,
+    69,
     70
    ],
    "gold_src": "official",
@@ -1071,10 +1071,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "ACTIVISIONBLIZZARD_2019_10K.pdf|what is Interest Coverage Ratio for Acti",
    "gold": [
-    70,
     69,
-    114,
-    113
+    70,
+    113,
+    114
    ],
    "gold_src": "official",
    "metrics": {
@@ -1124,8 +1124,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "ACTIVISIONBLIZZARD_2019_10K.pdf|what value stock does Activsion Blizzard",
    "gold": [
-    29,
-    28
+    28,
+    29
    ],
    "gold_src": "official",
    "metrics": {
@@ -1223,10 +1223,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "owners-manual-2170416.pdf|Which creation has more steps, To remove",
    "gold": [
-    10,
     9,
-    13,
-    12
+    10,
+    12,
+    13
    ],
    "gold_src": "official",
    "metrics": {
@@ -1276,8 +1276,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "owners-manual-2170416.pdf|In the \"Before Using Your Refrigerator\" ",
    "gold": [
-    7,
     6,
+    7,
     8
    ],
    "gold_src": "official",
@@ -1328,8 +1328,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "owners-manual-2170416.pdf|How many steps are required to replace t",
    "gold": [
-    17,
-    16
+    16,
+    17
    ],
    "gold_src": "official",
    "metrics": {
@@ -1379,8 +1379,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2307.09288v2.pdf|How many slots are missed in Table 21?",
    "gold": [
-    49,
-    48
+    48,
+    49
    ],
    "gold_src": "official",
    "metrics": {
@@ -1430,8 +1430,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2307.09288v2.pdf|which model performs best in 0-shot sett",
    "gold": [
-    50,
-    49
+    49,
+    50
    ],
    "gold_src": "official",
    "metrics": {
@@ -1481,10 +1481,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "2023.findings-emnlp.248.pdf|Which dataset used in this paper was pro",
    "gold": [
-    6,
     5,
-    14,
-    13
+    6,
+    13,
+    14
    ],
    "gold_src": "official",
    "metrics": {
@@ -1534,8 +1534,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf|According to the 2015 National Survey of",
    "gold": [
-    26,
-    25
+    25,
+    26
    ],
    "gold_src": "official",
    "metrics": {
@@ -1585,8 +1585,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf|Which programme by coursework with disci",
    "gold": [
-    5,
-    4
+    4,
+    5
    ],
    "gold_src": "official",
    "metrics": {
@@ -1636,8 +1636,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "ISEP_student_handbook_2020.pdf|What is the maximum hours of ISEP buddy ",
    "gold": [
-    9,
     8,
+    9,
     10
    ],
    "gold_src": "official",
@@ -1688,8 +1688,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "DSA-278777.pdf|Which port has the alternative function ",
    "gold": [
-    4,
-    3
+    3,
+    4
    ],
    "gold_src": "official",
    "metrics": {
@@ -1739,8 +1739,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "RAR.pdf|In the 4-shot classification task, how m",
    "gold": [
-    24,
     23,
+    24,
     25
    ],
    "gold_src": "official",
@@ -1791,8 +1791,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2310.05634v2.pdf|According to author's definition on cons",
    "gold": [
-    2,
     1,
+    2,
     3
    ],
    "gold_src": "official",
@@ -1843,12 +1843,12 @@
    "dataset": "mmlongbench_doc",
    "qid": "698bba535087fa9a7f9009e172a7f763.pdf|How many pages does websites address app",
    "gold": [
-    12,
     11,
-    15,
+    12,
     14,
-    17,
-    16
+    15,
+    16,
+    17
    ],
    "gold_src": "official",
    "metrics": {
@@ -1898,8 +1898,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "honor_watch_gs_pro.pdf|How many distinct button functions are t",
    "gold": [
-    12,
     11,
+    12,
     13
    ],
    "gold_src": "official",
@@ -1950,8 +1950,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "User_Manual_1500S_Classic_EN.pdf|What are the error descriptions correspo",
    "gold": [
-    88,
     87,
+    88,
     89
    ],
    "gold_src": "official",
@@ -2002,8 +2002,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2305.14160v4.pdf|How much does the Anchor Re-weighting me",
    "gold": [
-    7,
-    6
+    6,
+    7
    ],
    "gold_src": "official",
    "metrics": {
@@ -2053,10 +2053,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "tacl_a_00660.pdf|For the papers that adopted the Self-Ref",
    "gold": [
-    6,
     5,
-    9,
-    8
+    6,
+    8,
+    9
    ],
    "gold_src": "official",
    "metrics": {
@@ -2106,8 +2106,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "tacl_a_00660.pdf|Among the three correction strategies: t",
    "gold": [
-    5,
     4,
+    5,
     6
    ],
    "gold_src": "official",
@@ -2158,8 +2158,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "tacl_a_00660.pdf|Does Section 3.3 cite more papers than S",
    "gold": [
-    5,
     4,
+    5,
     6,
     7,
     8,
@@ -2214,10 +2214,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "NIKE_2021_10K.pdf|what is the FY2021 inventory turnover ra",
    "gold": [
-    59,
     58,
-    61,
-    60
+    59,
+    60,
+    61
    ],
    "gold_src": "official",
    "metrics": {
@@ -2267,8 +2267,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "NIKE_2021_10K.pdf|What is cash ratio  in FY2021 for Nike? ",
    "gold": [
-    61,
-    60
+    60,
+    61
    ],
    "gold_src": "official",
    "metrics": {
@@ -2318,10 +2318,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "NIKE_2021_10K.pdf|What is  cash conversion cycle in FY2021",
    "gold": [
-    59,
     58,
-    61,
-    60
+    59,
+    60,
+    61
    ],
    "gold_src": "official",
    "metrics": {
@@ -2371,8 +2371,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "Macbook_air.pdf|I'm a Macbook Air user in Mexico.  Accor",
    "gold": [
-    54,
     53,
+    54,
     55
    ],
    "gold_src": "official",
@@ -2467,8 +2467,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2401.18059v1.pdf|What model is the clustering algorithm o",
    "gold": [
-    3,
     2,
+    3,
     4
    ],
    "gold_src": "official",
@@ -2519,8 +2519,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "f86d073b0d735ac873a65d906ba82758.pdf|What is total dividend of Erstwhile ITC ",
    "gold": [
-    13,
-    12
+    12,
+    13
    ],
    "gold_src": "official",
    "metrics": {
@@ -2570,8 +2570,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "f86d073b0d735ac873a65d906ba82758.pdf|What is the sum ratio of shares held of ",
    "gold": [
-    9,
-    8
+    8,
+    9
    ],
    "gold_src": "official",
    "metrics": {
@@ -2621,8 +2621,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2024.ug.eprospectus.pdf|Which groups of applicants have the last",
    "gold": [
-    25,
-    24
+    24,
+    25
    ],
    "gold_src": "official",
    "metrics": {
@@ -2672,8 +2672,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "fd76bbefe469561966e5387aa709c482.pdf|When was the last serious shock recorded",
    "gold": [
-    7,
-    6
+    6,
+    7
    ],
    "gold_src": "official",
    "metrics": {
@@ -2723,8 +2723,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "2023.acl-long.386.pdf|Which type of semantic errors has the lo",
    "gold": [
-    8,
-    7
+    7,
+    8
    ],
    "gold_src": "official",
    "metrics": {
@@ -2774,8 +2774,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "fdac8d1e9ef56519371df7e6532df27d.pdf|What are the uses of Indian remote sensi",
    "gold": [
-    6,
-    5
+    5,
+    6
    ],
    "gold_src": "official",
    "metrics": {
@@ -2825,8 +2825,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "SnapNTell.pdf|In the 3rd Wiki filtering, how many more",
    "gold": [
-    13,
-    12
+    12,
+    13
    ],
    "gold_src": "official",
    "metrics": {
@@ -2876,8 +2876,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "COSTCO_2021_10K.pdf|what is total liabilities for COSTCO in ",
    "gold": [
-    38,
-    37
+    37,
+    38
    ],
    "gold_src": "official",
    "metrics": {
@@ -2927,8 +2927,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "COSTCO_2021_10K.pdf|What is total long-term Liabilities for ",
    "gold": [
-    38,
-    37
+    37,
+    38
    ],
    "gold_src": "official",
    "metrics": {
@@ -2978,10 +2978,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "COSTCO_2021_10K.pdf|what is Operating cash flow to Current L",
    "gold": [
-    38,
     37,
-    40,
-    39
+    38,
+    39,
+    40
    ],
    "gold_src": "official",
    "metrics": {
@@ -3031,8 +3031,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "8e7c4cb542ad160f80fb3d795ada35d8.pdf|What percentage of land area was rezoned",
    "gold": [
-    8,
-    7
+    7,
+    8
    ],
    "gold_src": "official",
    "metrics": {
@@ -3082,8 +3082,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "t480_ug_en.pdf|How many connectors are there on the rig",
    "gold": [
-    22,
-    21
+    21,
+    22
    ],
    "gold_src": "official",
    "metrics": {
@@ -3133,8 +3133,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "bdf54dxa.pdf|How many possible problems does the disw",
    "gold": [
-    30,
     29,
+    30,
     31,
     32
    ],
@@ -3178,8 +3178,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "nova_y70.pdf|What devices other than phone are introd",
    "gold": [
-    11,
     10,
+    11,
     12
    ],
    "gold_src": "official",
@@ -3230,8 +3230,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf|WHAT IS THE LAST YEAR PRESENT IN THE TAB",
    "gold": [
-    5,
-    4
+    4,
+    5
    ],
    "gold_src": "official",
    "metrics": {
@@ -3281,8 +3281,8 @@
    "dataset": "mmlongbench_doc",
    "qid": "NETFLIX_2015_10K.pdf|what is research and development expense",
    "gold": [
-    24,
-    23
+    23,
+    24
    ],
    "gold_src": "official",
    "metrics": {
@@ -3332,10 +3332,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "NETFLIX_2015_10K.pdf|what is advertsing expense to sales rati",
    "gold": [
-    40,
     39,
-    47,
-    46
+    40,
+    46,
+    47
    ],
    "gold_src": "official",
    "metrics": {
@@ -3385,10 +3385,10 @@
    "dataset": "mmlongbench_doc",
    "qid": "NETFLIX_2015_10K.pdf|What is sales to working capital ratio o",
    "gold": [
-    40,
     39,
-    43,
-    42
+    40,
+    42,
+    43
    ],
    "gold_src": "official",
    "metrics": {
