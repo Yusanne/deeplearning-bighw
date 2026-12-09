@@ -21,7 +21,7 @@ python -c "import torch_npu; print('torch_npu ok')"
 ## 运行顺序（venv python -I，脚本与数据分离）
 
 ```bash
-PY=/home/iah_public/Yusanne/深度学习/.venv/bin/python
+PY=/path/to/venv/bin/python   # 换成自己虚拟环境里的 python
 W1=archive/week1_pilot/data # samples.json / doc_list.json（复用 pilot 已下载的 16 篇 PDF）
 
 # 1 冻结划分（秒级）
@@ -182,6 +182,24 @@ $PY -I scripts/s30_compare_methods_ci.py \
   results/raw/zeroshot_current_qasper_test1241/expanded_zeroshot_rerank.json zs_none \
   results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json finetuned_none \
   results/raw/formal_mixed_qasper_test1241_eval/mixed_vs_zeroshot_ci.json 2000
+
+# 22 独立复核：主表 21 行逐格比对、成对比较与 bootstrap 回放、金标口径变更的影响（只读，不改任何结果）
+$PY -I scripts/zhang_audit_main_results.py --n-boot 2000
+# 结果：results/review/main_results_crosscheck.{md,json}；中间表格在 results/tables/（不入库）
+
+# 23 独立复核：QASPER 官方 test 扩展集的筛选重建与文档隔离（需要 data/qasper_official/raw_*）
+$PY -I scripts/zhang_audit_expanded_qasper.py --n-boot 2000
+# 结果：results/review/expanded_qasper_audit.{md,json}
+
+# 24 独立复核：A2/A3/A6、滑窗、不可回答题、训练计数、文档长度分层、金标敏感性、Evidence Court
+# （dual 口径的结果文件已不在工作区，脚本从 git 历史的 cbfc2b7 读取，可用 --dual-ref 指定）
+$PY -I scripts/zhang_audit_diagnostics.py --n-boot 2000
+# 结果：results/review/diagnostics_crosscheck.{md,json}
+
+# 25 人工案例核查单（从冻结结果里抽出需要人工看的题；脚本不做任何判断）
+$PY -I scripts/zhang_build_case_pack.py
+# 结果：results/review/case_check_zhang.md
+# 第 22–25 步只读实验输出，结论与待改之处见 results/review/report_errata.md。
 ```
 
 ## 目录
@@ -197,6 +215,7 @@ $PY -I scripts/s30_compare_methods_ci.py \
 - `results/raw/sliding_window_mm_zero/` 零样本滑窗对照（用于判断滑窗是否为通用收益）
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
+- `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
 - `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示
 
@@ -215,5 +234,5 @@ $PY -I scripts/s30_compare_methods_ci.py \
 
 - API key 只走环境变量，绝不写入任何文件；
 - 运行时（审计与最终系统）答案槽一律用生成答案，金标只出现在 train split；
-- 当前 TF-IDF 是 Dense 的临时代理；正式 Dense baseline 固定使用 `sentence-transformers/all-MiniLM-L6-v2`，结果表必须明确区分代理结果和正式 Dense 结果。
+- TF-IDF 只保留为历史代理对照；正式 Dense baseline 已使用 `sentence-transformers/all-MiniLM-L6-v2` 完成（`s18_dense_rerank.py`，输入上限 256 个 token），结果表必须明确区分代理结果和正式 Dense 结果。
 - LongDocURL 属于 MMLongBench 内的任务，且主要是页面图像，不是本项目默认的独立第二数据集；默认外部验证使用官方 QASPER 段落证据。

@@ -18,23 +18,7 @@ CiteFaith_Pilot20_简易标注表.xlsx
 
 “看证据”表最后增加了中文辅助翻译列，使用 Excel 365 的 `TRANSLATE` 函数自动生成。英文原文仍然保留，数字、日期和专有名词必须以英文原文核对；如果使用的 Excel/WPS 不支持该函数，中文列可能为空，此时可使用软件自带翻译功能。
 
-短复核表生成后再按正式分工复制给双方。推荐文件名：
-
-```text
-CiteFaith_Pilot20_标注_张轩晨.xlsx（8 个独立题 + 5 个共同题）
-CiteFaith_Pilot20_标注_潘雨萱.xlsx（7 个独立题 + 5 个共同题）
-```
-
-收到两份简易版文件后，可以自动合并并标出分歧：
-
-```bash
-python3 app/merge_simple_annotation_xlsx.py \
-  CiteFaith_Pilot20_标注_张轩晨.xlsx \
-  CiteFaith_Pilot20_标注_潘雨萱.xlsx \
-  --out CiteFaith_Pilot20_简易合并复核.xlsx
-```
-
-合并文件包含 `合并复核` 和 `一致性统计` 两个工作表，自动计算原始一致率、Cohen's κ，并用红色标出需要讨论的题目。
+仓库中的分工表和合并脚本保留为历史 pilot 工具，不再发放“8+5”或“7+5”的强制标注任务。当前如确需案例抽查，两人合计选择不超过 5 个案例，只记录案例解释，不计算 Cohen's κ，也不把抽查结果作为训练标签或主指标前提。
 
 旧版的完整模板 `CiteFaith_Pilot20_标注模板.xlsx` 仍保留，但不建议直接发给不熟悉项目的人。
 
