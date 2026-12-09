@@ -101,107 +101,72 @@ def fig1(out):
 
 
 def fig2(out):
-    data = [
-        ("BM25",                    0.396, (0.271, 0.542), BLUE, None),
-        ("Dense",                   0.333, (0.208, 0.479), BLUE, None),
-        ("RRF",                     0.375, (0.250, 0.521), BLUE, None),
-        ("零样本 CE（none）",        0.583, (0.438, 0.729), PURPLE, None),
-        ("QASPER-only 微调（none）",  0.479, (0.333, 0.625), ROSE, None),
-        ("混合微调（none）",          0.458, (0.313, 0.604), ROSE, None),
-        ("QASPER-only 微调（gen）",   0.479, (0.333, 0.625), ROSE, None),
-        ("混合微调（gen）",           0.479, (0.333, 0.625), ROSE, None),
-    ]
-    fig, ax = plt.subplots(figsize=(5.8, 3.0))
-    ypos = range(len(data))[::-1]
-    for y, (name, v, (lo, hi), fc, hz) in zip(ypos, data):
-        ax.barh(y, v, height=0.62, facecolor=fc, edgecolor=EDGE, lw=0.8, hatch=hz)
-        ax.errorbar(v, y, xoff=None)
-        ax.plot([lo, hi], [y, y], color=EDGE, lw=0.9)
-        ax.plot([lo, lo], [y - 0.13, y + 0.13], color=EDGE, lw=0.9)
-        ax.plot([hi, hi], [y - 0.13, y + 0.13], color=EDGE, lw=0.9)
-        ax.text(v + 0.015, y, f"{v:.3f}", va="center", fontsize=8, color=INK)
-    ax.set_yticks(list(ypos)); ax.set_yticklabels([d[0] for d in data], fontsize=8.5)
-    ax.set_xlim(0, 0.80)
-    ax.set_xlabel("Hit@1（strict1 gold；误差线为 95% bootstrap CI）", fontsize=9)
-    _style(ax)
-    fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig2_mm_main.png"), dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    """双面板主结果：(a) MM strict1 none 槽（CI 重叠=无增益）(b) QASPER 扩展（显著增益）。"""
+    fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.6, 2.9))
 
-
-def fig3(out):
-    data = [
-        ("BM25",   0.206, 0.546, 0.365),
-        ("TF-IDF", 0.210, 0.544, 0.366),
-        ("RRF",    0.214, 0.558, 0.370),
-        ("零样本 CE", 0.331, 0.693, 0.487),
-        ("混合微调", 0.456, 0.745, 0.582),
+    mm = [
+        ("BM25",   0.396, (0.271, 0.542)),
+        ("Dense",  0.333, (0.208, 0.479)),
+        ("RRF",    0.375, (0.250, 0.521)),
+        ("零样本 CE", 0.583, (0.438, 0.729)),
+        ("Q-only", 0.479, (0.333, 0.625)),
+        ("混合",   0.458, (0.313, 0.604)),
     ]
-    metrics = ("Hit@1", "Hit@5", "MRR")
-    fills = (BLUE, GREEN, ROSE)
-    hatches = ("", "", "")
-    x = range(len(data)); w = 0.26
-    fig, ax = plt.subplots(figsize=(5.8, 2.7))
-    for i, metric in enumerate(metrics):
-        offs = (i - 1) * w
-        vals = [d[1][i] if isinstance(d[1], tuple) else d[i] for d in
-                [(n, (a, b, c)) for n, a, b, c in data]]
-        xs = [xi + offs for xi in x]
-        ax.bar(xs, vals, width=w * 0.92, facecolor=fills[i], edgecolor=EDGE, lw=0.7, label=metric)
-    ax.set_xticks(list(x)); ax.set_xticklabels([d[0] for d in data], fontsize=8.5)
-    ax.set_ylabel("指标值", fontsize=9); ax.set_ylim(0, 0.82)
-    ax.legend(fontsize=8, frameon=True, edgecolor=EDGE, ncol=3, loc="upper left",
-              handlelength=1.4, columnspacing=1.0)
-    _style(ax)
+    ypos = range(len(mm))[::-1]
+    for y, (name, v, (lo, hi)) in zip(ypos, mm):
+        fc = "#8c9ec4" if name == "零样本 CE" else ("#c99bb1" if name in ("Q-only", "混合") else "#d9d9d9")
+        axa.barh(y, v, height=0.62, facecolor=fc, edgecolor=EDGE, lw=0.8)
+        axa.plot([lo, hi], [y, y], color=EDGE, lw=0.9)
+        axa.plot([lo, lo], [y - 0.12, y + 0.12], color=EDGE, lw=0.9)
+        axa.plot([hi, hi], [y - 0.12, y + 0.12], color=EDGE, lw=0.9)
+    axa.set_yticks(list(ypos)); axa.set_yticklabels([d[0] for d in mm], fontsize=8.5)
+    axa.set_xlim(0, 0.80); axa.set_xlabel("Hit@1", fontsize=9)
+    axa.set_title("(a) MMLongBench-Doc（n=48）", fontsize=9.5)
+    _style(axa)
+
+    qp = [("BM25", 0.206, (0.184, 0.228)), ("RRF", 0.214, (0.192, 0.237)),
+          ("零样本 CE", 0.331, (0.307, 0.358)), ("混合微调", 0.456, (0.430, 0.484))]
+    xpos = range(len(qp))
+    for xi, (name, v, (lo, hi)) in zip(xpos, qp):
+        fc = "#8c9ec4" if name == "零样本 CE" else ("#c99bb1" if name == "混合微调" else "#d9d9d9")
+        axb.bar(xi, v, width=0.6, facecolor=fc, edgecolor=EDGE, lw=0.8)
+        axb.errorbar(xi, v, yerr=[[v - lo], [hi - v]], color=EDGE, lw=0.9, capsize=3)
+    axb.set_xticks(list(xpos)); axb.set_xticklabels([d[0] for d in qp], fontsize=8.5,
+                                                    rotation=12)
+    axb.set_xlim(-0.6, 3.6); axb.set_ylim(0, 0.55)
+    axb.set_ylabel("Hit@1", fontsize=9)
+    axb.set_title("(b) QASPER 扩展 test（n=1,241）", fontsize=9.5)
+    _style(axb)
+
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig3_qasper_expanded.png"), dpi=300, bbox_inches="tight")
+    fig.savefig(os.path.join(out, "fig2_main_two_panel.png"), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
 def fig4(out):
-    fig, ax = plt.subplots(figsize=(5.2, 2.5))
+    """双面板长度分层：(a) MM 页 (b) QASPER 扩展段。"""
+    fig, (axa, axb) = plt.subplots(1, 2, figsize=(6.6, 2.6), sharey=True)
     groups = ("≤20", "21–100", ">100")
     mm = (0.720, 0.467, 0.300)
+    axa.bar(groups, mm, width=0.55, facecolor=BLUE, edgecolor=EDGE, lw=0.8)
+    for xi, v in enumerate(mm):
+        axa.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
+    axa.set_title("(a) MMLongBench（页）", fontsize=9.5)
+    axa.set_ylabel("Hit@1", fontsize=9)
+    axa.set_ylim(0, 0.85)
+
     qp = (0.612, 0.453, 0.225)
-    x = range(len(groups)); w = 0.30
-    b1x = [xi - w / 2 - 0.01 for xi in x]
-    b2x = [xi + w / 2 + 0.01 for xi in x]
-    ax.bar(b1x, mm, width=w, facecolor=BLUE, edgecolor=EDGE, lw=0.7,
-           label="MMLongBench（页）")
-    for xi, v in zip(b1x, mm):
-        ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8, color=INK)
-    for j, (xi, v) in enumerate(zip(b2x, qp)):
-        ax.bar(xi, v, width=w, facecolor=ROSE, edgecolor=EDGE, lw=0.7,
-               label="QASPER 扩展（段）" if j == 0 else None)
-        ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8, color=INK)
-    ax.set_xticks(list(x)); ax.set_xticklabels(groups, fontsize=9)
-    ax.set_xlabel("文档（段落）长度分档", fontsize=9)
-    ax.set_ylabel("Hit@1", fontsize=9); ax.set_ylim(0, 0.85)
-    ax.legend(fontsize=8, frameon=True, edgecolor=EDGE, loc="upper right",
-              handlelength=1.6)
-    _style(ax)
-    fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig4_length_strata.png"), dpi=300, bbox_inches="tight")
-    plt.close(fig)
+    axb.bar(groups, qp, width=0.55, facecolor=ROSE, edgecolor=EDGE, lw=0.8)
+    for xi, v in enumerate(qp):
+        axb.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
+    axb.set_title("(b) QASPER 扩展（段）", fontsize=9.5)
+    axb.set_ylim(0, 0.85)
 
-
-def fig5(out):
-    cats = ("字面拒答", "空 / 无效", "无依据作答", "实质弃答")
-    counts = (0, 2, 12, 14)
-    pcts = (0.0, 7.1, 42.9, 50.0)
-    colors = ("#AEBFA8", "#CBBFA8", "#A66E7F", "#7D9CC0")
-    fig, ax = plt.subplots(figsize=(5.6, 2.7))
-    bars = ax.bar(cats, counts, width=0.52, color=colors, edgecolor=EDGE, lw=0.8)
-    for rect, c, p in zip(bars, counts, pcts):
-        ax.text(rect.get_x() + rect.get_width() / 2,
-                rect.get_height() + 0.25, f"{c} 题\n({p:.1f}%)",
-                ha="center", fontsize=8.5, color=INK)
-    ax.set_ylabel("题数（n=28）", fontsize=9)
-    ax.set_ylim(0, 17)
-    ax.tick_params(labelsize=9)
-    _style(ax)
+    for a in (axa, axb):
+        a.set_xlabel("文档（段落）长度分档", fontsize=8.5)
+        _style(a)
     fig.tight_layout()
-    fig.savefig(os.path.join(out, "fig5_unanswerable.png"), dpi=300, bbox_inches="tight")
+    fig.savefig(os.path.join(out, "fig3_length_two_panel.png"), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -209,9 +174,7 @@ def main(out):
     os.makedirs(out, exist_ok=True)
     fig1(out)
     fig2(out)
-    fig3(out)
     fig4(out)
-    fig5(out)
     print("figures written to", out)
 
 
