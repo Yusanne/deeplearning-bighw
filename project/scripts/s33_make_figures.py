@@ -45,24 +45,56 @@ def _style(ax):
 
 
 def fig1(out):
-    fig, ax = plt.subplots(figsize=(6.4, 2.3))
+    fig, ax = plt.subplots(figsize=(8.2, 3.7))
     ax.axis("off")
-    boxes = [
-        (0.015, 0.22, 0.205, 0.60, "证据层\nPDF 逐页解析\nBM25 + TF-IDF\nRRF 融合 Top-20", "#D8E1EC"),
-        (0.275, 0.22, 0.215, 0.60, "排序层\nCross-Encoder\n(问题, 答案, 证据)\n重排 Top-k", "#DCE4D6"),
-        (0.545, 0.22, 0.205, 0.60, "诊断层\n删除 / 替换 /\n良性增补\n三类证据干预", "#EAD6DC"),
-        (0.810, 0.22, 0.175, 0.60, "输出\n证据定位指标\n引用依赖判定\n拒答决策", "#efefef"),
-    ]
-    for x, y, w, h, t, fc in boxes:
-        ax.add_patch(plt.Rectangle((x, y), w, h, fc=fc, ec=EDGE, lw=0.9))
-        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=8.5, color=INK)
-    for x0, x1 in ((0.222, 0.273), (0.492, 0.543), (0.752, 0.808)):
-        ax.add_patch(FancyArrowPatch((x0, 0.52), (x1, 0.52), arrowstyle="-|>",
-                                     mutation_scale=10, color=EDGE, lw=0.9))
-    ax.text(0.385, 0.10, "训练：QASPER evidence 段落 → 60,918 样本（金标 / 生成 / 无答案三槽）",
-            ha="center", fontsize=8, color=INK)
-    ax.add_patch(FancyArrowPatch((0.385, 0.15), (0.385, 0.21), arrowstyle="-|>",
-                                 mutation_scale=9, color=EDGE, lw=0.8))
+
+    def box(x, y, w, h, title, lines, tint, hfull=False):
+        ax.add_patch(plt.Rectangle((x, y), w, h, fc=tint, ec=EDGE, lw=1.0))
+        if not title:
+            return
+        if hfull:
+            ax.text(x + w / 2, y + h - 0.075, title, ha="center", va="center",
+                    fontsize=9.5, color=INK, fontweight="bold")
+            for i, ln in enumerate(lines):
+                ax.text(x + w / 2, y + h - 0.155 - i * 0.078, ln,
+                        ha="center", va="center", fontsize=7.6, color=INK)
+        else:
+            ax.text(x + w / 2, y + h - 0.085, title, ha="center", va="center",
+                    fontsize=9.5, color=INK, fontweight="bold")
+            for i, ln in enumerate(lines):
+                ax.text(x + w / 2, y + h - 0.175 - i * 0.088, ln,
+                        ha="center", va="center", fontsize=7.8, color=INK)
+
+    def arrow(x0, y0, x1, y1, dashed=False):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle="-|>",
+                                     mutation_scale=11, color=EDGE, lw=0.9,
+                                     linestyle="--" if dashed else "-"))
+
+    # 主流程（上排）
+    box(0.005, 0.40, 0.135, 0.50, "输入", ["长文档 PDF", "问题 q", "生成答案 a"], "#EAE7E1")
+    box(0.165, 0.40, 0.185, 0.50, "证据层", ["PDF 逐页解析", "BM25 + TF-IDF 召回", "RRF 融合 → Top-20"], "#D8E1EC")
+    box(0.375, 0.40, 0.185, 0.50, "排序层", ["Cross-Encoder", "s(q, a, e) 打分", "重排 → Top-5 + 引用"], "#DCE4D6")
+    box(0.585, 0.40, 0.235, 0.50, "诊断层（引用依赖）",
+        ["自动筛选：冗余 / 冲突候选", "四证据条件干预：", "原始 · 删除 · 替换 · 良性", "行为判定 → 门控"], "#EAD6DC", hfull=True)
+    box(0.845, 0.40, 0.150, 0.50, "输出", ["证据定位指标", "引用依赖判定", "重检索 / 拒答"], "#EAE7E1")
+    arrow(0.140, 0.65, 0.163, 0.65)
+    arrow(0.350, 0.65, 0.373, 0.65)
+    arrow(0.560, 0.65, 0.583, 0.65)
+    arrow(0.820, 0.65, 0.843, 0.65)
+
+    # 训练支路（下排，虚线接入排序层）
+    box(0.165, 0.055, 0.40, 0.235, "",
+        ["QASPER evidence 段落 → 60,918 样本", "三答案槽：金标（训练集）/ 生成 / 无答案"], "#EFE7DA")
+    ax.text(0.365, 0.245, "训练支路", ha="center", fontsize=9.5, color=INK, fontweight="bold")
+    ax.text(0.365, 0.165, "QASPER evidence 段落 → 60,918 样本", ha="center", fontsize=7.8, color=INK)
+    ax.text(0.365, 0.095, "三答案槽：金标（训练集）/ 生成 / 无答案", ha="center", fontsize=7.8, color=INK)
+    arrow(0.470, 0.29, 0.470, 0.393, dashed=True)
+    ax.text(0.480, 0.335, "微调 Cross-Encoder", fontsize=8, color=INK, ha="left")
+
+    # 冻结协议标注（右上）
+    ax.text(0.920, 0.965, "冻结协议：划分 / 提示词 / 答案槽 / strict1 gold",
+            fontsize=8, color=INK, ha="center", va="center",
+            bbox=dict(boxstyle="round,pad=0.35", fc="#F2F0EA", ec=EDGE, lw=0.7))
     ax.set_xlim(0, 1); ax.set_ylim(0, 1)
     fig.savefig(os.path.join(out, "fig1_pipeline.png"), dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -157,20 +189,20 @@ def fig4(out):
 
 
 def fig5(out):
-    fig, ax = plt.subplots(figsize=(5.8, 1.35))
-    segs = [("实质弃答", 50.0, BLUE, ""),
-            ("无依据作答", 42.9, ROSE, ""),
-            ("空/无效", 7.1, "#d9d9d9", "")]
-    left = 0.0
-    for name, v, fc, hz in segs:
-        ax.barh(0, v, left=left, height=0.6, facecolor=fc, edgecolor=EDGE, lw=0.8, hatch=hz)
-        txt_color = "white" if fc == BLUE else INK
-        ax.text(left + v / 2, 0, f"{name}\n{v:.1f}%", ha="center", va="center",
-                fontsize=8.5, color=txt_color)
-        left += v
-    ax.set_xlim(0, 100); ax.set_ylim(-0.55, 0.55); ax.axis("off")
-    ax.text(50, -0.75, "字面拒答 0%（28 道可评测原生不可回答题，qwen-plus，温度 0）",
-            ha="center", fontsize=8, color=INK)
+    cats = ("字面拒答", "空 / 无效", "无依据作答", "实质弃答")
+    counts = (0, 2, 12, 14)
+    pcts = (0.0, 7.1, 42.9, 50.0)
+    colors = ("#AEBFA8", "#CBBFA8", "#A66E7F", "#7D9CC0")
+    fig, ax = plt.subplots(figsize=(5.6, 2.7))
+    bars = ax.bar(cats, counts, width=0.52, color=colors, edgecolor=EDGE, lw=0.8)
+    for rect, c, p in zip(bars, counts, pcts):
+        ax.text(rect.get_x() + rect.get_width() / 2,
+                rect.get_height() + 0.25, f"{c} 题\n({p:.1f}%)",
+                ha="center", fontsize=8.5, color=INK)
+    ax.set_ylabel("题数（n=28）", fontsize=9)
+    ax.set_ylim(0, 17)
+    ax.tick_params(labelsize=9)
+    _style(ax)
     fig.tight_layout()
     fig.savefig(os.path.join(out, "fig5_unanswerable.png"), dpi=300, bbox_inches="tight")
     plt.close(fig)
