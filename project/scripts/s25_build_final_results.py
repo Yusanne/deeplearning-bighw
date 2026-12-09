@@ -71,22 +71,26 @@ def main():
     qx_zs_ci = "results/raw/zeroshot_current_qasper_test1241/bootstrap_ci.json"
 
     for method, source, ci, key, note in [
-        ("BM25", mm_eval, mm_ci, "bm25", "page-level"),
-        ("Dense MiniLM", mm_dense_eval, mm_dense_ci, "dense", "all-MiniLM-L6-v2; page-level"),
-        ("RRF (BM25+TF-IDF)", mm_eval, mm_ci, "rrf", "page-level"),
-        ("Zero-shot Cross-Encoder", mm_zs_eval, mm_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; page-level"),
-        ("QASPER-only reranker", mm_q_eval, mm_q_ci, "finetuned_gen", "generated-answer slot; page-level"),
-        ("Mixed reranker", mm_eval, mm_ci, "finetuned_gen", "generated-answer slot; page-level"),
+        ("BM25", mm_eval, mm_ci, "bm25", "page-level; no answer slot"),
+        ("Dense MiniLM", mm_dense_eval, mm_dense_ci, "dense", "all-MiniLM-L6-v2; page-level; no answer slot"),
+        ("RRF (BM25+TF-IDF)", mm_eval, mm_ci, "rrf", "page-level; no answer slot"),
+        ("Zero-shot Cross-Encoder (none)", mm_zs_eval, mm_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; strict1 gold"),
+        ("QASPER-only reranker (none)", mm_q_eval, mm_q_ci, "finetuned_none", "[NO_ANSWER] slot; page-level; strict1 gold"),
+        ("Mixed reranker (none)", mm_eval, mm_ci, "finetuned_none", "[NO_ANSWER] slot; page-level; strict1 gold"),
+        ("QASPER-only reranker (gen)", mm_q_eval, mm_q_ci, "finetuned_gen", "generated-answer slot; page-level; strict1 gold"),
+        ("Mixed reranker (gen)", mm_eval, mm_ci, "finetuned_gen", "generated-answer slot; page-level; strict1 gold"),
     ]:
         add(rows, "MMLongBench-Doc", "test", 48, method, source, ci, key, note)
 
     for method, source, ci, key, note in [
-        ("BM25", q_eval, q_ci, "bm25", "official evidence paragraphs"),
-        ("Dense MiniLM", q_dense_eval, q_dense_ci, "dense", "all-MiniLM-L6-v2; official evidence paragraphs"),
-        ("RRF (BM25+TF-IDF)", q_eval, q_ci, "rrf", "official evidence paragraphs"),
-        ("Zero-shot Cross-Encoder", q_zs_eval, q_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; official evidence paragraphs"),
-        ("QASPER-only reranker", q_q_eval, q_q_ci, "finetuned_gen", "generated-answer slot; official evidence paragraphs"),
-        ("Mixed reranker", q_eval, q_ci, "finetuned_gen", "generated-answer slot; official evidence paragraphs"),
+        ("BM25", q_eval, q_ci, "bm25", "official evidence paragraphs; no answer slot"),
+        ("Dense MiniLM", q_dense_eval, q_dense_ci, "dense", "all-MiniLM-L6-v2; official evidence paragraphs; no answer slot"),
+        ("RRF (BM25+TF-IDF)", q_eval, q_ci, "rrf", "official evidence paragraphs; no answer slot"),
+        ("Zero-shot Cross-Encoder (none)", q_zs_eval, q_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; official evidence paragraphs"),
+        ("QASPER-only reranker (none)", q_q_eval, q_q_ci, "finetuned_none", "[NO_ANSWER] slot; official evidence paragraphs"),
+        ("Mixed reranker (none)", q_eval, q_ci, "finetuned_none", "[NO_ANSWER] slot; official evidence paragraphs"),
+        ("QASPER-only reranker (gen)", q_q_eval, q_q_ci, "finetuned_gen", "generated-answer slot; official evidence paragraphs"),
+        ("Mixed reranker (gen)", q_eval, q_ci, "finetuned_gen", "generated-answer slot; official evidence paragraphs"),
     ]:
         add(rows, "QASPER-fixed", "test", 20, method, source, ci, key, note)
 
@@ -128,9 +132,9 @@ def main():
             h5=fmt(float(r["hit5"]), r["hit5_ci95"]),
             mrr=fmt(float(r["mrr"]), r["mrr_ci95"])))
     lines += ["", "## 口径说明", "",
-              "- MMLongBench-Doc 是页级证据；当前 test 有效文本题 n=48。",
+              "- MMLongBench-Doc 是页级证据；当前 test 有效文本题 n=48；最终主表采用 strict1 gold，dual 只作敏感性分析。",
               "- QASPER-fixed 是 20 题冻结切片；QASPER-expanded 是官方 test 中 1,241 道可映射题，不能与 fixed 合并。",
-              "- QASPER-expanded 的混合模型使用 `finetuned_none`，因为该扩展评测不生成答案；fixed 主表使用 `finetuned_gen`。",
+              "- 证据定位表明确标注答案槽；QASPER-expanded 的混合模型使用 `finetuned_none`，因为该扩展评测不生成答案。",
               "- CI 是逐题 paired bootstrap 的绝对指标区间，不是跨数据集合并后的区间。",
               ""]
     (OUT / "final_main_results.md").write_text("\n".join(lines), encoding="utf-8")

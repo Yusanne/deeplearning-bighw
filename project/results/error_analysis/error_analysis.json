@@ -4,9 +4,9 @@
     "MMLongBench-Doc": {
       "n": 65,
       "rank_breakdown": {
-        "rank-1": 37,
-        "miss-top5": 14,
-        "rank-2-5": 14
+        "rank-1": 35,
+        "miss-top5": 15,
+        "rank-2-5": 15
       },
       "by_document_length": [
         {
@@ -18,13 +18,13 @@
         {
           "group": "medium (21–100)",
           "n": 30,
-          "hit1": 0.5,
-          "hit5": 0.8333
+          "hit1": 0.4667,
+          "hit5": 0.8
         },
         {
           "group": "short (≤20)",
           "n": 25,
-          "hit1": 0.76,
+          "hit1": 0.72,
           "hit5": 0.88
         }
       ],
@@ -32,14 +32,14 @@
         {
           "group": "2–4",
           "n": 27,
-          "hit1": 0.4444,
+          "hit1": 0.4074,
           "hit5": 0.7407
         },
         {
           "group": "single",
           "n": 35,
-          "hit1": 0.6571,
-          "hit5": 0.8286
+          "hit1": 0.6286,
+          "hit5": 0.8
         },
         {
           "group": "≥5",
@@ -52,13 +52,13 @@
         {
           "group": "long (>3k)",
           "n": 28,
-          "hit1": 0.6786,
-          "hit5": 0.8929
+          "hit1": 0.6429,
+          "hit5": 0.8571
         },
         {
           "group": "medium (1k–3k)",
           "n": 29,
-          "hit1": 0.5172,
+          "hit1": 0.4828,
           "hit5": 0.7586
         },
         {
@@ -211,9 +211,9 @@
       "dataset": "MMLongBench-Doc",
       "split": "test",
       "n": 48,
-      "rank1": 25,
-      "rank2_5": 11,
-      "miss_top5": 12,
+      "rank1": 23,
+      "rank2_5": 12,
+      "miss_top5": 13,
       "refusal_n": 27
     },
     {
@@ -249,57 +249,42 @@
       "dev": {
         "n": 17,
         "counts": {
-          "model_recovers_top1": 4,
-          "same_hit1_hit5": 10,
-          "model_loses_top5": 1,
-          "model_loses_top1": 1,
+          "model_recovers_top1": 5,
+          "same_hit1_hit5": 11,
           "model_recovers_top5": 1
         },
-        "model_loses_rrf_examples": [
-          {
-            "qid": "gen_ev::mm::dev::2312.09390v1.pdf::forthepaperbylongouyangpublishedin2022ho",
-            "gold": [
-              0,
-              1,
-              2,
-              4,
-              5,
-              6,
-              7,
-              31,
-              32,
-              46,
-              47
-            ],
-            "model_top5": [
-              25,
-              24,
-              19,
-              23,
-              26
-            ],
-            "kind": "model_loses_rrf_hit5"
-          }
-        ]
+        "model_loses_rrf_examples": []
       },
       "test": {
         "n": 48,
         "counts": {
           "model_recovers_top1": 9,
-          "same_hit1_hit5": 34,
+          "same_hit1_hit5": 31,
           "model_loses_top1": 4,
-          "model_recovers_top5": 1
+          "model_recovers_top5": 3,
+          "model_loses_top5": 1
         },
         "model_loses_rrf_examples": [
+          {
+            "qid": "gen_ev::mm::test::DSA-278777.pdf::whichporthasthealternativefunctionthatca",
+            "gold": [
+              3
+            ],
+            "model_top5": [
+              15,
+              2,
+              1,
+              20,
+              4
+            ],
+            "kind": "model_loses_rrf_hit5"
+          },
           {
             "qid": "gen_ev::mm::test::698bba535087fa9a7f9009e172a7f763.pdf::howmanypagesdoeswebsitesaddressappeared?",
             "gold": [
               11,
-              12,
               14,
-              15,
-              16,
-              17
+              16
             ],
             "model_top5": [
               0,

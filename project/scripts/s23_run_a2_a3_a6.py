@@ -19,7 +19,7 @@ Usage:
   OPENAI_API_KEY=... OPENAI_BASE_URL=... OPENAI_MODEL=qwen-flash \
     python3 project/scripts/s23_run_a2_a3_a6.py \
       project/archive/week1_pilot/results/worlds project/archive/week1_pilot/results/llm \
-      project/results/raw/audit_candidates.json \
+      project/results/raw/audit_refresh/audit_candidates.json \
       project/results/raw/ablation_a2_a3_a6
 """
 
@@ -195,8 +195,11 @@ def summarize_a3(world_files: list[Path], baseline_dir: Path) -> dict[str, Any]:
 
 def summarize_a2(audit_path: Path) -> dict[str, Any]:
     data = load_json(audit_path)
-    pool = data.get("audit_set", [])
-    marked = [r for r in pool if r.get("redundant_pages")]
+    # The refreshed audit file keeps the full 53-row audit pool in all_rows and
+    # only the currently valid low-redundancy rows in audit_set.  Count the former so A2 is
+    # not accidentally reported as 8/0 when the refreshed file is used.
+    pool = data.get("all_rows") or data.get("audit_set", [])
+    marked = [r for r in pool if r.get("status") == "redundant_support" or r.get("redundant_pages")]
     return {
         "audit_pool_n": len(pool),
         "redundancy_marked_n": len(marked),
@@ -206,7 +209,11 @@ def summarize_a2(audit_path: Path) -> dict[str, Any]:
             "No redundancy-marked candidates are present in the frozen audit pool; "
             "A2 is reported as not estimable rather than manufacturing a contrast."
             if not marked
-            else "A2 can be compared on the redundancy-marked subset."
+            else (
+                f"{len(marked)}/{len(pool)} candidates are marked by the normalized "
+                "answer-string duplication proxy; this is a coverage diagnostic, "
+                "not a human-confirmed semantic redundancy label."
+            )
         ),
     }
 

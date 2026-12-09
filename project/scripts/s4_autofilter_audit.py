@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """S4: autofilter the audit pool (§3.5.4): redundancy check -> swap construction -> benign pages.
-Selects the CiteFaith audit set (target 40) + a 10-question diverse review shortlist for the
-second annotator. Verifies the ">=20 low-redundancy candidates" gate.
+Selects as many valid candidates as available (target 40) + a diverse review shortlist.
+Verifies the ">=20 low-redundancy candidates" gate without fabricating candidates when it fails.
 
 Usage: python -I s4_autofilter_audit.py <audit_pool.json> <pages_dir> <outdir>
 """
@@ -94,7 +94,7 @@ def main(pool_path, pages_dir, outdir):
               open(os.path.join(outdir, "audit_candidates.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     with open(os.path.join(outdir, "review_shortlist.csv"), "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["audit_id", "pilot_qid", "doc_id", "question", "gold_answer",
                     "gold_page", "swap_page", "swap_rule", "replacement", "benign_pages"])
         for i, r in enumerate(short, 1):

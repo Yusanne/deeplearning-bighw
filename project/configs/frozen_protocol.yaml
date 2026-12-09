@@ -1,4 +1,4 @@
-# Evidence Diagnostic frozen protocol (v2026-11-27) — mirrors 选题策划和可行性分析.md §7
+# Evidence Diagnostic frozen protocol (v2026-12-08) — mirrors 选题策划和可行性分析.md §7
 # Any change after freeze must be logged with version, reason, impact.
 
 seed: 2024201433
@@ -11,7 +11,8 @@ splits:
   audit_default: 0         # no mandatory manual audit; automatic evidence interventions are primary
   audit_optional_spotcheck: 5 # optional qualitative cases only
   audit_extension: 0       # no manual extension
-  audit_selected_actual: 29    # s4 autofilter result 2026-11-26; all are processed automatically
+  audit_pool_actual: 53        # refreshed automatic pool; includes all status rows
+  audit_selected_actual: 16    # refreshed strict1 low-redundancy candidates; no semantic labels implied
   audit_shortlist_review: 0    # no mandatory double-reviewed overlap
   cap_per_doc: 3
 
@@ -23,8 +24,9 @@ retrieval:
   topk_generation: 5
   topk_candidates_rerank: 20
   rrf_k0: 60
+  mmlongbench_gold_base: strict1  # final main table and audit; dual is sensitivity-only
   dense_model: sentence-transformers/all-MiniLM-L6-v2
-  dense_status: tfidf_proxy_until_formal_dense_run
+  dense_status: completed_formal_cpu_run
 
 reranker:                   # §3.6.2 answer-slot protocol (leakage-safe)
   base_model: cross-encoder/ms-marco-MiniLM-L6-v2   # actual feasible CPU/GPU pilot and main model

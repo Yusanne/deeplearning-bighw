@@ -1,27 +1,27 @@
 {
- "checkpoint": "models/formal_qasper_only/epoch2.pt",
- "base_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
- "eval_path": "data_splits/eval_main80.json",
- "pages_dir": "data/pages",
- "answer_file": "results/raw/gen_answers_eval.jsonl",
+ "checkpoint": "project/models/formal_qasper_only/epoch2.pt",
+ "base_model": "/home/iah_public/.cache/huggingface/hub/models--cross-encoder--ms-marco-MiniLM-L6-v2/snapshots/233902d25c440f23af6f7d6e94d2946bac0bee0a",
+ "eval_path": "project/data_splits/eval_main80.json",
+ "pages_dir": "project/data/pages",
+ "answer_file": "project/results/raw/gen_answers_eval.jsonl",
  "metrics": {
   "dev": {
    "bm25": {
-    "hit1": 0.529,
-    "hit5": 0.824,
-    "mrr": 0.674,
+    "hit1": 0.412,
+    "hit5": 0.765,
+    "mrr": 0.578,
     "n": 17
    },
    "tfidf_proxy": {
-    "hit1": 0.529,
-    "hit5": 0.706,
-    "mrr": 0.627,
+    "hit1": 0.471,
+    "hit5": 0.647,
+    "mrr": 0.571,
     "n": 17
    },
    "rrf": {
-    "hit1": 0.529,
-    "hit5": 0.765,
-    "mrr": 0.654,
+    "hit1": 0.412,
+    "hit5": 0.647,
+    "mrr": 0.564,
     "n": 17
    },
    "finetuned_none": {
@@ -33,39 +33,39 @@
    "finetuned_gen": {
     "hit1": 0.765,
     "hit5": 0.882,
-    "mrr": 0.827,
+    "mrr": 0.822,
     "n": 17
    }
   },
   "test": {
    "bm25": {
-    "hit1": 0.438,
-    "hit5": 0.708,
-    "mrr": 0.553,
+    "hit1": 0.396,
+    "hit5": 0.667,
+    "mrr": 0.518,
     "n": 48
    },
    "tfidf_proxy": {
-    "hit1": 0.417,
-    "hit5": 0.729,
-    "mrr": 0.565,
+    "hit1": 0.375,
+    "hit5": 0.667,
+    "mrr": 0.513,
     "n": 48
    },
    "rrf": {
-    "hit1": 0.417,
-    "hit5": 0.729,
-    "mrr": 0.556,
+    "hit1": 0.375,
+    "hit5": 0.688,
+    "mrr": 0.516,
     "n": 48
    },
    "finetuned_none": {
-    "hit1": 0.521,
+    "hit1": 0.479,
     "hit5": 0.75,
-    "mrr": 0.62,
+    "mrr": 0.59,
     "n": 48
    },
    "finetuned_gen": {
-    "hit1": 0.521,
+    "hit1": 0.479,
     "hit5": 0.75,
-    "mrr": 0.623,
+    "mrr": 0.601,
     "n": 48
    }
   }
@@ -76,8 +76,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::whoisthedefendantofthiscase?",
    "gold": [
-    0,
-    1
+    0
    ],
    "gold_src": "official",
    "generated_answer": "Hanson",
@@ -193,8 +192,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::writethefillingidandcasenumberinthisdocu",
    "gold": [
-    0,
-    1
+    0
    ],
    "gold_src": "official",
    "generated_answer": "C.A. No. 11A–06–001(ESB)",
@@ -246,26 +244,25 @@
    "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howmanyquizzesarethereintheentirecourse?",
    "gold": [
     14,
-    15,
-    16
+    15
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
    "metrics": {
     "bm25": [
-     1,
-     1,
-     1.0
+     0,
+     0,
+     0.16666666666666666
     ],
     "tfidf_proxy": [
      0,
-     1,
-     0.5
+     0,
+     0.09090909090909091
     ],
     "rrf": [
-     1,
-     1,
-     1.0
+     0,
+     0,
+     0.1111111111111111
     ],
     "finetuned_none": [
      1,
@@ -298,8 +295,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howtopreparefortomorrowsworkplaceskillsf",
    "gold": [
-    15,
-    16
+    15
    ],
    "gold_src": "official",
    "generated_answer": "For QUARTER 3, preparing for Tomorrow's Workplace Skills involves: (1) conducting an interview about motivation—comparing intrinsic vs. extrinsic rewards by interviewing friends and classmates and submitting findings via a Graphic Organizer to Google Classroom; and (2) participating in a team activity where students form a management team for a start-up business with limited resources and a need for a highly motivated, skilled workforce.",
@@ -352,11 +348,8 @@
    "gold": [
     2,
     3,
-    4,
     6,
-    7,
-    14,
-    15
+    14
    ],
    "gold_src": "official",
    "generated_answer": "2",
@@ -407,8 +400,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::0e94b4197b10096b1f4c699701570fbf.pdf::wherewasgestaltpsychologyconcieved?",
    "gold": [
-    1,
-    2
+    1
    ],
    "gold_src": "official",
    "generated_answer": "Berlin School of Experimental Psychology",
@@ -457,8 +449,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::0e94b4197b10096b1f4c699701570fbf.pdf::howdoesthisdocumentdefinethelawofgoodges",
    "gold": [
-    10,
-    11
+    10
    ],
    "gold_src": "official",
    "generated_answer": "Elements of objects tend to be perceptually grouped together if they form a pattern that is regular, simple, and orderly; it emphasizes conciseness and the mind's tendency to eliminate complexity and unfamiliarity to perceive reality in its most simplistic form.",
@@ -507,8 +498,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::stereo_headset.pdf::whatiftheusbacadaptorsuppliesanoutputles",
    "gold": [
-    18,
-    19
+    18
    ],
    "gold_src": "official",
    "generated_answer": "If the output current is less than 1.5 A, the charging time will increase, and the music playback time after 10 minutes of charging will decrease.",
@@ -561,15 +551,10 @@
    "gold": [
     0,
     1,
-    2,
     4,
-    5,
     6,
-    7,
     31,
-    32,
-    46,
-    47
+    46
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -577,17 +562,17 @@
     "bm25": [
      0,
      1,
-     0.5
+     0.2
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.09090909090909091
+     0.08333333333333333
     ],
     "rrf": [
      0,
-     1,
-     0.25
+     0,
+     0.1111111111111111
     ],
     "finetuned_none": [
      0,
@@ -621,7 +606,6 @@
    "qid": "gen_ev::mm::dev::PH_2016.06.08_Economy-Final.pdf::amongall12referencesinthisreporthowmanya",
    "gold": [
     1,
-    2,
     21,
     22
    ],
@@ -629,19 +613,19 @@
    "generated_answer": "4",
    "metrics": {
     "bm25": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "tfidf_proxy": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "rrf": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "finetuned_none": [
      0,
@@ -651,7 +635,7 @@
     "finetuned_gen": [
      0,
      1,
-     0.3333333333333333
+     0.25
     ]
    },
    "finetuned_none_top5": [
@@ -675,8 +659,7 @@
    "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::asthechairmanoftheboardwhoservesasthepre",
    "gold": [
     8,
-    9,
-    10
+    9
    ],
    "gold_src": "official",
    "generated_answer": "11",
@@ -727,8 +710,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::whoarethenon-executiveandindependentdire",
    "gold": [
-    8,
-    9
+    8
    ],
    "gold_src": "official",
    "generated_answer": "['Mr. O.P. Vaish', 'Mr. Anup N. Kothari', 'Mr. Lali']",
@@ -779,8 +761,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::whatwasthevalueofabsolutepercentageshort",
    "gold": [
-    0,
-    1
+    0
    ],
    "gold_src": "official",
    "generated_answer": "2.4",
@@ -831,8 +812,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::3276a5b991c49cf5f9a4af0f7d6fce67.pdf::whataretheamountsonchecksissuedtothemont",
    "gold": [
-    10,
-    11
+    10
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -883,8 +863,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::efd88e41c5f2606c57929cac6c1c0605.pdf::whichindividualleadthisprogram?",
    "gold": [
-    13,
-    14
+    13
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -935,8 +914,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::dev::2005.12872v3.pdf::whatstheap50valueofdetrwithl1lossandwith",
    "gold": [
-    12,
-    13
+    12
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -949,7 +927,7 @@
     "tfidf_proxy": [
      0,
      0,
-     0.07692307692307693
+     0.05263157894736842
     ],
     "rrf": [
      0,
@@ -987,8 +965,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::2305.13186v3.pdf::howmanyusddollarswilltheauthorspendifthe",
    "gold": [
-    3,
-    4
+    3
    ],
    "gold_src": "official",
    "generated_answer": "459.7605",
@@ -999,9 +976,9 @@
      0.3333333333333333
     ],
     "tfidf_proxy": [
+     0,
      1,
-     1,
-     1.0
+     0.3333333333333333
     ],
     "rrf": [
      0,
@@ -1040,8 +1017,7 @@
    "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatisthefy2019fixedassetturnoverratiofo",
    "gold": [
     68,
-    69,
-    70
+    69
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1049,17 +1025,17 @@
     "bm25": [
      0,
      0,
-     0.008130081300813009
+     0.005988023952095809
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.005649717514124294
+     0.0051813471502590676
     ],
     "rrf": [
      0,
      0,
-     0.006172839506172839
+     0.005291005291005291
     ],
     "finetuned_none": [
      0,
@@ -1093,9 +1069,7 @@
    "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatisinterestcoverageratioforactivsionb",
    "gold": [
     69,
-    70,
-    113,
-    114
+    113
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1146,8 +1120,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatvaluestockdoesactivsionblizzardrepur",
    "gold": [
-    28,
-    29
+    28
    ],
    "gold_src": "official",
    "generated_answer": "0",
@@ -1248,9 +1221,7 @@
    "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::whichcreationhasmorestepstoremovethedrop",
    "gold": [
     9,
-    10,
-    12,
-    13
+    12
    ],
    "gold_src": "official",
    "generated_answer": "To remove the crisper",
@@ -1302,8 +1273,7 @@
    "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::inthebeforeusingyourrefrigeratorsectioni",
    "gold": [
     6,
-    7,
-    8
+    7
    ],
    "gold_src": "official",
    "generated_answer": "after",
@@ -1354,8 +1324,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::howmanystepsarerequiredtoreplacethegrill",
    "gold": [
-    16,
-    17
+    16
    ],
    "gold_src": "official",
    "generated_answer": "3",
@@ -1406,8 +1375,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::2307.09288v2.pdf::howmanyslotsaremissedintable21?",
    "gold": [
-    48,
-    49
+    48
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1415,17 +1383,17 @@
     "bm25": [
      0,
      0,
-     0.022222222222222223
+     0.02
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.04
+     0.022222222222222223
     ],
     "rrf": [
      0,
      0,
-     0.030303030303030304
+     0.02127659574468085
     ],
     "finetuned_none": [
      0,
@@ -1458,8 +1426,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::2307.09288v2.pdf::whichmodelperformsbestin0-shotsettingonq",
    "gold": [
-    49,
-    50
+    49
    ],
    "gold_src": "official",
    "generated_answer": "Llama 2 70B",
@@ -1511,9 +1478,7 @@
    "qid": "gen_ev::mm::test::2023.findings-emnlp.248.pdf::whichdatasetusedinthispaperwasproposedin",
    "gold": [
     5,
-    6,
-    13,
-    14
+    13
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1564,8 +1529,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf::accordingtothe2015nationalsurveyoflatino",
    "gold": [
-    25,
-    26
+    25
    ],
    "gold_src": "official",
    "generated_answer": "cellphone sample",
@@ -1616,8 +1580,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf::whichprogrammebycourseworkwithdisciplina",
    "gold": [
-    4,
-    5
+    4
    ],
    "gold_src": "official",
    "generated_answer": "MSc (Exercise & Sport Studies)",
@@ -1669,8 +1632,7 @@
    "qid": "gen_ev::mm::test::ISEP_student_handbook_2020.pdf::whatisthemaximumhoursofisepbuddyschemedo",
    "gold": [
     8,
-    9,
-    10
+    9
    ],
    "gold_src": "official",
    "generated_answer": "10 hours",
@@ -1691,14 +1653,14 @@
      1.0
     ],
     "finetuned_none": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "finetuned_gen": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ]
    },
    "finetuned_none_top5": [
@@ -1721,8 +1683,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::DSA-278777.pdf::whichporthasthealternativefunctionthatca",
    "gold": [
-    3,
-    4
+    3
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1745,7 +1706,7 @@
     "finetuned_none": [
      0,
      1,
-     0.5
+     0.25
     ],
     "finetuned_gen": [
      0,
@@ -1774,8 +1735,7 @@
    "qid": "gen_ev::mm::test::RAR.pdf::inthe4-shotclassificationtaskhowmuchhigh",
    "gold": [
     23,
-    24,
-    25
+    24
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1798,7 +1758,7 @@
     "finetuned_none": [
      0,
      1,
-     0.3333333333333333
+     0.25
     ],
     "finetuned_gen": [
      0,
@@ -1827,8 +1787,7 @@
    "qid": "gen_ev::mm::test::2310.05634v2.pdf::accordingtoauthorsdefinitiononconsciousi",
    "gold": [
     1,
-    2,
-    3
+    2
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -1880,29 +1839,26 @@
    "qid": "gen_ev::mm::test::698bba535087fa9a7f9009e172a7f763.pdf::howmanypagesdoeswebsitesaddressappeared?",
    "gold": [
     11,
-    12,
     14,
-    15,
-    16,
-    17
+    16
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
    "metrics": {
     "bm25": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "tfidf_proxy": [
      0,
      1,
-     0.3333333333333333
+     0.2
     ],
     "rrf": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "finetuned_none": [
      0,
@@ -1936,8 +1892,7 @@
    "qid": "gen_ev::mm::test::honor_watch_gs_pro.pdf::howmanydistinctbuttonfunctionsaretheredu",
    "gold": [
     11,
-    12,
-    13
+    12
    ],
    "gold_src": "official",
    "generated_answer": "4",
@@ -1989,8 +1944,7 @@
    "qid": "gen_ev::mm::test::User_Manual_1500S_Classic_EN.pdf::whataretheerrordescriptionscorresponding",
    "gold": [
     87,
-    88,
-    89
+    88
    ],
    "gold_src": "official",
    "generated_answer": "88: Boiler: over-temperature; 188: Heater error",
@@ -2041,8 +1995,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::2305.14160v4.pdf::howmuchdoestheanchorre-weightingmethodim",
    "gold": [
-    6,
-    7
+    6
    ],
    "gold_src": "official",
    "generated_answer": "16.74",
@@ -2094,27 +2047,25 @@
    "qid": "gen_ev::mm::test::tacl_a_00660.pdf::forthepapersthatadoptedtheself-refinestr",
    "gold": [
     5,
-    6,
-    8,
-    9
+    8
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
    "metrics": {
     "bm25": [
      0,
-     1,
-     0.3333333333333333
+     0,
+     0.1
     ],
     "tfidf_proxy": [
      0,
-     1,
-     0.5
+     0,
+     0.1111111111111111
     ],
     "rrf": [
      0,
-     1,
-     0.5
+     0,
+     0.09090909090909091
     ],
     "finetuned_none": [
      1,
@@ -2148,8 +2099,7 @@
    "qid": "gen_ev::mm::test::tacl_a_00660.pdf::amongthethreecorrectionstrategies:traini",
    "gold": [
     4,
-    5,
-    6
+    5
    ],
    "gold_src": "official",
    "generated_answer": "training-time correction",
@@ -2161,8 +2111,8 @@
     ],
     "tfidf_proxy": [
      0,
-     1,
-     0.2
+     0,
+     0.1111111111111111
     ],
     "rrf": [
      0,
@@ -2205,8 +2155,7 @@
     6,
     7,
     8,
-    9,
-    10
+    9
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2258,9 +2207,7 @@
    "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatisthefy2021inventoryturnoverratiofor",
    "gold": [
     58,
-    59,
-    60,
-    61
+    60
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2268,17 +2215,17 @@
     "bm25": [
      0,
      0,
-     0.010638297872340425
+     0.01
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.010526315789473684
+     0.00980392156862745
     ],
     "rrf": [
      0,
      0,
-     0.010526315789473684
+     0.00980392156862745
     ],
     "finetuned_none": [
      0,
@@ -2311,8 +2258,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatiscashratioinfy2021fornike?roundyour",
    "gold": [
-    60,
-    61
+    60
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2320,17 +2266,17 @@
     "bm25": [
      0,
      0,
-     0.012195121951219513
+     0.01020408163265306
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.14285714285714285
+     0.010101010101010102
     ],
     "rrf": [
      0,
      0,
-     0.030303030303030304
+     0.010101010101010102
     ],
     "finetuned_none": [
      0,
@@ -2364,9 +2310,7 @@
    "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatiscashconversioncycleinfy2021fornike",
    "gold": [
     58,
-    59,
-    60,
-    61
+    60
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2374,17 +2318,17 @@
     "bm25": [
      0,
      0,
-     0.012048192771084338
+     0.01020408163265306
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.125
+     0.010101010101010102
     ],
     "rrf": [
      0,
      0,
-     0.030303030303030304
+     0.010101010101010102
     ],
     "finetuned_none": [
      0,
@@ -2418,8 +2362,7 @@
    "qid": "gen_ev::mm::test::Macbook_air.pdf::imamacbookairuserinmexicoaccordingtothis",
    "gold": [
     53,
-    54,
-    55
+    54
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2469,10 +2412,8 @@
    "split": "test",
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::edb88a99670417f64a6b719646aed326.pdf::whereisthecomplainantfrom?youranswershou",
-   "gold": [
-    0
-   ],
-   "gold_src": "official",
+   "gold": [],
+   "gold_src": "field-fallback",
    "generated_answer": "insufficient information",
    "metrics": {
     "bm25": [
@@ -2516,8 +2457,7 @@
    "qid": "gen_ev::mm::test::2401.18059v1.pdf::whatmodelistheclusteringalgorithmofthisp",
    "gold": [
     2,
-    3,
-    4
+    3
    ],
    "gold_src": "official",
    "generated_answer": "The clustering algorithm is based on Gaussian Mixture Models (GMMs), and the high dimensionality of vector embeddings presents a challenge to it.",
@@ -2568,8 +2508,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::f86d073b0d735ac873a65d906ba82758.pdf::whatistotaldividendoferstwhileitchotelsl",
    "gold": [
-    12,
-    13
+    12
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2620,8 +2559,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::f86d073b0d735ac873a65d906ba82758.pdf::whatisthesumratioofsharesheldofthetop-3s",
    "gold": [
-    8,
-    9
+    8
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2672,8 +2610,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::2024.ug.eprospectus.pdf::whichgroupsofapplicantshavethelastestend",
    "gold": [
-    24,
-    25
+    24
    ],
    "gold_src": "official",
    "generated_answer": "Singapore-Cambridge GCE ‘A’ Level applicants and International Baccalaureate (IB) Diploma applicants",
@@ -2724,36 +2661,35 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::fd76bbefe469561966e5387aa709c482.pdf::whenwasthelastseriousshockrecordedinthet",
    "gold": [
-    6,
-    7
+    6
    ],
    "gold_src": "official",
    "generated_answer": "1884 Mar. 19, 10 55 a.m.",
    "metrics": {
     "bm25": [
-     1,
-     1,
-     1.0
+     0,
+     0,
+     0.125
     ],
     "tfidf_proxy": [
-     1,
-     1,
-     1.0
+     0,
+     0,
+     0.1
     ],
     "rrf": [
-     1,
-     1,
-     1.0
+     0,
+     0,
+     0.1
     ],
     "finetuned_none": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ],
     "finetuned_gen": [
+     0,
      1,
-     1,
-     1.0
+     0.5
     ]
    },
    "finetuned_none_top5": [
@@ -2776,8 +2712,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::2023.acl-long.386.pdf::whichtypeofsemanticerrorshasthelowesttot",
    "gold": [
-    7,
-    8
+    7
    ],
    "gold_src": "official",
    "generated_answer": "Subtask",
@@ -2828,8 +2763,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::fdac8d1e9ef56519371df7e6532df27d.pdf::whataretheusesofindianremotesensingsatel",
    "gold": [
-    5,
-    6
+    5
    ],
    "gold_src": "official",
    "generated_answer": "The uses of the Indian remote sensing satellite constellation include remote sensing satellite data acquisition and processing, data dissemination, aerial remote sensing, and decision support for disaster management.",
@@ -2880,8 +2814,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::SnapNTell.pdf::inthe3rdwikifilteringhowmanymoreentities",
    "gold": [
-    12,
-    13
+    12
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2932,8 +2865,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatistotalliabilitiesforcostcoinfy2021?",
    "gold": [
-    37,
-    38
+    37
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -2984,8 +2916,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatistotallong-termliabilitiesforcostco",
    "gold": [
-    37,
-    38
+    37
    ],
    "gold_src": "official",
    "generated_answer": "12149",
@@ -3037,9 +2968,7 @@
    "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatisoperatingcashflowtocurrentliabilit",
    "gold": [
     37,
-    38,
-    39,
-    40
+    39
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3090,8 +3019,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::8e7c4cb542ad160f80fb3d795ada35d8.pdf::whatpercentageoflandareawasrezonedintheb",
    "gold": [
-    7,
-    8
+    7
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3142,8 +3070,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::t480_ug_en.pdf::howmanyconnectorsarethereontherightsidev",
    "gold": [
-    21,
-    22
+    21
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3156,7 +3083,7 @@
     "tfidf_proxy": [
      0,
      0,
-     0.019230769230769232
+     0.01639344262295082
     ],
     "rrf": [
      0,
@@ -3196,8 +3123,7 @@
    "gold": [
     29,
     30,
-    31,
-    32
+    31
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3241,8 +3167,7 @@
    "qid": "gen_ev::mm::test::nova_y70.pdf::whatdevicesotherthanphoneareintroducedfo",
    "gold": [
     10,
-    11,
-    12
+    11
    ],
    "gold_src": "official",
    "generated_answer": "Vision products and Bluetooth devices (such as Bluetooth headsets and earphones)",
@@ -3293,8 +3218,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf::whatisthelastyearpresentinthetabuluarcol",
    "gold": [
-    4,
-    5
+    4
    ],
    "gold_src": "official",
    "generated_answer": "2008",
@@ -3345,8 +3269,7 @@
    "dataset": "mmlongbench_doc",
    "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatisresearchanddevelopmentexpenseofnef",
    "gold": [
-    23,
-    24
+    23
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3398,9 +3321,7 @@
    "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatisadvertsingexpensetosalesratioofnef",
    "gold": [
     39,
-    40,
-    46,
-    47
+    46
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3408,27 +3329,27 @@
     "bm25": [
      0,
      0,
-     0.07692307692307693
+     0.030303030303030304
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.05263157894736842
+     0.024390243902439025
     ],
     "rrf": [
      0,
      0,
-     0.07692307692307693
+     0.023809523809523808
     ],
     "finetuned_none": [
      0,
      0,
-     0.1
+     0.0
     ],
     "finetuned_gen": [
      0,
      0,
-     0.08333333333333333
+     0.0
     ]
    },
    "finetuned_none_top5": [
@@ -3452,9 +3373,7 @@
    "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatissalestoworkingcapitalratioofneflix",
    "gold": [
     39,
-    40,
-    42,
-    43
+    42
    ],
    "gold_src": "official",
    "generated_answer": "insufficient information",
@@ -3462,17 +3381,17 @@
     "bm25": [
      0,
      0,
-     0.019230769230769232
+     0.015873015873015872
     ],
     "tfidf_proxy": [
      0,
      0,
-     0.01694915254237288
+     0.015151515151515152
     ],
     "rrf": [
      0,
      0,
-     0.017543859649122806
+     0.015625
     ],
     "finetuned_none": [
      0,

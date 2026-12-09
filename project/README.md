@@ -1,6 +1,6 @@
 # CiteFaith 项目工程目录
 
-题目：有引用，不等于有依赖——面向长文档问答的冗余感知证据忠实性评估与重排序
+题目：公开证据监督驱动的长文档问答证据重排序：跨数据集评测与引用依赖诊断
 策划文档：`../选题策划和可行性分析.md`（含冻结协议 §7 与冲刺执行清单）
 
 ## 华为云硬件兼容性提醒
@@ -33,21 +33,21 @@ $PY -I scripts/s2_fetch_docs.py $W1/doc_list.json data/documents
 # 3 逐页文本抽取
 $PY -I scripts/s3_extract_all.py data/documents data/pages
 
-# 4 审计层自动筛选（验证 ≥20 门槛 + 产出复核清单）
-$PY -I scripts/s4_autofilter_audit.py data_splits/audit_pool.json data/pages results/raw
+# 4 审计层自动筛选（strict1；检查 ≥20 门槛并产出自动筛选清单；当前有效候选为 16，未通过门槛）
+GOLD_BASE_MODE=strict1 $PY -I scripts/s4_autofilter_audit.py data_splits/audit_pool.json data/pages results/raw/audit_refresh
 
-# 5 MMLongBench-Doc 训练对构造（文档隔离；当前实际 pilot 为 15 题/660 对）
-$PY -I scripts/s5_build_train_pairs.py $W1/samples.json data_splits \
-      results/raw/audit_candidates.json data/pages results/raw
+# 5 MMLongBench-Doc 训练对构造（strict1；文档隔离；当前实际 pilot 为 15 题/660 对）
+GOLD_BASE_MODE=strict1 $PY -I scripts/s5_build_train_pairs.py $W1/samples.json data_splits \
+      results/raw/audit_refresh/audit_candidates.json data/pages results/raw/audit_refresh
 
 # 6 生成答案槽（qwen-plus，train split 专用，缓存续跑）
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
 $PY -I scripts/s6_gen_train_answers.py results/raw/gen_manifest.jsonl results/raw/gen_answers.jsonl
 
-# 7 零样本 reranker 基线行（本地 CPU；需 transformers；模型已冻结为 MiniLM-L6）
+# 7 零样本 reranker 基线行（strict1；本地 CPU；需 transformers；模型已冻结为 MiniLM-L6）
 # 当前最终口径输出：results/raw/zeroshot_current_mm/zeroshot_rerank.json
 # 若机器无法联网，可将 RERANK_MODEL 指向本地 Hugging Face snapshot。
-$PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_main80.json data/pages results/raw/zeroshot_current_mm
+GOLD_BASE_MODE=strict1 $PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_main80.json data/pages results/raw/zeroshot_current_mm
 
 # 8 QASPER 官方证据版本：构造段落单位的 40 题外部验证切片
 $PY -I scripts/s11_prepare_qasper.py data/qasper_official/raw_train_dev/qasper-train-v0.3.json \
@@ -56,7 +56,7 @@ $PY -I scripts/s11_prepare_qasper.py data/qasper_official/raw_train_dev/qasper-t
       data/qasper_pages data_splits/eval_qasper40.json results/raw/qasper_stats.json
 
 # 9 在 QASPER 外部切片上跑同一套检索/重排序评测
-$PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_qasper40.json data/qasper_pages results/raw/zeroshot_current_qasper
+GOLD_BASE_MODE=strict1 $PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_qasper40.json data/qasper_pages results/raw/zeroshot_current_qasper
 # 该切片现在 strict_evidence=true，只使用官方 evidence 段落，不扩展邻段。
 $PY -I scripts/s13_bootstrap_ci.py results/raw/zeroshot_current_qasper/zeroshot_rerank.json \
       results/raw/zeroshot_current_qasper/bootstrap_ci.json 2000
@@ -69,7 +69,7 @@ $PY -I scripts/s12_build_qasper_pairs.py data/qasper_official/raw_train_dev/qasp
 # qasper_train_pairs.jsonl 保留 40,630 行官方 gold/none 对；
 # s16 会按 question-document-page-label 去重，再展开可用的 gold/gen/none 槽，
 # 当前预检得到 60,918 个实际训练样本。
-$PY -I scripts/s16_train_formal.py \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s16_train_formal.py \
   --pairs results/raw/qasper_train_pairs.jsonl \
   --gen results/raw/gen_answers_train.jsonl \
   --manifest results/raw/gen_manifest_train.jsonl \
@@ -77,10 +77,10 @@ $PY -I scripts/s16_train_formal.py \
   --epochs 2 --max-length 512 --batch-size 32 --device cuda
 
 # 11b 训练后分别评测两个数据源（指标不能合并）
-$PY -I scripts/s17_eval_reranker.py models/qasper_supervised_v1 \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s17_eval_reranker.py models/qasper_supervised_v1 \
   data_splits/eval_main80.json data/pages results/raw/qasper_model_mm_eval \
   --answers results/raw/gen_answers_eval.jsonl --device cuda
-$PY -I scripts/s17_eval_reranker.py models/qasper_supervised_v1 \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s17_eval_reranker.py models/qasper_supervised_v1 \
   data_splits/eval_qasper40.json data/qasper_pages results/raw/qasper_model_qasper_eval \
   --answers results/raw/gen_answers_eval.jsonl --device cuda
 
@@ -90,7 +90,7 @@ $PY -I scripts/s14_merge_pairs.py results/raw/mixed_train_pairs.jsonl \
       qasper=results/raw/qasper_train_pairs.jsonl \
       mmlongbench_doc=results/raw/train_pairs.jsonl
 # 配置：configs/modelarts_mixed.yaml；不能把两个数据源的指标合并。
-$PY -I scripts/s16_train_formal.py \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s16_train_formal.py \
   --pairs results/raw/mixed_train_pairs.jsonl \
   --gen results/raw/gen_answers_train.jsonl \
   --manifest results/raw/gen_manifest_train.jsonl \
@@ -98,14 +98,14 @@ $PY -I scripts/s16_train_formal.py \
   --epochs 2 --max-length 512 --batch-size 32 --device cuda
 
 # 已归档结果：results/raw/formal_mixed_mm_eval/reranker_eval.json
-# MMLongBench test finetuned_gen: Hit@1=0.583, MRR=0.655
+# MMLongBench test（strict1）finetuned_gen: Hit@1=0.479, MRR=0.585
 # QASPER test finetuned_gen: Hit@1=0.500, MRR=0.599
 # 两个数据源必须分开报告，不能合并 Hit@k。
 
 # 13 Dense baseline 与 CI（本机推理，不需要 GPU）
-$PY -I scripts/s18_dense_rerank.py data_splits/eval_main80.json data/pages \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s18_dense_rerank.py data_splits/eval_main80.json data/pages \
   results/raw/dense_mm_eval --device cpu
-$PY -I scripts/s18_dense_rerank.py data_splits/eval_qasper40.json data/qasper_pages \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s18_dense_rerank.py data_splits/eval_qasper40.json data/qasper_pages \
   results/raw/dense_qasper_eval --device cpu
 $PY -I scripts/s19_bootstrap_ci.py \
   results/raw/formal_mixed_mm_eval/reranker_eval.json \
@@ -125,7 +125,7 @@ $PY -I scripts/s9_csv_to_latex.py results/tables/main.csv results/tables/main.te
 $PY -I scripts/s21_build_qasper_test_eval.py \
   data/qasper_official/raw_test/qasper-test-v0.3.json data/qasper_pages \
   data_splits/eval_qasper_test1241.json
-$PY -I scripts/s22_eval_expanded_reranker.py \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s22_eval_expanded_reranker.py \
   models/qasper_mmlongbench_mixed_v1/epoch2.pt \
   data_splits/eval_qasper_test1241.json data/qasper_pages \
   results/raw/formal_mixed_qasper_test1241_eval --device cuda
@@ -138,8 +138,8 @@ $PY -I scripts/s19_bootstrap_ci.py \
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
 OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
   archive/week1_pilot/results/worlds archive/week1_pilot/results/llm \
-  results/raw/audit_candidates.json results/raw/ablation_a2_a3_a6
-# A2 会先检查冗余候选覆盖率；若为 0，报告 not estimable，不人工制造对照。
+  results/raw/audit_refresh/audit_candidates.json results/raw/ablation_a2_a3_a6
+# A2 使用 audit_refresh 的完整 53 题池检查答案串重复代理覆盖率；strict1 下当前 24/53 被自动标记为重复代理，16 题进入低冗余审计集。
 # A3 复用已缓存的 qwen-plus pilot 输出；A6 在相同四种上下文上比较普通提示/拒答提示。
 # 结果：results/raw/ablation_a2_a3_a6/ablation_results.json
 
@@ -153,7 +153,7 @@ $PY -I scripts/s25_build_final_results.py
 # 当前机器无法访问 Hugging Face 时，不把旧的零样本 Cross-Encoder 结果混入 n=48 主表。
 
 # 18 长文档截断风险附加实验（不改冻结主表）
-$PY -I scripts/s26_eval_sliding_window.py \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s26_eval_sliding_window.py \
   models/formal_mixed/epoch2.pt models/msmarco_pilot \
   data_splits/eval_main80.json data/pages \
   results/raw/formal_mixed_mm_eval/reranker_eval.json \
@@ -164,12 +164,12 @@ $PY -I scripts/s27_bootstrap_sliding_ci.py \
 
 # 19 不可回答题风险诊断（API key 只注入当前进程，不写入仓库）
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
-OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
+GOLD_BASE_MODE=strict1 OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
   data_splits/eval_unans40.json data/pages results/raw/unanswerable_risk --workers 4
 # 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题为字面拒答 0、实质弃答 14、具体无依据答案 12、空/无效输出 2。
 
 # 20 零样本 Cross-Encoder 在 QASPER 官方 test 1,241 题上的扩展对照
-$PY -I scripts/s29_eval_expanded_zeroshot.py \
+GOLD_BASE_MODE=strict1 $PY -I scripts/s29_eval_expanded_zeroshot.py \
   data_splits/eval_qasper_test1241.json data/qasper_pages \
   results/raw/zeroshot_current_qasper_test1241 --model /path/to/local/ms-marco-MiniLM-L6-v2
 $PY -I scripts/s19_bootstrap_ci.py \

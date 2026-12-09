@@ -7,7 +7,7 @@
 | ID | 数据集 | 现象 | RRF Hit@1/5 | 模型 Hit@1/5 |
 | --- | --- | --- | ---: | ---: |
 | EC-01 | MMLongBench-Doc test | 长文档中的候选召回/截断瓶颈 | 0/0 | 0/0 |
-| EC-02 | MMLongBench-Doc test | 学习型重排序损失 RRF 命中 | 1/1 | 0/0 |
+| EC-02 | MMLongBench-Doc test | 学习型重排序损失 RRF 命中 | 0/1 | 0/0 |
 | EC-03 | QASPER expanded test | QASPER 外部验证中恢复证据 | 0/0 | 1/1 |
 | EC-04 | QASPER expanded test | 多段证据分散导致整体失败 | 0/1 | 0/0 |
 | EC-05 | A3 pilot diagnostic | 替换证据下答案保持不变，门控转为拒答 | — | — |
@@ -17,7 +17,7 @@
 - 数据集：MMLongBench-Doc test
 - 问题：what is the FY2019 fixed asset turnover ratio for Activision Blizzard?
 - 参考答案：`24.26`
-- 金标证据：`[68, 69, 70]`
+- 金标证据：`[68, 69]`
 - RRF Top-5：`[79, 78, 77, 173, 58]`；Hit@1/Hit@5=`0/0`
 - 混合训练模型 Top-5：`[174, 108, 173, 115, 172]`；Hit@1/Hit@5=`0/0`
 - 文档页数：`198`
@@ -29,8 +29,8 @@
 - 数据集：MMLongBench-Doc test
 - 问题：How many pages does websites address appeared? List all the pages in list format, for example ["p1","p2"]
 - 参考答案：`['p4', 'p7', 'p9']`
-- 金标证据：`[11, 12, 14, 15, 16, 17]`
-- RRF Top-5：`[15, 14, 13, 8, 19]`；Hit@1/Hit@5=`1/1`
+- 金标证据：`[11, 14, 16]`
+- RRF Top-5：`[15, 14, 13, 8, 19]`；Hit@1/Hit@5=`0/1`
 - 混合训练模型 Top-5：`[0, 7, 6, 2, 4]`；Hit@1/Hit@5=`0/0`
 - 文档页数：`20`
 - 解释：这是真实的反例：在主数据集上，混合训练模型并非所有问题都优于 RRF。

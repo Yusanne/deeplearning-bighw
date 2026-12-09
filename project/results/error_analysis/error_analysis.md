@@ -7,7 +7,7 @@
 | 数据集 | split | n | Rank-1 | Rank-2–5 | Top-5 miss | 生成答案拒答 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | MMLongBench-Doc | dev | 17 | 12 (70.6%) | 3 (17.6%) | 2 (11.8%) | 6 (35.3%) |
-| MMLongBench-Doc | test | 48 | 25 (52.1%) | 11 (22.9%) | 12 (25.0%) | 27 (56.2%) |
+| MMLongBench-Doc | test | 48 | 23 (47.9%) | 12 (25.0%) | 13 (27.1%) | 27 (56.2%) |
 | QASPER-fixed | dev | 20 | 9 (45.0%) | 4 (20.0%) | 7 (35.0%) | 9 (45.0%) |
 | QASPER-fixed | test | 20 | 10 (50.0%) | 4 (20.0%) | 6 (30.0%) | 9 (45.0%) |
 | QASPER-test-expanded | test | 1241 | 566 (45.6%) | 358 (28.8%) | 317 (25.5%) | 0 (0.0%) |
@@ -21,13 +21,13 @@
 | 分层 | n | Hit@1 | Hit@5 |
 | --- | ---: | ---: | ---: |
 | 文档长度：long (>100) | 10 | 0.300 | 0.400 |
-| 文档长度：medium (21–100) | 30 | 0.500 | 0.833 |
-| 文档长度：short (≤20) | 25 | 0.760 | 0.880 |
-| 证据数量：2–4 | 27 | 0.444 | 0.741 |
-| 证据数量：single | 35 | 0.657 | 0.829 |
+| 文档长度：medium (21–100) | 30 | 0.467 | 0.800 |
+| 文档长度：short (≤20) | 25 | 0.720 | 0.880 |
+| 证据数量：2–4 | 27 | 0.407 | 0.741 |
+| 证据数量：single | 35 | 0.629 | 0.800 |
 | 证据数量：≥5 | 3 | 0.667 | 0.667 |
-| 金标页长度：long (>3k) | 28 | 0.679 | 0.893 |
-| 金标页长度：medium (1k–3k) | 29 | 0.517 | 0.759 |
+| 金标页长度：long (>3k) | 28 | 0.643 | 0.857 |
+| 金标页长度：medium (1k–3k) | 29 | 0.483 | 0.759 |
 | 金标页长度：short (≤1k chars) | 8 | 0.375 | 0.500 |
 
 ### QASPER-fixed
@@ -62,8 +62,8 @@
 
 | split | n | 分类计数 |
 | --- | ---: | --- |
-| dev | 17 | model_recovers_top1=4；same_hit1_hit5=10；model_loses_top5=1；model_loses_top1=1；model_recovers_top5=1 |
-| test | 48 | model_recovers_top1=9；same_hit1_hit5=34；model_loses_top1=4；model_recovers_top5=1 |
+| dev | 17 | model_recovers_top1=5；same_hit1_hit5=11；model_recovers_top5=1 |
+| test | 48 | model_recovers_top1=9；same_hit1_hit5=31；model_loses_top1=4；model_recovers_top5=3；model_loses_top5=1 |
 ### QASPER-fixed
 
 | split | n | 分类计数 |

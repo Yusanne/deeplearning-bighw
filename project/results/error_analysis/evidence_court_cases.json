@@ -10,8 +10,7 @@
       "gold_answer": "24.26",
       "gold_evidence": [
         68,
-        69,
-        70
+        69
       ],
       "rrf_top5": [
         79,
@@ -30,8 +29,8 @@
       "rrf_metrics": {
         "hit1": 0,
         "hit5": 0,
-        "rr": 0.006173,
-        "first_relevant_rank": 162
+        "rr": 0.005291,
+        "first_relevant_rank": 189
       },
       "model_metrics": {
         "hit1": 0,
@@ -55,11 +54,8 @@
       "gold_answer": "['p4', 'p7', 'p9']",
       "gold_evidence": [
         11,
-        12,
         14,
-        15,
-        16,
-        17
+        16
       ],
       "rrf_top5": [
         15,
@@ -76,10 +72,10 @@
         4
       ],
       "rrf_metrics": {
-        "hit1": 1,
+        "hit1": 0,
         "hit5": 1,
-        "rr": 1.0,
-        "first_relevant_rank": 1
+        "rr": 0.5,
+        "first_relevant_rank": 2
       },
       "model_metrics": {
         "hit1": 0,

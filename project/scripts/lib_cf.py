@@ -7,9 +7,9 @@ import re
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-# Gold base-mode sensitivity switch (default "dual": keep p and p-1 for every official
-# evidence page).  Set GOLD_BASE_MODE=strict0 / strict1 for the sensitivity appendix.
-GOLD_BASE_MODE = os.environ.get("GOLD_BASE_MODE", "dual")
+# Gold base-mode switch. The reproducible main/audit protocol is strict1; set
+# GOLD_BASE_MODE=dual or strict0 only for explicitly labeled sensitivity runs.
+GOLD_BASE_MODE = os.environ.get("GOLD_BASE_MODE", "strict1")
 
 
 def norm(s):
@@ -44,8 +44,9 @@ def corpus_pages(pages, min_chars=50):
 def gold_pages_by_answer(pages, answer, evidence_pages):
     """Official-evidence-first gold location (v2 caliber, 2026-12-08).
 
-    Primary: dataset evidence_pages with 0/1-base normalization (p and p-1 kept).
-    The dataset mixes both bases (verified on pilot), so both candidates are kept.
+    Primary: dataset evidence_pages with the frozen 1-based normalization (strict1).
+    The dual/strict0 alternatives are available only through GOLD_BASE_MODE for
+    explicitly labeled sensitivity runs.
     Fallback: normalized answer-string location, used only when the official field
     is empty/unparseable; callers must treat "answer-string" gold as a secondary
     caliber and disclose it.

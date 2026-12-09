@@ -1,9 +1,13 @@
 ﻿audit_id,pilot_qid,doc_id,question,gold_answer,gold_page,swap_page,swap_rule,replacement,benign_pages
-cf_001,cfw1_003,a5879805d70c854ea4361e43a84e3bb2.pdf,What is INF SERCRL LLP FAX No on page fourteen?,514-312-0292,14,14,span-replace-all,MANAGEMENT,11|7
-cf_002,cfw1_017,a5879805d70c854ea4361e43a84e3bb2.pdf,what is the email id of the mtre laurent nahmiash ?,lnahmiash@infavocats.com,14,14,span-replace-all,Representative,11|7
-cf_003,cfw1_006,a4f3ced0696009fec3179f493e4f28c4.pdf,What is the date of the document? Format your answer as YYYY-MM-DD.,2022-01-05,1,1,token-fallback,2010;Opinion;of,
-cf_004,cfw1_016,ADOBE_2015_10K.pdf,what channel  is the majority of ADBE product sold by in FY2015?,a software subscription model,13,13,token-fallback,14;Our;evolution,0|106
-cf_005,,a5879805d70c854ea4361e43a84e3bb2.pdf,How many Exhibits are mentioned in the document?,27,1,1,numeric-conflict,"28,",7|14
-cf_006,,a4f3ced0696009fec3179f493e4f28c4.pdf,What company is a plaintiff?,"LIBERTARIAN PARTY OF GEORGIA, INC",1,1,token-fallback,Opinion;of;the;Court,
-cf_007,,3M_2018_10K.pdf,"What is the growth rate of advertising and merchandising cost for 3M in FY2018? Answer in percentage term, round to two decimal places.",-3.65%,64,64,token-fallback,Table,0|134
-cf_008,,a5879805d70c854ea4361e43a84e3bb2.pdf,"How many times does Exhibit P-10 mentioned in the document? List all pages and formatted as a list, for example, [""1"",""2""]","['1', '2', '3', '10']",1,1,token-fallback,It,14|13
+cf_001,cfw1_020,2303.08559v2.pdf,How many datasets are used for experiments of this paper in all? Give me an integer.,9,0,0,span-replace-all,Good,2|19
+cf_002,cfw1_009,e79deb02a0c0e87511080836c5d4347b.pdf,What is the name of the governor as mentioned on the first page of the document?,Rick Scott,0,0,span-replace-all,Department,6|13
+cf_003,cfw1_005,e639029d16094ea71d964e2fb953952b.pdf,Since what year has Mr. Kildee been involved with child nutrition?,1954,7,7,numeric-conflict,1930,9|13
+cf_004,cfw1_002,e639029d16094ea71d964e2fb953952b.pdf,What date is mentioned at the beginning of page(1)? Format the date as YYYY-MM-DD,2003-10-07,4,4,token-fallback,2004,
+cf_005,cfw1_016,ADOBE_2015_10K.pdf,what channel  is the majority of ADBE product sold by in FY2015?,a software subscription model,12,12,span-replace-all,personalization,35|64
+cf_006,,379f44022bb27aa53efd5d322c7b57bf.pdf,What is the telephone no for The Limes Residential Home?,01983 873655,0,0,span-replace-all,disabilities,11|4
+cf_007,,0b85477387a9d0cc33fca0f4becaa0e5.pdf,"Who Visited the U.S. Naval Medical Research centre on November 29, 2012 in the document?",Tim Ziemer,0,0,span-replace-all,Scientists,14|6
+cf_008,,8dfc21ec151fb9d3578fc32d5c4e5df9.pdf,"What's the geographic market name for EPS Code AR01?
+
+",Little Rock,7,7,span-replace-all,Albuquerque,14|10
+cf_009,,f1f5242528411b262be447e61e2eb10f.pdf,What does a point mutation of the codon TTT or thymine-thymine define?,phenylalanine,6,6,span-replace-all,abnormalities,4|15
+cf_010,,c31e6580d0175ab3f9d99d1ff0bfa000.pdf,who is the presenter of this slide?,David Lubliner,0,0,span-replace-all,Informatics,2|4
