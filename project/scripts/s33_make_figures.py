@@ -30,11 +30,11 @@ plt.rcParams.update({
 })
 
 INK = "black"
-C_BASE = "#d9d9d9"      # 传统检索基线：浅灰
-C_ZS = "#8c8c8c"        # 零样本：中灰
-C_FT = "white"          # 微调：白底黑边 + 斜线填充
-HATCH_FT = "///"
-EDGE = "black"
+BLUE = "#3A6BB5"        # 基线/弃答（validated）
+ROSE = "#EE6677"        # 微调/对比项
+PURPLE = "#AA3377"      # 零样本 CE
+GREEN = "#228833"       # 备用
+EDGE = INK
 
 
 def _style(ax):
@@ -48,9 +48,9 @@ def fig1(out):
     fig, ax = plt.subplots(figsize=(6.4, 2.3))
     ax.axis("off")
     boxes = [
-        (0.015, 0.22, 0.205, 0.60, "证据层\nPDF 逐页解析\nBM25 + TF-IDF\nRRF 融合 Top-20", "white"),
-        (0.275, 0.22, 0.215, 0.60, "排序层\nCross-Encoder\n(问题, 答案, 证据)\n重排 Top-k", "#efefef"),
-        (0.545, 0.22, 0.205, 0.60, "诊断层\n删除 / 替换 /\n良性增补\n三类证据干预", "white"),
+        (0.015, 0.22, 0.205, 0.60, "证据层\nPDF 逐页解析\nBM25 + TF-IDF\nRRF 融合 Top-20", "#DCE7F5"),
+        (0.275, 0.22, 0.215, 0.60, "排序层\nCross-Encoder\n(问题, 答案, 证据)\n重排 Top-k", "#E4EFDD"),
+        (0.545, 0.22, 0.205, 0.60, "诊断层\n删除 / 替换 /\n良性增补\n三类证据干预", "#F5DFE4"),
         (0.810, 0.22, 0.175, 0.60, "输出\n证据定位指标\n引用依赖判定\n拒答决策", "#efefef"),
     ]
     for x, y, w, h, t, fc in boxes:
@@ -70,14 +70,14 @@ def fig1(out):
 
 def fig2(out):
     data = [
-        ("BM25",                    0.396, (0.271, 0.542), C_BASE, None),
-        ("Dense",                   0.333, (0.208, 0.479), C_BASE, None),
-        ("RRF",                     0.375, (0.250, 0.521), C_BASE, None),
-        ("零样本 CE（none）",        0.583, (0.438, 0.729), C_ZS,   None),
-        ("QASPER-only 微调（none）",  0.479, (0.333, 0.625), C_FT,   HATCH_FT),
-        ("混合微调（none）",          0.458, (0.313, 0.604), C_FT,   HATCH_FT),
-        ("QASPER-only 微调（gen）",   0.479, (0.333, 0.625), C_FT,   HATCH_FT),
-        ("混合微调（gen）",           0.479, (0.333, 0.625), C_FT,   HATCH_FT),
+        ("BM25",                    0.396, (0.271, 0.542), BLUE, None),
+        ("Dense",                   0.333, (0.208, 0.479), BLUE, None),
+        ("RRF",                     0.375, (0.250, 0.521), BLUE, None),
+        ("零样本 CE（none）",        0.583, (0.438, 0.729), PURPLE, None),
+        ("QASPER-only 微调（none）",  0.479, (0.333, 0.625), ROSE, None),
+        ("混合微调（none）",          0.458, (0.313, 0.604), ROSE, None),
+        ("QASPER-only 微调（gen）",   0.479, (0.333, 0.625), ROSE, None),
+        ("混合微调（gen）",           0.479, (0.333, 0.625), ROSE, None),
     ]
     fig, ax = plt.subplots(figsize=(5.8, 3.0))
     ypos = range(len(data))[::-1]
@@ -106,8 +106,8 @@ def fig3(out):
         ("混合微调", 0.456, 0.745, 0.582),
     ]
     metrics = ("Hit@1", "Hit@5", "MRR")
-    fills = ("white", "#c8c8c8", "#5a5a5a")
-    hatches = ("", "///", "")
+    fills = (BLUE, "#228833", ROSE)
+    hatches = ("", "", "")
     x = range(len(data)); w = 0.26
     fig, ax = plt.subplots(figsize=(5.8, 2.7))
     for i, metric in enumerate(metrics):
@@ -115,8 +115,7 @@ def fig3(out):
         vals = [d[1][i] if isinstance(d[1], tuple) else d[i] for d in
                 [(n, (a, b, c)) for n, a, b, c in data]]
         xs = [xi + offs for xi in x]
-        ax.bar(xs, vals, width=w * 0.92, facecolor=fills[i], edgecolor=EDGE,
-               lw=0.7, hatch=hatches[i], label=metric)
+        ax.bar(xs, vals, width=w * 0.92, facecolor=fills[i], edgecolor=EDGE, lw=0.7, label=metric)
     ax.set_xticks(list(x)); ax.set_xticklabels([d[0] for d in data], fontsize=8.5)
     ax.set_ylabel("指标值", fontsize=9); ax.set_ylim(0, 0.82)
     ax.legend(fontsize=8, frameon=True, edgecolor=EDGE, ncol=3, loc="upper left",
@@ -135,7 +134,7 @@ def fig4(out):
     x = range(len(groups)); w = 0.30
     b1x = [xi - w / 2 - 0.01 for xi in x]
     b2x = [xi + w / 2 + 0.01 for xi in x]
-    ax.bar(b1x, mm, width=w, facecolor="#5a5a5a", edgecolor=EDGE, lw=0.7,
+    ax.bar(b1x, mm, width=w, facecolor=BLUE, edgecolor=EDGE, lw=0.7,
            label="MMLongBench（页）")
     for xi, v in zip(b1x, mm):
         ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8, color=INK)
@@ -143,8 +142,8 @@ def fig4(out):
         if v is None:
             ax.text(xi, 0.02, "—", ha="center", fontsize=8, color=INK)
             continue
-        ax.bar(xi, v, width=w, facecolor="white", edgecolor=EDGE, lw=0.7,
-               hatch="///", label="QASPER 扩展（段）" if xi == b2x[0] else None)
+        ax.bar(xi, v, width=w, facecolor=ROSE, edgecolor=EDGE, lw=0.7,
+               label="QASPER 扩展（段）" if xi == b2x[0] else None)
         ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8, color=INK)
     ax.set_xticks(list(x)); ax.set_xticklabels(groups, fontsize=9)
     ax.set_xlabel("文档（段落）长度分档", fontsize=9)
@@ -159,13 +158,13 @@ def fig4(out):
 
 def fig5(out):
     fig, ax = plt.subplots(figsize=(5.8, 1.35))
-    segs = [("实质弃答", 50.0, "#8c8c8c", ""),
-            ("无依据作答", 42.9, "white", "///"),
+    segs = [("实质弃答", 50.0, BLUE, ""),
+            ("无依据作答", 42.9, ROSE, ""),
             ("空/无效", 7.1, "#d9d9d9", "")]
     left = 0.0
     for name, v, fc, hz in segs:
         ax.barh(0, v, left=left, height=0.6, facecolor=fc, edgecolor=EDGE, lw=0.8, hatch=hz)
-        txt_color = "white" if fc == "#8c8c8c" else INK
+        txt_color = "white" if fc == BLUE else INK
         ax.text(left + v / 2, 0, f"{name}\n{v:.1f}%", ha="center", va="center",
                 fontsize=8.5, color=txt_color)
         left += v
