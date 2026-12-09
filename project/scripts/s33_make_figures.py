@@ -162,7 +162,7 @@ def fig4(out):
     fig, ax = plt.subplots(figsize=(5.2, 2.5))
     groups = ("≤20", "21–100", ">100")
     mm = (0.720, 0.467, 0.300)
-    qp = (0.612, None, 0.225)
+    qp = (0.612, 0.453, 0.225)
     x = range(len(groups)); w = 0.30
     b1x = [xi - w / 2 - 0.01 for xi in x]
     b2x = [xi + w / 2 + 0.01 for xi in x]
@@ -170,12 +170,9 @@ def fig4(out):
            label="MMLongBench（页）")
     for xi, v in zip(b1x, mm):
         ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8, color=INK)
-    for xi, v in zip(b2x, qp):
-        if v is None:
-            ax.text(xi, 0.02, "—", ha="center", fontsize=8, color=INK)
-            continue
+    for j, (xi, v) in enumerate(zip(b2x, qp)):
         ax.bar(xi, v, width=w, facecolor=ROSE, edgecolor=EDGE, lw=0.7,
-               label="QASPER 扩展（段）" if xi == b2x[0] else None)
+               label="QASPER 扩展（段）" if j == 0 else None)
         ax.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8, color=INK)
     ax.set_xticks(list(x)); ax.set_xticklabels(groups, fontsize=9)
     ax.set_xlabel("文档（段落）长度分档", fontsize=9)
