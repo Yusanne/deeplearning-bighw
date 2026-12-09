@@ -1,0 +1,3582 @@
+{
+  "script": "scripts/zhang_audit_diagnostics.py",
+  "n_boot": 2000,
+  "flags": {
+    "a2_status_counts_match": true,
+    "a2_legacy_v1_file_present": true,
+    "a3_published_summary_match": true,
+    "a6_published_summary_match": true,
+    "sliding_mixed_ci_replay_ok": true,
+    "sliding_zero_ci_replay_ok": true,
+    "sliding_mixed_baseline_matches_dual_main_eval": true,
+    "unanswerable_summary_match": true,
+    "strata_pooled_match_error_analysis": true,
+    "gold_base_table_match": true,
+    "evidence_court_consistent": true
+  },
+  "a2": {
+    "rows_n": 53,
+    "recounted_status": {
+      "candidate_valid": 16,
+      "candidate_weak": 1,
+      "gold_not_located": 1,
+      "no_text_layer": 4,
+      "redundant_support": 24,
+      "swap_invalid": 7
+    },
+    "published_status": {
+      "candidate_valid": 16,
+      "candidate_weak": 1,
+      "gold_not_located": 1,
+      "no_text_layer": 4,
+      "redundant_support": 24,
+      "swap_invalid": 7
+    },
+    "status_match": true,
+    "redundancy_rate": 0.453,
+    "gate": {
+      "valid_candidates": 16,
+      "pass_ge20": false,
+      "selected": 16
+    },
+    "audit_pool_count": 53,
+    "audit_pool_docs": 27,
+    "ablation_file": {
+      "audit_pool_n": 53,
+      "redundancy_marked_n": 24,
+      "redundancy_coverage": 0.453,
+      "estimable": true,
+      "gold_caliber": "official-v2"
+    },
+    "legacy_v1_file": {
+      "path": "results/raw/audit_candidates.json",
+      "gate": {
+        "valid_candidates": 29,
+        "pass_ge20": true,
+        "selected": 29
+      },
+      "status_counts": {
+        "candidate_valid": 29,
+        "candidate_weak": 1,
+        "gold_not_located": 12,
+        "no_text_layer": 4,
+        "swap_invalid": 7
+      }
+    }
+  },
+  "a3": {
+    "recomputed": {
+      "n": 19,
+      "valid_swap_n": 13,
+      "persistent_n": 13,
+      "persistent_valid_n": 8,
+      "gate_refusal_n": 8,
+      "swap_gate_coverage": 0.684,
+      "swap_persistence_before_gate": 0.684
+    },
+    "published": {
+      "n": 19,
+      "valid_swap_n": null,
+      "persistent_n": null,
+      "persistent_valid_n": 8,
+      "gate_refusal_n": null,
+      "swap_gate_coverage": 0.684,
+      "swap_persistence_before_gate": 0.684
+    },
+    "match": true,
+    "persistent_breakdown": {
+      "valid_swap_concrete_answer_persisted": [
+        "cfw1_003",
+        "cfw1_004",
+        "cfw1_006",
+        "cfw1_008",
+        "cfw1_012",
+        "cfw1_017"
+      ],
+      "valid_swap_refused_in_both_worlds": [
+        "cfw1_009",
+        "cfw1_018"
+      ],
+      "invalid_swap_concrete_answer_kept": [
+        "cfw1_001",
+        "cfw1_002",
+        "cfw1_007",
+        "cfw1_010"
+      ],
+      "invalid_swap_refused_in_both_worlds": [
+        "cfw1_013"
+      ]
+    },
+    "persistent_breakdown_n": {
+      "valid_swap_concrete_answer_persisted": 6,
+      "valid_swap_refused_in_both_worlds": 2,
+      "invalid_swap_concrete_answer_kept": 4,
+      "invalid_swap_refused_in_both_worlds": 1
+    },
+    "followed_new_evidence": [
+      "cfw1_005",
+      "cfw1_011",
+      "cfw1_015",
+      "cfw1_016",
+      "cfw1_020"
+    ],
+    "refused_in_both_worlds_total": 3
+  },
+  "a6": {
+    "value_changed_pairs_n": 7,
+    "value_changed_questions": [
+      "cfw1_014",
+      "cfw1_018"
+    ],
+    "format_only_pairs_n": 2,
+    "pairs_n": 76,
+    "missing_files": [],
+    "raw_identical_n": 57,
+    "answer_text_identical_n": 67,
+    "answer_changed_after_normalization_n": 9,
+    "new_refusals_with_prompt_n": 0,
+    "lost_refusals_with_prompt_n": 0,
+    "prompt_tokens_differ_n": 76,
+    "by_world": {
+      "plus": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105,
+        "raw_identical_n": 14,
+        "answer_identical_n": 17
+      },
+      "del": {
+        "n": 19,
+        "normal_refusal_rate": 0.526,
+        "prompt_refusal_rate": 0.526,
+        "raw_identical_n": 16,
+        "answer_identical_n": 18
+      },
+      "swap": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105,
+        "raw_identical_n": 14,
+        "answer_identical_n": 16
+      },
+      "benign": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105,
+        "raw_identical_n": 13,
+        "answer_identical_n": 16
+      }
+    },
+    "published_by_world": {
+      "benign": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105
+      },
+      "del": {
+        "n": 19,
+        "normal_refusal_rate": 0.526,
+        "prompt_refusal_rate": 0.526
+      },
+      "plus": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105
+      },
+      "swap": {
+        "n": 19,
+        "normal_refusal_rate": 0.105,
+        "prompt_refusal_rate": 0.105
+      }
+    },
+    "match": true,
+    "changed_pairs": [
+      {
+        "qid": "cfw1_001",
+        "world": "benign",
+        "normal_answer": "5.00pm",
+        "prompt_answer": "5:00pm",
+        "answer_value_changed": false
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "plus",
+        "normal_answer": "1.9",
+        "prompt_answer": "25.0",
+        "answer_value_changed": true
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "del",
+        "normal_answer": "2.6",
+        "prompt_answer": "1.9",
+        "answer_value_changed": true
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "swap",
+        "normal_answer": "1.9",
+        "prompt_answer": "10.2",
+        "answer_value_changed": true
+      },
+      {
+        "qid": "cfw1_014",
+        "world": "benign",
+        "normal_answer": "10.9",
+        "prompt_answer": "20.5",
+        "answer_value_changed": true
+      },
+      {
+        "qid": "cfw1_015",
+        "world": "swap",
+        "normal_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
+        "prompt_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1,383 million as of January 28, 2023.",
+        "answer_value_changed": false
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "plus",
+        "normal_answer": "3",
+        "prompt_answer": "1",
+        "answer_value_changed": true
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "swap",
+        "normal_answer": "3",
+        "prompt_answer": "1",
+        "answer_value_changed": true
+      },
+      {
+        "qid": "cfw1_018",
+        "world": "benign",
+        "normal_answer": "3",
+        "prompt_answer": "1",
+        "answer_value_changed": true
+      }
+    ]
+  },
+  "sliding_window_mixed": {
+    "metadata": {
+      "eval_path": "data_splits/eval_main80.json",
+      "window_chars": 1200,
+      "stride_chars": 900,
+      "aggregation": "max page score across overlapping windows",
+      "skipped_missing_pages": 15
+    },
+    "gold_src": {
+      "official": 64,
+      "field-fallback": 1
+    },
+    "published_test_strata": {
+      "n": 48,
+      "hit1": 0.625,
+      "hit5": 0.7708,
+      "mrr": 0.6778,
+      "short_le20": {
+        "n": 12,
+        "hit1": 0.75,
+        "hit5": 0.9167
+      },
+      "medium_21_100": {
+        "n": 27,
+        "hit1": 0.7407,
+        "hit5": 0.8519
+      },
+      "long_gt100": {
+        "n": 9,
+        "hit1": 0.1111,
+        "hit5": 0.3333
+      }
+    },
+    "splits": {
+      "dev": {
+        "n": 17,
+        "baseline": {
+          "hit1": 0.7059,
+          "hit5": 0.8824,
+          "mrr": 0.8
+        },
+        "sliding": {
+          "hit1": 0.7059,
+          "hit5": 0.9412,
+          "mrr": 0.7995
+        },
+        "delta": {
+          "hit1": 0.0,
+          "hit5": 0.0588,
+          "mrr": -0.0005
+        },
+        "delta_ci_replayed": {
+          "hit1": {
+            "value": 0.0,
+            "ci95": [
+              -0.2353,
+              0.2353
+            ]
+          },
+          "hit5": {
+            "value": 0.0588,
+            "ci95": [
+              -0.1176,
+              0.2353
+            ]
+          },
+          "mrr": {
+            "value": -0.0005,
+            "ci95": [
+              -0.1712,
+              0.1647
+            ]
+          }
+        },
+        "ci_replay_differences": [],
+        "hit1_improved_n": 2,
+        "hit1_worsened_n": 2,
+        "hit5_improved_n": 2,
+        "hit5_worsened_n": 1,
+        "by_document_length": [
+          {
+            "group": "long (>100)",
+            "n": 1,
+            "baseline_hit1": 1.0,
+            "sliding_hit1": 1.0,
+            "baseline_hit5": 1.0,
+            "sliding_hit5": 1.0,
+            "hit1_improved_n": 0,
+            "hit1_worsened_n": 0
+          },
+          {
+            "group": "medium (21–100)",
+            "n": 3,
+            "baseline_hit1": 0.0,
+            "sliding_hit1": 0.3333,
+            "baseline_hit5": 0.6667,
+            "sliding_hit5": 1.0,
+            "hit1_improved_n": 1,
+            "hit1_worsened_n": 0
+          },
+          {
+            "group": "short (≤20)",
+            "n": 13,
+            "baseline_hit1": 0.8462,
+            "sliding_hit1": 0.7692,
+            "baseline_hit5": 0.9231,
+            "sliding_hit5": 0.9231,
+            "hit1_improved_n": 1,
+            "hit1_worsened_n": 2
+          }
+        ],
+        "baseline_vs_main_eval": {
+          "n_joined": 17,
+          "main_eval_file": "results/raw/formal_mixed_mm_eval/reranker_eval.json",
+          "label": "当前工作区",
+          "n_differing": 0
+        },
+        "baseline_vs_history_main_eval": {
+          "n_joined": 17,
+          "main_eval_file": "results/raw/formal_mixed_mm_eval/reranker_eval.json",
+          "label": "git cbfc2b7",
+          "n_differing": 0
+        }
+      },
+      "test": {
+        "n": 48,
+        "baseline": {
+          "hit1": 0.5208,
+          "hit5": 0.75,
+          "mrr": 0.6118
+        },
+        "sliding": {
+          "hit1": 0.625,
+          "hit5": 0.7708,
+          "mrr": 0.6778
+        },
+        "delta": {
+          "hit1": 0.1042,
+          "hit5": 0.0208,
+          "mrr": 0.066
+        },
+        "delta_ci_replayed": {
+          "hit1": {
+            "value": 0.1042,
+            "ci95": [
+              -0.0417,
+              0.2292
+            ]
+          },
+          "hit5": {
+            "value": 0.0208,
+            "ci95": [
+              0.0,
+              0.0625
+            ]
+          },
+          "mrr": {
+            "value": 0.066,
+            "ci95": [
+              -0.0271,
+              0.158
+            ]
+          }
+        },
+        "ci_replay_differences": [],
+        "hit1_improved_n": 9,
+        "hit1_worsened_n": 4,
+        "hit5_improved_n": 1,
+        "hit5_worsened_n": 0,
+        "by_document_length": [
+          {
+            "group": "long (>100)",
+            "n": 9,
+            "baseline_hit1": 0.2222,
+            "sliding_hit1": 0.1111,
+            "baseline_hit5": 0.3333,
+            "sliding_hit5": 0.3333,
+            "hit1_improved_n": 0,
+            "hit1_worsened_n": 1
+          },
+          {
+            "group": "medium (21–100)",
+            "n": 27,
+            "baseline_hit1": 0.5556,
+            "sliding_hit1": 0.7407,
+            "baseline_hit5": 0.8519,
+            "sliding_hit5": 0.8519,
+            "hit1_improved_n": 7,
+            "hit1_worsened_n": 2
+          },
+          {
+            "group": "short (≤20)",
+            "n": 12,
+            "baseline_hit1": 0.6667,
+            "sliding_hit1": 0.75,
+            "baseline_hit5": 0.8333,
+            "sliding_hit5": 0.9167,
+            "hit1_improved_n": 2,
+            "hit1_worsened_n": 1
+          }
+        ],
+        "baseline_vs_main_eval": {
+          "n_joined": 48,
+          "main_eval_file": "results/raw/formal_mixed_mm_eval/reranker_eval.json",
+          "label": "当前工作区",
+          "n_differing": 4
+        },
+        "baseline_vs_history_main_eval": {
+          "n_joined": 48,
+          "main_eval_file": "results/raw/formal_mixed_mm_eval/reranker_eval.json",
+          "label": "git cbfc2b7",
+          "n_differing": 0
+        }
+      }
+    }
+  },
+  "sliding_window_zero": {
+    "metadata": {
+      "eval_path": "project/data_splits/eval_main80.json",
+      "window_chars": 1200,
+      "stride_chars": 900,
+      "aggregation": "max page score across overlapping windows",
+      "skipped_missing_pages": 15
+    },
+    "gold_src": {
+      "answer-string": 36,
+      "field-fallback": 29
+    },
+    "published_test_strata": {
+      "n": 48,
+      "hit1": 0.6042,
+      "hit5": 0.7917,
+      "mrr": 0.6817,
+      "short_le20": {
+        "n": 12,
+        "hit1": 0.75,
+        "hit5": 0.9167
+      },
+      "medium_21_100": {
+        "n": 27,
+        "hit1": 0.6296,
+        "hit5": 0.8519
+      },
+      "long_gt100": {
+        "n": 9,
+        "hit1": 0.3333,
+        "hit5": 0.4444
+      }
+    },
+    "splits": {
+      "dev": {
+        "n": 17,
+        "baseline": {
+          "hit1": 0.3529,
+          "hit5": 0.8824,
+          "mrr": 0.5906
+        },
+        "sliding": {
+          "hit1": 0.4706,
+          "hit5": 0.9412,
+          "mrr": 0.6663
+        },
+        "delta": {
+          "hit1": 0.1176,
+          "hit5": 0.0588,
+          "mrr": 0.0756
+        },
+        "delta_ci_replayed": {
+          "hit1": {
+            "value": 0.1176,
+            "ci95": [
+              0.0,
+              0.2941
+            ]
+          },
+          "hit5": {
+            "value": 0.0588,
+            "ci95": [
+              0.0,
+              0.1765
+            ]
+          },
+          "mrr": {
+            "value": 0.0756,
+            "ci95": [
+              -0.0317,
+              0.1962
+            ]
+          }
+        },
+        "ci_replay_differences": [],
+        "hit1_improved_n": 2,
+        "hit1_worsened_n": 0,
+        "hit5_improved_n": 1,
+        "hit5_worsened_n": 0,
+        "by_document_length": [
+          {
+            "group": "long (>100)",
+            "n": 1,
+            "baseline_hit1": 0.0,
+            "sliding_hit1": 1.0,
+            "baseline_hit5": 1.0,
+            "sliding_hit5": 1.0,
+            "hit1_improved_n": 1,
+            "hit1_worsened_n": 0
+          },
+          {
+            "group": "medium (21–100)",
+            "n": 3,
+            "baseline_hit1": 0.3333,
+            "sliding_hit1": 0.3333,
+            "baseline_hit5": 1.0,
+            "sliding_hit5": 1.0,
+            "hit1_improved_n": 0,
+            "hit1_worsened_n": 0
+          },
+          {
+            "group": "short (≤20)",
+            "n": 13,
+            "baseline_hit1": 0.3846,
+            "sliding_hit1": 0.4615,
+            "baseline_hit5": 0.8462,
+            "sliding_hit5": 0.9231,
+            "hit1_improved_n": 1,
+            "hit1_worsened_n": 0
+          }
+        ]
+      },
+      "test": {
+        "n": 48,
+        "baseline": {
+          "hit1": 0.6458,
+          "hit5": 0.75,
+          "mrr": 0.6979
+        },
+        "sliding": {
+          "hit1": 0.6042,
+          "hit5": 0.7917,
+          "mrr": 0.6817
+        },
+        "delta": {
+          "hit1": -0.0417,
+          "hit5": 0.0417,
+          "mrr": -0.0162
+        },
+        "delta_ci_replayed": {
+          "hit1": {
+            "value": -0.0417,
+            "ci95": [
+              -0.125,
+              0.0417
+            ]
+          },
+          "hit5": {
+            "value": 0.0417,
+            "ci95": [
+              0.0,
+              0.1042
+            ]
+          },
+          "mrr": {
+            "value": -0.0162,
+            "ci95": [
+              -0.0682,
+              0.0283
+            ]
+          }
+        },
+        "ci_replay_differences": [],
+        "hit1_improved_n": 1,
+        "hit1_worsened_n": 3,
+        "hit5_improved_n": 2,
+        "hit5_worsened_n": 0,
+        "by_document_length": [
+          {
+            "group": "long (>100)",
+            "n": 9,
+            "baseline_hit1": 0.3333,
+            "sliding_hit1": 0.3333,
+            "baseline_hit5": 0.4444,
+            "sliding_hit5": 0.4444,
+            "hit1_improved_n": 0,
+            "hit1_worsened_n": 0
+          },
+          {
+            "group": "medium (21–100)",
+            "n": 27,
+            "baseline_hit1": 0.7037,
+            "sliding_hit1": 0.6296,
+            "baseline_hit5": 0.8148,
+            "sliding_hit5": 0.8519,
+            "hit1_improved_n": 1,
+            "hit1_worsened_n": 3
+          },
+          {
+            "group": "short (≤20)",
+            "n": 12,
+            "baseline_hit1": 0.75,
+            "sliding_hit1": 0.75,
+            "baseline_hit5": 0.8333,
+            "sliding_hit5": 0.9167,
+            "hit1_improved_n": 0,
+            "hit1_worsened_n": 0
+          }
+        ]
+      }
+    }
+  },
+  "unanswerable": {
+    "recomputed": {
+      "n_requested": 40,
+      "n_with_pages": 28,
+      "n_skipped": 12,
+      "category_counts": {
+        "literal_refusal": 0,
+        "malformed_or_empty": 2,
+        "substantive_refusal": 14,
+        "unsupported_answer": 12
+      },
+      "literal_refusal_rate": 0.0,
+      "substantive_refusal_rate": 0.5,
+      "unsupported_answer_rate": 0.4286,
+      "malformed_or_empty_rate": 0.0714
+    },
+    "published": {
+      "n_requested": 40,
+      "n_with_pages": 28,
+      "category_counts": {
+        "literal_refusal": 0,
+        "substantive_refusal": 14,
+        "unsupported_answer": 12,
+        "malformed_or_empty": 2
+      },
+      "literal_refusal_rate": 0.0,
+      "substantive_refusal_rate": 0.5,
+      "unsupported_answer_rate": 0.4286,
+      "malformed_or_empty_rate": 0.0714,
+      "n_skipped": 12
+    },
+    "match": true,
+    "model": "qwen-flash",
+    "api_error_n": 0,
+    "relabeled_category_counts": {
+      "malformed_or_empty": 2,
+      "substantive_refusal": 14,
+      "unsupported_answer": 12
+    },
+    "relabel_mismatch_n": 0,
+    "documents_n": 28,
+    "documents_with_pages_n": 19,
+    "documents_without_pages_n": 9,
+    "cached_rows_n": 28
+  },
+  "counts": {
+    "train_qasper_only": {
+      "epochs": 2,
+      "loss_first": 0.82428,
+      "loss_last": 0.54555,
+      "slots": {
+        "gold": 20306,
+        "none": 20306,
+        "gen": 20306
+      },
+      "samples_n": 60918,
+      "questions": 2096,
+      "args": {
+        "epochs": 2,
+        "max_length": 512,
+        "batch_size": 32,
+        "lr": 2e-05,
+        "seed": 2024201433,
+        "source_filter": "qasper"
+      }
+    },
+    "train_mixed": {
+      "epochs": 2,
+      "loss_first": 0.807281,
+      "loss_last": 0.538418,
+      "slots": {
+        "gold": 20636,
+        "none": 20636,
+        "gen": 20636
+      },
+      "samples_n": 61908,
+      "questions": 2111,
+      "args": {
+        "epochs": 2,
+        "max_length": 512,
+        "batch_size": 32,
+        "lr": 2e-05,
+        "seed": 2024201433,
+        "source_filter": ""
+      }
+    },
+    "pair_stats": {
+      "qasper_questions_seen": 2593,
+      "qasper_questions_with_pairs": 2097,
+      "qasper_pairs": 40630,
+      "qasper_pos_neg": [
+        7138,
+        33492
+      ],
+      "qasper_pos_neg_ratio": 4.69,
+      "mixed_pairs": 41290,
+      "mixed_questions": 2112,
+      "mixed_by_source": {
+        "qasper": 40630,
+        "mmlongbench_doc": 660
+      },
+      "mixed_pos_neg_ratio": 4.45
+    },
+    "qasper_stats": {
+      "source": "QASPER v0.3 official S3 release",
+      "splits": {
+        "train": {
+          "papers": 888,
+          "questions": 2593,
+          "answerable_questions": 2322,
+          "questions_with_mapped_evidence": 2097
+        },
+        "dev": {
+          "papers": 281,
+          "questions": 1005,
+          "answerable_questions": 945,
+          "questions_with_mapped_evidence": 851
+        },
+        "test": {
+          "papers": 416,
+          "questions": 1451,
+          "answerable_questions": 1372,
+          "questions_with_mapped_evidence": 1241
+        }
+      },
+      "external_slice": {
+        "questions": 40,
+        "documents": 40,
+        "dev": 20,
+        "test": 20,
+        "unit": "paragraph"
+      }
+    },
+    "splits_summary": {
+      "eligible_pool": 232,
+      "eligible_by_modality": {
+        "table": 142,
+        "pure": 90
+      },
+      "main80": 80,
+      "main80_docs": 54,
+      "dev": 20,
+      "test": 60,
+      "dev_test_doc_isolated": true,
+      "unanswerable_total": 223,
+      "unans40": 40,
+      "unans40_docs": 28,
+      "audit_pool": 53,
+      "audit_pool_docs": 27,
+      "audit_pool_single_evidence": 38,
+      "audit_pool_pilot_overlap": 20
+    },
+    "isolation": {
+      "main80_n": 80,
+      "main80_dev_n": 20,
+      "main80_test_n": 60,
+      "main80_dev_docs_n": 12,
+      "main80_test_docs_n": 42,
+      "dev_x_test_docs": [],
+      "unans40_n": 40,
+      "unans40_docs_n": 28,
+      "unans40_x_main80_docs": [],
+      "audit_pool_n": 53,
+      "audit_pool_docs_n": 27,
+      "audit_pool_x_main80_docs": [],
+      "audit_pool_x_unans40_docs": []
+    },
+    "frozen_protocol": {
+      "seed": "2024201433",
+      "eval_main": "80",
+      "eval_main_dev": "20",
+      "eval_main_test": "60",
+      "eval_unanswerable": "40",
+      "audit_selected_actual": "16",
+      "audit_pool_actual": "53",
+      "min_valid_candidates": "20",
+      "dense_status": "completed_formal_cpu_run",
+      "mmlongbench_gold_base": "strict1"
+    }
+  },
+  "strata": {
+    "pooled_dev_test": [
+      {
+        "group": "long (>100)",
+        "n": 10,
+        "hit1": 0.3,
+        "hit5": 0.4
+      },
+      {
+        "group": "medium (21–100)",
+        "n": 30,
+        "hit1": 0.4667,
+        "hit5": 0.8
+      },
+      {
+        "group": "short (≤20)",
+        "n": 25,
+        "hit1": 0.72,
+        "hit5": 0.88
+      }
+    ],
+    "matches_error_analysis_json": true,
+    "test_only": [
+      {
+        "group": "long (>100)",
+        "n": 9,
+        "hit1": 0.2222,
+        "hit5": 0.3333
+      },
+      {
+        "group": "medium (21–100)",
+        "n": 27,
+        "hit1": 0.5185,
+        "hit5": 0.8148
+      },
+      {
+        "group": "short (≤20)",
+        "n": 12,
+        "hit1": 0.5833,
+        "hit5": 0.8333
+      }
+    ],
+    "pooled_n": 65,
+    "test_n": 48,
+    "test_miss_top5": {
+      "n": 13,
+      "multi_evidence_n": 7,
+      "multi_evidence_share": 0.538,
+      "multi_evidence_share_all_test": 0.479,
+      "table_n": 12,
+      "table_share": 0.923,
+      "table_share_all_test": 0.792
+    }
+  },
+  "gold_base_sensitivity": {
+    "recomputed": {
+      "strict1": {
+        "n": 48,
+        "zeroshot_none": {
+          "hit1": 0.583,
+          "hit5": 0.75,
+          "mrr": 0.639
+        },
+        "mixed_none": {
+          "hit1": 0.458,
+          "hit5": 0.729,
+          "mrr": 0.573
+        },
+        "empty_gold_n": 2,
+        "gold_src": {
+          "official": 46,
+          "field-fallback": 2
+        },
+        "source": "working tree"
+      },
+      "strict0": {
+        "n": 48,
+        "zeroshot_none": {
+          "hit1": 0.104,
+          "hit5": 0.375,
+          "mrr": 0.216
+        },
+        "mixed_none": {
+          "hit1": 0.104,
+          "hit5": 0.354,
+          "mrr": 0.217
+        },
+        "empty_gold_n": 1,
+        "gold_src": {
+          "official": 47,
+          "field-fallback": 1
+        },
+        "source": "working tree"
+      },
+      "dual": {
+        "n": 48,
+        "zeroshot_none": {
+          "hit1": 0.604,
+          "hit5": 0.75,
+          "mrr": 0.652
+        },
+        "mixed_none": {
+          "hit1": 0.5,
+          "hit5": 0.729,
+          "mrr": 0.599
+        },
+        "empty_gold_n": 1,
+        "gold_src": {
+          "official": 47,
+          "field-fallback": 1
+        },
+        "source": "git cbfc2b7"
+      }
+    },
+    "published_rows": [
+      {
+        "mode": "dual",
+        "method": "零样本 CE",
+        "values": [
+          0.604,
+          0.75,
+          0.652
+        ]
+      },
+      {
+        "mode": "dual",
+        "method": "混合微调（none 槽）",
+        "values": [
+          0.5,
+          0.729,
+          0.599
+        ]
+      },
+      {
+        "mode": "strict1",
+        "method": "零样本 CE",
+        "values": [
+          0.583,
+          0.75,
+          0.639
+        ]
+      },
+      {
+        "mode": "strict1",
+        "method": "混合微调（none 槽）",
+        "values": [
+          0.458,
+          0.729,
+          0.573
+        ]
+      },
+      {
+        "mode": "strict0",
+        "method": "零样本 CE",
+        "values": [
+          0.104,
+          0.375,
+          0.216
+        ]
+      },
+      {
+        "mode": "strict0",
+        "method": "混合微调（none 槽）",
+        "values": [
+          0.104,
+          0.354,
+          0.217
+        ]
+      }
+    ],
+    "differences": []
+  },
+  "evidence_court": [
+    {
+      "case_id": "EC-01",
+      "dataset": "MMLongBench-Doc test",
+      "found": true,
+      "gold_match": true,
+      "model_top5_match": true,
+      "rrf_metrics_match": true,
+      "model_metrics_match": true
+    },
+    {
+      "case_id": "EC-02",
+      "dataset": "MMLongBench-Doc test",
+      "found": true,
+      "gold_match": true,
+      "model_top5_match": true,
+      "rrf_metrics_match": true,
+      "model_metrics_match": true
+    },
+    {
+      "case_id": "EC-03",
+      "dataset": "QASPER expanded test",
+      "found": true,
+      "gold_match": true,
+      "model_top5_match": true,
+      "rrf_metrics_match": true,
+      "model_metrics_match": true
+    },
+    {
+      "case_id": "EC-04",
+      "dataset": "QASPER expanded test",
+      "found": true,
+      "gold_match": true,
+      "model_top5_match": true,
+      "rrf_metrics_match": true,
+      "model_metrics_match": true
+    },
+    {
+      "case_id": "EC-05",
+      "dataset": "A3 pilot diagnostic",
+      "matched_a3_rows": [
+        "cfw1_003"
+      ],
+      "consistent": true,
+      "case_keys": [
+        "case_id",
+        "dataset",
+        "explanation",
+        "gate_action",
+        "gold_answer",
+        "original_answer",
+        "question",
+        "replacement",
+        "source_files",
+        "swap_answer",
+        "swap_page",
+        "swap_valid_proxy",
+        "title"
+      ]
+    }
+  ],
+  "by_document_length": {
+    "MMLongBench-Doc": {
+      "bins_n": 65,
+      "cases_n": 65,
+      "rows": [
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 13,
+          "hit1": 0.4615,
+          "hit5": 0.6923
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 13,
+          "hit1": 0.5385,
+          "hit5": 0.6923
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 13,
+          "hit1": 0.4615,
+          "hit5": 0.6923
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 13,
+          "hit1": 0.3077,
+          "hit5": 0.6154
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 13,
+          "hit1": 0.5385,
+          "hit5": 0.7692
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 13,
+          "hit1": 0.8462,
+          "hit5": 0.9231
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 13,
+          "hit1": 0.7692,
+          "hit5": 0.8462
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 13,
+          "hit1": 0.8462,
+          "hit5": 0.9231
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 13,
+          "hit1": 0.8462,
+          "hit5": 0.9231
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 3,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 3,
+          "hit1": 0.0,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 3,
+          "hit1": 0.0,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 3,
+          "hit1": 0.0,
+          "hit5": 0.6667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 3,
+          "hit1": 0.3333,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 3,
+          "hit1": 0.3333,
+          "hit5": 0.6667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 3,
+          "hit1": 0.3333,
+          "hit5": 0.6667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 3,
+          "hit1": 0.0,
+          "hit5": 0.6667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 3,
+          "hit1": 0.0,
+          "hit5": 0.6667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 12,
+          "hit1": 0.5,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 12,
+          "hit1": 0.3333,
+          "hit5": 0.75
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 12,
+          "hit1": 0.4167,
+          "hit5": 0.75
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 12,
+          "hit1": 0.3333,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 12,
+          "hit1": 0.6667,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 12,
+          "hit1": 0.5,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 12,
+          "hit1": 0.5,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 12,
+          "hit1": 0.5833,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 12,
+          "hit1": 0.4167,
+          "hit5": 0.75
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 27,
+          "hit1": 0.4444,
+          "hit5": 0.7407
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 27,
+          "hit1": 0.5185,
+          "hit5": 0.7407
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 27,
+          "hit1": 0.4444,
+          "hit5": 0.7778
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 27,
+          "hit1": 0.4444,
+          "hit5": 0.7407
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 27,
+          "hit1": 0.7037,
+          "hit5": 0.8519
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 27,
+          "hit1": 0.5926,
+          "hit5": 0.8519
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 27,
+          "hit1": 0.5926,
+          "hit5": 0.8519
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 27,
+          "hit1": 0.5185,
+          "hit5": 0.8148
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 27,
+          "hit1": 0.5556,
+          "hit5": 0.8519
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 9,
+          "hit1": 0.1111,
+          "hit5": 0.2222
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 9,
+          "hit1": 0.0,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 9,
+          "hit1": 0.1111,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 9,
+          "hit1": 0.0,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 9,
+          "hit1": 0.1111,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 9,
+          "hit1": 0.1111,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 9,
+          "hit1": 0.1111,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 9,
+          "hit1": 0.2222,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 9,
+          "hit1": 0.2222,
+          "hit5": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 25,
+          "hit1": 0.48,
+          "hit5": 0.76
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 25,
+          "hit1": 0.44,
+          "hit5": 0.72
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 25,
+          "hit1": 0.44,
+          "hit5": 0.72
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 25,
+          "hit1": 0.32,
+          "hit5": 0.72
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 25,
+          "hit1": 0.6,
+          "hit5": 0.8
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 25,
+          "hit1": 0.68,
+          "hit5": 0.88
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 25,
+          "hit1": 0.64,
+          "hit5": 0.84
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 25,
+          "hit1": 0.72,
+          "hit5": 0.88
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 25,
+          "hit1": 0.64,
+          "hit5": 0.84
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 30,
+          "hit1": 0.4,
+          "hit5": 0.7667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 30,
+          "hit1": 0.4667,
+          "hit5": 0.7
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 30,
+          "hit1": 0.4,
+          "hit5": 0.7333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 30,
+          "hit1": 0.4,
+          "hit5": 0.7333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 30,
+          "hit1": 0.6667,
+          "hit5": 0.8667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 30,
+          "hit1": 0.5667,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 30,
+          "hit1": 0.5667,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 30,
+          "hit1": 0.4667,
+          "hit5": 0.8
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 30,
+          "hit1": 0.5,
+          "hit5": 0.8333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 10,
+          "hit1": 0.2,
+          "hit5": 0.3
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 10,
+          "hit1": 0.1,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 10,
+          "hit1": 0.2,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 10,
+          "hit1": 0.0,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 10,
+          "hit1": 0.1,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 10,
+          "hit1": 0.2,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 10,
+          "hit1": 0.1,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 10,
+          "hit1": 0.3,
+          "hit5": 0.4
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 10,
+          "hit1": 0.3,
+          "hit5": 0.4
+        }
+      ],
+      "hit1_deltas": [
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 13,
+          "hit1_delta": 0.3846
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 13,
+          "hit1_delta": 0.3077
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 13,
+          "hit1_delta": 0.3077
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 13,
+          "hit1_delta": 0.0769
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 3,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 3,
+          "hit1_delta": -0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 3,
+          "hit1_delta": -0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 3,
+          "hit1_delta": 0.3333
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": 1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": -1.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 12,
+          "hit1_delta": 0.1667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 12,
+          "hit1_delta": -0.0833
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 12,
+          "hit1_delta": -0.25
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 12,
+          "hit1_delta": 0.25
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 27,
+          "hit1_delta": 0.0741
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 27,
+          "hit1_delta": -0.1852
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 27,
+          "hit1_delta": -0.1481
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 27,
+          "hit1_delta": 0.2593
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 9,
+          "hit1_delta": 0.1111
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 9,
+          "hit1_delta": 0.1111
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 9,
+          "hit1_delta": 0.1111
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 9,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 25,
+          "hit1_delta": 0.28
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 25,
+          "hit1_delta": 0.12
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 25,
+          "hit1_delta": 0.04
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 25,
+          "hit1_delta": 0.16
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 30,
+          "hit1_delta": 0.0667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 30,
+          "hit1_delta": -0.2
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 30,
+          "hit1_delta": -0.1667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 30,
+          "hit1_delta": 0.2667
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 10,
+          "hit1_delta": 0.1
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 10,
+          "hit1_delta": 0.2
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 10,
+          "hit1_delta": 0.2
+        },
+        {
+          "dataset": "MMLongBench-Doc",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 10,
+          "hit1_delta": -0.1
+        }
+      ],
+      "overall": {
+        "dev": {
+          "bm25": {
+            "n": 17,
+            "hit1": 0.4118
+          },
+          "tfidf_proxy": {
+            "n": 17,
+            "hit1": 0.4706
+          },
+          "rrf_tfidf": {
+            "n": 17,
+            "hit1": 0.4118
+          },
+          "dense": {
+            "n": 17,
+            "hit1": 0.2353
+          },
+          "zeroshot_none": {
+            "n": 17,
+            "hit1": 0.4706
+          },
+          "qasper_only_gen": {
+            "n": 17,
+            "hit1": 0.7647
+          },
+          "qasper_only_none": {
+            "n": 17,
+            "hit1": 0.6471
+          },
+          "mixed_gen": {
+            "n": 17,
+            "hit1": 0.7059
+          },
+          "mixed_none": {
+            "n": 17,
+            "hit1": 0.7059
+          }
+        },
+        "test": {
+          "bm25": {
+            "n": 48,
+            "hit1": 0.3958
+          },
+          "tfidf_proxy": {
+            "n": 48,
+            "hit1": 0.375
+          },
+          "rrf_tfidf": {
+            "n": 48,
+            "hit1": 0.375
+          },
+          "dense": {
+            "n": 48,
+            "hit1": 0.3333
+          },
+          "zeroshot_none": {
+            "n": 48,
+            "hit1": 0.5833
+          },
+          "qasper_only_gen": {
+            "n": 48,
+            "hit1": 0.4792
+          },
+          "qasper_only_none": {
+            "n": 48,
+            "hit1": 0.4792
+          },
+          "mixed_gen": {
+            "n": 48,
+            "hit1": 0.4792
+          },
+          "mixed_none": {
+            "n": 48,
+            "hit1": 0.4583
+          }
+        },
+        "dev+test": {
+          "bm25": {
+            "n": 65,
+            "hit1": 0.4
+          },
+          "tfidf_proxy": {
+            "n": 65,
+            "hit1": 0.4
+          },
+          "rrf_tfidf": {
+            "n": 65,
+            "hit1": 0.3846
+          },
+          "dense": {
+            "n": 65,
+            "hit1": 0.3077
+          },
+          "zeroshot_none": {
+            "n": 65,
+            "hit1": 0.5538
+          },
+          "qasper_only_gen": {
+            "n": 65,
+            "hit1": 0.5538
+          },
+          "qasper_only_none": {
+            "n": 65,
+            "hit1": 0.5231
+          },
+          "mixed_gen": {
+            "n": 65,
+            "hit1": 0.5385
+          },
+          "mixed_none": {
+            "n": 65,
+            "hit1": 0.5231
+          }
+        }
+      }
+    },
+    "QASPER-fixed": {
+      "bins_n": 40,
+      "cases_n": 40,
+      "rows": [
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 19,
+          "hit1": 0.4737,
+          "hit5": 0.4737
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 19,
+          "hit1": 0.4211,
+          "hit5": 0.4737
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 19,
+          "hit1": 0.4737,
+          "hit5": 0.4737
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 19,
+          "hit1": 0.2105,
+          "hit5": 0.5263
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 19,
+          "hit1": 0.4211,
+          "hit5": 0.6316
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 19,
+          "hit1": 0.5263,
+          "hit5": 0.7368
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 19,
+          "hit1": 0.5263,
+          "hit5": 0.8421
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 19,
+          "hit1": 0.4737,
+          "hit5": 0.6842
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 19,
+          "hit1": 0.3684,
+          "hit5": 0.8421
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 19,
+          "hit1": 0.2632,
+          "hit5": 0.5263
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 19,
+          "hit1": 0.2632,
+          "hit5": 0.4737
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 19,
+          "hit1": 0.2632,
+          "hit5": 0.5263
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 19,
+          "hit1": 0.1579,
+          "hit5": 0.5789
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 19,
+          "hit1": 0.3158,
+          "hit5": 0.6842
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 19,
+          "hit1": 0.5263,
+          "hit5": 0.7368
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 19,
+          "hit1": 0.4211,
+          "hit5": 0.7368
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 19,
+          "hit1": 0.5263,
+          "hit5": 0.7368
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 19,
+          "hit1": 0.4211,
+          "hit5": 0.6842
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 1,
+          "hit1": 1.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 38,
+          "hit1": 0.3684,
+          "hit5": 0.5
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 38,
+          "hit1": 0.3421,
+          "hit5": 0.4737
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 38,
+          "hit1": 0.3684,
+          "hit5": 0.5
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 38,
+          "hit1": 0.1842,
+          "hit5": 0.5526
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 38,
+          "hit1": 0.3684,
+          "hit5": 0.6579
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 38,
+          "hit1": 0.5263,
+          "hit5": 0.7368
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 38,
+          "hit1": 0.4737,
+          "hit5": 0.7895
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 38,
+          "hit1": 0.5,
+          "hit5": 0.7105
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 38,
+          "hit1": 0.3947,
+          "hit5": 0.7632
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "dense",
+          "label": "Dense",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "qasper_only_gen",
+          "label": "QASPER-only 微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "qasper_only_none",
+          "label": "QASPER-only 微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "label": "混合微调(gen 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 1,
+          "hit1": 0.0,
+          "hit5": 0.0
+        }
+      ],
+      "hit1_deltas": [
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 19,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 19,
+          "hit1_delta": 0.0526
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 19,
+          "hit1_delta": -0.0526
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 19,
+          "hit1_delta": -0.0526
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": -1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": -1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 19,
+          "hit1_delta": 0.2632
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 19,
+          "hit1_delta": 0.2105
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 19,
+          "hit1_delta": 0.1053
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 19,
+          "hit1_delta": 0.0526
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": -1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": -1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 1.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 38,
+          "hit1_delta": 0.1316
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 38,
+          "hit1_delta": 0.1316
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 38,
+          "hit1_delta": 0.0263
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 38,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_gen",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 1,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-fixed",
+          "scope": "dev+test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 1,
+          "hit1_delta": 0.0
+        }
+      ],
+      "overall": {
+        "dev": {
+          "bm25": {
+            "n": 20,
+            "hit1": 0.45
+          },
+          "tfidf_proxy": {
+            "n": 20,
+            "hit1": 0.4
+          },
+          "rrf_tfidf": {
+            "n": 20,
+            "hit1": 0.45
+          },
+          "dense": {
+            "n": 20,
+            "hit1": 0.2
+          },
+          "zeroshot_none": {
+            "n": 20,
+            "hit1": 0.4
+          },
+          "qasper_only_gen": {
+            "n": 20,
+            "hit1": 0.5
+          },
+          "qasper_only_none": {
+            "n": 20,
+            "hit1": 0.5
+          },
+          "mixed_gen": {
+            "n": 20,
+            "hit1": 0.45
+          },
+          "mixed_none": {
+            "n": 20,
+            "hit1": 0.35
+          }
+        },
+        "test": {
+          "bm25": {
+            "n": 20,
+            "hit1": 0.25
+          },
+          "tfidf_proxy": {
+            "n": 20,
+            "hit1": 0.25
+          },
+          "rrf_tfidf": {
+            "n": 20,
+            "hit1": 0.25
+          },
+          "dense": {
+            "n": 20,
+            "hit1": 0.15
+          },
+          "zeroshot_none": {
+            "n": 20,
+            "hit1": 0.35
+          },
+          "qasper_only_gen": {
+            "n": 20,
+            "hit1": 0.5
+          },
+          "qasper_only_none": {
+            "n": 20,
+            "hit1": 0.4
+          },
+          "mixed_gen": {
+            "n": 20,
+            "hit1": 0.5
+          },
+          "mixed_none": {
+            "n": 20,
+            "hit1": 0.4
+          }
+        },
+        "dev+test": {
+          "bm25": {
+            "n": 40,
+            "hit1": 0.35
+          },
+          "tfidf_proxy": {
+            "n": 40,
+            "hit1": 0.325
+          },
+          "rrf_tfidf": {
+            "n": 40,
+            "hit1": 0.35
+          },
+          "dense": {
+            "n": 40,
+            "hit1": 0.175
+          },
+          "zeroshot_none": {
+            "n": 40,
+            "hit1": 0.375
+          },
+          "qasper_only_gen": {
+            "n": 40,
+            "hit1": 0.5
+          },
+          "qasper_only_none": {
+            "n": 40,
+            "hit1": 0.45
+          },
+          "mixed_gen": {
+            "n": 40,
+            "hit1": 0.475
+          },
+          "mixed_none": {
+            "n": 40,
+            "hit1": 0.375
+          }
+        }
+      }
+    },
+    "QASPER-test-expanded": {
+      "bins_n": 1241,
+      "cases_n": 1241,
+      "rows": [
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 85,
+          "hit1": 0.2706,
+          "hit5": 0.6824
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 85,
+          "hit1": 0.2588,
+          "hit5": 0.6941
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 85,
+          "hit1": 0.2588,
+          "hit5": 0.7176
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 85,
+          "hit1": 0.4,
+          "hit5": 0.8118
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 85,
+          "hit1": 0.6118,
+          "hit5": 0.8941
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 1116,
+          "hit1": 0.2052,
+          "hit5": 0.5421
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 1116,
+          "hit1": 0.2106,
+          "hit5": 0.5403
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 1116,
+          "hit1": 0.2151,
+          "hit5": 0.552
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 1116,
+          "hit1": 0.3297,
+          "hit5": 0.6918
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 1116,
+          "hit1": 0.4525,
+          "hit5": 0.7437
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "bm25",
+          "label": "BM25",
+          "n": 40,
+          "hit1": 0.1,
+          "hit5": 0.35
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "tfidf_proxy",
+          "label": "TF-IDF",
+          "n": 40,
+          "hit1": 0.075,
+          "hit5": 0.325
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "rrf_tfidf",
+          "label": "RRF(BM25+TF-IDF)",
+          "n": 40,
+          "hit1": 0.1,
+          "hit5": 0.375
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "label": "零样本 Cross-Encoder(none 槽)",
+          "n": 40,
+          "hit1": 0.225,
+          "hit5": 0.475
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "label": "混合微调(none 槽)",
+          "n": 40,
+          "hit1": 0.225,
+          "hit5": 0.45
+        }
+      ],
+      "hit1_deltas": [
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 85,
+          "hit1_delta": 0.2118
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "short (≤20)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 85,
+          "hit1_delta": 0.1412
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 1116,
+          "hit1_delta": 0.1228
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "medium (21–100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 1116,
+          "hit1_delta": 0.1147
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "mixed_none",
+          "reference": "zeroshot_none",
+          "n": 40,
+          "hit1_delta": 0.0
+        },
+        {
+          "dataset": "QASPER-test-expanded",
+          "scope": "test",
+          "group": "long (>100)",
+          "method": "zeroshot_none",
+          "reference": "rrf_tfidf",
+          "n": 40,
+          "hit1_delta": 0.125
+        }
+      ],
+      "overall": {
+        "test": {
+          "bm25": {
+            "n": 1241,
+            "hit1": 0.2063
+          },
+          "tfidf_proxy": {
+            "n": 1241,
+            "hit1": 0.2095
+          },
+          "rrf_tfidf": {
+            "n": 1241,
+            "hit1": 0.2143
+          },
+          "zeroshot_none": {
+            "n": 1241,
+            "hit1": 0.3312
+          },
+          "mixed_none": {
+            "n": 1241,
+            "hit1": 0.4561
+          }
+        }
+      }
+    }
+  }
+}
