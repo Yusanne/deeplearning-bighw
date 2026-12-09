@@ -30,10 +30,10 @@ plt.rcParams.update({
 })
 
 INK = "black"
-BLUE = "#3A6BB5"        # 基线/弃答（validated）
-ROSE = "#EE6677"        # 微调/对比项
-PURPLE = "#AA3377"      # 零样本 CE
-GREEN = "#228833"       # 备用
+BLUE = "#7D9CC0"        # 雾蓝：基线/弃答（莫兰迪）
+ROSE = "#A66E7F"        # 豆沙：微调/无依据作答（莫兰迪）
+PURPLE = "#9D8BB5"      # 雾紫（备用）
+GREEN = "#AEBFA8"       # 灰绿：Hit@5/良性（莫兰迪）
 EDGE = INK
 
 
@@ -48,9 +48,9 @@ def fig1(out):
     fig, ax = plt.subplots(figsize=(6.4, 2.3))
     ax.axis("off")
     boxes = [
-        (0.015, 0.22, 0.205, 0.60, "证据层\nPDF 逐页解析\nBM25 + TF-IDF\nRRF 融合 Top-20", "#DCE7F5"),
-        (0.275, 0.22, 0.215, 0.60, "排序层\nCross-Encoder\n(问题, 答案, 证据)\n重排 Top-k", "#E4EFDD"),
-        (0.545, 0.22, 0.205, 0.60, "诊断层\n删除 / 替换 /\n良性增补\n三类证据干预", "#F5DFE4"),
+        (0.015, 0.22, 0.205, 0.60, "证据层\nPDF 逐页解析\nBM25 + TF-IDF\nRRF 融合 Top-20", "#D8E1EC"),
+        (0.275, 0.22, 0.215, 0.60, "排序层\nCross-Encoder\n(问题, 答案, 证据)\n重排 Top-k", "#DCE4D6"),
+        (0.545, 0.22, 0.205, 0.60, "诊断层\n删除 / 替换 /\n良性增补\n三类证据干预", "#EAD6DC"),
         (0.810, 0.22, 0.175, 0.60, "输出\n证据定位指标\n引用依赖判定\n拒答决策", "#efefef"),
     ]
     for x, y, w, h, t, fc in boxes:
@@ -106,7 +106,7 @@ def fig3(out):
         ("混合微调", 0.456, 0.745, 0.582),
     ]
     metrics = ("Hit@1", "Hit@5", "MRR")
-    fills = (BLUE, "#228833", ROSE)
+    fills = (BLUE, GREEN, ROSE)
     hatches = ("", "", "")
     x = range(len(data)); w = 0.26
     fig, ax = plt.subplots(figsize=(5.8, 2.7))
