@@ -1,0 +1,3285 @@
+{
+  "checkpoint": "models/formal_mixed/epoch2.pt",
+  "eval_path": "data_splits/eval_main80.json",
+  "window_chars": 1200,
+  "stride_chars": 900,
+  "aggregation": "max page score across overlapping windows",
+  "skipped_missing_pages": 15,
+  "metrics": {
+    "dev": {
+      "n": 17,
+      "hit1": 0.5882,
+      "hit5": 0.8824,
+      "mrr": 0.7171,
+      "short_le20": {
+        "n": 13,
+        "hit1": 0.6154,
+        "hit5": 0.8462
+      },
+      "medium_21_100": {
+        "n": 3,
+        "hit1": 0.3333,
+        "hit5": 1.0
+      },
+      "long_gt100": {
+        "n": 1,
+        "hit1": 1.0,
+        "hit5": 1.0
+      }
+    },
+    "test": {
+      "n": 48,
+      "hit1": 0.5625,
+      "hit5": 0.7708,
+      "mrr": 0.6333,
+      "short_le20": {
+        "n": 12,
+        "hit1": 0.6667,
+        "hit5": 0.9167
+      },
+      "medium_21_100": {
+        "n": 27,
+        "hit1": 0.6667,
+        "hit5": 0.8519
+      },
+      "long_gt100": {
+        "n": 9,
+        "hit1": 0.1111,
+        "hit5": 0.3333
+      }
+    }
+  },
+  "rows": [
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::whoisthedefendantofthiscase?",
+      "doc_id": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+      "gold": [
+        0
+      ],
+      "gold_src": "official",
+      "document_pages": 15,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.09090909090909091
+        ]
+      },
+      "sliding_top5": [
+        4,
+        9,
+        10,
+        5,
+        11
+      ],
+      "candidate_pages": [
+        10,
+        6,
+        7,
+        14,
+        9,
+        8,
+        11,
+        5,
+        13,
+        0,
+        12,
+        3,
+        4,
+        2,
+        1
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::thedocumentrepresentswhichjudgesopinions",
+      "doc_id": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+      "gold": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "gold_src": "official",
+      "document_pages": 15,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        5,
+        0,
+        12,
+        3,
+        9
+      ],
+      "candidate_pages": [
+        14,
+        6,
+        5,
+        11,
+        4,
+        12,
+        10,
+        3,
+        2,
+        0,
+        9,
+        13,
+        1,
+        8,
+        7
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::writethefillingidandcasenumberinthisdocu",
+      "doc_id": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf",
+      "gold": [
+        0
+      ],
+      "gold_src": "official",
+      "document_pages": 15,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        0,
+        12,
+        4,
+        3,
+        8
+      ],
+      "candidate_pages": [
+        14,
+        0,
+        12,
+        10,
+        11,
+        4,
+        9,
+        13,
+        2,
+        6,
+        8,
+        1,
+        5,
+        7,
+        3
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howmanyquizzesarethereintheentirecourse?",
+      "doc_id": "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "gold": [
+        14,
+        15
+      ],
+      "gold_src": "official",
+      "document_pages": 17,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ]
+      },
+      "sliding_top5": [
+        16,
+        14,
+        2,
+        5,
+        3
+      ],
+      "candidate_pages": [
+        16,
+        0,
+        1,
+        10,
+        12,
+        2,
+        4,
+        8,
+        14,
+        7,
+        3,
+        11,
+        9,
+        5,
+        6,
+        13,
+        15
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howtopreparefortomorrowsworkplaceskillsf",
+      "doc_id": "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "gold": [
+        15
+      ],
+      "gold_src": "official",
+      "document_pages": 17,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        15,
+        14,
+        5,
+        6,
+        7
+      ],
+      "candidate_pages": [
+        4,
+        15,
+        14,
+        6,
+        7,
+        2,
+        5,
+        3,
+        8,
+        12,
+        10,
+        0,
+        13,
+        1,
+        11,
+        9,
+        16
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howmanycriticalthinkingcasestudiesareinc",
+      "doc_id": "f8d3a162ab9507e021d83dd109118b60.pdf",
+      "gold": [
+        2,
+        3,
+        6,
+        14
+      ],
+      "gold_src": "official",
+      "document_pages": 17,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        2,
+        14,
+        3,
+        6,
+        13
+      ],
+      "candidate_pages": [
+        6,
+        2,
+        14,
+        3,
+        13,
+        7,
+        8,
+        4,
+        10,
+        12,
+        0,
+        11,
+        9,
+        5,
+        1,
+        15,
+        16
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::0e94b4197b10096b1f4c699701570fbf.pdf::wherewasgestaltpsychologyconcieved?",
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "gold": [
+        1
+      ],
+      "gold_src": "official",
+      "document_pages": 15,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        1,
+        10,
+        2,
+        7
+      ],
+      "candidate_pages": [
+        1,
+        7,
+        10,
+        2
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::0e94b4197b10096b1f4c699701570fbf.pdf::howdoesthisdocumentdefinethelawofgoodges",
+      "doc_id": "0e94b4197b10096b1f4c699701570fbf.pdf",
+      "gold": [
+        10
+      ],
+      "gold_src": "official",
+      "document_pages": 15,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        10,
+        7,
+        1,
+        2
+      ],
+      "candidate_pages": [
+        10,
+        1,
+        7,
+        2
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::stereo_headset.pdf::whatiftheusbacadaptorsuppliesanoutputles",
+      "doc_id": "stereo_headset.pdf",
+      "gold": [
+        18
+      ],
+      "gold_src": "official",
+      "document_pages": 151,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        18,
+        130,
+        19,
+        129,
+        132
+      ],
+      "candidate_pages": [
+        18,
+        130,
+        129,
+        19,
+        132,
+        11,
+        8,
+        144,
+        46,
+        42,
+        56,
+        134,
+        50,
+        53,
+        60,
+        136,
+        150,
+        75,
+        95,
+        78
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::2312.09390v1.pdf::forthepaperbylongouyangpublishedin2022ho",
+      "doc_id": "2312.09390v1.pdf",
+      "gold": [
+        0,
+        1,
+        4,
+        6,
+        31,
+        46
+      ],
+      "gold_src": "official",
+      "document_pages": 49,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.1
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.25
+        ]
+      },
+      "sliding_top5": [
+        24,
+        23,
+        25,
+        6,
+        4
+      ],
+      "candidate_pages": [
+        18,
+        25,
+        23,
+        5,
+        17,
+        24,
+        3,
+        26,
+        1,
+        21,
+        47,
+        19,
+        6,
+        20,
+        46,
+        43,
+        22,
+        16,
+        4,
+        45
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::PH_2016.06.08_Economy-Final.pdf::amongall12referencesinthisreporthowmanya",
+      "doc_id": "PH_2016.06.08_Economy-Final.pdf",
+      "gold": [
+        1,
+        21,
+        22
+      ],
+      "gold_src": "official",
+      "document_pages": 23,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        1,
+        2,
+        18,
+        17,
+        7
+      ],
+      "candidate_pages": [
+        2,
+        22,
+        5,
+        1,
+        10,
+        12,
+        4,
+        15,
+        9,
+        7,
+        17,
+        8,
+        6,
+        3,
+        13,
+        21,
+        18,
+        19,
+        11,
+        14
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::asthechairmanoftheboardwhoservesasthepre",
+      "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+      "gold": [
+        8,
+        9
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        9,
+        8,
+        11,
+        10,
+        7
+      ],
+      "candidate_pages": [
+        8,
+        16,
+        9,
+        10,
+        6,
+        15,
+        11,
+        4,
+        3,
+        5,
+        13,
+        14,
+        1,
+        0,
+        2,
+        12,
+        19,
+        17,
+        18,
+        7
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::whoarethenon-executiveandindependentdire",
+      "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+      "gold": [
+        8
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ]
+      },
+      "sliding_top5": [
+        14,
+        8,
+        10,
+        15,
+        16
+      ],
+      "candidate_pages": [
+        10,
+        8,
+        15,
+        14,
+        16,
+        5,
+        6,
+        9,
+        0,
+        4,
+        11,
+        13,
+        2,
+        1,
+        3,
+        12,
+        19,
+        18,
+        17,
+        7
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::whatwasthevalueofabsolutepercentageshort",
+      "doc_id": "afe620b9beac86c1027b96d31d396407.pdf",
+      "gold": [
+        0
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        0,
+        2,
+        19,
+        4,
+        18
+      ],
+      "candidate_pages": [
+        0,
+        4,
+        2,
+        3,
+        16,
+        1,
+        15,
+        5,
+        13,
+        6,
+        14,
+        11,
+        8,
+        10,
+        12,
+        18,
+        9,
+        19,
+        17,
+        7
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::3276a5b991c49cf5f9a4af0f7d6fce67.pdf::whataretheamountsonchecksissuedtothemont",
+      "doc_id": "3276a5b991c49cf5f9a4af0f7d6fce67.pdf",
+      "gold": [
+        10
+      ],
+      "gold_src": "official",
+      "document_pages": 16,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.16666666666666666
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.1
+        ]
+      },
+      "sliding_top5": [
+        11,
+        4,
+        5,
+        9,
+        0
+      ],
+      "candidate_pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        14,
+        15
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::efd88e41c5f2606c57929cac6c1c0605.pdf::whichindividualleadthisprogram?",
+      "doc_id": "efd88e41c5f2606c57929cac6c1c0605.pdf",
+      "gold": [
+        13
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ]
+      },
+      "sliding_top5": [
+        6,
+        13,
+        18,
+        9,
+        7
+      ],
+      "candidate_pages": [
+        9,
+        11,
+        8,
+        5,
+        7,
+        18,
+        15,
+        3,
+        12,
+        16,
+        10,
+        4,
+        2,
+        0,
+        13,
+        17,
+        6,
+        14,
+        19
+      ]
+    },
+    {
+      "split": "dev",
+      "qid": "gen_ev::mm::dev::2005.12872v3.pdf::whatstheap50valueofdetrwithl1lossandwith",
+      "doc_id": "2005.12872v3.pdf",
+      "gold": [
+        12
+      ],
+      "gold_src": "official",
+      "document_pages": 26,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.25
+        ]
+      },
+      "sliding_top5": [
+        8,
+        9,
+        22,
+        12,
+        16
+      ],
+      "candidate_pages": [
+        22,
+        11,
+        7,
+        20,
+        5,
+        2,
+        1,
+        9,
+        12,
+        19,
+        8,
+        10,
+        0,
+        4,
+        23,
+        3,
+        13,
+        16,
+        21,
+        15
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2305.13186v3.pdf::howmanyusddollarswilltheauthorspendifthe",
+      "doc_id": "2305.13186v3.pdf",
+      "gold": [
+        3
+      ],
+      "gold_src": "official",
+      "document_pages": 27,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        3,
+        12,
+        1,
+        2,
+        16
+      ],
+      "candidate_pages": [
+        12,
+        3,
+        2,
+        4,
+        19,
+        5,
+        20,
+        16,
+        7,
+        1,
+        8,
+        6,
+        17,
+        0,
+        13,
+        22,
+        9,
+        18,
+        21,
+        15
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatisthefy2019fixedassetturnoverratiofo",
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "gold": [
+        68,
+        69
+      ],
+      "gold_src": "official",
+      "document_pages": 198,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        108,
+        173,
+        174,
+        78,
+        79
+      ],
+      "candidate_pages": [
+        79,
+        78,
+        77,
+        173,
+        58,
+        115,
+        142,
+        82,
+        174,
+        73,
+        172,
+        155,
+        117,
+        30,
+        55,
+        81,
+        177,
+        184,
+        123,
+        108
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatisinterestcoverageratioforactivsionb",
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "gold": [
+        69,
+        113
+      ],
+      "gold_src": "official",
+      "document_pages": 198,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.25
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.25
+        ]
+      },
+      "sliding_top5": [
+        173,
+        97,
+        96,
+        113,
+        176
+      ],
+      "candidate_pages": [
+        176,
+        185,
+        96,
+        113,
+        25,
+        155,
+        142,
+        76,
+        97,
+        173,
+        109,
+        57,
+        47,
+        120,
+        77,
+        60,
+        73,
+        23,
+        117,
+        184
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatvaluestockdoesactivsionblizzardrepur",
+      "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "gold": [
+        28
+      ],
+      "gold_src": "official",
+      "document_pages": 198,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.2
+        ]
+      },
+      "sliding_top5": [
+        119,
+        172,
+        97,
+        93,
+        28
+      ],
+      "candidate_pages": [
+        119,
+        28,
+        93,
+        31,
+        94,
+        50,
+        60,
+        128,
+        110,
+        142,
+        108,
+        172,
+        49,
+        47,
+        132,
+        97,
+        86,
+        161,
+        67,
+        131
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::52b3137455e7ca4df65021a200aef724.pdf::whatisthesumofthefilessizeofthe2fileswit",
+      "doc_id": "52b3137455e7ca4df65021a200aef724.pdf",
+      "gold": [],
+      "gold_src": "field-fallback",
+      "document_pages": 112,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        18,
+        55,
+        109,
+        108,
+        63
+      ],
+      "candidate_pages": [
+        18,
+        16,
+        107,
+        0,
+        15,
+        11,
+        48,
+        63,
+        110,
+        111,
+        81,
+        106,
+        45,
+        46,
+        50,
+        55,
+        109,
+        99,
+        108,
+        97
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::whichcreationhasmorestepstoremovethedrop",
+      "doc_id": "owners-manual-2170416.pdf",
+      "gold": [
+        9,
+        12
+      ],
+      "gold_src": "official",
+      "document_pages": 32,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        9,
+        12,
+        13,
+        24,
+        19
+      ],
+      "candidate_pages": [
+        9,
+        13,
+        24,
+        28,
+        23,
+        7,
+        10,
+        27,
+        25,
+        12,
+        20,
+        6,
+        14,
+        1,
+        15,
+        3,
+        19,
+        16,
+        17,
+        11
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::inthebeforeusingyourrefrigeratorsectioni",
+      "doc_id": "owners-manual-2170416.pdf",
+      "gold": [
+        6,
+        7
+      ],
+      "gold_src": "official",
+      "document_pages": 32,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        6,
+        8,
+        7,
+        3,
+        1
+      ],
+      "candidate_pages": [
+        6,
+        1,
+        3,
+        8,
+        28,
+        23,
+        20,
+        27,
+        7,
+        15,
+        16,
+        24,
+        21,
+        25,
+        26,
+        19,
+        30,
+        29,
+        17,
+        13
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::howmanystepsarerequiredtoreplacethegrill",
+      "doc_id": "owners-manual-2170416.pdf",
+      "gold": [
+        16
+      ],
+      "gold_src": "official",
+      "document_pages": 32,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        16,
+        22,
+        27,
+        7,
+        1
+      ],
+      "candidate_pages": [
+        27,
+        16,
+        24,
+        7,
+        23,
+        28,
+        22,
+        14,
+        21,
+        8,
+        20,
+        15,
+        13,
+        6,
+        1,
+        2,
+        9,
+        10,
+        3,
+        30
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2307.09288v2.pdf::howmanyslotsaremissedintable21?",
+      "doc_id": "2307.09288v2.pdf",
+      "gold": [
+        48
+      ],
+      "gold_src": "official",
+      "document_pages": 77,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        47,
+        74,
+        70,
+        56,
+        8
+      ],
+      "candidate_pages": [
+        56,
+        21,
+        65,
+        71,
+        59,
+        57,
+        22,
+        8,
+        70,
+        66,
+        31,
+        47,
+        30,
+        19,
+        7,
+        67,
+        23,
+        46,
+        74,
+        33
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2307.09288v2.pdf::whichmodelperformsbestin0-shotsettingonq",
+      "doc_id": "2307.09288v2.pdf",
+      "gold": [
+        49
+      ],
+      "gold_src": "official",
+      "document_pages": 77,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.25
+        ]
+      },
+      "sliding_top5": [
+        47,
+        11,
+        7,
+        49,
+        33
+      ],
+      "candidate_pages": [
+        47,
+        49,
+        46,
+        7,
+        33,
+        30,
+        11,
+        21,
+        53,
+        6,
+        12,
+        9,
+        22,
+        23,
+        73,
+        71,
+        10,
+        68,
+        25,
+        24
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2023.findings-emnlp.248.pdf::whichdatasetusedinthispaperwasproposedin",
+      "doc_id": "2023.findings-emnlp.248.pdf",
+      "gold": [
+        5,
+        13
+      ],
+      "gold_src": "official",
+      "document_pages": 19,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        5,
+        1,
+        0,
+        4,
+        10
+      ],
+      "candidate_pages": [
+        5,
+        7,
+        2,
+        9,
+        4,
+        13,
+        0,
+        6,
+        3,
+        1,
+        12,
+        8,
+        16,
+        10,
+        17,
+        15,
+        11,
+        14,
+        18
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf::accordingtothe2015nationalsurveyoflatino",
+      "doc_id": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf",
+      "gold": [
+        25
+      ],
+      "gold_src": "official",
+      "document_pages": 32,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ]
+      },
+      "sliding_top5": [
+        24,
+        25,
+        23,
+        6,
+        27
+      ],
+      "candidate_pages": [
+        25,
+        26,
+        6,
+        27,
+        24,
+        28,
+        7,
+        4,
+        9,
+        5,
+        11,
+        20,
+        23,
+        8,
+        15,
+        17,
+        14,
+        21,
+        10,
+        16
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf::whichprogrammebycourseworkwithdisciplina",
+      "doc_id": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf",
+      "gold": [
+        4
+      ],
+      "gold_src": "official",
+      "document_pages": 17,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        4,
+        1,
+        10,
+        5,
+        9
+      ],
+      "candidate_pages": [
+        4,
+        14,
+        9,
+        2,
+        10,
+        7,
+        5,
+        11,
+        6,
+        15,
+        12,
+        13,
+        1,
+        8,
+        3,
+        16
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::ISEP_student_handbook_2020.pdf::whatisthemaximumhoursofisepbuddyschemedo",
+      "doc_id": "ISEP_student_handbook_2020.pdf",
+      "gold": [
+        8,
+        9
+      ],
+      "gold_src": "official",
+      "document_pages": 24,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ]
+      },
+      "sliding_top5": [
+        10,
+        9,
+        8,
+        11,
+        5
+      ],
+      "candidate_pages": [
+        9,
+        10,
+        8,
+        16,
+        11,
+        13,
+        14,
+        15,
+        3,
+        19,
+        2,
+        6,
+        4,
+        5,
+        17,
+        18,
+        20,
+        12,
+        21,
+        7
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::DSA-278777.pdf::whichporthasthealternativefunctionthatca",
+      "doc_id": "DSA-278777.pdf",
+      "gold": [
+        3
+      ],
+      "gold_src": "official",
+      "document_pages": 21,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.16666666666666666
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        3,
+        13,
+        17,
+        7,
+        16
+      ],
+      "candidate_pages": [
+        3,
+        13,
+        17,
+        18,
+        4,
+        16,
+        0,
+        14,
+        8,
+        6,
+        5,
+        11,
+        20,
+        12,
+        7,
+        19,
+        2,
+        15,
+        9,
+        1
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::RAR.pdf::inthe4-shotclassificationtaskhowmuchhigh",
+      "doc_id": "RAR.pdf",
+      "gold": [
+        23,
+        24
+      ],
+      "gold_src": "official",
+      "document_pages": 28,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ]
+      },
+      "sliding_top5": [
+        10,
+        26,
+        23,
+        24,
+        27
+      ],
+      "candidate_pages": [
+        10,
+        26,
+        12,
+        11,
+        8,
+        23,
+        24,
+        20,
+        6,
+        21,
+        22,
+        25,
+        2,
+        1,
+        9,
+        27,
+        3,
+        4,
+        13,
+        5
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2310.05634v2.pdf::accordingtoauthorsdefinitiononconsciousi",
+      "doc_id": "2310.05634v2.pdf",
+      "gold": [
+        1,
+        2
+      ],
+      "gold_src": "official",
+      "document_pages": 24,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ]
+      },
+      "sliding_top5": [
+        3,
+        4,
+        1,
+        7,
+        0
+      ],
+      "candidate_pages": [
+        1,
+        3,
+        0,
+        5,
+        12,
+        7,
+        4,
+        8,
+        11,
+        2,
+        14,
+        9,
+        17,
+        19,
+        18,
+        6,
+        13,
+        23,
+        21,
+        20
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::698bba535087fa9a7f9009e172a7f763.pdf::howmanypagesdoeswebsitesaddressappeared?",
+      "doc_id": "698bba535087fa9a7f9009e172a7f763.pdf",
+      "gold": [
+        11,
+        14,
+        16
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.16666666666666666
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ]
+      },
+      "sliding_top5": [
+        7,
+        0,
+        16,
+        4,
+        15
+      ],
+      "candidate_pages": [
+        15,
+        14,
+        13,
+        8,
+        19,
+        12,
+        9,
+        4,
+        17,
+        18,
+        10,
+        11,
+        16,
+        2,
+        6,
+        7,
+        0
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::honor_watch_gs_pro.pdf::howmanydistinctbuttonfunctionsaretheredu",
+      "doc_id": "honor_watch_gs_pro.pdf",
+      "gold": [
+        11,
+        12
+      ],
+      "gold_src": "official",
+      "document_pages": 42,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        11,
+        18,
+        17,
+        2,
+        20
+      ],
+      "candidate_pages": [
+        18,
+        11,
+        22,
+        17,
+        27,
+        29,
+        15,
+        24,
+        14,
+        20,
+        19,
+        32,
+        7,
+        26,
+        25,
+        40,
+        2,
+        23,
+        10,
+        5
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::User_Manual_1500S_Classic_EN.pdf::whataretheerrordescriptionscorresponding",
+      "doc_id": "User_Manual_1500S_Classic_EN.pdf",
+      "gold": [
+        87,
+        88
+      ],
+      "gold_src": "official",
+      "document_pages": 108,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        87,
+        88,
+        4,
+        86,
+        68
+      ],
+      "candidate_pages": [
+        88,
+        86,
+        87,
+        85,
+        91,
+        44,
+        90,
+        103,
+        71,
+        89,
+        96,
+        95,
+        1,
+        68,
+        70,
+        52,
+        4,
+        28,
+        42,
+        29
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2305.14160v4.pdf::howmuchdoestheanchorre-weightingmethodim",
+      "doc_id": "2305.14160v4.pdf",
+      "gold": [
+        6
+      ],
+      "gold_src": "official",
+      "document_pages": 16,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        6,
+        5,
+        1,
+        0,
+        8
+      ],
+      "candidate_pages": [
+        5,
+        0,
+        6,
+        1,
+        4,
+        11,
+        7,
+        2,
+        8,
+        14,
+        3,
+        10,
+        12,
+        13,
+        9,
+        15
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::tacl_a_00660.pdf::forthepapersthatadoptedtheself-refinestr",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold": [
+        5,
+        8
+      ],
+      "gold_src": "official",
+      "document_pages": 23,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        8,
+        12,
+        5,
+        6,
+        3
+      ],
+      "candidate_pages": [
+        3,
+        6,
+        9,
+        10,
+        11,
+        1,
+        4,
+        7,
+        0,
+        12,
+        8,
+        2,
+        20,
+        17,
+        19,
+        15,
+        5,
+        13,
+        22,
+        14
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::tacl_a_00660.pdf::amongthethreecorrectionstrategies:traini",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold": [
+        4,
+        5
+      ],
+      "gold_src": "official",
+      "document_pages": 23,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        4,
+        8,
+        7,
+        3,
+        6
+      ],
+      "candidate_pages": [
+        3,
+        9,
+        10,
+        4,
+        11,
+        8,
+        1,
+        7,
+        6,
+        12,
+        0,
+        2,
+        13,
+        14,
+        5,
+        17,
+        21,
+        19,
+        22,
+        20
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::tacl_a_00660.pdf::doessection33citemorepapersthansection31",
+      "doc_id": "tacl_a_00660.pdf",
+      "gold": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "gold_src": "official",
+      "document_pages": 23,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        4,
+        3,
+        1,
+        7,
+        9
+      ],
+      "candidate_pages": [
+        3,
+        4,
+        2,
+        6,
+        7,
+        10,
+        9,
+        1,
+        5,
+        14,
+        12,
+        8,
+        0,
+        11,
+        18,
+        21,
+        19,
+        13,
+        15,
+        17
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatisthefy2021inventoryturnoverratiofor",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "gold": [
+        58,
+        60
+      ],
+      "gold_src": "official",
+      "document_pages": 109,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        88,
+        44,
+        16,
+        8,
+        11
+      ],
+      "candidate_pages": [
+        3,
+        25,
+        64,
+        83,
+        8,
+        69,
+        44,
+        49,
+        50,
+        29,
+        30,
+        7,
+        88,
+        27,
+        24,
+        16,
+        11,
+        36,
+        12,
+        2
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatiscashratioinfy2021fornike?roundyour",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "gold": [
+        60
+      ],
+      "gold_src": "official",
+      "document_pages": 109,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        48,
+        29,
+        8,
+        44,
+        34
+      ],
+      "candidate_pages": [
+        83,
+        25,
+        3,
+        8,
+        50,
+        7,
+        12,
+        29,
+        30,
+        5,
+        48,
+        64,
+        44,
+        4,
+        2,
+        68,
+        34,
+        24,
+        36,
+        38
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatiscashconversioncycleinfy2021fornike",
+      "doc_id": "NIKE_2021_10K.pdf",
+      "gold": [
+        58,
+        60
+      ],
+      "gold_src": "official",
+      "document_pages": 109,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        48,
+        43,
+        89,
+        8,
+        36
+      ],
+      "candidate_pages": [
+        83,
+        25,
+        3,
+        36,
+        8,
+        7,
+        50,
+        89,
+        43,
+        35,
+        12,
+        29,
+        30,
+        5,
+        48,
+        64,
+        44,
+        68,
+        4,
+        34
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::Macbook_air.pdf::imamacbookairuserinmexicoaccordingtothis",
+      "doc_id": "Macbook_air.pdf",
+      "gold": [
+        53,
+        54
+      ],
+      "gold_src": "official",
+      "document_pages": 76,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        53,
+        52,
+        35,
+        40,
+        42
+      ],
+      "candidate_pages": [
+        53,
+        52,
+        35,
+        55,
+        42,
+        15,
+        5,
+        36,
+        67,
+        26,
+        9,
+        7,
+        34,
+        12,
+        49,
+        30,
+        64,
+        60,
+        40,
+        71
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::edb88a99670417f64a6b719646aed326.pdf::whereisthecomplainantfrom?youranswershou",
+      "doc_id": "edb88a99670417f64a6b719646aed326.pdf",
+      "gold": [],
+      "gold_src": "field-fallback",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        2,
+        8
+      ],
+      "candidate_pages": [
+        2,
+        8
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2401.18059v1.pdf::whatmodelistheclusteringalgorithmofthisp",
+      "doc_id": "2401.18059v1.pdf",
+      "gold": [
+        2,
+        3
+      ],
+      "gold_src": "official",
+      "document_pages": 23,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        3,
+        2,
+        15,
+        1,
+        0
+      ],
+      "candidate_pages": [
+        3,
+        2,
+        19,
+        15,
+        4,
+        18,
+        17,
+        5,
+        20,
+        0,
+        6,
+        1,
+        16,
+        8,
+        11,
+        7,
+        14,
+        21,
+        13,
+        9
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::f86d073b0d735ac873a65d906ba82758.pdf::whatistotaldividendoferstwhileitchotelsl",
+      "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "gold": [
+        12
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        12,
+        10,
+        15,
+        16,
+        7
+      ],
+      "candidate_pages": [
+        12,
+        15,
+        10,
+        18,
+        2,
+        7,
+        14,
+        19,
+        0,
+        13,
+        17,
+        16,
+        11,
+        1,
+        6,
+        3,
+        5,
+        9,
+        8,
+        4
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::f86d073b0d735ac873a65d906ba82758.pdf::whatisthesumratioofsharesheldofthetop-3s",
+      "doc_id": "f86d073b0d735ac873a65d906ba82758.pdf",
+      "gold": [
+        8
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        8,
+        7,
+        15,
+        9,
+        2
+      ],
+      "candidate_pages": [
+        5,
+        7,
+        14,
+        18,
+        3,
+        8,
+        6,
+        2,
+        1,
+        11,
+        12,
+        19,
+        15,
+        4,
+        0,
+        17,
+        9,
+        10,
+        16,
+        13
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2024.ug.eprospectus.pdf::whichgroupsofapplicantshavethelastestend",
+      "doc_id": "2024.ug.eprospectus.pdf",
+      "gold": [
+        24
+      ],
+      "gold_src": "official",
+      "document_pages": 27,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        24,
+        25,
+        10,
+        9,
+        17
+      ],
+      "candidate_pages": [
+        24,
+        17,
+        16,
+        4,
+        22,
+        12,
+        14,
+        9,
+        6,
+        20,
+        15,
+        25,
+        1,
+        21,
+        11,
+        10,
+        5,
+        23,
+        13,
+        8
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::fd76bbefe469561966e5387aa709c482.pdf::whenwasthelastseriousshockrecordedinthet",
+      "doc_id": "fd76bbefe469561966e5387aa709c482.pdf",
+      "gold": [
+        6
+      ],
+      "gold_src": "official",
+      "document_pages": 17,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.2
+        ]
+      },
+      "sliding_top5": [
+        7,
+        13,
+        8,
+        10,
+        6
+      ],
+      "candidate_pages": [
+        7,
+        12,
+        16,
+        14,
+        13,
+        10,
+        11,
+        15,
+        8,
+        6,
+        0,
+        9,
+        1,
+        2,
+        4
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::2023.acl-long.386.pdf::whichtypeofsemanticerrorshasthelowesttot",
+      "doc_id": "2023.acl-long.386.pdf",
+      "gold": [
+        7
+      ],
+      "gold_src": "official",
+      "document_pages": 24,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        7,
+        4,
+        5,
+        6,
+        14
+      ],
+      "candidate_pages": [
+        7,
+        6,
+        3,
+        8,
+        20,
+        12,
+        2,
+        0,
+        19,
+        1,
+        5,
+        10,
+        14,
+        22,
+        4,
+        16,
+        17,
+        15,
+        11,
+        13
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::fdac8d1e9ef56519371df7e6532df27d.pdf::whataretheusesofindianremotesensingsatel",
+      "doc_id": "fdac8d1e9ef56519371df7e6532df27d.pdf",
+      "gold": [
+        5
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        5,
+        14,
+        7,
+        4,
+        9
+      ],
+      "candidate_pages": [
+        2,
+        14,
+        5,
+        9,
+        11,
+        3,
+        6,
+        8,
+        7,
+        4,
+        13,
+        10,
+        19,
+        12,
+        15,
+        18,
+        0,
+        1,
+        17
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::SnapNTell.pdf::inthe3rdwikifilteringhowmanymoreentities",
+      "doc_id": "SnapNTell.pdf",
+      "gold": [
+        12
+      ],
+      "gold_src": "official",
+      "document_pages": 20,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        12,
+        2,
+        11,
+        4,
+        7
+      ],
+      "candidate_pages": [
+        12,
+        2,
+        11,
+        14,
+        6,
+        7,
+        13,
+        0,
+        3,
+        1,
+        4,
+        18,
+        5,
+        9,
+        15,
+        19,
+        8,
+        10,
+        17,
+        16
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatistotalliabilitiesforcostcoinfy2021?",
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "gold": [
+        37
+      ],
+      "gold_src": "official",
+      "document_pages": 76,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        37,
+        46,
+        60,
+        40,
+        45
+      ],
+      "candidate_pages": [
+        59,
+        60,
+        46,
+        24,
+        37,
+        5,
+        19,
+        45,
+        52,
+        29,
+        49,
+        30,
+        57,
+        22,
+        58,
+        40,
+        21,
+        48,
+        28,
+        53
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatistotallong-termliabilitiesforcostco",
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "gold": [
+        37
+      ],
+      "gold_src": "official",
+      "document_pages": 76,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        37,
+        39,
+        46,
+        52,
+        50
+      ],
+      "candidate_pages": [
+        37,
+        50,
+        52,
+        30,
+        57,
+        44,
+        45,
+        21,
+        42,
+        46,
+        24,
+        49,
+        5,
+        51,
+        19,
+        48,
+        29,
+        39,
+        27,
+        28
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatisoperatingcashflowtocurrentliabilit",
+      "doc_id": "COSTCO_2021_10K.pdf",
+      "gold": [
+        37,
+        39
+      ],
+      "gold_src": "official",
+      "document_pages": 76,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        39,
+        28,
+        46,
+        53,
+        2
+      ],
+      "candidate_pages": [
+        28,
+        22,
+        60,
+        39,
+        53,
+        14,
+        40,
+        59,
+        41,
+        30,
+        5,
+        13,
+        2,
+        46,
+        21,
+        26,
+        4,
+        25,
+        27,
+        44
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::8e7c4cb542ad160f80fb3d795ada35d8.pdf::whatpercentageoflandareawasrezonedintheb",
+      "doc_id": "8e7c4cb542ad160f80fb3d795ada35d8.pdf",
+      "gold": [
+        7
+      ],
+      "gold_src": "official",
+      "document_pages": 17,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        7,
+        11,
+        4,
+        9,
+        2
+      ],
+      "candidate_pages": [
+        7,
+        16,
+        12,
+        11,
+        8,
+        3,
+        13,
+        9,
+        2,
+        5,
+        15,
+        10,
+        1,
+        4,
+        14,
+        6,
+        0
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::t480_ug_en.pdf::howmanyconnectorsarethereontherightsidev",
+      "doc_id": "t480_ug_en.pdf",
+      "gold": [
+        21
+      ],
+      "gold_src": "official",
+      "document_pages": 170,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        2,
+        18,
+        56,
+        101,
+        66
+      ],
+      "candidate_pages": [
+        101,
+        44,
+        34,
+        66,
+        35,
+        2,
+        56,
+        104,
+        54,
+        45,
+        119,
+        96,
+        18,
+        94,
+        70,
+        67,
+        43,
+        146,
+        142,
+        80
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::bdf54dxa.pdf::howmanypossibleproblemsdoesthediswasherm",
+      "doc_id": "bdf54dxa.pdf",
+      "gold": [
+        29,
+        30,
+        31
+      ],
+      "gold_src": "official",
+      "document_pages": 54,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        53
+      ],
+      "candidate_pages": [
+        53
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::nova_y70.pdf::whatdevicesotherthanphoneareintroducedfo",
+      "doc_id": "nova_y70.pdf",
+      "gold": [
+        10,
+        11
+      ],
+      "gold_src": "official",
+      "document_pages": 45,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        11,
+        23,
+        10,
+        24,
+        22
+      ],
+      "candidate_pages": [
+        10,
+        22,
+        30,
+        11,
+        23,
+        20,
+        27,
+        24,
+        19,
+        26,
+        7,
+        39,
+        18,
+        21,
+        33,
+        16,
+        43,
+        40,
+        31,
+        34
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf::whatisthelastyearpresentinthetabuluarcol",
+      "doc_id": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf",
+      "gold": [
+        4
+      ],
+      "gold_src": "official",
+      "document_pages": 15,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          1,
+          0.5
+        ]
+      },
+      "sliding_top5": [
+        3,
+        4,
+        13,
+        1,
+        0
+      ],
+      "candidate_pages": [
+        1,
+        4,
+        0,
+        13,
+        11,
+        14,
+        9,
+        7,
+        6,
+        3,
+        10,
+        8,
+        5,
+        2,
+        12
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatisresearchanddevelopmentexpenseofnef",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold": [
+        23
+      ],
+      "gold_src": "official",
+      "document_pages": 72,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          1,
+          0.3333333333333333
+        ],
+        "sliding_finetuned_gen": [
+          1,
+          1,
+          1.0
+        ]
+      },
+      "sliding_top5": [
+        23,
+        25,
+        39,
+        26,
+        24
+      ],
+      "candidate_pages": [
+        25,
+        23,
+        24,
+        26,
+        29,
+        45,
+        47,
+        30,
+        5,
+        18,
+        31,
+        8,
+        39,
+        27,
+        44,
+        49,
+        51,
+        56,
+        11,
+        50
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatisadvertsingexpensetosalesratioofnef",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold": [
+        39,
+        46
+      ],
+      "gold_src": "official",
+      "document_pages": 72,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        26,
+        24,
+        30,
+        18,
+        23
+      ],
+      "candidate_pages": [
+        26,
+        27,
+        24,
+        18,
+        30,
+        8,
+        44,
+        38,
+        4,
+        51,
+        45,
+        29,
+        47,
+        28,
+        25,
+        0,
+        53,
+        54,
+        23,
+        11
+      ]
+    },
+    {
+      "split": "test",
+      "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatissalestoworkingcapitalratioofneflix",
+      "doc_id": "NETFLIX_2015_10K.pdf",
+      "gold": [
+        39,
+        42
+      ],
+      "gold_src": "official",
+      "document_pages": 72,
+      "metrics": {
+        "baseline_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ],
+        "sliding_finetuned_gen": [
+          0,
+          0,
+          0.0
+        ]
+      },
+      "sliding_top5": [
+        26,
+        27,
+        16,
+        30,
+        55
+      ],
+      "candidate_pages": [
+        26,
+        27,
+        11,
+        18,
+        30,
+        25,
+        17,
+        54,
+        8,
+        51,
+        4,
+        16,
+        20,
+        58,
+        0,
+        45,
+        29,
+        53,
+        55,
+        44
+      ]
+    }
+  ]
+}
