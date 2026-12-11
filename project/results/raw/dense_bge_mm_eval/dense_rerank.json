@@ -1,0 +1,3357 @@
+{
+ "model": "BAAI/bge-m3",
+ "eval_path": "data_splits/eval_main80.json",
+ "pages_dir": "data/pages",
+ "metrics": {
+  "dev": {
+   "bm25": {
+    "hit1": 0.412,
+    "hit5": 0.765,
+    "mrr": 0.578,
+    "n": 17
+   },
+   "tfidf_proxy": {
+    "hit1": 0.471,
+    "hit5": 0.647,
+    "mrr": 0.571,
+    "n": 17
+   },
+   "rrf_tfidf": {
+    "hit1": 0.412,
+    "hit5": 0.647,
+    "mrr": 0.564,
+    "n": 17
+   },
+   "dense": {
+    "hit1": 0.471,
+    "hit5": 0.941,
+    "mrr": 0.617,
+    "n": 17
+   },
+   "rrf_dense": {
+    "hit1": 0.529,
+    "hit5": 0.882,
+    "mrr": 0.692,
+    "n": 17
+   }
+  },
+  "test": {
+   "bm25": {
+    "hit1": 0.396,
+    "hit5": 0.667,
+    "mrr": 0.518,
+    "n": 48
+   },
+   "tfidf_proxy": {
+    "hit1": 0.375,
+    "hit5": 0.667,
+    "mrr": 0.513,
+    "n": 48
+   },
+   "rrf_tfidf": {
+    "hit1": 0.375,
+    "hit5": 0.688,
+    "mrr": 0.516,
+    "n": 48
+   },
+   "dense": {
+    "hit1": 0.354,
+    "hit5": 0.604,
+    "mrr": 0.479,
+    "n": 48
+   },
+   "rrf_dense": {
+    "hit1": 0.354,
+    "hit5": 0.667,
+    "mrr": 0.51,
+    "n": 48
+   }
+  }
+ },
+ "rows": [
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf|Who is the defendant of this case?",
+   "gold": [
+    0
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.125
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.08333333333333333
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.1
+    ],
+    "dense": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "dense_top5": [
+    2,
+    12,
+    0,
+    14,
+    10
+   ],
+   "rrf_dense_top5": [
+    10,
+    14,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf|The document represents which judges' op",
+   "gold": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    14,
+    12,
+    11,
+    13,
+    0
+   ],
+   "rrf_dense_top5": [
+    14,
+    12,
+    11,
+    5,
+    0
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf|Write the filling id and case number in ",
+   "gold": [
+    0
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    4,
+    12,
+    0,
+    11,
+    3
+   ],
+   "rrf_dense_top5": [
+    0,
+    12,
+    11,
+    4,
+    14
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "f8d3a162ab9507e021d83dd109118b60.pdf|How many quizzes are there in the entire",
+   "gold": [
+    14,
+    15
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "dense": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.125
+    ]
+   },
+   "dense_top5": [
+    0,
+    2,
+    15,
+    5,
+    16
+   ],
+   "rrf_dense_top5": [
+    0,
+    16,
+    2,
+    1,
+    10
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "f8d3a162ab9507e021d83dd109118b60.pdf|How to prepare for Tomorrow's Workplace ",
+   "gold": [
+    15
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    15,
+    3,
+    2,
+    5,
+    16
+   ],
+   "rrf_dense_top5": [
+    15,
+    4,
+    2,
+    3,
+    5
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "f8d3a162ab9507e021d83dd109118b60.pdf|How many critical thinking case studies ",
+   "gold": [
+    2,
+    3,
+    6,
+    14
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    6,
+    3,
+    2,
+    16,
+    0
+   ],
+   "rrf_dense_top5": [
+    6,
+    3,
+    2,
+    0,
+    13
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "0e94b4197b10096b1f4c699701570fbf.pdf|Where was Gestalt psychology concieved?",
+   "gold": [
+    1
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    1,
+    10,
+    7,
+    2
+   ],
+   "rrf_dense_top5": [
+    1,
+    7,
+    10,
+    2
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "0e94b4197b10096b1f4c699701570fbf.pdf|How does this document define the law of",
+   "gold": [
+    10
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    10,
+    1,
+    7,
+    2
+   ],
+   "rrf_dense_top5": [
+    10,
+    1,
+    7,
+    2
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "stereo_headset.pdf|What if the USB AC adaptor supplies an o",
+   "gold": [
+    18
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     1,
+     0.2
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    130,
+    132,
+    129,
+    128,
+    18
+   ],
+   "rrf_dense_top5": [
+    130,
+    18,
+    129,
+    132,
+    19
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "2312.09390v1.pdf|For the paper by Long Ouyang published i",
+   "gold": [
+    0,
+    1,
+    4,
+    6,
+    31,
+    46
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.2
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.08333333333333333
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "dense": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    25,
+    19,
+    23,
+    1,
+    28
+   ],
+   "rrf_dense_top5": [
+    25,
+    1,
+    23,
+    18,
+    17
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "PH_2016.06.08_Economy-Final.pdf|Among all 12 references in this report, ",
+   "gold": [
+    1,
+    21,
+    22
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    17,
+    22,
+    21,
+    1,
+    2
+   ],
+   "rrf_dense_top5": [
+    22,
+    2,
+    1,
+    10,
+    21
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "afe620b9beac86c1027b96d31d396407.pdf|As the Chairman of the Board who serves ",
+   "gold": [
+    8,
+    9
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    9,
+    17,
+    10,
+    11,
+    13
+   ],
+   "rrf_dense_top5": [
+    9,
+    11,
+    10,
+    13,
+    8
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "afe620b9beac86c1027b96d31d396407.pdf|Who are the non-executive and independen",
+   "gold": [
+    8
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     0,
+     0.14285714285714285
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "dense_top5": [
+    12,
+    17,
+    16,
+    9,
+    15
+   ],
+   "rrf_dense_top5": [
+    15,
+    16,
+    8,
+    10,
+    14
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "afe620b9beac86c1027b96d31d396407.pdf|What was the value of absolute percentag",
+   "gold": [
+    0
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    0,
+    18,
+    17,
+    19,
+    11
+   ],
+   "rrf_dense_top5": [
+    0,
+    1,
+    11,
+    2,
+    16
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "3276a5b991c49cf5f9a4af0f7d6fce67.pdf|What are the amounts on checks issued to",
+   "gold": [
+    10
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "dense": [
+     0,
+     1,
+     0.2
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.14285714285714285
+    ]
+   },
+   "dense_top5": [
+    0,
+    2,
+    1,
+    14,
+    10
+   ],
+   "rrf_dense_top5": [
+    0,
+    1,
+    2,
+    4,
+    3
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "efd88e41c5f2606c57929cac6c1c0605.pdf|Which individual lead this program?",
+   "gold": [
+    13
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.07692307692307693
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.058823529411764705
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "dense_top5": [
+    13,
+    15,
+    16,
+    2,
+    0
+   ],
+   "rrf_dense_top5": [
+    15,
+    16,
+    13,
+    18,
+    11
+   ]
+  },
+  {
+   "split": "dev",
+   "dataset": "mmlongbench_doc",
+   "qid": "2005.12872v3.pdf|What's the AP50 value of DETR with L1 lo",
+   "gold": [
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "dense": [
+     0,
+     1,
+     0.2
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    11,
+    9,
+    8,
+    7,
+    12
+   ],
+   "rrf_dense_top5": [
+    11,
+    12,
+    7,
+    8,
+    22
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2305.13186v3.pdf|How many USD dollars will the author spe",
+   "gold": [
+    3
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     1,
+     0.2
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    9,
+    16,
+    15,
+    12,
+    3
+   ],
+   "rrf_dense_top5": [
+    16,
+    3,
+    12,
+    2,
+    20
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "ACTIVISIONBLIZZARD_2019_10K.pdf|what is the FY2019 fixed asset turnover ",
+   "gold": [
+    68,
+    69
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.005988023952095809
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.0051813471502590676
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.005291005291005291
+    ],
+    "dense": [
+     0,
+     0,
+     0.047619047619047616
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.014285714285714285
+    ]
+   },
+   "dense_top5": [
+    173,
+    91,
+    41,
+    106,
+    38
+   ],
+   "rrf_dense_top5": [
+    173,
+    174,
+    108,
+    41,
+    115
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "ACTIVISIONBLIZZARD_2019_10K.pdf|what is Interest Coverage Ratio for Acti",
+   "gold": [
+    69,
+    113
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.25
+    ],
+    "dense": [
+     0,
+     0,
+     0.010638297872340425
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.04
+    ]
+   },
+   "dense_top5": [
+    173,
+    41,
+    197,
+    192,
+    91
+   ],
+   "rrf_dense_top5": [
+    173,
+    174,
+    108,
+    96,
+    41
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "ACTIVISIONBLIZZARD_2019_10K.pdf|what value stock does Activsion Blizzard",
+   "gold": [
+    28
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     0,
+     0.125
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    173,
+    108,
+    91,
+    197,
+    90
+   ],
+   "rrf_dense_top5": [
+    28,
+    108,
+    93,
+    119,
+    94
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "52b3137455e7ca4df65021a200aef724.pdf|What is the sum of the files size of the",
+   "gold": [],
+   "gold_src": "field-fallback",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.0
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.0
+    ],
+    "dense": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "dense_top5": [
+    77,
+    2,
+    110,
+    46,
+    101
+   ],
+   "rrf_dense_top5": [
+    110,
+    46,
+    63,
+    50,
+    77
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "owners-manual-2170416.pdf|Which creation has more steps, To remove",
+   "gold": [
+    9,
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    9,
+    13,
+    14,
+    16,
+    12
+   ],
+   "rrf_dense_top5": [
+    9,
+    13,
+    12,
+    10,
+    14
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "owners-manual-2170416.pdf|In the \"Before Using Your Refrigerator\" ",
+   "gold": [
+    6,
+    7
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    7,
+    1,
+    5,
+    6,
+    8
+   ],
+   "rrf_dense_top5": [
+    1,
+    6,
+    7,
+    8,
+    3
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "owners-manual-2170416.pdf|How many steps are required to replace t",
+   "gold": [
+    16
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.25
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    16,
+    5,
+    7,
+    27,
+    1
+   ],
+   "rrf_dense_top5": [
+    27,
+    16,
+    7,
+    22,
+    6
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2307.09288v2.pdf|How many slots are missed in Table 21?",
+   "gold": [
+    48
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.02
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.022222222222222223
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.02127659574468085
+    ],
+    "dense": [
+     0,
+     0,
+     0.03225806451612903
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.021739130434782608
+    ]
+   },
+   "dense_top5": [
+    41,
+    65,
+    46,
+    8,
+    47
+   ],
+   "rrf_dense_top5": [
+    65,
+    8,
+    56,
+    47,
+    46
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2307.09288v2.pdf|which model performs best in 0-shot sett",
+   "gold": [
+    49
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.25
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     0,
+     0.021739130434782608
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.07142857142857142
+    ]
+   },
+   "dense_top5": [
+    54,
+    47,
+    35,
+    52,
+    12
+   ],
+   "rrf_dense_top5": [
+    47,
+    46,
+    33,
+    11,
+    12
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2023.findings-emnlp.248.pdf|Which dataset used in this paper was pro",
+   "gold": [
+    5,
+    13
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     0,
+     0.14285714285714285
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.25
+    ]
+   },
+   "dense_top5": [
+    12,
+    6,
+    16,
+    0,
+    3
+   ],
+   "rrf_dense_top5": [
+    6,
+    4,
+    0,
+    13,
+    3
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf|According to the 2015 National Survey of",
+   "gold": [
+    25
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     0,
+     0.047619047619047616
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.1111111111111111
+    ]
+   },
+   "dense_top5": [
+    23,
+    24,
+    4,
+    6,
+    27
+   ],
+   "rrf_dense_top5": [
+    24,
+    6,
+    4,
+    27,
+    26
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf|Which programme by coursework with disci",
+   "gold": [
+    4
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    4,
+    10,
+    12,
+    6,
+    8
+   ],
+   "rrf_dense_top5": [
+    4,
+    14,
+    10,
+    12,
+    9
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "ISEP_student_handbook_2020.pdf|What is the maximum hours of ISEP buddy ",
+   "gold": [
+    8,
+    9
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    10,
+    9,
+    11,
+    3,
+    2
+   ],
+   "rrf_dense_top5": [
+    9,
+    10,
+    11,
+    3,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "DSA-278777.pdf|Which port has the alternative function ",
+   "gold": [
+    3
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    3,
+    16,
+    15,
+    10,
+    9
+   ],
+   "rrf_dense_top5": [
+    3,
+    13,
+    16,
+    4,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "RAR.pdf|In the 4-shot classification task, how m",
+   "gold": [
+    23,
+    24
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.25
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    10,
+    24,
+    27,
+    23,
+    22
+   ],
+   "rrf_dense_top5": [
+    10,
+    24,
+    12,
+    23,
+    26
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2310.05634v2.pdf|According to author's definition on cons",
+   "gold": [
+    1,
+    2
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    5,
+    7,
+    2,
+    14,
+    9
+   ],
+   "rrf_dense_top5": [
+    7,
+    1,
+    5,
+    0,
+    2
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "698bba535087fa9a7f9009e172a7f763.pdf|How many pages does websites address app",
+   "gold": [
+    11,
+    14,
+    16
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.2
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "dense_top5": [
+    6,
+    7,
+    2,
+    0,
+    8
+   ],
+   "rrf_dense_top5": [
+    19,
+    8,
+    14,
+    6,
+    4
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "honor_watch_gs_pro.pdf|How many distinct button functions are t",
+   "gold": [
+    11,
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    17,
+    11,
+    18,
+    19,
+    20
+   ],
+   "rrf_dense_top5": [
+    11,
+    18,
+    17,
+    29,
+    27
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "User_Manual_1500S_Classic_EN.pdf|What are the error descriptions correspo",
+   "gold": [
+    87,
+    88
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    87,
+    28,
+    88,
+    104,
+    103
+   ],
+   "rrf_dense_top5": [
+    87,
+    88,
+    91,
+    103,
+    28
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2305.14160v4.pdf|How much does the Anchor Re-weighting me",
+   "gold": [
+    6
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    5,
+    6,
+    2,
+    8,
+    7
+   ],
+   "rrf_dense_top5": [
+    5,
+    6,
+    0,
+    8,
+    1
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "tacl_a_00660.pdf|For the papers that adopted the Self-Ref",
+   "gold": [
+    5,
+    8
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.1
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.2
+    ]
+   },
+   "dense_top5": [
+    8,
+    21,
+    11,
+    7,
+    9
+   ],
+   "rrf_dense_top5": [
+    9,
+    11,
+    1,
+    7,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "tacl_a_00660.pdf|Among the three correction strategies: t",
+   "gold": [
+    4,
+    5
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.25
+    ],
+    "dense": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    8,
+    20,
+    7,
+    4,
+    21
+   ],
+   "rrf_dense_top5": [
+    8,
+    4,
+    7,
+    9,
+    10
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "tacl_a_00660.pdf|Does Section 3.3 cite more papers than S",
+   "gold": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.25
+    ]
+   },
+   "dense_top5": [
+    8,
+    2,
+    13,
+    3,
+    9
+   ],
+   "rrf_dense_top5": [
+    3,
+    2,
+    10,
+    8,
+    9
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "NIKE_2021_10K.pdf|what is the FY2021 inventory turnover ra",
+   "gold": [
+    58,
+    60
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.01
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.00980392156862745
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.00980392156862745
+    ],
+    "dense": [
+     0,
+     0,
+     0.125
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.029411764705882353
+    ]
+   },
+   "dense_top5": [
+    30,
+    59,
+    34,
+    33,
+    87
+   ],
+   "rrf_dense_top5": [
+    30,
+    38,
+    29,
+    35,
+    34
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "NIKE_2021_10K.pdf|What is cash ratio  in FY2021 for Nike? ",
+   "gold": [
+    60
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.01020408163265306
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "dense": [
+     0,
+     0,
+     0.125
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.03125
+    ]
+   },
+   "dense_top5": [
+    30,
+    34,
+    59,
+    33,
+    35
+   ],
+   "rrf_dense_top5": [
+    30,
+    38,
+    34,
+    29,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "NIKE_2021_10K.pdf|What is  cash conversion cycle in FY2021",
+   "gold": [
+    58,
+    60
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.01020408163265306
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "dense": [
+     0,
+     0,
+     0.07692307692307693
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.022222222222222223
+    ]
+   },
+   "dense_top5": [
+    59,
+    30,
+    34,
+    108,
+    38
+   ],
+   "rrf_dense_top5": [
+    38,
+    35,
+    36,
+    30,
+    34
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "Macbook_air.pdf|I'm a Macbook Air user in Mexico.  Accor",
+   "gold": [
+    53,
+    54
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    24,
+    53,
+    6,
+    35,
+    55
+   ],
+   "rrf_dense_top5": [
+    53,
+    35,
+    55,
+    52,
+    5
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "edb88a99670417f64a6b719646aed326.pdf|Where is the complainant from? Your answ",
+   "gold": [],
+   "gold_src": "field-fallback",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.0
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.0
+    ],
+    "dense": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "dense_top5": [
+    8,
+    2
+   ],
+   "rrf_dense_top5": [
+    2,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2401.18059v1.pdf|What model is the clustering algorithm o",
+   "gold": [
+    2,
+    3
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    2,
+    18,
+    1,
+    21,
+    10
+   ],
+   "rrf_dense_top5": [
+    2,
+    18,
+    6,
+    3,
+    1
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "f86d073b0d735ac873a65d906ba82758.pdf|What is total dividend of Erstwhile ITC ",
+   "gold": [
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    10,
+    16,
+    9,
+    12,
+    18
+   ],
+   "rrf_dense_top5": [
+    10,
+    12,
+    18,
+    16,
+    19
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "f86d073b0d735ac873a65d906ba82758.pdf|What is the sum ratio of shares held of ",
+   "gold": [
+    8
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.07142857142857142
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    8,
+    7,
+    9,
+    3,
+    14
+   ],
+   "rrf_dense_top5": [
+    8,
+    7,
+    14,
+    3,
+    9
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2024.ug.eprospectus.pdf|Which groups of applicants have the last",
+   "gold": [
+    24
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    24,
+    26,
+    25,
+    8,
+    19
+   ],
+   "rrf_dense_top5": [
+    24,
+    25,
+    17,
+    15,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "fd76bbefe469561966e5387aa709c482.pdf|When was the last serious shock recorded",
+   "gold": [
+    6
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.125
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.1
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.1
+    ],
+    "dense": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.14285714285714285
+    ]
+   },
+   "dense_top5": [
+    7,
+    4,
+    14,
+    13,
+    2
+   ],
+   "rrf_dense_top5": [
+    7,
+    14,
+    12,
+    8,
+    13
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "2023.acl-long.386.pdf|Which type of semantic errors has the lo",
+   "gold": [
+    7
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    13,
+    10,
+    16,
+    6,
+    15
+   ],
+   "rrf_dense_top5": [
+    6,
+    7,
+    8,
+    16,
+    10
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "fdac8d1e9ef56519371df7e6532df27d.pdf|What are the uses of Indian remote sensi",
+   "gold": [
+    5
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "dense": [
+     0,
+     0,
+     0.1
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.16666666666666666
+    ]
+   },
+   "dense_top5": [
+    12,
+    3,
+    9,
+    1,
+    0
+   ],
+   "rrf_dense_top5": [
+    3,
+    9,
+    2,
+    14,
+    12
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "SnapNTell.pdf|In the 3rd Wiki filtering, how many more",
+   "gold": [
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    12,
+    2,
+    6,
+    3,
+    4
+   ],
+   "rrf_dense_top5": [
+    12,
+    2,
+    6,
+    7,
+    3
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "COSTCO_2021_10K.pdf|what is total liabilities for COSTCO in ",
+   "gold": [
+    37
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.2
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    37,
+    36,
+    74,
+    70,
+    18
+   ],
+   "rrf_dense_top5": [
+    59,
+    37,
+    29,
+    19,
+    5
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "COSTCO_2021_10K.pdf|What is total long-term Liabilities for ",
+   "gold": [
+    37
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    37,
+    36,
+    70,
+    74,
+    18
+   ],
+   "rrf_dense_top5": [
+    37,
+    52,
+    39,
+    50,
+    29
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "COSTCO_2021_10K.pdf|what is Operating cash flow to Current L",
+   "gold": [
+    37,
+    39
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.125
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.25
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "dense_top5": [
+    39,
+    37,
+    36,
+    74,
+    75
+   ],
+   "rrf_dense_top5": [
+    28,
+    39,
+    53,
+    59,
+    41
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "8e7c4cb542ad160f80fb3d795ada35d8.pdf|What percentage of land area was rezoned",
+   "gold": [
+    7
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    7,
+    2,
+    4,
+    3,
+    8
+   ],
+   "rrf_dense_top5": [
+    7,
+    3,
+    8,
+    2,
+    12
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "t480_ug_en.pdf|How many connectors are there on the rig",
+   "gold": [
+    21
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.14285714285714285
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.01639344262295082
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.043478260869565216
+    ],
+    "dense": [
+     0,
+     0,
+     0.08333333333333333
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    132,
+    62,
+    18,
+    25,
+    137
+   ],
+   "rrf_dense_top5": [
+    21,
+    29,
+    56,
+    18,
+    54
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "bdf54dxa.pdf|How many possible problems does the disw",
+   "gold": [
+    29,
+    30,
+    31
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.0
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.0
+    ],
+    "dense": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "dense_top5": [
+    53
+   ],
+   "rrf_dense_top5": [
+    53
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "nova_y70.pdf|What devices other than phone are introd",
+   "gold": [
+    10,
+    11
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "dense": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    11,
+    23,
+    8,
+    9,
+    7
+   ],
+   "rrf_dense_top5": [
+    11,
+    23,
+    10,
+    7,
+    24
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf|WHAT IS THE LAST YEAR PRESENT IN THE TAB",
+   "gold": [
+    4
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf_proxy": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf_dense": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "dense_top5": [
+    12,
+    4,
+    7,
+    0,
+    10
+   ],
+   "rrf_dense_top5": [
+    4,
+    0,
+    13,
+    7,
+    3
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "NETFLIX_2015_10K.pdf|what is research and development expense",
+   "gold": [
+    23
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf_proxy": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf_tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "dense": [
+     0,
+     0,
+     0.02702702702702703
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.16666666666666666
+    ]
+   },
+   "dense_top5": [
+    42,
+    40,
+    39,
+    41,
+    50
+   ],
+   "rrf_dense_top5": [
+    39,
+    18,
+    25,
+    50,
+    24
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "NETFLIX_2015_10K.pdf|what is advertsing expense to sales rati",
+   "gold": [
+    39,
+    46
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.030303030303030304
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.024390243902439025
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.023809523809523808
+    ],
+    "dense": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.0625
+    ]
+   },
+   "dense_top5": [
+    40,
+    0,
+    41,
+    39,
+    60
+   ],
+   "rrf_dense_top5": [
+    0,
+    18,
+    24,
+    30,
+    27
+   ]
+  },
+  {
+   "split": "test",
+   "dataset": "mmlongbench_doc",
+   "qid": "NETFLIX_2015_10K.pdf|What is sales to working capital ratio o",
+   "gold": [
+    39,
+    42
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.015873015873015872
+    ],
+    "tfidf_proxy": [
+     0,
+     0,
+     0.015151515151515152
+    ],
+    "rrf_tfidf": [
+     0,
+     0,
+     0.015625
+    ],
+    "dense": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf_dense": [
+     0,
+     0,
+     0.05263157894736842
+    ]
+   },
+   "dense_top5": [
+    0,
+    66,
+    71,
+    42,
+    40
+   ],
+   "rrf_dense_top5": [
+    0,
+    18,
+    16,
+    30,
+    11
+   ]
+  }
+ ],
+ "note": "Dense mean-pooling baseline; rrf_dense fuses BM25 and Dense rankings."
+}

@@ -200,6 +200,21 @@ $PY -I scripts/zhang_audit_diagnostics.py --n-boot 2000
 $PY -I scripts/zhang_build_case_pack.py
 # 结果：results/review/case_check_zhang.md
 # 第 22–25 步只读实验输出，结论与待改之处见 results/review/report_errata.md。
+
+# 26 可选扩展：华为云 GPU 本地 LLM listwise rerank（不改冻结主表）
+# 每题将 RRF Top-20 候选以随机化顺序交给本地 Qwen，一次性返回完整页码排序。
+# 该模式不需要阿里云 API；模型首次运行时从 Hugging Face 下载并缓存到云盘。
+# 先在 MMLongBench 的 65 个可运行题（dev17 + test48）上试跑；脚本支持断点续跑。
+$PY -I scripts/s34_eval_llm_listwise.py \
+  data_splits/eval_main80.json data/pages results/raw/llm_listwise_mm \
+  --backend local --local-model Qwen/Qwen2.5-7B-Instruct \
+  --answer-slot none --device cuda --workers 1
+$PY -I scripts/s19_bootstrap_ci.py \
+  results/raw/llm_listwise_mm/llm_listwise_rerank.json \
+  results/raw/llm_listwise_mm/bootstrap_ci.json 2000 rrf
+# ModelArts 镜像若缺少依赖，先安装：pip install -U transformers accelerate sentencepiece
+# 如需评测生成答案槽，增加：--answer-slot gen --answers results/raw/gen_answers_eval.jsonl
+# 结果仅作为额外 baseline；只有完成实际运行、解析率检查和 CI 后才写入报告。
 ```
 
 ## 目录
@@ -215,6 +230,7 @@ $PY -I scripts/zhang_build_case_pack.py
 - `results/raw/sliding_window_mm_zero/` 零样本滑窗对照（用于判断滑窗是否为通用收益）
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
+- `results/raw/llm_listwise_mm/` LLM listwise rerank 扩展实验（运行后生成，不进入冻结主表）
 - `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
 - `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示

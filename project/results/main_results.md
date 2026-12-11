@@ -11,7 +11,8 @@
 | 数据集与规模 | 方法 | Hit@1 | Hit@5 | MRR |
 | --- | --- | ---: | ---: | ---: |
 | MMLongBench test（n=48，strict1） | BM25 | 0.396 | 0.667 | 0.518 |
-| MMLongBench test（n=48，strict1） | Dense all-MiniLM-L6-v2 | 0.333 | 0.688 | 0.490 |
+| MMLongBench test（n=48，strict1） | Dense all-MiniLM-L6-v2（2021） | 0.333 | 0.688 | 0.490 |
+| MMLongBench test（n=48，strict1） | Dense BGE-M3（2024） | 0.354 | 0.604 | 0.479 |
 | MMLongBench test（n=48，strict1） | RRF (BM25+TF-IDF) | 0.375 | 0.688 | 0.516 |
 | MMLongBench test（n=48，strict1） | Zero-shot Cross-Encoder (none) | **0.583** | 0.750 | **0.639** |
 | MMLongBench test（n=48，strict1） | QASPER-only reranker (none) | 0.479 | 0.750 | 0.590 |
@@ -19,7 +20,8 @@
 | MMLongBench test（n=48，strict1） | QASPER-only reranker (gen) | 0.479 | 0.750 | 0.601 |
 | MMLongBench test（n=48，strict1） | Mixed reranker (gen) | 0.479 | 0.729 | 0.585 |
 | QASPER fixed test（n=20） | BM25 | 0.250 | 0.500 | 0.385 |
-|  | Dense `all-MiniLM-L6-v2` | 0.150 | 0.600 | 0.350 |
+|  | Dense all-MiniLM-L6-v2（2021） | 0.150 | 0.600 | 0.350 |
+|  | Dense BGE-M3（2024） | 0.200 | 0.650 | 0.395 |
 |  | RRF（BM25+TF-IDF） | 0.250 | 0.500 | 0.380 |
 |  | Zero-shot Cross-Encoder（no-answer slot） | 0.350 | 0.700 | 0.502 |
 |  | QASPER-only `finetuned_gen` | **0.500** | **0.750** | 0.585 |
