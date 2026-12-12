@@ -3,71 +3,103 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Evidence Diagnostic 证据干预查看台</title>
+    <meta name="theme-color" content="#f5f7f8" />
+    <title>Evidence Court · 证据法庭</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">CITEFAITH · PILOT ANNOTATION</p>
-        <h1>证据干预查看台</h1>
-        <p class="subtitle">查看证据删除、替换和无关证据添加后，模型输出是否随证据变化。</p>
-      </div>
-      <div class="top-actions">
-        <label class="file-button">
-          <input id="worldsInput" type="file" accept=".json,application/json" multiple webkitdirectory />
-          加载证据条件文件夹
-        </label>
-        <label class="file-button secondary">
-          <input id="llmInput" type="file" accept=".json,application/json" multiple webkitdirectory />
-          可选：加载模型输出
-        </label>
-        <button id="exportCurrent" class="button primary">导出当前标注</button>
-        <button id="exportAll" class="button">导出全部标注</button>
-      </div>
-    </header>
-
-    <section class="toolbar">
-      <div class="toolbar-group">
-        <span class="label">当前标注人</span>
-        <select id="annotatorSelect" class="select">
-          <option value="A">标注人 A</option>
-          <option value="B">标注人 B</option>
-        </select>
-        <span id="saveState" class="save-state">未加载数据</span>
-      </div>
-      <div class="toolbar-group progress-group">
-        <span id="progressText">0 / 0 已完成</span>
-        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
-        <button id="prevButton" class="icon-button" title="上一题 (←)">←</button>
-        <button id="nextButton" class="icon-button" title="下一题 (→)">→</button>
-      </div>
-    </section>
-
-    <main class="workspace">
-      <aside class="sidebar panel">
-        <div class="sidebar-head">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true"><span>EC</span></div>
           <div>
-            <span class="section-kicker">题目列表</span>
-            <h2>Pilot 20</h2>
+            <div class="brand-overline">CITEFAITH / CITATION DEPENDENCE LAB</div>
+            <h1>Evidence Court <span>证据法庭</span></h1>
+            <p class="brand-subtitle">让“有引用”与“真的依赖证据”接受同一场审判。</p>
           </div>
-          <span id="loadedCount" class="count-badge">0</span>
         </div>
-        <div id="questionList" class="question-list">
-          <div class="empty-state compact">请先加载<br />project/archive/week1_pilot/results/worlds</div>
+        <div class="top-actions">
+          <span id="dataMode" class="mode-pill"><i></i>演示模式</span>
+          <button id="demoButton" class="button button-ghost" type="button">打开演示案例</button>
+          <label class="button button-light file-button">
+            <input id="worldsInput" type="file" accept=".json,application/json" multiple webkitdirectory />
+            导入证据包
+          </label>
+          <label class="button button-soft file-button">
+            <input id="llmInput" type="file" accept=".json,application/json" multiple webkitdirectory />
+            导入模型输出
+          </label>
+          <button id="exportAll" class="button button-accent" type="button">导出标注</button>
         </div>
-      </aside>
+      </header>
 
-      <section id="mainPanel" class="main-column">
-        <div class="empty-state large">
-          <div class="empty-icon">⌁</div>
-          <h2>先加载证据条件文件夹</h2>
-          <p>选择 <code>project/archive/week1_pilot/results/worlds</code> 文件夹中的 JSON 文件即可查看四种证据条件。</p>
+      <section class="command-strip" aria-label="项目状态">
+        <div class="project-context">
+          <span class="live-dot"></span>
+          <span>Evidence Court / Pilot annotation workspace</span>
+          <span class="context-separator">·</span>
+          <span id="saveState">等待数据</span>
         </div>
+        <div class="shortcut-hint"><label class="annotator-control">标注人 <select id="annotatorSelect"><option value="A">A</option><option value="B">B</option></select></label><span>·</span><kbd>←</kbd><kbd>→</kbd> 切换案例 <span>·</span> <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 快速判定</div>
       </section>
-    </main>
 
-    <div id="toast" class="toast" role="status"></div>
+      <main class="app-main">
+        <section class="metrics-row" aria-label="工作区概览">
+          <div class="metric-card metric-primary">
+            <div class="metric-icon">◈</div>
+            <div><span class="metric-label">当前案例</span><strong id="currentMetric">01 / 01</strong></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon teal">✓</div>
+            <div><span class="metric-label">已完成</span><strong id="completedMetric">0</strong></div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-icon amber">↗</div>
+            <div><span class="metric-label">证据条件</span><strong>4 <small>worlds</small></strong></div>
+          </div>
+          <div class="metric-card metric-progress">
+            <div class="progress-copy"><span class="metric-label">标注进度</span><strong id="progressText">0 / 0</strong></div>
+            <div class="progress-track" aria-label="标注进度"><div id="progressBar" class="progress-bar"></div></div>
+          </div>
+        </section>
+
+        <div class="workspace">
+          <aside class="case-rail" aria-label="案例导航">
+            <div class="rail-head">
+              <div>
+                <span class="eyebrow">CASE FILES</span>
+                <h2>案件卷宗</h2>
+              </div>
+              <span id="loadedCount" class="count-badge">0</span>
+            </div>
+            <div class="rail-progress"><span id="railProgressBar"></span></div>
+            <label class="search-box">
+              <span aria-hidden="true">⌕</span>
+              <input id="caseSearch" type="search" placeholder="搜索案例或问题" autocomplete="off" />
+            </label>
+            <div id="questionList" class="question-list">
+              <div class="empty-state compact">正在准备案件卷宗…</div>
+            </div>
+            <div class="rail-foot"><span class="status-dot"></span>本地自动保存 <span id="annotatorLabel">· 标注人 A</span></div>
+          </aside>
+
+          <section id="mainPanel" class="stage" aria-live="polite">
+            <div class="empty-state large">
+              <div class="empty-orbit"><span>EC</span></div>
+              <span class="eyebrow">EVIDENCE COURT</span>
+              <h2>准备开庭</h2>
+              <p>点击“打开演示案例”，或导入 <code>results/worlds</code> 文件夹开始展示。</p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <span>公开证据监督驱动的长文档问答证据重排序</span>
+        <span>DEEP LEARNING · CITEFAITH</span>
+      </footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>
 </html>
