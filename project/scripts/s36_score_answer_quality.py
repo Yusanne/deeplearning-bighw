@@ -139,8 +139,8 @@ def main(manifest_path, answers_path, outdir):
             continue
         st["n_ans"] += 1
         h, e = score(g, fmt, a)
-        st["ans_em"] += h
-        st["ans_len"] += e
+        st["ans_em"] += e
+        st["ans_len"] += h
 
     lines = ["# 答案质量统一表（strict1 gold；统一生成模型，温度 0）", "",
              "| 数据集 | 检索配置 | 请求 n | 有效 n | 覆盖率 | 作答率 | 实质弃答率 | 字面拒答率 | 已答 EM | 已答宽松命中 |",
