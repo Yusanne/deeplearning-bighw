@@ -227,7 +227,7 @@ $PY -I scripts/s36_score_answer_quality.py \
   results/raw/aq_manifest.jsonl results/raw/aq_answers.jsonl results/tables
 # 输出：results/tables/answer_quality.{md,csv}；API 只通过环境变量注入，不写入仓库。
 # 该流程使用 MMLongBench test 48 题 + QASPER fixed test 20 题，另有 direct 配置作为补充对照。
-# 只有当 answer_quality.md 中每个配置的“覆盖率”均为 1.000 时，才可以把数字写入论文。
+# 覆盖率低于 1.000 时数字仍可写入论文，但必须同时呈现“请求 n、有效 n、覆盖率”三列，并在表注说明缺失原因（配额中断、无文本层剔除等）；完全无缺失的表无需该说明。
 ```
 
 ## 目录
