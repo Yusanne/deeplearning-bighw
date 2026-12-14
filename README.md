@@ -7,7 +7,7 @@
 - MMLongBench-Doc：页级长文档主实验；
 - QASPER：段落级外部验证和证据监督；
 - Cross-Encoder Evidence Reranker：可训练的深度学习模块；
-- CiteFaith-20：少量人工删除/替换证据审计；
+- Evidence intervention pilot：自动删除/替换/无关证据诊断，人工只做可选案例抽查；
 - Evidence Court：离线答辩展示。
 
 ## 仓库内容
@@ -24,7 +24,7 @@
 
 ## 当前状态
 
-实验已全部完成（2026-12-08）：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题扩展评测、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析与误差案例均已落盘；最终主表见 project/results/final_main_results.md（2026-12-08 起采用官方 evidence 页优先的 gold 口径 v2 重算）。当前结论：QASPER 域内监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder。
+截至 2026-12-14，证据定位主线已完成：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题扩展评测、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析与误差案例均已落盘；固定端到端答案质量表也已完成，但 48+20 结果仍是描述性、覆盖率不齐。QASPER 200 题端到端扩展清单已按固定种子生成，待统一生成并完成检索—答案配对分析后再增强答案层结论。最终证据定位主表见 `project/results/final_main_results.md`。当前核心结论：QASPER 域内监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder。
 
 ## 协作约定
 

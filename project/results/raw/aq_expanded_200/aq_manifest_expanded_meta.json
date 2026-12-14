@@ -1,0 +1,21 @@
+{
+  "source": "data_splits/eval_qasper_test1241.json",
+  "requested_questions": 200,
+  "questions_written": 200,
+  "rows_written": 1000,
+  "configs": [
+    "bm25",
+    "rrf",
+    "zs_ce",
+    "mixed",
+    "direct"
+  ],
+  "seed": 20261214,
+  "strata": {
+    "1": 138,
+    "2": 32,
+    "3+": 30
+  },
+  "skipped": {},
+  "protocol": "paired QASPER endpoint secondary set; same generator, temperature 0, Top-5 retrieved paragraphs"
+}

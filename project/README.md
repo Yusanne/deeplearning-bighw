@@ -216,7 +216,7 @@ $PY -I scripts/s19_bootstrap_ci.py \
 # 如需评测生成答案槽，增加：--answer-slot gen --answers results/raw/gen_answers_eval.jsonl
 # 结果仅作为额外 baseline；只有完成实际运行、解析率检查和 CI 后才写入报告。
 
-# 27 端到端答案质量评测（提交前优先完成；不改冻结证据定位主表）
+# 27 端到端答案质量评测（已完成固定切片；不改冻结证据定位主表）
 # 先按题目建立每个检索配置的 Top-5 证据上下文，再用同一生成模型统一回答。
 # 必须先重新生成 manifest；旧版按文档复用 Top-5，不能继续使用。旧失败缓存不会被计入评分。
 $PY -I scripts/s35_build_answerquality_manifest.py results/raw
@@ -226,8 +226,28 @@ $PY -I scripts/s6b_gen_answers_concurrent.py \
 $PY -I scripts/s36_score_answer_quality.py \
   results/raw/aq_manifest.jsonl results/raw/aq_answers.jsonl results/tables
 # 输出：results/tables/answer_quality.{md,csv}；API 只通过环境变量注入，不写入仓库。
-# 该流程使用 MMLongBench test 48 题 + QASPER fixed test 20 题，另有 direct 配置作为补充对照。
-# 覆盖率低于 1.000 时数字仍可写入论文，但必须同时呈现“请求 n、有效 n、覆盖率”三列，并在表注说明缺失原因（配额中断、无文本层剔除等）；完全无缺失的表无需该说明。
+# 已入报告的固定表使用 kimi-k3.1-pro、temperature=0，MMLongBench test 48 题 + QASPER fixed test 20 题。
+# 当前固定表有 441/544 条有效生成记录；覆盖率必须与请求 n、有效 n 一并报告，不能把部分缓存当成满覆盖结果。
+
+# 28 QASPER 端到端扩展评测（固定种子 200 题；用于增强答案层证据）
+# 该扩展与固定 20 题表分开报告，不替换冻结的证据定位主表。
+$PY -I scripts/s37_build_answerquality_expanded_manifest.py \
+  results/raw/aq_expanded_200 --n 200 --seed 20261214
+# 已生成 200 道配对题 × 5 个配置（BM25、RRF、zero-shot CE、mixed、direct）= 1,000 条请求。
+OPENAI_API_KEY=... OPENAI_BASE_URL=https://你的华为云兼容接口/v1 \
+$PY -I scripts/s6b_gen_answers_concurrent.py \
+  results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
+  results/raw/aq_expanded_200/aq_answers_expanded.jsonl 4
+$PY -I scripts/s36_score_answer_quality.py \
+  results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
+  results/raw/aq_expanded_200/aq_answers_expanded.jsonl \
+  results/tables/answer_quality_expanded_200
+$PY -I scripts/s38_answer_retrieval_linkage.py \
+  results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
+  results/raw/aq_expanded_200/aq_answers_expanded.jsonl \
+  results/tables/answer_retrieval_linkage_expanded.md
+# 只有覆盖率达到 1.000、统一生成模型和请求参数未改变时，扩展表才进入正文主结论；
+# 若仍有缺失，只作为覆盖率透明的补充结果，不用于宣称端到端优势。
 ```
 
 ## 目录
@@ -244,6 +264,9 @@ $PY -I scripts/s36_score_answer_quality.py \
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
 - `results/raw/llm_listwise_mm/` LLM listwise rerank 扩展实验（运行后生成，不进入冻结主表）
+- `results/raw/aq_expanded_200/` 固定种子 QASPER 端到端扩展评测清单与生成缓存
+- `results/tables/answer_quality_expanded_200.*` 扩展答案质量表（完成生成后产生）
+- `results/tables/answer_retrieval_linkage_expanded.*` 检索命中与答案质量的逐题配对分析
 - `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
 - `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示

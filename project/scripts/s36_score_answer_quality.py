@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""S36: score answer-quality runs — per retrieval config, MM test (n=48) + QASPER fixed test (n=20).
+"""S36: score answer-quality runs — fixed or expanded paired manifests.
 
 Scoring per answer_format:
   Str   normalized exact match; containment (either direction) = lenient hit
@@ -124,7 +124,13 @@ def main(manifest_path, answers_path, outdir):
         # qid 形如 aq::<config>::<ds>::<doc>::<问题前缀/ID>
         doc = qid.split("::")[3]
         key = f'{m["dataset"]}::{doc}::{norm(m["question"])[:40]}'
-        g, fmt = gold.get(key, (None, "Str"))
+        # Expanded manifests carry scoring metadata explicitly.  Fixed legacy
+        # manifests do not, so retain the old dataset lookup as a fallback.
+        if m.get("answer") not in (None, ""):
+            g = m["answer"]
+            fmt = str(m.get("answer_format", "Str"))
+        else:
+            g, fmt = gold.get(key, (None, "Str"))
         tier = tier_of(a)
         if tier == "empty":
             st["failed"] += 1
