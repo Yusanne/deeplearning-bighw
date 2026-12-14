@@ -112,14 +112,21 @@ def main(manifest_path, answers_path, outdir):
 
     gold = load_gold_by_key()
     stats = defaultdict(lambda: defaultdict(int))
+    strat = defaultdict(lambda: defaultdict(int))
     for qid, m in manifest.items():
         st = stats[(m["dataset"], m["config"])]
+        sst = strat[(m["dataset"], m["config"], str(m.get("stratum", "-")))] \
+            if m.get("stratum") is not None else None
+        if sst is not None:
+            sst["requested"] += 1
         st["requested"] += 1
         record = answers.get(qid)
         if not record or record["failed"] or not record["answer"]:
             st["failed"] += 1
             continue
         st["valid"] += 1
+        if sst is not None:
+            sst["valid"] += 1
         a = record["answer"]
         # qid 形如 aq::<config>::<ds>::<doc>::<问题前缀/ID>
         doc = qid.split("::")[3]
@@ -135,18 +142,28 @@ def main(manifest_path, answers_path, outdir):
         if tier == "empty":
             st["failed"] += 1
             st["valid"] -= 1
+            if sst is not None:
+                sst["valid"] -= 1
             continue
         if tier == "literal_refusal":
             st["literal"] += 1
+            if sst is not None:
+                sst["literal"] += 1
             continue
         if tier == "substantive_abstain":
             st["sub"] += 1
             # 实质弃答也算未作答，不给正确性分
+            if sst is not None:
+                sst["sub"] += 1
             continue
         st["n_ans"] += 1
         h, e = score(g, fmt, a)
         st["ans_em"] += e
         st["ans_len"] += h
+        if sst is not None:
+            sst["n_ans"] += 1
+            sst["ans_em"] += e
+            sst["ans_len"] += h
 
     lines = ["# 答案质量统一表（strict1 gold；统一生成模型，温度 0）", "",
              "| 数据集 | 检索配置 | 请求 n | 有效 n | 覆盖率 | 作答率 | 实质弃答率 | 字面拒答率 | 已答 EM | 已答宽松命中 |",
@@ -172,6 +189,19 @@ def main(manifest_path, answers_path, outdir):
     with open(os.path.join(outdir, "answer_quality.csv"), "w", encoding="utf-8") as f:
         for r in csv_rows:
             f.write(",".join(map(str, r)) + "\n")
+    if strat:
+        with open(os.path.join(outdir, "answer_quality_by_stratum.csv"), "w",
+                  encoding="utf-8") as f:
+            f.write("dataset,config,stratum,requested,valid,answer_rate,"
+                    "sub_rate,literal_rate,ans_em,ans_lenient\n")
+            for (ds, cfg, st_name), s in sorted(strat.items()):
+                n = s["valid"]
+                ans_n = s.get("n_ans", 0)
+                rate = lambda k: round(s.get(k, 0) / max(n, 1), 4)
+                f.write(f"{ds},{cfg},{st_name},{s['requested']},{n},"
+                        f"{ans_n/max(n,1):.4f},{rate('sub'):.4f},{rate('literal'):.4f},"
+                        f"{s.get('ans_em',0)/max(ans_n,1):.4f},"
+                        f"{s.get('ans_len',0)/max(ans_n,1):.4f}\n")
     print(md)
 
 
