@@ -7,6 +7,7 @@ Usage: python -I s6b_gen_answers_concurrent.py <manifest.jsonl> <out.jsonl> [wor
 """
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -21,10 +22,38 @@ SYSTEM = ("You are a careful document QA assistant. Read the provided document p
 _lock = threading.Lock()
 
 
+def extract_answer(raw):
+    """Parse a strict answer JSON, including fenced or mildly truncated output."""
+    if raw is None:
+        return ""
+    if isinstance(raw, dict):
+        return str(raw.get("answer", ""))
+    if isinstance(raw, list):
+        parts = [item.get("text", "") for item in raw
+                 if isinstance(item, dict) and item.get("text")]
+        raw = "".join(parts)
+    text = str(raw).strip()
+    if text.startswith("```"):
+        text = text.replace("```json", "", 1).replace("```", "", 1).strip()
+    try:
+        parsed = json.loads(text)
+        if isinstance(parsed, dict):
+            return str(parsed.get("answer", "")).strip()
+    except (TypeError, json.JSONDecodeError):
+        pass
+    match = re.search(r'["\']answer["\']\s*:\s*["\'](.*?)["\']', text, re.S)
+    if match:
+        return match.group(1).strip()
+    # A provider may cut the final brace after a short answer. Recover only
+    # the answer value; a long unparseable object is treated as a failed row.
+    match = re.search(r'["\']answer["\']\s*:\s*["\'](.+)$', text, re.S)
+    return match.group(1).rstrip('"\'}`\n ').strip() if match else ""
+
+
 def chat(base, key, model, user_text, retries=3):
     payload = {"model": model, "messages": [{"role": "system", "content": SYSTEM},
                                              {"role": "user", "content": user_text}],
-               "temperature": 0, "max_tokens": 120}
+               "temperature": 0, "max_tokens": 1500}
     hdr = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     for a in range(retries):
         try:
@@ -32,16 +61,26 @@ def chat(base, key, model, user_text, retries=3):
                            timeout=120)
             r.raise_for_status()
             d = r.json()
-            return d["choices"][0]["message"]["content"], d.get("usage", {})
-        except Exception:
+            message = d["choices"][0]["message"]
+            content = message.get("content", "")
+            if isinstance(content, list):
+                content = "".join(item.get("text", "") for item in content
+                                   if isinstance(item, dict))
+            if not content:
+                content = message.get("reasoning_content", "")
+            if not content:
+                return None, {"error": "empty_model_content", **(d.get("usage", {}) or {})}
+            return content, d.get("usage", {})
+        except Exception as exc:
             if a == retries - 1:
-                return None, {}
+                return None, {"error": f"{type(exc).__name__}: {exc}"}
             time.sleep(2 * (a + 1))
 
 
 def main(manifest_path, out_path, workers=8):
-    key = os.environ.get("OPENAI_API_KEY")
-    base = os.environ.get("OPENAI_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
+    key = os.environ.get("OPENAI_API_KEY") or os.environ.get("DASHSCOPE_API_KEY")
+    base = os.environ.get("OPENAI_BASE_URL") or os.environ.get(
+        "DASHSCOPE_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
     model = os.environ.get("OPENAI_MODEL", "qwen-plus")
     if not key:
         print("ERROR: OPENAI_API_KEY not set")
@@ -66,15 +105,14 @@ def main(manifest_path, out_path, workers=8):
     def work(m):
         raw, usage = chat(base, key, model,
                           m["context_text"] + f"\n\nQuestion: {m['question']}")
-        try:
-            ans = json.loads(raw).get("answer", "") if raw else ""
-        except Exception:
-            ans = raw or ""
+        ans = extract_answer(raw)
         u = usage or {}
+        failed = raw is None or not ans
         d = {"qid": m["qid"], "gen_answer": ans,
              "prompt_tokens": u.get("prompt_tokens", 0) or 0,
              "completion_tokens": u.get("completion_tokens", 0) or 0,
-             "failed": raw is None}
+             "failed": failed,
+             "error": u.get("error") if failed else None}
         with _lock:
             stats["in"] += d["prompt_tokens"]
             stats["out"] += d["completion_tokens"]

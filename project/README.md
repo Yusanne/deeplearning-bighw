@@ -215,6 +215,19 @@ $PY -I scripts/s19_bootstrap_ci.py \
 # ModelArts 镜像若缺少依赖，先安装：pip install -U transformers accelerate sentencepiece
 # 如需评测生成答案槽，增加：--answer-slot gen --answers results/raw/gen_answers_eval.jsonl
 # 结果仅作为额外 baseline；只有完成实际运行、解析率检查和 CI 后才写入报告。
+
+# 27 端到端答案质量评测（提交前优先完成；不改冻结证据定位主表）
+# 先按题目建立每个检索配置的 Top-5 证据上下文，再用同一生成模型统一回答。
+# 必须先重新生成 manifest；旧版按文档复用 Top-5，不能继续使用。旧失败缓存不会被计入评分。
+$PY -I scripts/s35_build_answerquality_manifest.py results/raw
+OPENAI_API_KEY=... OPENAI_BASE_URL=https://你的华为云兼容接口/v1 \
+$PY -I scripts/s6b_gen_answers_concurrent.py \
+  results/raw/aq_manifest.jsonl results/raw/aq_answers.jsonl 4
+$PY -I scripts/s36_score_answer_quality.py \
+  results/raw/aq_manifest.jsonl results/raw/aq_answers.jsonl results/tables
+# 输出：results/tables/answer_quality.{md,csv}；API 只通过环境变量注入，不写入仓库。
+# 该流程使用 MMLongBench test 48 题 + QASPER fixed test 20 题，另有 direct 配置作为补充对照。
+# 只有当 answer_quality.md 中每个配置的“覆盖率”均为 1.000 时，才可以把数字写入论文。
 ```
 
 ## 目录
