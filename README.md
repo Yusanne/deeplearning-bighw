@@ -5,7 +5,7 @@
 ## 项目内容
 
 - MMLongBench-Doc：页级长文档主实验；
-- QASPER：段落级外部验证和证据监督；
+- QASPER：段落级训练与同数据集留出测试；
 - Cross-Encoder Evidence Reranker：可训练的深度学习模块；
 - Evidence intervention pilot：自动删除/替换/无关证据诊断，人工只做可选案例抽查；
 - Evidence Court：离线答辩展示。
@@ -24,7 +24,7 @@
 
 ## 当前状态
 
-截至 2026-12-15，证据定位与端到端扩展主线均已完成：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题扩展评测、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析、误差案例和 QASPER 200 题端到端扩展评测均已落盘。扩展集由本地 Qwen2.5-7B-Instruct 在昇腾 910B3 上统一生成，1,000 条请求中 998 条有效，并完成逐题检索—答案配对分析。最终证据定位主表见 `project/results/final_main_results.md`，答案质量表见 `project/results/tables/answer_quality_expanded/`。当前核心结论：QASPER 域内监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder；检索命中提升未稳定传递到最终答案，多证据覆盖和上下文利用是主要瓶颈。
+截至 2026-12-15，证据定位与端到端扩展主线均已完成：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题留出测试、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析、误差案例和 QASPER 200 题端到端扩展评测均已落盘。扩展集由本地 Qwen2.5-7B-Instruct 在昇腾 910B3 上统一生成，1,000 条请求中 998 条有效，并完成逐题检索—答案配对分析。最终证据定位主表见 `project/results/final_main_results.md`，答案质量表见 `project/results/tables/answer_quality_expanded/`。当前核心结论：QASPER 留出测试中监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder；检索命中提升未稳定传递到最终答案，多证据覆盖和上下文利用是主要候选瓶颈。
 
 ## 协作约定
 

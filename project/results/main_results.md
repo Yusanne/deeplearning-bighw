@@ -1,5 +1,7 @@
 > **口径更新（2026-12-08）**：本文件固定表已按 gold 口径 v2 的 `strict1` 主口径重写（只计官方 evidence 对应页）；`dual`（p 与 p-1）仅作为敏感性分析。自动生成的逐方法 CI 版见 [final_main_results.md](final_main_results.md)。v1（答案串优先口径）数字已废弃，仅存档于 git 历史。
 
+> **历史摘要说明（2026-12-15）：** 本文件保留早期主结果摘要和审计记录，不能代表最终端到端评测状态。QASPER 200 题答案质量扩展、检索—答案配对结果和最新报告口径见 `results/tables/answer_quality_expanded/`、`results/tables/answer_retrieval_linkage_expanded.md` 与 `报告草稿.md`。
+
 # CiteFaith 主结果与收口说明（截至 2026-12-08）
 
 所有指标均为 Evidence Hit@1 / Hit@5 / MRR。MMLongBench 使用可复现文本层子集；最终主表采用官方页码 `strict1` gold 口径，`dual`（同时保留 p 与 p-1）只放敏感性分析；QASPER 固定切片与扩展 test 分开报告。

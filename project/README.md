@@ -49,7 +49,7 @@ $PY -I scripts/s6_gen_train_answers.py results/raw/gen_manifest.jsonl results/ra
 # 若机器无法联网，可将 RERANK_MODEL 指向本地 Hugging Face snapshot。
 GOLD_BASE_MODE=strict1 $PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_main80.json data/pages results/raw/zeroshot_current_mm
 
-# 8 QASPER 官方证据版本：构造段落单位的 40 题外部验证切片
+# 8 QASPER 官方证据版本：构造段落单位的 40 题留出测试切片
 $PY -I scripts/s11_prepare_qasper.py data/qasper_official/raw_train_dev/qasper-train-v0.3.json \
       data/qasper_official/raw_train_dev/qasper-dev-v0.3.json \
       data/qasper_official/raw_test/qasper-test-v0.3.json \
@@ -290,4 +290,4 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
 - API key 只走环境变量，绝不写入任何文件；
 - 运行时（审计与最终系统）答案槽一律用生成答案，金标只出现在 train split；
 - TF-IDF 只保留为历史代理对照；正式 Dense baseline 已使用 `sentence-transformers/all-MiniLM-L6-v2` 完成（`s18_dense_rerank.py`，输入上限 256 个 token），结果表必须明确区分代理结果和正式 Dense 结果。
-- LongDocURL 属于 MMLongBench 内的任务，且主要是页面图像，不是本项目默认的独立第二数据集；默认外部验证使用官方 QASPER 段落证据。
+- LongDocURL 属于 MMLongBench 内的任务，且主要是页面图像，不是本项目默认的独立第二数据集；段落级训练与留出测试使用官方 QASPER evidence。

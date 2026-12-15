@@ -1,5 +1,7 @@
 # 张轩晨补充章节与待确认事项（主表口径 strict1）
 
+> **历史版本说明（2026-12-15）：** 本文件是早期独立复核材料，记录当时的待确认事项；其中关于“生成侧没有评测”“B1/B4/B6 未做”的内容已经过期，不代表最终项目状态。当前端到端结果以 `报告草稿.md`、`results/tables/answer_quality_expanded/` 和 `results/tables/answer_retrieval_linkage_expanded.md` 为准。
+
 > 用途：给《报告草稿.md》的补充材料，供潘雨萱取舍后并入正文，不是一份平行论文。
 > 数字来源：主表为 strict1 口径（潘雨萱 `ac6d726` 版），由 `project/scripts/zhang_audit_main_results.py`、`zhang_audit_expanded_qasper.py`、`zhang_audit_diagnostics.py`、`zhang_build_case_pack.py` 从原始结果文件重算，核对报告在 `project/results/review/` 下。与草稿不一致的地方集中在 `report_errata.md`。
 > 状态：数字已由脚本核对；**第 6 节的案例核对尚未进行**，需要张轩晨本人完成。
