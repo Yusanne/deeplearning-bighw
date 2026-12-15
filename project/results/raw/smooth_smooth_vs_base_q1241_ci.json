@@ -1,0 +1,35 @@
+{
+  "a": "results/raw/smooth_qasper/s41_smooth_q1241.json",
+  "a_method": "base",
+  "b": "results/raw/smooth_qasper/s41_smooth_q1241.json",
+  "b_method": "smooth_0.2",
+  "n_boot": 2000,
+  "splits": {
+    "test": {
+      "n": 1241,
+      "delta_b_minus_a": {
+        "hit1": {
+          "value": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "hit5": {
+          "value": -0.0137,
+          "ci95": [
+            -0.0218,
+            -0.0064
+          ]
+        },
+        "mrr": {
+          "value": -0.0029,
+          "ci95": [
+            -0.0044,
+            -0.0015
+          ]
+        }
+      }
+    }
+  }
+}
