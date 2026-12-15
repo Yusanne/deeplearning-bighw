@@ -109,12 +109,15 @@ def fig2(out):
         ("Dense",  0.333, (0.208, 0.479)),
         ("RRF",    0.375, (0.250, 0.521)),
         ("零样本 CE", 0.583, (0.438, 0.729)),
+        ("BGE重排器", 0.479, (0.333, 0.625)),
         ("Q-only", 0.479, (0.333, 0.625)),
         ("混合",   0.458, (0.313, 0.604)),
     ]
     ypos = range(len(mm))[::-1]
     for y, (name, v, (lo, hi)) in zip(ypos, mm):
-        fc = "#8c9ec4" if name == "零样本 CE" else ("#c99bb1" if name in ("Q-only", "混合") else "#d9d9d9")
+        fc = ("#8c9ec4" if name == "零样本 CE" else
+              ("#c99bb1" if name in ("Q-only", "混合") else
+               ("#9d8bb5" if name == "BGE重排器" else "#d9d9d9")))
         axa.barh(y, v, height=0.62, facecolor=fc, edgecolor=EDGE, lw=0.8)
         axa.plot([lo, hi], [y, y], color=EDGE, lw=0.9)
         axa.plot([lo, lo], [y - 0.12, y + 0.12], color=EDGE, lw=0.9)
@@ -125,15 +128,18 @@ def fig2(out):
     _style(axa)
 
     qp = [("BM25", 0.206, (0.184, 0.228)), ("RRF", 0.214, (0.192, 0.237)),
-          ("零样本 CE", 0.331, (0.307, 0.358)), ("混合微调", 0.456, (0.430, 0.484))]
+          ("零样本 CE", 0.331, (0.307, 0.358)),
+          ("BGE重排器", 0.366, (0.338, 0.394)), ("混合微调", 0.456, (0.430, 0.484))]
     xpos = range(len(qp))
     for xi, (name, v, (lo, hi)) in zip(xpos, qp):
-        fc = "#8c9ec4" if name == "零样本 CE" else ("#c99bb1" if name == "混合微调" else "#d9d9d9")
+        fc = ("#8c9ec4" if name == "零样本 CE" else
+              ("#c99bb1" if name == "混合微调" else
+               ("#9d8bb5" if name == "BGE重排器" else "#d9d9d9")))
         axb.bar(xi, v, width=0.6, facecolor=fc, edgecolor=EDGE, lw=0.8)
         axb.errorbar(xi, v, yerr=[[v - lo], [hi - v]], color=EDGE, lw=0.9, capsize=3)
     axb.set_xticks(list(xpos)); axb.set_xticklabels([d[0] for d in qp], fontsize=8.5,
                                                     rotation=12)
-    axb.set_xlim(-0.6, 3.6); axb.set_ylim(0, 0.55)
+    axb.set_xlim(-0.6, 4.6); axb.set_ylim(0, 0.55)
     axb.set_ylabel("Hit@1", fontsize=9)
     axb.set_title("(b) QASPER 扩展 test（n=1,241）", fontsize=9.5)
     _style(axb)

@@ -55,6 +55,8 @@ def main():
     mm_q_ci = "results/raw/formal_qasper_mm_eval/bootstrap_ci.json"
     mm_dense_eval = "results/raw/dense_mm_eval/dense_rerank.json"
     mm_dense_ci = "results/raw/dense_mm_eval/bootstrap_ci.json"
+    mm_dense_bge_eval = "results/raw/dense_bge_mm_eval/dense_rerank.json"
+    mm_dense_bge_ci = "results/raw/dense_bge_mm_eval/bootstrap_ci.json"
     mm_zs_eval = "results/raw/zeroshot_current_mm/zeroshot_rerank.json"
     mm_zs_ci = "results/raw/zeroshot_current_mm/bootstrap_ci.json"
     mm_bge_eval = "results/raw/bge_reranker_mm/zeroshot_rerank.json"
@@ -65,6 +67,8 @@ def main():
     q_q_ci = "results/raw/formal_qasper_qasper_eval/bootstrap_ci.json"
     q_dense_eval = "results/raw/dense_qasper_eval/dense_rerank.json"
     q_dense_ci = "results/raw/dense_qasper_eval/bootstrap_ci.json"
+    q_dense_bge_eval = "results/raw/dense_bge_qasper_eval/dense_rerank.json"
+    q_dense_bge_ci = "results/raw/dense_bge_qasper_eval/bootstrap_ci.json"
     q_zs_eval = "results/raw/zeroshot_current_qasper/zeroshot_rerank.json"
     q_zs_ci = "results/raw/zeroshot_current_qasper/bootstrap_ci.json"
     qx_eval = "results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"
@@ -77,6 +81,7 @@ def main():
     for method, source, ci, key, note in [
         ("BM25", mm_eval, mm_ci, "bm25", "page-level; no answer slot"),
         ("Dense MiniLM", mm_dense_eval, mm_dense_ci, "dense", "all-MiniLM-L6-v2; page-level; no answer slot"),
+        ("Dense BGE-M3 (2024)", mm_dense_bge_eval, mm_dense_bge_ci, "dense", "BAAI/bge-m3; page-level; no answer slot"),
         ("RRF (BM25+TF-IDF)", mm_eval, mm_ci, "rrf", "page-level; no answer slot"),
         ("Zero-shot Cross-Encoder (none)", mm_zs_eval, mm_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; strict1 gold"),
         ("BGE-Reranker-v2-m3 (none)", mm_bge_eval, mm_bge_ci, "zs_none", "BAAI 2024 reranker; zero-shot; [NO_ANSWER] slot; strict1 gold"),
@@ -90,6 +95,7 @@ def main():
     for method, source, ci, key, note in [
         ("BM25", q_eval, q_ci, "bm25", "official evidence paragraphs; no answer slot"),
         ("Dense MiniLM", q_dense_eval, q_dense_ci, "dense", "all-MiniLM-L6-v2; official evidence paragraphs; no answer slot"),
+        ("Dense BGE-M3 (2024)", q_dense_bge_eval, q_dense_bge_ci, "dense", "BAAI/bge-m3; official evidence paragraphs; no answer slot"),
         ("RRF (BM25+TF-IDF)", q_eval, q_ci, "rrf", "official evidence paragraphs; no answer slot"),
         ("Zero-shot Cross-Encoder (none)", q_zs_eval, q_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; official evidence paragraphs"),
         ("QASPER-only reranker (none)", q_q_eval, q_q_ci, "finetuned_none", "[NO_ANSWER] slot; official evidence paragraphs"),

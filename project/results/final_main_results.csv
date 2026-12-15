@@ -1,6 +1,7 @@
 dataset,split,n,method,hit1,hit1_ci95,hit5,hit5_ci95,mrr,mrr_ci95,note
 MMLongBench-Doc,test,48,BM25,0.396,"[0.2708, 0.5417]",0.667,"[0.5208, 0.7917]",0.518,"[0.3968, 0.637]",page-level; no answer slot
 MMLongBench-Doc,test,48,Dense MiniLM,0.333,"[0.2083, 0.4792]",0.688,"[0.5625, 0.8125]",0.49,"[0.3851, 0.5951]",all-MiniLM-L6-v2; page-level; no answer slot
+MMLongBench-Doc,test,48,Dense BGE-M3 (2024),0.354,"[0.2292, 0.5]",0.604,"[0.4792, 0.75]",0.479,"[0.3688, 0.5957]",BAAI/bge-m3; page-level; no answer slot
 MMLongBench-Doc,test,48,RRF (BM25+TF-IDF),0.375,"[0.25, 0.5208]",0.688,"[0.5625, 0.8125]",0.516,"[0.3973, 0.6284]",page-level; no answer slot
 MMLongBench-Doc,test,48,Zero-shot Cross-Encoder (none),0.583,"[0.4375, 0.7292]",0.75,"[0.625, 0.8542]",0.639,"[0.5174, 0.7687]",MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; strict1 gold
 MMLongBench-Doc,test,48,BGE-Reranker-v2-m3 (none),0.479,"[0.3333, 0.625]",0.75,"[0.625, 0.875]",0.592,"[0.4708, 0.7125]",BAAI 2024 reranker; zero-shot; [NO_ANSWER] slot; strict1 gold
@@ -10,6 +11,7 @@ MMLongBench-Doc,test,48,QASPER-only reranker (gen),0.479,"[0.3333, 0.625]",0.75,
 MMLongBench-Doc,test,48,Mixed reranker (gen),0.479,"[0.3333, 0.625]",0.729,"[0.6042, 0.8542]",0.585,"[0.4653, 0.7083]",generated-answer slot; page-level; strict1 gold
 QASPER-fixed,test,20,BM25,0.25,"[0.1, 0.45]",0.5,"[0.3, 0.7]",0.385,"[0.2265, 0.5652]",official evidence paragraphs; no answer slot
 QASPER-fixed,test,20,Dense MiniLM,0.15,"[0.0, 0.3]",0.6,"[0.4, 0.8]",0.35,"[0.227, 0.4957]",all-MiniLM-L6-v2; official evidence paragraphs; no answer slot
+QASPER-fixed,test,20,Dense BGE-M3 (2024),0.2,"[0.05, 0.4]",0.65,"[0.45, 0.85]",0.395,"[0.2659, 0.553]",BAAI/bge-m3; official evidence paragraphs; no answer slot
 QASPER-fixed,test,20,RRF (BM25+TF-IDF),0.25,"[0.05, 0.45]",0.5,"[0.3, 0.7]",0.38,"[0.217, 0.5626]",official evidence paragraphs; no answer slot
 QASPER-fixed,test,20,Zero-shot Cross-Encoder (none),0.35,"[0.15, 0.55]",0.7,"[0.5, 0.9]",0.502,"[0.335, 0.6917]",MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; official evidence paragraphs
 QASPER-fixed,test,20,QASPER-only reranker (none),0.4,"[0.2, 0.65]",0.75,"[0.55, 0.9]",0.546,"[0.3667, 0.7167]",[NO_ANSWER] slot; official evidence paragraphs

@@ -118,6 +118,24 @@ $PY -I scripts/s20_compare_eval_ci.py \
   results/raw/formal_mixed_mm_eval/reranker_eval.json \
   results/raw/formal_mixed_vs_qasper_mm_ci.json 2000 finetuned_gen
 
+# 13b 现代零样本 BGE reranker（BAAI/bge-reranker-v2-m3；不训练）
+# 模型权重不入 Git；首次运行前下载到本地目录。
+$PY -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='BAAI/bge-reranker-v2-m3', local_dir='models/bge-reranker-v2-m3')"
+RERANK_MODEL=models/bge-reranker-v2-m3 GOLD_BASE_MODE=strict1 $PY -I scripts/s7_zeroshot_rerank.py \
+      data_splits/eval_main80.json data/pages results/raw/bge_reranker_mm
+$PY -I scripts/s19_bootstrap_ci.py \
+      results/raw/bge_reranker_mm/zeroshot_rerank.json \
+      results/raw/bge_reranker_mm/bootstrap_ci.json 2000 rrf
+$PY -I scripts/s29_eval_expanded_zeroshot.py \
+      data_splits/eval_qasper_test1241.json data/qasper_pages \
+      results/raw/bge_reranker_qasper_test1241 \
+      --model models/bge-reranker-v2-m3 --device cpu
+$PY -I scripts/s19_bootstrap_ci.py \
+      results/raw/bge_reranker_qasper_test1241/expanded_zeroshot_rerank.json \
+      results/raw/bge_reranker_qasper_test1241/bootstrap_ci.json 2000 rrf
+# 已归档结果：MMLongBench test Hit@1/5/MRR=0.479/0.750/0.592；
+# QASPER expanded Hit@1/5/MRR=0.3658/0.7228/0.5168。
+
 # 13 表格转换（评测 CSV 全部由此生成 LaTeX，禁止手敲数字）
 $PY -I scripts/s9_csv_to_latex.py results/tables/main.csv results/tables/main.tex --bold-max
 
@@ -266,6 +284,8 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
 - `results/raw/sliding_window_mm_zero/` 零样本滑窗对照（用于判断滑窗是否为通用收益）
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
+- `results/raw/bge_reranker_mm/` BGE-Reranker-v2-m3 的 MMLongBench 零样本结果与 CI
+- `results/raw/bge_reranker_qasper_test1241/` BGE-Reranker-v2-m3 的 QASPER 扩展结果与 CI
 - `results/raw/llm_listwise_mm/` LLM listwise rerank 扩展实验（运行后生成，不进入冻结主表）
 - `results/raw/aq_expanded_200/` 固定种子 QASPER 端到端扩展评测清单与生成缓存
 - `results/tables/answer_quality_expanded/` 扩展答案质量表（Qwen2.5-7B-Instruct，998/1,000 有效）
