@@ -1,0 +1,2090 @@
+{
+ "protocol": {
+  "rule": "max(score(p), gamma*max(score(p-1),score(p+1))), score=sigmoid(logit) per s7 convention",
+  "neighbors": "candidate-set only, single pass",
+  "gamma_grid": [
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6
+  ],
+  "selection": "dev Hit@1, tie-break MRR",
+  "note": "v1 used raw logits; negative logits inverted the gamma discount (gamma-insensitivity exposed it); v2 scales scores to [0,1] with sigmoid before smoothing. Both runs archived.",
+  "model": "models/formal_mixed/epoch2.pt"
+ },
+ "eval_path": "data_splits/eval_qasper40.json",
+ "splits": {
+  "dev": {
+   "n": 20,
+   "base": {
+    "hit1": 0.35,
+    "hit5": 0.8,
+    "mrr": 0.5411
+   },
+   "smooth_dev_gamma": {
+    "hit1": 0.35,
+    "hit5": 0.8,
+    "mrr": 0.5403
+   },
+   "sensitivity": {
+    "0.2": {
+     "hit1": 0.35,
+     "hit5": 0.8,
+     "mrr": 0.5403
+    },
+    "0.3": {
+     "hit1": 0.35,
+     "hit5": 0.8,
+     "mrr": 0.5296
+    },
+    "0.4": {
+     "hit1": 0.35,
+     "hit5": 0.8,
+     "mrr": 0.5276
+    },
+    "0.5": {
+     "hit1": 0.35,
+     "hit5": 0.75,
+     "mrr": 0.5248
+    },
+    "0.6": {
+     "hit1": 0.35,
+     "hit5": 0.75,
+     "mrr": 0.5248
+    }
+   },
+   "strata": {
+    "single": {
+     "n": 14,
+     "base": {
+      "hit1": 0.4286,
+      "hit5": 0.7857,
+      "mrr": 0.554
+     },
+     "smooth_dev_gamma": {
+      "hit1": 0.4286,
+      "hit5": 0.7857,
+      "mrr": 0.5538
+     }
+    },
+    "multi": {
+     "n": 6,
+     "base": {
+      "hit1": 0.1667,
+      "hit5": 0.8333,
+      "mrr": 0.5111
+     },
+     "smooth_dev_gamma": {
+      "hit1": 0.1667,
+      "hit5": 0.8333,
+      "mrr": 0.5088
+     }
+    }
+   }
+  },
+  "test": {
+   "n": 20,
+   "base": {
+    "hit1": 0.45,
+    "hit5": 0.65,
+    "mrr": 0.5458
+   },
+   "smooth_dev_gamma": {
+    "hit1": 0.45,
+    "hit5": 0.65,
+    "mrr": 0.5433
+   },
+   "sensitivity": {
+    "0.2": {
+     "hit1": 0.45,
+     "hit5": 0.65,
+     "mrr": 0.5433
+    },
+    "0.3": {
+     "hit1": 0.45,
+     "hit5": 0.65,
+     "mrr": 0.5433
+    },
+    "0.4": {
+     "hit1": 0.45,
+     "hit5": 0.65,
+     "mrr": 0.5433
+    },
+    "0.5": {
+     "hit1": 0.45,
+     "hit5": 0.65,
+     "mrr": 0.5433
+    },
+    "0.6": {
+     "hit1": 0.45,
+     "hit5": 0.65,
+     "mrr": 0.5433
+    }
+   },
+   "strata": {
+    "single": {
+     "n": 19,
+     "base": {
+      "hit1": 0.4737,
+      "hit5": 0.6842,
+      "mrr": 0.5746
+     },
+     "smooth_dev_gamma": {
+      "hit1": 0.4737,
+      "hit5": 0.6842,
+      "mrr": 0.5719
+     }
+    },
+    "multi": {
+     "n": 1,
+     "base": {
+      "hit1": 0.0,
+      "hit5": 0.0,
+      "mrr": 0.0
+     },
+     "smooth_dev_gamma": {
+      "hit1": 0.0,
+      "hit5": 0.0,
+      "mrr": 0.0
+     }
+    }
+   }
+  }
+ },
+ "gamma_dev_best": 0.2,
+ "gamma_source": "dev",
+ "rows": [
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1503.00841::02428a8fec9788f6dc3a86b5d5f3aa679935678d",
+   "gold": [
+    18,
+    39,
+    48,
+    50
+   ],
+   "n_gold": 4,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "base_top5": [
+    8,
+    18,
+    3,
+    2,
+    63
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1601.02403::1cb100182508cf55b3509283c0e2bbcd527d625e",
+   "gold": [
+    63
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    93,
+    64,
+    8,
+    60,
+    7
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1603.01514::0fc2b5bc2ead08a6fe0280fb3a47477c6df1587c",
+   "gold": [
+    35
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.25
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.25
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.25
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.14285714285714285
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.14285714285714285
+    ]
+   },
+   "base_top5": [
+    50,
+    29,
+    38,
+    35,
+    30
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1603.01987::6a633811019e9323dc8549ad540550d27aa6d972",
+   "gold": [
+    22
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.25
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.25
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.2
+    ]
+   },
+   "base_top5": [
+    50,
+    9,
+    6,
+    22,
+    54
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1603.08594::87bc6f83f7f90df3c6c37659139b92657c3f7a38",
+   "gold": [
+    17
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    17,
+    24,
+    26,
+    16,
+    22
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1603.09631::455d4ef8611f62b1361be4f6387b222858bb5e56",
+   "gold": [
+    16
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.2
+    ]
+   },
+   "base_top5": [
+    15,
+    30,
+    13,
+    48,
+    16
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1604.00400::184b0082e10ce191940c1d24785b631828a9f714",
+   "gold": [
+    6
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    6,
+    59,
+    4,
+    58,
+    13
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1604.00727::7705dd04acedaefee30d8b2c9978537afb2040dc",
+   "gold": [
+    40
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    43,
+    40,
+    4,
+    46,
+    55
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1604.03114::26327ccebc620a73ba37a95aabe968864e3392b2",
+   "gold": [
+    12,
+    19
+   ],
+   "n_gold": 2,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    24,
+    19,
+    15,
+    12,
+    16
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1604.05372::aefa333b2cf0a4000cd40566149816f5b36135e7",
+   "gold": [
+    31
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    31,
+    5,
+    15,
+    32,
+    4
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1604.08504::3cd185b7adc835e1c4449eff81222f5fc15c8500",
+   "gold": [
+    15,
+    16,
+    19,
+    28
+   ],
+   "n_gold": 4,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.05263157894736842
+    ]
+   },
+   "base_top5": [
+    30,
+    7,
+    25,
+    12,
+    11
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1605.03481::127d5ddfabec5c58832e5865cbd8ed0978c25a13",
+   "gold": [
+    20
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    20,
+    23,
+    4,
+    27,
+    26
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1605.06083::26c2e1eb12143d985e4fb50543cf0d1eb4395e67",
+   "gold": [
+    21,
+    23
+   ],
+   "n_gold": 2,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    27,
+    23,
+    15,
+    11,
+    4
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1605.07333::0cfe0e33fbb100751fc0916001a5a19498ae8cb5",
+   "gold": [
+    2,
+    9
+   ],
+   "n_gold": 2,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    11,
+    9,
+    8,
+    12,
+    31
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1606.02891::642e8cf1d39faa1cd985d16750cdc6696c52db2f",
+   "gold": [
+    1
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    1,
+    2,
+    3,
+    20,
+    28
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1606.03676::0a5ffe4697913a57fda1fd5a188cd5ed59bdc5c7",
+   "gold": [
+    13
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    13,
+    9,
+    5,
+    12,
+    6
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1608.01084::1f07e837574519f2b696f3d6fa3230af0b931e5d",
+   "gold": [
+    38
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    46,
+    5,
+    4,
+    3,
+    40
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1608.01884::1dc2da5078a7e5ea82ccd1c90d81999a922bc9bf",
+   "gold": [
+    17
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.05555555555555555
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.05555555555555555
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.06666666666666667
+    ]
+   },
+   "base_top5": [
+    33,
+    10,
+    0,
+    12,
+    6
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1608.06757::8eefa116e3c3d3db751423cc4095d1c4153d3a5f",
+   "gold": [
+    21,
+    22
+   ],
+   "n_gold": 2,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    21,
+    19,
+    20,
+    9,
+    29
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::qasper::dev::qasper_1608.08188::ecd5770cf8cb12cb34285e26ab834301c17c53e1",
+   "gold": [
+    15
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    14,
+    15,
+    30,
+    13,
+    10
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1609.00425::a87a009c242d57c51fc94fe312af5e02070f898b",
+   "gold": [
+    39
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    52,
+    36,
+    61,
+    3,
+    51
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1609.00559::4dcf67b5e7bd1422e7e70c657f6eacccd8de06d3",
+   "gold": [
+    38,
+    39
+   ],
+   "n_gold": 2,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    6,
+    4,
+    41,
+    14,
+    5
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1610.00956::09c86ef78e567033b725fc56b85c5d2602c1a7c3",
+   "gold": [
+    67
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    68,
+    6,
+    43,
+    54,
+    69
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1610.07809::06eb9f2320451df83e27362c22eb02f4a426a018",
+   "gold": [
+    2
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.16666666666666666
+    ]
+   },
+   "base_top5": [
+    20,
+    18,
+    11,
+    5,
+    12
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1610.08815::1beb4a590fa6127a138f4ed1dd13d5d51cc96809",
+   "gold": [
+    28
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    28,
+    48,
+    39,
+    38,
+    36
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1610.09225::3611a72f754de1e256fbd25b012197e1c24e8470",
+   "gold": [
+    7
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.25
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.2
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.2
+    ]
+   },
+   "base_top5": [
+    10,
+    18,
+    25,
+    7,
+    6
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1611.01576::2f901dab6b757e12763b23ae8b37ae2e517a2271",
+   "gold": [
+    36
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    36,
+    0,
+    24,
+    37,
+    30
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1611.02988::de53af4eddbc30c808d90b8a11a29217d377569e",
+   "gold": [
+    6
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    6,
+    18,
+    19,
+    17,
+    31
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1611.03599::37a79be0148e1751ffb2daabe4c8ec6680036106",
+   "gold": [
+    18
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    18,
+    20,
+    17,
+    23,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1611.04798::41ac23e32bf208b69414f4b687c4f324c6132464",
+   "gold": [
+    30
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    30,
+    37,
+    31,
+    3,
+    36
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1611.08661::932b39fd6c47c6a880621a62e6a978491d881d60",
+   "gold": [
+    52
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    57,
+    60,
+    48,
+    62,
+    61
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1612.02482::0ee73909ac638903da4a0e5565c8571fc794ab96",
+   "gold": [
+    37
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    37,
+    38,
+    39,
+    35,
+    21
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1612.03226::551457ed34ca7fc0878c85bc664b135c21059b58",
+   "gold": [
+    17
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    17,
+    19,
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1612.06685::07d15501a599bae7eb4a9ead63e9df3d55b3dc35",
+   "gold": [
+    12
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    11,
+    12,
+    5,
+    10,
+    6
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1612.08205::01a41c0a4a7365cd37d28690735114f2ff5229f2",
+   "gold": [
+    13
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    16,
+    49,
+    14,
+    0,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1701.02962::2fbb6322e485e7743ec3fb4bb02d44bf4b5ea8a6",
+   "gold": [
+    29
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    30,
+    29,
+    36,
+    28,
+    42
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1701.04056::5260cb56b7d127772425583c5c28958c37cb9bea",
+   "gold": [
+    19
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.2": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.3": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.4": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.5": [
+     0,
+     1,
+     0.5
+    ],
+    "smooth_0.6": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "base_top5": [
+    41,
+    19,
+    38,
+    42,
+    36
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1701.05574::49c32a2a64eb41381e5f12ccea4150cac9f3303d",
+   "gold": [
+    36
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.2": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.3": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.4": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.5": [
+     0,
+     0,
+     0.0
+    ],
+    "smooth_0.6": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "base_top5": [
+    30,
+    40,
+    32,
+    22,
+    38
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1701.08229::00c57e45ac6afbdfa67350a57e81b4fad0ed2885",
+   "gold": [
+    2
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    2,
+    28,
+    21,
+    4,
+    14
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::qasper::test::qasper_1702.03342::e8a32460fba149003566969f92ab5dd94a8754a4",
+   "gold": [
+    8
+   ],
+   "n_gold": 1,
+   "gold_src": "strict-field",
+   "metrics": {
+    "base": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.2": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.3": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.4": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.5": [
+     1,
+     1,
+     1.0
+    ],
+    "smooth_0.6": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "base_top5": [
+    8,
+    11,
+    40,
+    53,
+    17
+   ]
+  }
+ ]
+}
