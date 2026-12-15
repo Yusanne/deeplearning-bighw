@@ -122,6 +122,8 @@ def main():
             base = [cand[i] for i in sorted(range(len(cand)), key=lambda j: -scores[j])]
             per_gamma = {g: hit_metrics(smooth_order(cand, scores, g), gold)
                          for g in GRID}
+            if len(rows) % 100 == 0:
+                print(f"{split}: {len(rows)} rows", flush=True)
             rows.append({"split": split,
                          "qid": f"gen_ev::{'qasper' if 'qasper' in os.path.basename(args.eval_path) else 'mm'}::{split}::{r['doc_id']}::{r.get('question_id') or L.norm(r['question'])[:40]}",
                          "gold": gold, "n_gold": len(gold), "gold_src": src,
