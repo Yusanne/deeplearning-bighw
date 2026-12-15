@@ -1,0 +1,81 @@
+\documentclass[tikz,border=3mm]{standalone}
+\usepackage{ctex}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning}
+
+\definecolor{ink}{RGB}{35,45,55}
+\definecolor{linegray}{RGB}{105,120,132}
+\definecolor{bluegray}{RGB}{61,103,132}
+\definecolor{teal}{RGB}{42,125,119}
+\definecolor{papergray}{RGB}{246,248,249}
+
+\tikzset{
+  box/.style={draw=ink!72, line width=.45pt, fill=white, rounded corners=1pt,
+              minimum height=13mm, text width=31mm, align=center, inner sep=3.5pt},
+  widebox/.style={box, text width=35mm},
+  output/.style={box, minimum height=16mm, text width=42mm},
+  arrow/.style={-{Stealth[length=2.1mm]}, draw=linegray, line width=.65pt},
+  trainarrow/.style={-{Stealth[length=2.1mm]}, draw=bluegray, dashed, line width=.65pt},
+  label/.style={font=\footnotesize\sffamily, text=ink},
+  note/.style={font=\scriptsize\sffamily, text=linegray},
+  section/.style={font=\scriptsize\bfseries\sffamily, text=linegray},
+}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % top protocol labels
+  \node[anchor=west, section] at (0,6.45) {实验设计与评测框架};
+  \node[anchor=east, note] at (17.6,6.45) {文档隔离\quad strict1\quad Top-20 $\rightarrow$ Top-5};
+  \draw[linegray!45, line width=.35pt] (0,6.25) -- (17.6,6.25);
+
+  % training lane
+  \node[box, fill=papergray] (train) at (1.8,5.35)
+    {\textbf{监督来源}\\[1pt]QASPER 官方 evidence 段落\\[-1pt]\scriptsize 60,918 样本；三种答案槽};
+  \node[widebox, fill=papergray] (model) at (5.75,5.35)
+    {\textbf{重排器变体}\\[1pt]零样本 CE\; /\; BGE\; /\; QASPER-only\; /\; 混合微调\\[-1pt]\scriptsize 运行时固定 none 槽};
+  \draw[trainarrow] (train.east) -- node[above, note] {监督训练} (model.west);
+  \node[anchor=west, note] at (7.55,5.95) {训练路径};
+
+  % evaluation data
+  \node[box] (mm) at (1.8,3.65)
+    {\textbf{MMLongBench-Doc}\\[1pt]页级证据\\[-1pt]\scriptsize test $n=48$};
+  \node[box] (qa) at (1.8,2.15)
+    {\textbf{QASPER expanded}\\[1pt]段落级 evidence\\[-1pt]\scriptsize test $n=1{,}241$};
+
+  % shared pipeline
+  \node[widebox] (retrieve) at (5.55,2.9)
+    {\textbf{候选召回}\\[1pt]BM25 + TF-IDF $\rightarrow$ RRF\\[-1pt]\scriptsize 保留 Top-20 候选};
+  \node[widebox] (rerank) at (9.55,2.9)
+    {\textbf{证据重排}\\[1pt]问题—答案槽—证据打分\\[-1pt]\scriptsize CE / BGE / 监督模型};
+  \node[widebox] (top5) at (13.55,2.9)
+    {\textbf{统一上下文}\\[1pt]Top-5 证据页或段落\\[-1pt]\scriptsize 测试金标仅用于离线评分};
+
+  \draw[arrow] (mm.east) -- ++(.55,0) |- (retrieve.west);
+  \draw[arrow] (qa.east) -- ++(.55,0) |- (retrieve.west);
+  \draw[arrow] (retrieve.east) -- (rerank.west);
+  \draw[arrow] (rerank.east) -- (top5.west);
+  \draw[trainarrow] (model.south) -- ++(0,-.75) -| (rerank.north);
+
+  % evaluation outputs
+  \node[output] (loc) at (3.2,.55)
+    {\textbf{证据定位}\\[1pt]Hit@1\; /\; Hit@5\; /\; MRR\\[-1pt]\scriptsize paired bootstrap；文档聚类};
+  \node[output] (ans) at (9,.55)
+    {\textbf{检索—答案传递}\\[1pt]EM\; /\; 宽松命中\; /\; 覆盖率\\[-1pt]\scriptsize $P(\mathrm{correct}\mid\mathrm{Hit@5})$};
+  \node[output] (cite) at (14.8,.55)
+    {\textbf{引用依赖诊断}\\[1pt]删除\; /\; 替换\; /\; 良性增补\\[-1pt]\scriptsize 输出变化与门控行为};
+
+  % branch from the shared context to the three evaluation heads
+  \coordinate (branch) at (13.55,1.75);
+  \draw[arrow] (top5.south) -- (branch);
+  \draw[arrow] (branch) -| (loc.north);
+  \draw[arrow] (branch) -| (ans.north);
+  \draw[arrow] (branch) -| (cite.north);
+
+  % compact legend
+  \draw[trainarrow] (0,0) -- (0.65,0);
+  \node[anchor=west, note] at (.78,0) {训练 / 模型迁移路径};
+  \draw[arrow] (3.65,0) -- (4.3,0);
+  \node[anchor=west, note] at (4.43,0) {冻结评测路径};
+  \node[anchor=east, note] at (17.6,0) {页级与段落级分开报告};
+\end{tikzpicture}
+\end{document}

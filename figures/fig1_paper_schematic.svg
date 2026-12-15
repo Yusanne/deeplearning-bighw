@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" role="img" aria-labelledby="title desc">
+  <title id="title">实验设计与评测框架</title>
+  <desc id="desc">论文式示意图：从 QASPER evidence 监督训练到统一候选召回和证据重排管线，并分出证据定位、端到端答案质量和引用依赖三个评测出口。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#59738a"/>
+    </marker>
+    <style>
+      .sans { font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", Arial, sans-serif; fill: #24384a; }
+      .eyebrow { font-size: 15px; font-weight: 700; letter-spacing: 1.2px; fill: #5e7a8f; }
+      .title { font-size: 31px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #687e90; }
+      .section { font-size: 16px; font-weight: 700; fill: #5e7a8f; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 16px; }
+      .small { font-size: 13px; fill: #6b8192; }
+      .tag { font-size: 14px; font-weight: 600; }
+      .arrow { stroke: #59738a; stroke-width: 2.5; fill: none; marker-end: url(#arrow); }
+      .dash { stroke: #8aa2b3; stroke-width: 2; stroke-dasharray: 7 6; fill: none; marker-end: url(#arrow); }
+      .box { fill: #ffffff; stroke: #cbd9e3; stroke-width: 2; }
+      .band { fill: #f7fafc; stroke: #dbe5ec; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="900" fill="#ffffff"/>
+  <text x="80" y="58" class="sans eyebrow">EXPERIMENTAL DESIGN</text>
+  <text x="80" y="96" class="sans title">证据监督驱动的长文档问答评测框架</text>
+  <text x="80" y="126" class="sans subtitle">同一候选召回与答案槽协议下，分离考察监督迁移、答案传递与引用依赖</text>
+
+  <rect x="1270" y="72" width="440" height="38" rx="19" fill="#eef4f7"/>
+  <text x="1490" y="97" text-anchor="middle" class="sans tag" fill="#49677d">文档隔离 · strict1 · Top-20 → Top-5</text>
+
+  <!-- Study setup -->
+  <rect x="70" y="160" width="1660" height="170" rx="16" class="band"/>
+  <text x="96" y="190" class="sans section">研究设置</text>
+
+  <rect x="96" y="210" width="390" height="92" rx="12" class="box"/>
+  <rect x="96" y="210" width="8" height="92" rx="4" fill="#2a8c82"/>
+  <text x="124" y="240" class="sans heading">监督来源</text>
+  <text x="124" y="267" class="sans body">QASPER 官方 evidence 段落</text>
+  <text x="124" y="290" class="sans small">60,918 样本 · 三种答案槽</text>
+
+  <path d="M 500 256 L 545 256" class="arrow"/>
+  <rect x="565" y="210" width="420" height="92" rx="12" class="box"/>
+  <rect x="565" y="210" width="8" height="92" rx="4" fill="#2f6f9b"/>
+  <text x="593" y="240" class="sans heading">重排器变体</text>
+  <text x="593" y="267" class="sans body">零样本 CE · BGE · QASPER-only · 混合微调</text>
+  <text x="593" y="290" class="sans small">运行时固定 none 答案槽</text>
+
+  <path d="M 1000 256 L 1045 256" class="arrow"/>
+  <rect x="1065" y="210" width="620" height="92" rx="12" class="box"/>
+  <rect x="1065" y="210" width="8" height="92" rx="4" fill="#d28a32"/>
+  <text x="1093" y="240" class="sans heading">两个留出测试世界</text>
+  <text x="1093" y="267" class="sans body">MMLongBench-Doc：页级 · test n=48</text>
+  <text x="1093" y="290" class="sans body">QASPER expanded：段落级 · test n=1,241</text>
+
+  <!-- Shared pipeline -->
+  <rect x="70" y="355" width="1660" height="190" rx="16" class="band"/>
+  <text x="96" y="385" class="sans section">统一证据定位管线</text>
+
+  <rect x="96" y="410" width="300" height="98" rx="12" class="box"/>
+  <text x="246" y="443" text-anchor="middle" class="sans heading">输入</text>
+  <text x="246" y="471" text-anchor="middle" class="sans body">长文档 + 问题 q + 答案槽</text>
+  <text x="246" y="493" text-anchor="middle" class="sans small">逐页 / 逐段文本视图</text>
+
+  <path d="M 416 459 L 456 459" class="arrow"/>
+  <rect x="476" y="410" width="330" height="98" rx="12" class="box"/>
+  <text x="641" y="443" text-anchor="middle" class="sans heading">候选召回</text>
+  <text x="641" y="471" text-anchor="middle" class="sans body">BM25 + TF-IDF → RRF</text>
+  <text x="641" y="493" text-anchor="middle" class="sans small">保留 Top-20 候选证据</text>
+
+  <path d="M 826 459 L 866 459" class="arrow"/>
+  <rect x="886" y="410" width="350" height="98" rx="12" class="box"/>
+  <text x="1061" y="443" text-anchor="middle" class="sans heading">证据重排</text>
+  <text x="1061" y="471" text-anchor="middle" class="sans body">问题—答案槽—证据打分</text>
+  <text x="1061" y="493" text-anchor="middle" class="sans small">CE / BGE / 监督模型</text>
+
+  <path d="M 1256 459 L 1296 459" class="arrow"/>
+  <rect x="1316" y="410" width="369" height="98" rx="12" class="box"/>
+  <text x="1500" y="443" text-anchor="middle" class="sans heading">Top-5 证据上下文</text>
+  <text x="1500" y="471" text-anchor="middle" class="sans body">定位指标 + 端到端答案</text>
+  <text x="1500" y="493" text-anchor="middle" class="sans small">测试集金标仅用于离线评分</text>
+
+  <!-- Evaluation branches -->
+  <path d="M 1500 530 L 1500 570 L 346 570 L 346 596" class="dash"/>
+  <path d="M 1500 570 L 900 570 L 900 596" class="dash"/>
+  <path d="M 1500 570 L 1454 570 L 1454 596" class="dash"/>
+
+  <rect x="70" y="610" width="1660" height="205" rx="16" fill="#ffffff" stroke="#dbe5ec" stroke-width="1.5"/>
+  <text x="96" y="641" class="sans section">三个评测出口</text>
+
+  <rect x="96" y="665" width="500" height="118" rx="12" class="box"/>
+  <rect x="96" y="665" width="8" height="118" rx="4" fill="#2f6f9b"/>
+  <text x="128" y="699" class="sans heading">证据定位</text>
+  <text x="128" y="728" class="sans body">Hit@1 · Hit@5 · MRR</text>
+  <text x="128" y="757" class="sans small">paired bootstrap；MMLongBench 另按文档聚类</text>
+
+  <rect x="650" y="665" width="500" height="118" rx="12" class="box"/>
+  <rect x="650" y="665" width="8" height="118" rx="4" fill="#2a8c82"/>
+  <text x="682" y="699" class="sans heading">检索—答案传递</text>
+  <text x="682" y="728" class="sans body">EM · 宽松命中 · 作答率 · 覆盖率</text>
+  <text x="682" y="757" class="sans small">P(正确 | Hit@5) / P(正确 | 未命中)</text>
+
+  <rect x="1204" y="665" width="500" height="118" rx="12" class="box"/>
+  <rect x="1204" y="665" width="8" height="118" rx="4" fill="#7a5a9e"/>
+  <text x="1236" y="699" class="sans heading">引用依赖诊断</text>
+  <text x="1236" y="728" class="sans body">删除 · 替换 · 良性增补</text>
+  <text x="1236" y="757" class="sans small">输出变化 → 门控 / 拒答；pilot 级探索</text>
+
+  <line x1="96" y1="842" x2="1704" y2="842" stroke="#dbe5ec" stroke-width="1.5"/>
+  <text x="900" y="870" text-anchor="middle" class="sans small">核心比较：段落级监督的域内收益，能否跨到页级长文档；证据命中是否传递到答案；引用是否随证据干预而变化。</text>
+</svg>

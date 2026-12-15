@@ -50,3 +50,4 @@ project/results/raw/longdocurl_check/
 # Private keys — never commit
 *.pem
 *.ppk
+figures/*.aux

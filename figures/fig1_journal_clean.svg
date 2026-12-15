@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="820" viewBox="0 0 1800 820" role="img" aria-labelledby="title desc">
+  <title id="title">Experimental design and evaluation framework</title>
+  <desc id="desc">A restrained journal-style schematic showing training supervision, held-out benchmarks, a shared retrieval and reranking pipeline, and three evaluation heads.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#404b55"/>
+    </marker>
+    <style>
+      .t { font-family: Arial, Helvetica, sans-serif; fill: #26323c; }
+      .head { font-size: 22px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 15px; fill: #64727c; }
+      .label { font-size: 15px; font-weight: 700; letter-spacing: .8px; fill: #64727c; }
+      .box { fill: #fff; stroke: #3f4b55; stroke-width: 1.4; }
+      .fine { stroke: #9aa7b0; stroke-width: 1.1; fill: none; }
+      .arrow { stroke: #404b55; stroke-width: 1.7; fill: none; marker-end: url(#arr); }
+      .train { stroke: #366f92; stroke-width: 1.7; stroke-dasharray: 7 6; fill: none; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="820" fill="#ffffff"/>
+
+  <text x="80" y="54" class="t label">EXPERIMENTAL DESIGN</text>
+  <line x1="80" y1="70" x2="1720" y2="70" class="fine"/>
+
+  <!-- training and benchmark setup -->
+  <text x="80" y="105" class="t label">TRAINING AND HELD-OUT EVALUATION</text>
+
+  <rect x="80" y="130" width="350" height="100" class="box"/>
+  <text x="105" y="165" class="t head">Training supervision</text>
+  <text x="105" y="194" class="t body">QASPER evidence paragraphs</text>
+  <text x="105" y="217" class="t small">60,918 instances · three answer slots</text>
+
+  <rect x="530" y="130" width="410" height="100" class="box"/>
+  <text x="555" y="165" class="t head">Reranker variants</text>
+  <text x="555" y="194" class="t body">Zero-shot CE · BGE · supervised CE</text>
+  <text x="555" y="217" class="t small">QASPER-only and mixed training</text>
+
+  <rect x="1040" y="130" width="680" height="100" class="box"/>
+  <text x="1065" y="165" class="t head">Held-out benchmarks</text>
+  <text x="1065" y="194" class="t body">MMLongBench-Doc: page-level evidence · test n=48</text>
+  <text x="1065" y="217" class="t body">QASPER expanded: paragraph-level evidence · test n=1,241</text>
+
+  <path d="M430,180 L530,180" class="train"/>
+  <path d="M940,180 L1040,180" class="fine" marker-end="url(#arr)"/>
+
+  <!-- shared pipeline -->
+  <text x="80" y="292" class="t label">SHARED EVIDENCE PIPELINE</text>
+
+  <rect x="80" y="320" width="285" height="105" class="box"/>
+  <text x="222" y="355" text-anchor="middle" class="t head">Input</text>
+  <text x="222" y="385" text-anchor="middle" class="t body">Document + question + slot</text>
+  <text x="222" y="409" text-anchor="middle" class="t small">page or paragraph text</text>
+
+  <rect x="475" y="320" width="330" height="105" class="box"/>
+  <text x="640" y="355" text-anchor="middle" class="t head">Candidate retrieval</text>
+  <text x="640" y="385" text-anchor="middle" class="t body">BM25 + TF-IDF → RRF</text>
+  <text x="640" y="409" text-anchor="middle" class="t small">Top-20 candidates</text>
+
+  <rect x="915" y="320" width="345" height="105" class="box"/>
+  <text x="1087" y="355" text-anchor="middle" class="t head">Evidence reranking</text>
+  <text x="1087" y="385" text-anchor="middle" class="t body">Question–slot–evidence scoring</text>
+  <text x="1087" y="409" text-anchor="middle" class="t small">CE / BGE / supervised model</text>
+
+  <rect x="1370" y="320" width="350" height="105" class="box"/>
+  <text x="1545" y="355" text-anchor="middle" class="t head">Shared context</text>
+  <text x="1545" y="385" text-anchor="middle" class="t body">Top-5 evidence units</text>
+  <text x="1545" y="409" text-anchor="middle" class="t small">gold labels used offline</text>
+
+  <path d="M365,372 L475,372" class="arrow"/>
+  <path d="M805,372 L915,372" class="arrow"/>
+  <path d="M1260,372 L1370,372" class="arrow"/>
+  <path d="M735,230 L735,272 L1087,272 L1087,320" class="train"/>
+
+  <!-- evaluation heads -->
+  <text x="80" y="495" class="t label">EVALUATION OUTPUTS</text>
+  <path d="M1545,425 L1545,465 L300,465 L300,520" class="fine" marker-end="url(#arr)"/>
+  <path d="M1545,465 L900,465 L900,520" class="fine" marker-end="url(#arr)"/>
+  <path d="M1545,465 L1500,465 L1500,520" class="fine" marker-end="url(#arr)"/>
+
+  <rect x="80" y="535" width="445" height="125" class="box"/>
+  <text x="105" y="570" class="t head">Evidence localization</text>
+  <text x="105" y="600" class="t body">Hit@1 · Hit@5 · MRR</text>
+  <text x="105" y="630" class="t small">paired bootstrap; document-cluster sensitivity</text>
+
+  <rect x="680" y="535" width="445" height="125" class="box"/>
+  <text x="705" y="570" class="t head">Retrieval-to-answer transfer</text>
+  <text x="705" y="600" class="t body">EM · relaxed hit · answer coverage</text>
+  <text x="705" y="630" class="t small">P(correct | Hit@5) and P(correct | miss)</text>
+
+  <rect x="1280" y="535" width="440" height="125" class="box"/>
+  <text x="1305" y="570" class="t head">Citation dependence</text>
+  <text x="1305" y="600" class="t body">Deletion · swap · benign addition</text>
+  <text x="1305" y="630" class="t small">output change and refusal gating; pilot analysis</text>
+
+  <line x1="80" y1="735" x2="1720" y2="735" class="fine"/>
+  <text x="900" y="770" text-anchor="middle" class="t small">Page- and paragraph-level results are reported separately; endpoint quality is never equated with evidence hit rate.</text>
+</svg>
