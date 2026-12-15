@@ -229,25 +229,28 @@ $PY -I scripts/s36_score_answer_quality.py \
 # 已入报告的固定表使用 kimi-k3.1-pro、temperature=0，MMLongBench test 48 题 + QASPER fixed test 20 题。
 # 当前固定表有 441/544 条有效生成记录；覆盖率必须与请求 n、有效 n 一并报告，不能把部分缓存当成满覆盖结果。
 
-# 28 QASPER 端到端扩展评测（固定种子 200 题；用于增强答案层证据）
+# 28 QASPER 端到端扩展评测（固定种子 200 题；已完成）
 # 该扩展与固定 20 题表分开报告，不替换冻结的证据定位主表。
 $PY -I scripts/s37_build_answerquality_expanded_manifest.py \
   results/raw/aq_expanded_200 --n 200 --seed 20261214
 # 已生成 200 道配对题 × 5 个配置（BM25、RRF、zero-shot CE、mixed、direct）= 1,000 条请求。
-OPENAI_API_KEY=... OPENAI_BASE_URL=https://你的华为云兼容接口/v1 \
-$PY -I scripts/s6b_gen_answers_concurrent.py \
+# 正式结果使用华为云 ModelArts 昇腾 910B3 上的 Qwen2.5-7B-Instruct，bf16、贪心解码。
+# 在云端执行：
+$PY -I scripts/s40_gen_local_qwen_npu.py \
   results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
-  results/raw/aq_expanded_200/aq_answers_expanded.jsonl 4
+  results/raw/aq_expanded_200/aqx_answers_qwen7b.jsonl \
+  <QWEN_MODEL_DIR> 8
 $PY -I scripts/s36_score_answer_quality.py \
   results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
-  results/raw/aq_expanded_200/aq_answers_expanded.jsonl \
-  results/tables/answer_quality_expanded_200
+  results/raw/aq_expanded_200/aqx_answers_qwen7b.jsonl \
+  results/tables/answer_quality_expanded
 $PY -I scripts/s38_answer_retrieval_linkage.py \
   results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
-  results/raw/aq_expanded_200/aq_answers_expanded.jsonl \
+  results/raw/aq_expanded_200/aqx_answers_qwen7b.jsonl \
   results/tables/answer_retrieval_linkage_expanded.md
-# 只有覆盖率达到 1.000、统一生成模型和请求参数未改变时，扩展表才进入正文主结论；
-# 若仍有缺失，只作为覆盖率透明的补充结果，不用于宣称端到端优势。
+# 当前结果：998/1,000 条有效，配置级覆盖率为 0.990–1.000；失败记录计入分母。
+# 生成缓存可能包含重试产生的重复 qid，评分脚本按 qid 保留最后一条记录。
+# 表格与配对分析已进入报告正文，但仍按描述性结果解读，不作因果或显著性断言。
 ```
 
 ## 目录
@@ -265,7 +268,7 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
 - `results/raw/llm_listwise_mm/` LLM listwise rerank 扩展实验（运行后生成，不进入冻结主表）
 - `results/raw/aq_expanded_200/` 固定种子 QASPER 端到端扩展评测清单与生成缓存
-- `results/tables/answer_quality_expanded_200.*` 扩展答案质量表（完成生成后产生）
+- `results/tables/answer_quality_expanded/` 扩展答案质量表（Qwen2.5-7B-Instruct，998/1,000 有效）
 - `results/tables/answer_retrieval_linkage_expanded.*` 检索命中与答案质量的逐题配对分析
 - `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）

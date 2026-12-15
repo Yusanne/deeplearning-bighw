@@ -2,8 +2,8 @@
 """Build a fixed-seed expanded end-to-end QASPER manifest.
 
 The fixed answer-quality table uses 20 QASPER questions.  This script creates
-an independent secondary endpoint set sampled from the 1,241-question official
-QASPER test expansion.  It keeps the comparison paired by question and uses
+a secondary endpoint set sampled from the 1,241-question official QASPER test
+expansion.  It keeps the comparison paired by question and uses
 four reproducible configurations for which expanded Top-5 rankings exist:
 BM25, RRF, zero-shot Cross-Encoder, and the mixed supervised reranker.
 

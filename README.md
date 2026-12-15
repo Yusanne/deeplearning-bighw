@@ -24,7 +24,7 @@
 
 ## 当前状态
 
-截至 2026-12-14，证据定位主线已完成：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题扩展评测、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析与误差案例均已落盘；固定端到端答案质量表也已完成，但 48+20 结果仍是描述性、覆盖率不齐。QASPER 200 题端到端扩展清单已按固定种子生成，待统一生成并完成检索—答案配对分析后再增强答案层结论。最终证据定位主表见 `project/results/final_main_results.md`。当前核心结论：QASPER 域内监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder。
+截至 2026-12-15，证据定位与端到端扩展主线均已完成：QASPER-only 与混合微调（ModelArts GPU）、Dense/RRF/BM25/零样本基线、QASPER 官方 test 1,241 题扩展评测、A2/A3/A6 消融、滑窗对照、不可回答题三层风险分析、误差案例和 QASPER 200 题端到端扩展评测均已落盘。扩展集由本地 Qwen2.5-7B-Instruct 在昇腾 910B3 上统一生成，1,000 条请求中 998 条有效，并完成逐题检索—答案配对分析。最终证据定位主表见 `project/results/final_main_results.md`，答案质量表见 `project/results/tables/answer_quality_expanded/`。当前核心结论：QASPER 域内监督增益千题级显著；页级 MMLongBench 上微调未可靠超越零样本 Cross-Encoder；检索命中提升未稳定传递到最终答案，多证据覆盖和上下文利用是主要瓶颈。
 
 ## 协作约定
 
