@@ -1,0 +1,3296 @@
+{
+ "model": "models/bge-reranker-v2-m3",
+ "note": "tfidf = dense proxy until embedding API wired",
+ "metrics": {
+  "dev": {
+   "bm25": {
+    "hit1": 0.412,
+    "hit5": 0.765,
+    "mrr": 0.578,
+    "n": 17
+   },
+   "tfidf": {
+    "hit1": 0.471,
+    "hit5": 0.647,
+    "mrr": 0.571,
+    "n": 17
+   },
+   "rrf": {
+    "hit1": 0.412,
+    "hit5": 0.647,
+    "mrr": 0.564,
+    "n": 17
+   },
+   "zs_oracle": {
+    "hit1": 0.647,
+    "hit5": 0.941,
+    "mrr": 0.748,
+    "n": 17
+   },
+   "zs_none": {
+    "hit1": 0.588,
+    "hit5": 0.882,
+    "mrr": 0.701,
+    "n": 17
+   },
+   "_meta": {
+    "skipped_missing_pages": 3
+   }
+  },
+  "test": {
+   "bm25": {
+    "hit1": 0.396,
+    "hit5": 0.667,
+    "mrr": 0.518,
+    "n": 48
+   },
+   "tfidf": {
+    "hit1": 0.375,
+    "hit5": 0.667,
+    "mrr": 0.513,
+    "n": 48
+   },
+   "rrf": {
+    "hit1": 0.375,
+    "hit5": 0.688,
+    "mrr": 0.516,
+    "n": 48
+   },
+   "zs_oracle": {
+    "hit1": 0.521,
+    "hit5": 0.729,
+    "mrr": 0.604,
+    "n": 48
+   },
+   "zs_none": {
+    "hit1": 0.479,
+    "hit5": 0.75,
+    "mrr": 0.592,
+    "n": 48
+   },
+   "_meta": {
+    "skipped_missing_pages": 12
+   }
+  }
+ },
+ "rows": [
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::whoisthedefendantofthiscase?",
+   "gold": [
+    0
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.125
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.08333333333333333
+    ],
+    "rrf": [
+     0,
+     0,
+     0.1
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    0,
+    14,
+    9,
+    4,
+    5
+   ],
+   "zs_none_top5": [
+    0,
+    12,
+    8,
+    9,
+    2
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::thedocumentrepresentswhichjudgesopinions",
+   "gold": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    0,
+    12,
+    5,
+    4,
+    8
+   ],
+   "zs_none_top5": [
+    0,
+    7,
+    4,
+    2,
+    5
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::7c3f6204b3241f142f0f8eb8e1fefe7a.pdf::writethefillingidandcasenumberinthisdocu",
+   "gold": [
+    0
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "zs_oracle_top5": [
+    9,
+    0,
+    12,
+    5,
+    4
+   ],
+   "zs_none_top5": [
+    9,
+    12,
+    0,
+    14,
+    13
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howmanyquizzesarethereintheentirecourse?",
+   "gold": [
+    14,
+    15
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "rrf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.25
+    ]
+   },
+   "zs_oracle_top5": [
+    5,
+    9,
+    15,
+    8,
+    16
+   ],
+   "zs_none_top5": [
+    9,
+    7,
+    5,
+    15,
+    16
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howtopreparefortomorrowsworkplaceskillsf",
+   "gold": [
+    15
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    15,
+    7,
+    5,
+    4,
+    6
+   ],
+   "zs_none_top5": [
+    15,
+    5,
+    7,
+    4,
+    6
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::f8d3a162ab9507e021d83dd109118b60.pdf::howmanycriticalthinkingcasestudiesareinc",
+   "gold": [
+    2,
+    3,
+    6,
+    14
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    14,
+    3,
+    6,
+    13,
+    5
+   ],
+   "zs_none_top5": [
+    14,
+    3,
+    6,
+    13,
+    16
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::0e94b4197b10096b1f4c699701570fbf.pdf::wherewasgestaltpsychologyconcieved?",
+   "gold": [
+    1
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    1,
+    10,
+    2,
+    7
+   ],
+   "zs_none_top5": [
+    1,
+    10,
+    7,
+    2
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::0e94b4197b10096b1f4c699701570fbf.pdf::howdoesthisdocumentdefinethelawofgoodges",
+   "gold": [
+    10
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    10,
+    7,
+    1,
+    2
+   ],
+   "zs_none_top5": [
+    10,
+    1,
+    2,
+    7
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::stereo_headset.pdf::whatiftheusbacadaptorsuppliesanoutputles",
+   "gold": [
+    18
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    18,
+    130,
+    19,
+    11,
+    129
+   ],
+   "zs_none_top5": [
+    18,
+    130,
+    19,
+    11,
+    129
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::2312.09390v1.pdf::forthepaperbylongouyangpublishedin2022ho",
+   "gold": [
+    0,
+    1,
+    4,
+    6,
+    31,
+    46
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.2
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.08333333333333333
+    ],
+    "rrf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "zs_oracle_top5": [
+    25,
+    26,
+    1,
+    23,
+    4
+   ],
+   "zs_none_top5": [
+    25,
+    26,
+    1,
+    4,
+    19
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::PH_2016.06.08_Economy-Final.pdf::amongall12referencesinthisreporthowmanya",
+   "gold": [
+    1,
+    21,
+    22
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.25
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "zs_oracle_top5": [
+    2,
+    12,
+    10,
+    21,
+    8
+   ],
+   "zs_none_top5": [
+    2,
+    12,
+    21,
+    10,
+    7
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::asthechairmanoftheboardwhoservesasthepre",
+   "gold": [
+    8,
+    9
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    9,
+    8,
+    17,
+    10,
+    18
+   ],
+   "zs_none_top5": [
+    9,
+    8,
+    17,
+    10,
+    18
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::whoarethenon-executiveandindependentdire",
+   "gold": [
+    8
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.1
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.16666666666666666
+    ]
+   },
+   "zs_oracle_top5": [
+    10,
+    11,
+    9,
+    17,
+    14
+   ],
+   "zs_none_top5": [
+    10,
+    14,
+    15,
+    16,
+    12
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::afe620b9beac86c1027b96d31d396407.pdf::whatwasthevalueofabsolutepercentageshort",
+   "gold": [
+    0
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    0,
+    17,
+    19,
+    18,
+    12
+   ],
+   "zs_none_top5": [
+    0,
+    17,
+    18,
+    19,
+    12
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::3276a5b991c49cf5f9a4af0f7d6fce67.pdf::whataretheamountsonchecksissuedtothemont",
+   "gold": [
+    10
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "rrf": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.2
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.16666666666666666
+    ]
+   },
+   "zs_oracle_top5": [
+    7,
+    9,
+    6,
+    11,
+    10
+   ],
+   "zs_none_top5": [
+    11,
+    9,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::efd88e41c5f2606c57929cac6c1c0605.pdf::whichindividualleadthisprogram?",
+   "gold": [
+    13
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.07692307692307693
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.058823529411764705
+    ],
+    "rrf": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "zs_oracle_top5": [
+    13,
+    18,
+    3,
+    15,
+    14
+   ],
+   "zs_none_top5": [
+    18,
+    15,
+    13,
+    14,
+    4
+   ]
+  },
+  {
+   "split": "dev",
+   "qid": "gen_ev::mm::dev::2005.12872v3.pdf::whatstheap50valueofdetrwithl1lossandwith",
+   "gold": [
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.05263157894736842
+    ],
+    "rrf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    12,
+    8,
+    9,
+    15,
+    7
+   ],
+   "zs_none_top5": [
+    12,
+    9,
+    7,
+    10,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2305.13186v3.pdf::howmanyusddollarswilltheauthorspendifthe",
+   "gold": [
+    3
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    3,
+    17,
+    12,
+    18,
+    13
+   ],
+   "zs_none_top5": [
+    3,
+    17,
+    12,
+    18,
+    13
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatisthefy2019fixedassetturnoverratiofo",
+   "gold": [
+    68,
+    69
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.005988023952095809
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.0051813471502590676
+    ],
+    "rrf": [
+     0,
+     0,
+     0.005291005291005291
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    108,
+    173,
+    73,
+    123,
+    174
+   ],
+   "zs_none_top5": [
+    108,
+    173,
+    73,
+    30,
+    115
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatisinterestcoverageratioforactivsionb",
+   "gold": [
+    69,
+    113
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf": [
+     0,
+     1,
+     0.25
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.2
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.25
+    ]
+   },
+   "zs_oracle_top5": [
+    96,
+    97,
+    173,
+    76,
+    113
+   ],
+   "zs_none_top5": [
+    96,
+    173,
+    97,
+    113,
+    76
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::ACTIVISIONBLIZZARD_2019_10K.pdf::whatvaluestockdoesactivsionblizzardrepur",
+   "gold": [
+    28
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    119,
+    28,
+    110,
+    97,
+    94
+   ],
+   "zs_none_top5": [
+    119,
+    28,
+    110,
+    97,
+    132
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::52b3137455e7ca4df65021a200aef724.pdf::whatisthesumofthefilessizeofthe2fileswit",
+   "gold": [],
+   "gold_src": "field-fallback",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.0
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    111,
+    106,
+    99,
+    63,
+    81
+   ],
+   "zs_none_top5": [
+    111,
+    81,
+    0,
+    106,
+    63
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::whichcreationhasmorestepstoremovethedrop",
+   "gold": [
+    9,
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    9,
+    12,
+    1,
+    24,
+    13
+   ],
+   "zs_none_top5": [
+    9,
+    12,
+    1,
+    24,
+    13
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::inthebeforeusingyourrefrigeratorsectioni",
+   "gold": [
+    6,
+    7
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    3,
+    6,
+    1,
+    7,
+    8
+   ],
+   "zs_none_top5": [
+    6,
+    1,
+    3,
+    7,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::owners-manual-2170416.pdf::howmanystepsarerequiredtoreplacethegrill",
+   "gold": [
+    16
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.25
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    16,
+    1,
+    27,
+    22,
+    7
+   ],
+   "zs_none_top5": [
+    16,
+    1,
+    22,
+    27,
+    7
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2307.09288v2.pdf::howmanyslotsaremissedintable21?",
+   "gold": [
+    48
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.02
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.022222222222222223
+    ],
+    "rrf": [
+     0,
+     0,
+     0.02127659574468085
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    70,
+    22,
+    56,
+    47,
+    66
+   ],
+   "zs_none_top5": [
+    70,
+    66,
+    56,
+    22,
+    47
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2307.09288v2.pdf::whichmodelperformsbestin0-shotsettingonq",
+   "gold": [
+    49
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.25
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    49,
+    22,
+    71,
+    33,
+    7
+   ],
+   "zs_none_top5": [
+    49,
+    33,
+    47,
+    21,
+    7
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2023.findings-emnlp.248.pdf::whichdatasetusedinthispaperwasproposedin",
+   "gold": [
+    5,
+    13
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.2
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.3333333333333333
+    ]
+   },
+   "zs_oracle_top5": [
+    1,
+    0,
+    7,
+    4,
+    13
+   ],
+   "zs_none_top5": [
+    1,
+    0,
+    5,
+    4,
+    7
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf::accordingtothe2015nationalsurveyoflatino",
+   "gold": [
+    25
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    24,
+    20,
+    25,
+    21,
+    14
+   ],
+   "zs_none_top5": [
+    24,
+    25,
+    23,
+    20,
+    27
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf::whichprogrammebycourseworkwithdisciplina",
+   "gold": [
+    4
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "zs_none_top5": [
+    5,
+    4,
+    8,
+    7,
+    6
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::ISEP_student_handbook_2020.pdf::whatisthemaximumhoursofisepbuddyschemedo",
+   "gold": [
+    8,
+    9
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    9,
+    10,
+    8,
+    5,
+    11
+   ],
+   "zs_none_top5": [
+    9,
+    10,
+    8,
+    5,
+    11
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::DSA-278777.pdf::whichporthasthealternativefunctionthatca",
+   "gold": [
+    3
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    3,
+    2,
+    7,
+    15,
+    16
+   ],
+   "zs_none_top5": [
+    7,
+    3,
+    11,
+    0,
+    16
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::RAR.pdf::inthe4-shotclassificationtaskhowmuchhigh",
+   "gold": [
+    23,
+    24
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.25
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "rrf": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    24,
+    23,
+    26,
+    10,
+    1
+   ],
+   "zs_none_top5": [
+    24,
+    23,
+    26,
+    10,
+    1
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2310.05634v2.pdf::accordingtoauthorsdefinitiononconsciousi",
+   "gold": [
+    1,
+    2
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    1,
+    2,
+    7,
+    4,
+    0
+   ],
+   "zs_none_top5": [
+    1,
+    7,
+    5,
+    0,
+    12
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::698bba535087fa9a7f9009e172a7f763.pdf::howmanypagesdoeswebsitesaddressappeared?",
+   "gold": [
+    11,
+    14,
+    16
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.2
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.125
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.25
+    ]
+   },
+   "zs_oracle_top5": [
+    6,
+    17,
+    13,
+    7,
+    9
+   ],
+   "zs_none_top5": [
+    6,
+    17,
+    7,
+    16,
+    10
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::honor_watch_gs_pro.pdf::howmanydistinctbuttonfunctionsaretheredu",
+   "gold": [
+    11,
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.25
+    ]
+   },
+   "zs_oracle_top5": [
+    17,
+    2,
+    11,
+    18,
+    20
+   ],
+   "zs_none_top5": [
+    17,
+    2,
+    18,
+    11,
+    20
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::User_Manual_1500S_Classic_EN.pdf::whataretheerrordescriptionscorresponding",
+   "gold": [
+    87,
+    88
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    87,
+    88,
+    68,
+    103,
+    90
+   ],
+   "zs_none_top5": [
+    87,
+    88,
+    103,
+    89,
+    85
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2305.14160v4.pdf::howmuchdoestheanchorre-weightingmethodim",
+   "gold": [
+    6
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    6,
+    8,
+    1,
+    0,
+    5
+   ],
+   "zs_none_top5": [
+    6,
+    8,
+    0,
+    5,
+    1
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::tacl_a_00660.pdf::forthepapersthatadoptedtheself-refinestr",
+   "gold": [
+    5,
+    8
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.1
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "rrf": [
+     0,
+     0,
+     0.09090909090909091
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    8,
+    12,
+    11,
+    5,
+    1
+   ],
+   "zs_none_top5": [
+    8,
+    11,
+    12,
+    5,
+    1
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::tacl_a_00660.pdf::amongthethreecorrectionstrategies:traini",
+   "gold": [
+    4,
+    5
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.1111111111111111
+    ],
+    "rrf": [
+     0,
+     1,
+     0.25
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.14285714285714285
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.14285714285714285
+    ]
+   },
+   "zs_oracle_top5": [
+    8,
+    12,
+    0,
+    10,
+    3
+   ],
+   "zs_none_top5": [
+    8,
+    12,
+    0,
+    3,
+    1
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::tacl_a_00660.pdf::doessection33citemorepapersthansection31",
+   "gold": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    13,
+    14,
+    5,
+    17,
+    4
+   ],
+   "zs_none_top5": [
+    13,
+    4,
+    14,
+    12,
+    19
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatisthefy2021inventoryturnoverratiofor",
+   "gold": [
+    58,
+    60
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.01
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.00980392156862745
+    ],
+    "rrf": [
+     0,
+     0,
+     0.00980392156862745
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    30,
+    88,
+    36,
+    2,
+    29
+   ],
+   "zs_none_top5": [
+    30,
+    36,
+    88,
+    2,
+    29
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatiscashratioinfy2021fornike?roundyour",
+   "gold": [
+    60
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.01020408163265306
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "rrf": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    34,
+    30,
+    38,
+    4,
+    36
+   ],
+   "zs_none_top5": [
+    34,
+    30,
+    38,
+    4,
+    36
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::NIKE_2021_10K.pdf::whatiscashconversioncycleinfy2021fornike",
+   "gold": [
+    58,
+    60
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.01020408163265306
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "rrf": [
+     0,
+     0,
+     0.010101010101010102
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    34,
+    35,
+    30,
+    36,
+    4
+   ],
+   "zs_none_top5": [
+    34,
+    30,
+    35,
+    36,
+    4
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::Macbook_air.pdf::imamacbookairuserinmexicoaccordingtothis",
+   "gold": [
+    53,
+    54
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    53,
+    52,
+    42,
+    5,
+    35
+   ],
+   "zs_none_top5": [
+    53,
+    71,
+    52,
+    42,
+    35
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::edb88a99670417f64a6b719646aed326.pdf::whereisthecomplainantfrom?youranswershou",
+   "gold": [],
+   "gold_src": "field-fallback",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.0
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    2,
+    8
+   ],
+   "zs_none_top5": [
+    2,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2401.18059v1.pdf::whatmodelistheclusteringalgorithmofthisp",
+   "gold": [
+    2,
+    3
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    3,
+    1,
+    15,
+    13,
+    18
+   ],
+   "zs_none_top5": [
+    3,
+    1,
+    15,
+    18,
+    0
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::f86d073b0d735ac873a65d906ba82758.pdf::whatistotaldividendoferstwhileitchotelsl",
+   "gold": [
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    10,
+    12,
+    15,
+    16,
+    6
+   ],
+   "zs_none_top5": [
+    10,
+    12,
+    15,
+    16,
+    6
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::f86d073b0d735ac873a65d906ba82758.pdf::whatisthesumratioofsharesheldofthetop-3s",
+   "gold": [
+    8
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.07142857142857142
+    ],
+    "rrf": [
+     0,
+     0,
+     0.16666666666666666
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    8,
+    7,
+    9,
+    14,
+    3
+   ],
+   "zs_none_top5": [
+    8,
+    7,
+    14,
+    9,
+    3
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2024.ug.eprospectus.pdf::whichgroupsofapplicantshavethelastestend",
+   "gold": [
+    24
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    24,
+    25,
+    9,
+    23,
+    1
+   ],
+   "zs_none_top5": [
+    24,
+    25,
+    23,
+    1,
+    22
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::fd76bbefe469561966e5387aa709c482.pdf::whenwasthelastseriousshockrecordedinthet",
+   "gold": [
+    6
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.125
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.1
+    ],
+    "rrf": [
+     0,
+     0,
+     0.1
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    7,
+    6,
+    10,
+    13,
+    14
+   ],
+   "zs_none_top5": [
+    7,
+    6,
+    10,
+    13,
+    14
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::2023.acl-long.386.pdf::whichtypeofsemanticerrorshasthelowesttot",
+   "gold": [
+    7
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    7,
+    4,
+    16,
+    8,
+    5
+   ],
+   "zs_none_top5": [
+    7,
+    4,
+    8,
+    5,
+    16
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::fdac8d1e9ef56519371df7e6532df27d.pdf::whataretheusesofindianremotesensingsatel",
+   "gold": [
+    5
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.25
+    ],
+    "rrf": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    5,
+    14,
+    12,
+    3,
+    4
+   ],
+   "zs_none_top5": [
+    5,
+    4,
+    3,
+    2,
+    12
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::SnapNTell.pdf::inthe3rdwikifilteringhowmanymoreentities",
+   "gold": [
+    12
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    12,
+    17,
+    16,
+    4,
+    0
+   ],
+   "zs_none_top5": [
+    12,
+    17,
+    16,
+    0,
+    4
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatistotalliabilitiesforcostcoinfy2021?",
+   "gold": [
+    37
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.06666666666666667
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     0,
+     1,
+     0.2
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    37,
+    49,
+    40,
+    28,
+    59
+   ],
+   "zs_none_top5": [
+    37,
+    49,
+    40,
+    28,
+    59
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatistotallong-termliabilitiesforcostco",
+   "gold": [
+    37
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    37,
+    39,
+    49,
+    28,
+    57
+   ],
+   "zs_none_top5": [
+    37,
+    39,
+    49,
+    28,
+    57
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::COSTCO_2021_10K.pdf::whatisoperatingcashflowtocurrentliabilit",
+   "gold": [
+    37,
+    39
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.125
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.25
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    39,
+    28,
+    40,
+    59,
+    53
+   ],
+   "zs_none_top5": [
+    39,
+    28,
+    40,
+    59,
+    53
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::8e7c4cb542ad160f80fb3d795ada35d8.pdf::whatpercentageoflandareawasrezonedintheb",
+   "gold": [
+    7
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     1,
+     1,
+     1.0
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    7,
+    13,
+    8,
+    2,
+    3
+   ],
+   "zs_none_top5": [
+    7,
+    13,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::t480_ug_en.pdf::howmanyconnectorsarethereontherightsidev",
+   "gold": [
+    21
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.14285714285714285
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.01639344262295082
+    ],
+    "rrf": [
+     0,
+     0,
+     0.043478260869565216
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    43,
+    56,
+    80,
+    54,
+    35
+   ],
+   "zs_none_top5": [
+    56,
+    54,
+    43,
+    35,
+    67
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::bdf54dxa.pdf::howmanypossibleproblemsdoesthediswasherm",
+   "gold": [
+    29,
+    30,
+    31
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.0
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.0
+    ],
+    "rrf": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    53
+   ],
+   "zs_none_top5": [
+    53
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::nova_y70.pdf::whatdevicesotherthanphoneareintroducedfo",
+   "gold": [
+    10,
+    11
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.5
+    ]
+   },
+   "zs_oracle_top5": [
+    10,
+    11,
+    22,
+    23,
+    24
+   ],
+   "zs_none_top5": [
+    22,
+    10,
+    11,
+    23,
+    24
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf::whatisthelastyearpresentinthetabuluarcol",
+   "gold": [
+    4
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "tfidf": [
+     0,
+     1,
+     0.5
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     1,
+     1,
+     1.0
+    ],
+    "zs_none": [
+     1,
+     1,
+     1.0
+    ]
+   },
+   "zs_oracle_top5": [
+    4,
+    3,
+    13,
+    12,
+    8
+   ],
+   "zs_none_top5": [
+    4,
+    13,
+    3,
+    2,
+    8
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatisresearchanddevelopmentexpenseofnef",
+   "gold": [
+    23
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     1,
+     0.5
+    ],
+    "tfidf": [
+     1,
+     1,
+     1.0
+    ],
+    "rrf": [
+     0,
+     1,
+     0.5
+    ],
+    "zs_oracle": [
+     0,
+     1,
+     0.3333333333333333
+    ],
+    "zs_none": [
+     0,
+     1,
+     0.2
+    ]
+   },
+   "zs_oracle_top5": [
+    39,
+    18,
+    23,
+    44,
+    47
+   ],
+   "zs_none_top5": [
+    39,
+    18,
+    44,
+    47,
+    23
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatisadvertsingexpensetosalesratioofnef",
+   "gold": [
+    39,
+    46
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.030303030303030304
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.024390243902439025
+    ],
+    "rrf": [
+     0,
+     0,
+     0.023809523809523808
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    18,
+    44,
+    47,
+    0,
+    53
+   ],
+   "zs_none_top5": [
+    18,
+    44,
+    47,
+    53,
+    0
+   ]
+  },
+  {
+   "split": "test",
+   "qid": "gen_ev::mm::test::NETFLIX_2015_10K.pdf::whatissalestoworkingcapitalratioofneflix",
+   "gold": [
+    39,
+    42
+   ],
+   "gold_src": "official",
+   "metrics": {
+    "bm25": [
+     0,
+     0,
+     0.015873015873015872
+    ],
+    "tfidf": [
+     0,
+     0,
+     0.015151515151515152
+    ],
+    "rrf": [
+     0,
+     0,
+     0.015625
+    ],
+    "zs_oracle": [
+     0,
+     0,
+     0.0
+    ],
+    "zs_none": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "zs_oracle_top5": [
+    18,
+    44,
+    0,
+    17,
+    53
+   ],
+   "zs_none_top5": [
+    18,
+    44,
+    0,
+    17,
+    53
+   ]
+  }
+ ]
+}

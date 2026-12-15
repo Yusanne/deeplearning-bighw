@@ -57,6 +57,8 @@ def main():
     mm_dense_ci = "results/raw/dense_mm_eval/bootstrap_ci.json"
     mm_zs_eval = "results/raw/zeroshot_current_mm/zeroshot_rerank.json"
     mm_zs_ci = "results/raw/zeroshot_current_mm/bootstrap_ci.json"
+    mm_bge_eval = "results/raw/bge_reranker_mm/zeroshot_rerank.json"
+    mm_bge_ci = "results/raw/bge_reranker_mm/bootstrap_ci.json"
     q_eval = "results/raw/formal_mixed_qasper_eval/reranker_eval.json"
     q_ci = "results/raw/formal_mixed_qasper_eval/bootstrap_ci.json"
     q_q_eval = "results/raw/formal_qasper_qasper_eval/reranker_eval.json"
@@ -69,12 +71,15 @@ def main():
     qx_ci = "results/raw/formal_mixed_qasper_test1241_eval/bootstrap_ci.json"
     qx_zs_eval = "results/raw/zeroshot_current_qasper_test1241/expanded_zeroshot_rerank.json"
     qx_zs_ci = "results/raw/zeroshot_current_qasper_test1241/bootstrap_ci.json"
+    qx_bge_eval = "results/raw/bge_reranker_qasper_test1241/expanded_zeroshot_rerank.json"
+    qx_bge_ci = "results/raw/bge_reranker_qasper_test1241/bootstrap_ci.json"
 
     for method, source, ci, key, note in [
         ("BM25", mm_eval, mm_ci, "bm25", "page-level; no answer slot"),
         ("Dense MiniLM", mm_dense_eval, mm_dense_ci, "dense", "all-MiniLM-L6-v2; page-level; no answer slot"),
         ("RRF (BM25+TF-IDF)", mm_eval, mm_ci, "rrf", "page-level; no answer slot"),
         ("Zero-shot Cross-Encoder (none)", mm_zs_eval, mm_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; strict1 gold"),
+        ("BGE-Reranker-v2-m3 (none)", mm_bge_eval, mm_bge_ci, "zs_none", "BAAI 2024 reranker; zero-shot; [NO_ANSWER] slot; strict1 gold"),
         ("QASPER-only reranker (none)", mm_q_eval, mm_q_ci, "finetuned_none", "[NO_ANSWER] slot; page-level; strict1 gold"),
         ("Mixed reranker (none)", mm_eval, mm_ci, "finetuned_none", "[NO_ANSWER] slot; page-level; strict1 gold"),
         ("QASPER-only reranker (gen)", mm_q_eval, mm_q_ci, "finetuned_gen", "generated-answer slot; page-level; strict1 gold"),
@@ -97,10 +102,13 @@ def main():
     for method, key in [("BM25", "bm25"), ("TF-IDF proxy", "tfidf_proxy"),
                         ("RRF (BM25+TF-IDF)", "rrf"),
                         ("Zero-shot Cross-Encoder", "zs_none"),
+                        ("BGE-Reranker-v2-m3", "zs_none"),
                         ("Mixed reranker", "finetuned_none")]:
         source, ci, metric_key = qx_eval, qx_ci, key
         if method == "Zero-shot Cross-Encoder":
             source, ci = qx_zs_eval, qx_zs_ci
+        if method == "BGE-Reranker-v2-m3":
+            source, ci = qx_bge_eval, qx_bge_ci
         add(rows, "QASPER-expanded", "test", 1241, method, source, ci, metric_key,
             "1,241 official test questions; evidence-only [NO_ANSWER] slot")
 

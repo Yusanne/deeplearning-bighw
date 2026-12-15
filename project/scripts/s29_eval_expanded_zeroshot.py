@@ -30,7 +30,7 @@ def main():
 
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    torch.set_num_threads(min(8, os.cpu_count() or 1))
+    torch.set_num_threads(os.cpu_count() or 8)
     tok = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     net = AutoModelForSequenceClassification.from_pretrained(args.model, local_files_only=True)
     net.to(args.device).eval()
