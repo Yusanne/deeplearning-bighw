@@ -3,6 +3,14 @@
 题目：公开证据监督驱动的长文档问答证据重排序：跨数据集评测与引用依赖诊断
 策划文档：`../选题策划和可行性分析.md`（含冻结协议 §7 与冲刺执行清单）
 
+## 快速复现
+
+```bash
+python3.11 -m venv .venv && source .venv/bin/activate
+pip install -r project/requirements.txt   # 环境依赖（版本为本机实测）
+# 之后按下方「运行顺序」逐条执行；评测口径冻结见 project/configs/frozen_protocol.yaml
+```
+
 ## 华为云硬件兼容性提醒
 
 课程 homework7/8 提供的 ModelArts Notebook 是昇腾 NPU + MindSpore 环境；本项目的 `s16_train_formal.py` 和 `s17_eval_reranker.py` 当前基于 PyTorch Transformers，命令中的 `--device cuda` 只适用于 CUDA GPU。不要在课程 NPU 上直接运行该命令。
