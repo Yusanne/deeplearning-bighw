@@ -57,13 +57,13 @@ $PY -I scripts/s6_gen_train_answers.py results/raw/gen_manifest.jsonl results/ra
 # 若机器无法联网，可将 RERANK_MODEL 指向本地 Hugging Face snapshot。
 GOLD_BASE_MODE=strict1 $PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_main80.json data/pages results/raw/zeroshot_current_mm
 
-# 8 QASPER 官方证据版本：构造段落单位的 40 题留出测试切片
+# 8 QASPER 官方证据版本：构造段落单位的 40 题开发切片（dev 20 / test 20）
 $PY -I scripts/s11_prepare_qasper.py data/qasper_official/raw_train_dev/qasper-train-v0.3.json \
       data/qasper_official/raw_train_dev/qasper-dev-v0.3.json \
       data/qasper_official/raw_test/qasper-test-v0.3.json \
       data/qasper_pages data_splits/eval_qasper40.json results/raw/qasper_stats.json
 
-# 9 在 QASPER 外部切片上跑同一套检索/重排序评测
+# 9 在 QASPER 40 题开发切片上做协议核对（不是独立外部测试）
 GOLD_BASE_MODE=strict1 $PY -I scripts/s7_zeroshot_rerank.py data_splits/eval_qasper40.json data/qasper_pages results/raw/zeroshot_current_qasper
 # 该切片现在 strict_evidence=true，只使用官方 evidence 段落，不扩展邻段。
 $PY -I scripts/s13_bootstrap_ci.py results/raw/zeroshot_current_qasper/zeroshot_rerank.json \
@@ -147,7 +147,7 @@ $PY -I scripts/s19_bootstrap_ci.py \
 # 13 表格转换（评测 CSV 全部由此生成 LaTeX，禁止手敲数字）
 $PY -I scripts/s9_csv_to_latex.py results/tables/main.csv results/tables/main.tex --bold-max
 
-# 14 QASPER 官方 test 扩展评测（不替换固定 20 题主实验）
+# 14 QASPER 官方 test 扩展评测（独立于 40 题开发切片）
 $PY -I scripts/s21_build_qasper_test_eval.py \
   data/qasper_official/raw_test/qasper-test-v0.3.json data/qasper_pages \
   data_splits/eval_qasper_test1241.json
@@ -183,10 +183,10 @@ GOLD_BASE_MODE=strict1 $PY -I scripts/s26_eval_sliding_window.py \
   models/formal_mixed/epoch2.pt models/msmarco_pilot \
   data_splits/eval_main80.json data/pages \
   results/raw/formal_mixed_mm_eval/reranker_eval.json \
-  results/raw/sliding_window_mm_eval --device cpu
+  results/raw/sliding_window_mm_eval_strict1 --device cpu
 $PY -I scripts/s27_bootstrap_sliding_ci.py \
-  results/raw/sliding_window_mm_eval/sliding_window_eval.json \
-  results/raw/sliding_window_mm_eval/bootstrap_ci.json 2000
+  results/raw/sliding_window_mm_eval_strict1/sliding_window_eval.json \
+  results/raw/sliding_window_mm_eval_strict1/bootstrap_ci.json 2000
 
 # 19 不可回答题风险诊断（API key 只注入当前进程，不写入仓库）
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
@@ -252,7 +252,7 @@ $PY -I scripts/s6b_gen_answers_concurrent.py \
 $PY -I scripts/s36_score_answer_quality.py \
   results/raw/aq_manifest.jsonl results/raw/aq_answers.jsonl results/tables
 # 输出：results/tables/answer_quality.{md,csv}；API 只通过环境变量注入，不写入仓库。
-# 已入报告的固定表使用 kimi-k3.1-pro、temperature=0，MMLongBench test 48 题 + QASPER fixed test 20 题。
+# 已入报告的固定表使用 kimi-k3.1-pro、temperature=0，MMLongBench test 48 题 + QASPER development-slice test 20 题；后者只作开发阶段描述性结果。
 # 当前固定表有 441/544 条有效生成记录；覆盖率必须与请求 n、有效 n 一并报告，不能把部分缓存当成满覆盖结果。
 
 # 28 QASPER 端到端扩展评测（固定种子 200 题；已完成）
@@ -277,6 +277,14 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
 # 当前结果：998/1,000 条有效，配置级覆盖率为 0.990–1.000；失败记录计入分母。
 # 生成缓存可能包含重试产生的重复 qid，评分脚本按 qid 保留最后一条记录。
 # 表格与配对分析已进入报告正文，但仍按描述性结果解读，不作因果或显著性断言。
+
+# 29 重跑报告中的推理成本微基准（本机 CPU，100 个真实问句—段落对）
+$PY -I scripts/s42_benchmark_inference_cost.py \
+  results/raw/aq_expanded_200/aq_manifest_expanded.jsonl \
+  models/formal_mixed/epoch2.pt results/raw/inference_cost_cpu.json \
+  --pairs 100 --batch-size 16 --repeats 10 --threads 4
+# 比较零样本与微调 MiniLM 的参数量及 CPU 重排序延迟；同时统计 200 题清单中
+# 各生成配置的上下文字符数。字符数是输入规模代理，不等同于 tokenizer token 数。
 ```
 
 ## 目录
@@ -288,7 +296,8 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
 - `results/raw|tables/` 原始输出与论文表格
 - `results/final_main_results.csv|md` 自动生成的证据定位主表（含 CI）
 - `results/error_analysis/` 自动误差分类、分层统计和案例 CSV
-- `results/raw/sliding_window_mm_eval/` 长文档滑窗附加实验
+- `results/raw/sliding_window_mm_eval_strict1/` 长文档滑窗附加实验（当前 strict1 主口径）
+- `results/raw/sliding_window_mm_eval/` 旧 dual 口径滑窗结果（历史敏感性，仅供对照）
 - `results/raw/sliding_window_mm_zero/` 零样本滑窗对照（用于判断滑窗是否为通用收益）
 - `results/raw/unanswerable_risk/` 不可回答题风险诊断
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
@@ -300,7 +309,7 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
 - `results/tables/answer_retrieval_linkage_expanded.*` 检索命中与答案质量的逐题配对分析
 - `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
-- `archive/week1_pilot/` 前期 20 题 pilot 及四种证据条件，仅用于诊断复现和离线展示
+- `archive/week1_pilot/` 前期 19 题自动 pilot 及四种证据条件，仅用于诊断复现和离线展示
 
 ## 证据干预案例文件（可选）
 

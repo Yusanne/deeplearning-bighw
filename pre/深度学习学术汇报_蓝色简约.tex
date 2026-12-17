@@ -1,0 +1,384 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{PekingU}
+\usefonttheme{serif}
+\usepackage[fontset=none,scheme=plain]{ctex}
+\IfFontExistsTF{Songti SC}{%
+  \setCJKmainfont{Songti SC}[AutoFakeSlant=0.2]%
+  \setCJKsansfont{Songti SC}[AutoFakeSlant=0.2]%
+  \setCJKmonofont{Songti SC}%
+}{%
+  \setCJKmainfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
+  \setCJKsansfont{FandolSong-Regular}[Extension=.otf,BoldFont=FandolSong-Bold,AutoFakeSlant=0.2]%
+  \setCJKmonofont{FandolFang-Regular}[Extension=.otf,BoldFont=FandolFang-Regular]%
+}
+\setmainfont{DejaVu Serif}
+\usepackage{graphicx,booktabs,tabularx,array,amsmath,amssymb,ragged2e}
+\hypersetup{colorlinks=true,linkcolor=white,urlcolor=peking_blue,citecolor=peking_blue}
+
+\setbeamersize{text margin left=0.62cm,text margin right=0.62cm}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.15}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=peking}
+\setbeamercolor{frametitle}{fg=peking,bg=white}
+\setbeamercolor{title}{fg=white,bg=peking}
+\setbeamercolor{block title}{fg=white,bg=peking_blue}
+\setbeamercolor{block body}{fg=black,bg=peking_blue!8}
+\setbeamercolor{block title alerted}{fg=white,bg=peking_darkblue}
+\setbeamercolor{block body alerted}{fg=black,bg=peking_blue!8}
+\setbeamercolor{section in head/foot}{fg=white,bg=peking}
+\setbeamercolor{section in head/foot shaded}{fg=white!78,bg=peking}
+\setbeamercolor{author in head/foot}{fg=white,bg=peking}
+\setbeamercolor{title in head/foot}{fg=white,bg=peking}
+\setbeamercolor{frame number}{fg=white,bg=peking}
+\setbeamerfont{frame number}{size=\scriptsize}
+\setbeamerfont{block title}{size=\small,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamertemplate{itemize item}{\color{peking_blue}\raisebox{0.15ex}{\small$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\color{peking_blue}\raisebox{0.15ex}{\scriptsize$\bullet$}}
+\setlength{\parskip}{2pt}
+
+\title[公开监督与证据重排序]{公开证据监督驱动的长文档问答证据重排序}
+\subtitle{自选题目：长文档问答证据重排序与答案质量评测}
+\author[潘雨萱、张轩晨]{潘雨萱 \and 张轩晨}
+\institute{深度学习课程大作业\quad 中国人民大学}
+\date{2026 年秋季学期}
+
+\begin{document}
+
+% 1. Cover
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% 2. Research questions
+\section{问题}
+\begin{frame}{长文档问答的难点：证据找对，答案就一定答对吗？}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{研究动机}
+        长文档问答系统要先从几十页材料中找出证据，再据此生成答案。证据排得更靠前，不一定意味着最终答案更准确，因此需要把定位和回答放在同一评测框架中观察。
+      \end{block}
+    \column{.49\textwidth}
+      \begin{block}{两个研究问题}
+        \begin{enumerate}
+          \item QASPER 的段落级证据监督，能否迁移到以 PDF 页面为证据单位的 MMLongBench-Doc？
+          \item 检索器找回更多金标证据后，生成答案的正确率是否随之提高？
+        \end{enumerate}
+      \end{block}
+  \end{columns}
+  \vspace{0.12cm}
+  \begin{alertblock}{由此形成的研究主线}
+    我们先检验公开监督能否提升证据定位，再检验定位收益能否传递到答案质量。
+  \end{alertblock}
+\end{frame}
+
+% 3. Data and metrics
+\section{设计与方法}
+\begin{frame}{数据集、评测口径与指标}
+  \small
+  \begin{tabularx}{\linewidth}{@{}p{2.7cm}p{2.0cm}X X@{}}
+    \toprule
+    \textbf{数据集} & \textbf{证据单位} & \textbf{训练与测试规模} & \textbf{用途}\\
+    \midrule
+    QASPER & 论文段落 & 2,097 道训练题映射到 60,918 条正负样本；官方 test 为 1,241 题。 & 训练监督，并检验段落级证据定位。\\
+    \shortstack[l]{MMLongBench-\\Doc} & PDF 页面 & 48 道题采用 strict1 主口径；页码口径敏感性另行报告。 & 检验段落级监督迁移到页面级长文档后的表现。\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.18cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.32\textwidth}
+      \begin{block}{证据定位}
+        Hit@1、Hit@5 和 MRR 衡量金标证据在排序中的位置；主结果报告配对 bootstrap 区间。
+      \end{block}
+    \column{.32\textwidth}
+      \begin{block}{答案质量}
+        EM 与 relaxed hit 衡量答案正确性；作答率和拒答行为描述模型是否回答。
+      \end{block}
+    \column{.32\textwidth}
+      \begin{block}{引用依赖}
+        比较替换证据前后的答案变化；19 道题的先导分析只用于展示可复核案例。
+      \end{block}
+  \end{columns}
+  \vspace{-0.06cm}
+  {\scriptsize 端到端扩展评测采用 QASPER 200 题、5 种配置；生成结果是描述性点估计。}
+\end{frame}
+
+% 4. Method
+\begin{frame}{方法：公开监督训练轻量 Cross-Encoder}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{01\quad 构造训练监督}
+        QASPER 官方 evidence 段落作为正例；同一文档中的非金标段落或页面作为负例，构造 60,918 对。
+      \end{block}
+      \begin{block}{02\quad 微调重排序器}
+        MiniLM-L6 Cross-Encoder（约 22M 参数）联合编码问题和候选证据；训练 2 轮，输入截断至 512 tokens。
+      \end{block}
+    \column{.49\textwidth}
+      \begin{block}{03\quad 固定候选后重排}
+        BM25 与 TF-IDF 先召回，RRF 合并为 Top-20；Cross-Encoder 对固定候选重新打分并排序。
+      \end{block}
+      \begin{block}{04\quad 设置对照与迁移实验}
+        比较 BM25、Dense、RRF、零样本 CE、BGE-Reranker-v2-m3、QASPER-only 与 Mixed；后者加入 990 条页面级样本。
+      \end{block}
+  \end{columns}
+  \vspace{0.04cm}
+  {\scriptsize 控制候选集合、答案槽与 strict1 gold 口径，分开评估域内训练效果和跨单位迁移。}
+\end{frame}
+
+% 5. Localization results
+\section{证据定位}
+\begin{frame}{结果一：段落级有效，页面级迁移有限}
+  \centering\includegraphics[width=.95\linewidth,height=3.6cm,keepaspectratio]{fig2_main_blue.png}\par
+  \vspace{-0.12cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{QASPER 官方 test：监督带来稳定提升}
+        {\scriptsize Mixed 的 Hit@1/5 与 MRR 为 0.456/0.745/0.582；零样本 CE 为 0.331/0.693/0.487。Hit@1 分别高 +0.125（95\% CI [0.097, 0.153]）和 2024 年 BGE 重排器的 +0.090（其 Hit@1=0.366；95\% CI [0.060, 0.120]）。}
+      \end{block}
+    \column{.49\textwidth}
+      \begin{block}{MMLongBench 页面级：迁移收益未出现}
+        {\scriptsize none 槽下零样本 CE Hit@1=0.583，高于 QASPER-only 的 0.479 与 Mixed 的 0.458；n=48，监督模型未显示稳定迁移收益。}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% 6. End-to-end results
+\section{答案质量}
+\begin{frame}{结果二：检索命中提升，没有传递到答案质量}
+  {\small QASPER 200 题 × 5 种配置，共 1,000 次生成；998 条有效，以下为描述性点估计。}\par\vspace{0.05cm}
+  \begin{center}
+    \small
+    \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
+    \begin{tabular}{@{}lrrrrr@{}}
+      \toprule
+      \textbf{配置} & \textbf{作答率} & \textbf{已答 EM} & \textbf{relaxed hit} & \textbf{Hit@5} & \shortstack{\textbf{正确率}\\\textbf{已答且 Hit@5}}\\
+      \midrule
+      BM25 & 0.745 & 0.114 & 0.161 & 0.575 & \textbf{0.208}\\
+      RRF & 0.715 & 0.126 & 0.154 & 0.570 & 0.198\\
+      Zero-shot CE & 0.830 & 0.120 & 0.157 & 0.690 & 0.182\\
+      Mixed & 0.820 & 0.122 & 0.159 & \textbf{0.785} & 0.169\\
+      Direct & \textbf{0.879} & \textbf{0.155} & \textbf{0.178} & — & —\\
+      \bottomrule
+    \end{tabular}
+  \end{center}
+  \vspace{0.08cm}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block body}
+    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210，但 relaxed hit 仅从 0.161 变为 0.159；BM25 条件正确率为 0.208，高于 Mixed 的 0.169。Direct 使用全文，不属于检索配置。
+  \end{beamercolorbox}
+\end{frame}
+
+% 7. Error analysis
+\section{诊断与结论}
+\begin{frame}{误差分析：长度与候选召回限制了定位}
+  \begin{center}
+    \includegraphics[width=.92\linewidth,height=2.25cm,keepaspectratio]{fig3_length_blue.png}
+  \end{center}
+  \vspace{-0.05cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.32\textwidth}
+      \begin{block}{长度越长越难}
+        {\scriptsize MMLongBench test Hit@1：≤20 页 0.583、21–100 页 0.518、>100 页 0.222（n=12/27/9）；QASPER >100 段为 0.225。}
+      \end{block}
+    \column{.32\textwidth}
+      \begin{block}{有些金标进不了重排器}
+        {\scriptsize 13/48 金标页未进 Top-5，8/48 未进 RRF Top-20；>100 页题中 6/9 金标页未被召回。}
+      \end{block}
+    \column{.32\textwidth}
+      \begin{block}{多证据题更难}
+        {\scriptsize 合并 dev+test 分层中，多证据题 Hit@1=0.407（n=27），单证据题 0.629（n=35）；仅为相关性观察。}
+      \end{block}
+  \end{columns}
+  \vspace{0.04cm}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.07cm]{block body}
+    \scriptsize\textbf{滑窗诊断（strict1）：}Hit@1 从 0.479 升至 0.563，Δ=+0.083（95\% CI [−0.063, +0.208]）；>100 页题反从 0.222 降至 0.111（n=9），因此不构成修复证据。
+  \end{beamercolorbox}
+\end{frame}
+
+% 8. Evidence-dependence diagnostic
+\begin{frame}{引用依赖诊断：替换证据后，答案是否随之变化？}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{block}{先导干预与观察}
+        {\scriptsize 对自动筛出的候选执行证据替换并比较模型输出。19 道题中 13 道替换有效；其中 8 道输出不变：6 道具体答案相同，2 道前后均拒答。}
+      \end{block}
+      \vspace{0.05cm}
+      \begin{block}{自动筛查边界}
+        {\scriptsize 53 个候选中，24 个被答案串规则标记为重复代理（45.3\%）；这是自动筛查覆盖率，不是人工确认的语义冗余率。}
+      \end{block}
+      \begin{alertblock}{证据强度}
+        {\scriptsize 该分析展示可复核案例，不承担主实验效果证明；主要证据来自跨数据集定位、端到端配对评测和长文档误差分析。}
+      \end{alertblock}
+    \column{.50\textwidth}
+      \centering
+      \includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{evidence_court_preview.png}\\[-0.02cm]
+      {\scriptsize Evidence Court：四种证据条件的逐案例复核界面}
+  \end{columns}
+\end{frame}
+
+% 9. Conclusion
+\begin{frame}{结论：三个发现界定公开监督重排序的适用范围}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
+    \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
+      {\color{peking}\Large\bfseries 01} & {\normalsize\bfseries 段落级监督有效} & {\scriptsize QASPER 官方 test（n=1,241）：Mixed Hit@1=0.456，较零样本 CE 高 +0.125（95\% CI [0.097, 0.153]）。}\\
+    \end{tabularx}
+  \end{beamercolorbox}
+  \vspace{0.07cm}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
+    \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
+      {\color{peking}\Large\bfseries 02} & {\normalsize\bfseries 页级迁移有限} & {\scriptsize MMLongBench strict1（n=48）：零样本 CE Hit@1=0.583，Mixed=0.458；官方页码异常限制了结论外推。}\\
+    \end{tabularx}
+  \end{beamercolorbox}
+  \vspace{0.07cm}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
+    \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
+      {\color{peking}\Large\bfseries 03} & {\normalsize\bfseries 定位提升未传到答案} & {\scriptsize 端到端 200 题：Mixed Hit@5=0.785，但已答宽松命中为 0.159，略低于 BM25 的 0.161。}\\
+    \end{tabularx}
+  \end{beamercolorbox}
+  \vspace{0.10cm}
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block title}
+    \centering\scriptsize\textbf{项目贡献}
+    \quad 60,918 条监督样本
+    \quad $\vert$\quad 两数据集、两证据单位
+    \quad $\vert$\quad 200 题端到端评估
+  \end{beamercolorbox}
+  \vspace{0.08cm}
+  \begin{center}
+    {\footnotesize\bfseries 总括：监督改善段落级定位；页级迁移收益有限，命中提升未自动转化为更好的答案。}\\[0.07cm]
+    {\scriptsize 冻结协议与独立复核：主表 21 行 × 3 指标逐格重算，点估计 0 处不一致。}\\[0.07cm]
+    {\large 谢谢大家，欢迎提问。}
+  \end{center}
+\end{frame}
+
+% Backup slides for Q&A; excluded from the 5-minute talk.
+\appendix
+\section{问答备用}
+\begin{frame}{备用 A1：证据定位完整主表（95\% bootstrap CI）}
+  \scriptsize
+  \setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{0.96}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
+    \toprule
+    \textbf{数据集 / 方法} & \textbf{n} & \textbf{Hit@1 [95\% CI]} & \textbf{Hit@5 [95\% CI]} & \textbf{MRR [95\% CI]}\\
+    \midrule
+    \multicolumn{5}{@{}l}{\textbf{MMLongBench-Doc test（页级，strict1；gen 与 none 分列）}}\\
+    BM25 & 48 & 0.396 [0.271, 0.542] & 0.667 [0.521, 0.792] & 0.518 [0.397, 0.637]\\
+    Dense MiniLM & 48 & 0.333 [0.208, 0.479] & 0.688 [0.563, 0.813] & 0.490 [0.385, 0.595]\\
+    Dense BGE-M3 & 48 & 0.354 [0.229, 0.500] & 0.604 [0.479, 0.750] & 0.479 [0.369, 0.596]\\
+    RRF（BM25+TF-IDF） & 48 & 0.375 [0.250, 0.521] & 0.688 [0.563, 0.813] & 0.516 [0.397, 0.628]\\
+    Zero-shot CE（none） & 48 & 0.583 [0.438, 0.729] & 0.750 [0.625, 0.854] & 0.639 [0.517, 0.769]\\
+    BGE reranker（none） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.875] & 0.592 [0.471, 0.713]\\
+    QASPER-only（none） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.875] & 0.590 [0.469, 0.702]\\
+    Mixed（none） & 48 & 0.458 [0.313, 0.604] & 0.729 [0.604, 0.854] & 0.573 [0.456, 0.690]\\
+    QASPER-only（gen） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.854] & 0.601 [0.486, 0.722]\\
+    Mixed（gen） & 48 & 0.479 [0.333, 0.625] & 0.729 [0.604, 0.854] & 0.585 [0.465, 0.708]\\
+    \midrule
+    \multicolumn{5}{@{}l}{\textbf{QASPER 官方 test 扩展（段落级，n=1,241）}}\\
+    BM25 & 1241 & 0.206 [0.184, 0.228] & 0.546 [0.518, 0.573] & 0.365 [0.347, 0.385]\\
+    TF-IDF proxy & 1241 & 0.210 [0.187, 0.234] & 0.544 [0.516, 0.575] & 0.366 [0.347, 0.386]\\
+    RRF（BM25+TF-IDF） & 1241 & 0.214 [0.192, 0.237] & 0.558 [0.530, 0.585] & 0.370 [0.351, 0.389]\\
+    Zero-shot CE & 1241 & 0.331 [0.307, 0.358] & 0.693 [0.667, 0.719] & 0.487 [0.466, 0.509]\\
+    BGE reranker & 1241 & 0.366 [0.338, 0.394] & 0.723 [0.698, 0.747] & 0.517 [0.494, 0.538]\\
+    Mixed reranker & 1241 & 0.456 [0.430, 0.484] & 0.745 [0.720, 0.770] & 0.582 [0.559, 0.605]\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.08cm}
+  {\tiny QASPER-fixed 20 题仅作开发切片描述，不作为独立测试证据；答案槽不同的 MMLongBench 行不可直接作公平比较。}
+\end{frame}
+
+\begin{frame}{备用 A2：端到端生成协议与 200 题结果}
+  \begin{block}{统一生成协议}
+    {\scriptsize 从 QASPER 官方 test 按证据数量分层抽取 200 题，BM25、RRF、零样本 CE、Mixed 和 Direct 配对生成，共 1,000 次请求。统一使用 Qwen2.5-7B-Instruct（华为 910B3 NPU、bf16、温度 0）；检索配置取 Top-5，提示词一致。998/1,000 条有效，覆盖率 0.990–1.000。}
+  \end{block}
+  \vspace{0.01cm}
+  \scriptsize
+  \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.82}
+  \begin{tabularx}{\linewidth}{@{}lrrrrrr@{}}
+    \toprule
+    \textbf{配置} & \textbf{覆盖率} & \textbf{作答率} & \textbf{字面拒答} & \textbf{已答 EM} & \textbf{宽松命中} & \textbf{Hit@5}\\
+    \midrule
+    BM25 & 1.000 & 0.745 & 0.255 & 0.114 & 0.161 & 0.575\\
+    RRF & 1.000 & 0.715 & 0.285 & 0.126 & 0.154 & 0.570\\
+    Zero-shot CE & 1.000 & 0.830 & 0.170 & 0.120 & 0.157 & 0.690\\
+    Mixed & 1.000 & 0.820 & 0.180 & 0.122 & 0.159 & 0.785\\
+    Direct（全文） & 0.990 & 0.879 & 0.121 & 0.155 & 0.178 & —\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{-0.07cm}
+  \begin{columns}[T,onlytextwidth]
+    \column{.49\textwidth}
+      \begin{block}{检索命中没有传递为答案提升}
+        {\scriptsize Mixed Hit@5 为 0.785，较 BM25 高 0.210；已答宽松命中为 0.159 对 0.161，未见同步答案收益。}
+      \end{block}
+    \column{.49\textwidth}
+      \begin{block}{条件正确率与分层}
+        {\scriptsize P(正确\textbar Hit@5)：BM25 0.208、Mixed 0.169。多证据题检索配置字面拒答率 0.267–0.467，已答 EM 均为 0；此模式不证明因果。}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{备用 A3：页码敏感性与长文档诊断}
+  \scriptsize
+  \begin{columns}[T,onlytextwidth]
+    \column{.54\textwidth}
+      \begin{block}{MMLongBench 页码口径敏感性（Hit@1）}
+        \resizebox{\linewidth}{!}{%
+        \begin{tabular}{@{}lrr@{}}
+          \toprule
+          \textbf{口径} & \textbf{Zero-shot CE} & \textbf{Mixed（none）}\\
+          \midrule
+          strict1（官方 1-based 意图） & 0.583 & 0.458\\
+          strict0（字段直接作索引） & 0.104 & 0.104\\
+          dual（官方页及前一页） & 0.604 & 0.500\\
+          \bottomrule
+        \end{tabular}}\\[0.08cm]
+        {\tiny 官方标注含页码异常；strict1 为主口径，strict0 与 dual 只作敏感性分析。}
+      \end{block}
+      \begin{block}{滑窗附加诊断（strict1）}
+        strict1 下 Mixed Hit@1 为 0.479→0.563，Δ=+0.083（95\% CI [−0.063, +0.208]）；>100 页题为 0.222→0.111（n=9）。区间含 0，不称为修复。
+      \end{block}
+    \column{.44\textwidth}
+      \begin{block}{长文档与候选召回}
+        MMLongBench test Mixed Hit@1：≤20 页 0.583（n=12）、21–100 页 0.518（n=27）、>100 页 0.222（n=9）。13/48 金标页未进 Top-5；8/48 未进 RRF Top-20。
+      \end{block}
+      \begin{block}{引用依赖先导统计}
+        19 题中 13 题替换有效；8 题输出不变（6 题具体答案相同、2 题前后均拒答）。自动规则标记 24/53 候选为答案串重复代理，不是人工语义冗余标签。
+      \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{备用 A4：模型成本与生成输入规模}
+  \scriptsize
+  \raggedright
+  \textbf{MiniLM Cross-Encoder CPU 微基准。} Intel Xeon Silver 4510；PyTorch 2.14.0+cpu；4 线程、batch=16、最长 512 token；100 个真实问句—段落对，预热 2 轮后测 10 轮，报告每对中位延迟；不计模型加载时间。\par
+  \vspace{0.08cm}
+  \setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{0.96}
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{重排序器} & \textbf{参数量} & \textbf{ms / 问段对} & \textbf{对 / s}\\
+    \midrule
+    零样本 MiniLM Cross-Encoder & 22.71M & 27.01 & 37.02\\
+    混合微调 MiniLM Cross-Encoder & 22.71M & 27.10 & 36.90\\
+    \bottomrule
+  \end{tabularx}
+  \vspace{0.13cm}
+  \textbf{Qwen2.5-7B 生成器的证据上下文长度（200 题）}
+  \vspace{0.03cm}
+  {\scriptsize
+    \begin{tabularx}{\linewidth}{@{}Xrr@{}}
+      \toprule
+      \textbf{配置} & \textbf{平均字符数} & \textbf{中位字符数}\\
+      \midrule
+      BM25 Top-5 & 3,401 & 3,236\\
+      RRF Top-5 & 3,352 & 3,262\\
+      零样本 CE Top-5 & 3,411 & 3,283\\
+      混合微调 Top-5 & 3,272 & 3,192\\
+      Direct 全文 & 23,123 & 23,337\\
+      \bottomrule
+    \end{tabularx}
+  }
+  \vspace{0.10cm}
+  {\tiny\raggedright 字符数仅作输入规模代理；未测 BGE 延迟与 Qwen NPU 端到端耗时。}
+\end{frame}
+
+\end{document}

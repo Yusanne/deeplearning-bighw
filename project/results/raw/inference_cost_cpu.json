@@ -1,0 +1,87 @@
+{
+  "purpose": "CPU reranker inference cost; model loading excluded",
+  "dataset": "QASPER 200-question expanded manifest, mixed Top-5 paragraphs",
+  "sampling": "100 pairs selected at evenly spaced indices from ordered mixed-config Top-5 paragraphs",
+  "sample_pairs": 100,
+  "max_length": 512,
+  "torch": "2.14.0+cpu",
+  "transformers": "4.57.1",
+  "device": "CPU",
+  "cpu": "INTEL(R) XEON(R) SILVER 4510",
+  "logical_cpus": 48,
+  "threads": 4,
+  "parameter_count": 22713601,
+  "qwen_generation_context_size": {
+    "bm25": {
+      "n": 200,
+      "mean_context_characters": 3400.8,
+      "median_context_characters": 3236,
+      "max_context_characters": 6289
+    },
+    "direct": {
+      "n": 200,
+      "mean_context_characters": 23122.6,
+      "median_context_characters": 23337,
+      "max_context_characters": 49240
+    },
+    "mixed": {
+      "n": 200,
+      "mean_context_characters": 3272.4,
+      "median_context_characters": 3192,
+      "max_context_characters": 6595
+    },
+    "rrf": {
+      "n": 200,
+      "mean_context_characters": 3351.5,
+      "median_context_characters": 3262,
+      "max_context_characters": 6377
+    },
+    "zs_ce": {
+      "n": 200,
+      "mean_context_characters": 3411.4,
+      "median_context_characters": 3283,
+      "max_context_characters": 6576
+    }
+  },
+  "base_zero_shot": {
+    "pairs": 100,
+    "batch_size": 16,
+    "repeats": 10,
+    "seconds_per_pass_median": 2.7011,
+    "milliseconds_per_pair_median": 27.011,
+    "pairs_per_second_median": 37.02,
+    "seconds_per_pass_all": [
+      2.9446,
+      2.8581,
+      2.5421,
+      2.556,
+      2.6229,
+      2.5891,
+      2.583,
+      2.9083,
+      2.7793,
+      2.8285
+    ]
+  },
+  "mixed_finetuned": {
+    "pairs": 100,
+    "batch_size": 16,
+    "repeats": 10,
+    "seconds_per_pass_median": 2.7101,
+    "milliseconds_per_pair_median": 27.101,
+    "pairs_per_second_median": 36.9,
+    "seconds_per_pass_all": [
+      2.6836,
+      2.5845,
+      2.9286,
+      2.8057,
+      2.6248,
+      2.7621,
+      2.6727,
+      2.6034,
+      2.8249,
+      2.7365
+    ]
+  },
+  "caveat": "Microbenchmark on this host; excludes BM25 retrieval, model load, generation, and end-to-end I/O."
+}
