@@ -51,3 +51,9 @@ project/results/raw/longdocurl_check/
 *.pem
 *.ppk
 figures/*.aux
+pre/*.aux
+pre/*.log
+pre/*.nav
+pre/*.out
+pre/*.snm
+pre/*.toc
