@@ -1,5 +1,7 @@
 # 报告与结果文档勘误清单
 
+> **历史状态（2026-12-18 第一阶段修正后）**：本文是针对 `ac6d726` 版报告的历史审计记录，不是当前未修复事项清单。第一阶段已处理 A1 的 A6 拒答行为口径、A10 的分母披露及相关表述；A8 的 Mixed 滑窗已有入库的 strict1 文件与逐题复核，旧 Mixed dual 与零样本 v1 文件保留为历史对照；A2 中“13 个有效替换、8 个输出不变”的旧修正建议又被更严格的实际文本审查取代：其中 6 个有效代理为 no-op，旧具体答案坚持案例还存在冗余支持，故不能继续采用该建议作为研究结论。当前有效表述以 `报告草稿.md`、`project/results/review/diagnostics_crosscheck.md` 和根目录 `第一阶段修正说明.md` 为准。下文保留原文用于追溯。
+
 - **核对对象**：`报告草稿.md`（`ac6d726` 版，2026-12-09，主表口径 strict1）、`project/results/main_results.md`、`project/results/final_main_results.md|csv`、`project/README.md`、`project/configs/frozen_protocol.yaml`、`对接说明.md`。
 - **核对方式**：张轩晨用 `project/scripts/zhang_audit_main_results.py`、`zhang_audit_expanded_qasper.py`、`zhang_audit_diagnostics.py`、`zhang_build_case_pack.py` 从原始结果文件逐项重算（AI 辅助：ZCode）。三份核对报告在同目录：`main_results_crosscheck.md`、`expanded_qasper_audit.md`、`diagnostics_crosscheck.md`。参考文献与数据集规模见 `literature_check.md`。
 - **原则**：本清单只列不改。上述文档的正文一处都没有动，是否采纳由作者决定。

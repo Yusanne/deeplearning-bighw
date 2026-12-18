@@ -143,7 +143,7 @@ def main() -> None:
     # QASPER cases: the expanded evaluator uses the mixed checkpoint with the
     # no-answer runtime variant; retain that exact label in the appendix.
     q_cases = [
-        ("EC-03", "QASPER 外部验证中恢复证据", "qasper_1601.03313",
+        ("EC-03", "QASPER 留出测试中恢复证据", "qasper_1601.03313",
          "95c3907c5e8f57f239f3b031b1e41f19ff77924a"),
         ("EC-04", "多段证据分散导致整体失败", "qasper_1603.01547",
          "20e2b517fddb0350f5099c39b16c2ca66186d09b"),
@@ -160,7 +160,7 @@ def main() -> None:
             ["project/data_splits/eval_qasper_test1241.json",
              "project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"],
             ("该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；" 
-             "案例用于展示跨数据集行为，不把单例扩大成全面优势。"),
+             "案例用于展示 QASPER 同数据集留出测试行为，不把单例扩大成全面优势。"),
             {"doc_id": doc_id, "question_id": question_id},
         ))
 
@@ -172,10 +172,18 @@ def main() -> None:
         assignment = source_row(list(csv.DictReader(f)), lambda r: r.get("pilot_qid") == "cfw1_003")
     ablation = load(ROOT / "project/results/raw/ablation_a2_a3_a6/ablation_results.json")
     a3 = source_row(ablation["a3"]["rows"], lambda r: r.get("qid") == "cfw1_003")
+    world = load(ROOT / "project/archive/week1_pilot/results/worlds/cfw1_003.json")
+    plus_pages = {int(p["page"]): p.get("text", "") for p in world["worlds"]["plus"]}
+    swap_pages = {int(p["page"]): p.get("text", "") for p in world["worlds"]["swap"]}
+    changed_pages = sorted(p for p in plus_pages.keys() | swap_pages.keys()
+                           if plus_pages.get(p) != swap_pages.get(p))
+    answer = norm(world["answer"])
+    redundant_pages = sorted(p for p, text in swap_pages.items()
+                             if p not in changed_pages and answer in norm(text))
     cases.append({
         "case_id": "EC-05",
-        "title": "替换证据下答案保持不变，门控转为拒答",
-        "dataset": "A3 pilot diagnostic",
+        "title": "失效干预示例：未修改页仍保留原答案",
+        "dataset": "A3 historical invalid-intervention example",
         "question": audit["question"],
         "gold_answer": audit["answer"],
         "original_answer": a3["plus_answer"],
@@ -183,21 +191,30 @@ def main() -> None:
         "swap_page": int(assignment["swap_page"]),
         "replacement": assignment["swap_replacement"],
         "swap_valid_proxy": a3["swap_valid_proxy"],
+        "actual_text_changed": bool(changed_pages),
+        "changed_pages": changed_pages,
+        "unchanged_pages_with_original_answer": redundant_pages,
+        "intervention_status": ("no_op" if not changed_pages else
+                                "redundant_support" if redundant_pages else "requires_semantic_review"),
         "gate_action": a3["gate_action"],
         "source_files": ["project/data_splits/audit_pool.json",
                          "project/results/raw/review_task_pan.csv",
+                         "project/archive/week1_pilot/results/worlds/cfw1_003.json",
                          "project/results/raw/ablation_a2_a3_a6/ablation_results.json"],
-        "explanation": "该案例展示证据依赖风险诊断的策略行为，不是人工确认后的事实忠实性证明。",
+        "explanation": (
+            "第 13 页虽被替换，但未修改的第 14 页仍含原传真号，因此无法判断模型是否依赖被改证据。"
+            "历史门控动作只记录规则行为；本案例不支持事实忠实性、引用依赖或门控有效性结论。"
+        ),
     })
 
     payload = {
-        "protocol": "Evidence Court case pack v2; all retrieval lists recomputed from frozen outputs",
+        "protocol": "Evidence Court case pack v3; EC-05 retained only as an invalid-intervention example",
         "n_cases": len(cases),
         "cases": cases,
         "notes": [
             "MMLongBench uses 0-based PDF page indices; QASPER uses official paragraph indices.",
             "EC-03/04 use the expanded QASPER evaluator's finetuned_none runtime variant.",
-            "EC-05 is a pilot diagnostic and must not be presented as an accuracy result.",
+            "EC-05 is a failed redundant-support intervention and cannot support a citation-dependence or gate-validity claim.",
         ],
     }
     OUT.mkdir(parents=True, exist_ok=True)
@@ -206,7 +223,7 @@ def main() -> None:
     )
 
     lines = [
-        "# Evidence Court：5 个可复核案例",
+        "# Evidence Court：4 个研究案例与 1 个失效干预示例",
         "",
         "本案例包由 `project/scripts/s32_build_evidence_case_pack.py` 从冻结结果自动生成。案例用于定性解释，不替代主指标，也不增加人工标注任务。MMLongBench 的页号、QASPER 的段落号均使用程序内部 0-based evidence 单位。",
         "",
@@ -238,7 +255,9 @@ def main() -> None:
         else:
             lines.append(f"- 原始答案：`{c['original_answer']}`；替换证据答案：`{c['swap_answer']}`")
             lines.append(f"- 替换页/替换字符串：`{c['swap_page']}` / `{c['replacement']}`")
-            lines.append(f"- 有效替换代理：`{c['swap_valid_proxy']}`；门控动作：`{c['gate_action']}`")
+            lines.append(f"- 历史元数据代理（不是有效性证明）：`{c['swap_valid_proxy']}`；历史门控动作：`{c['gate_action']}`")
+            lines.append(f"- 实际修改页：`{c['changed_pages']}`；未修改但仍含原答案的页：`{c['unchanged_pages_with_original_answer']}`")
+            lines.append(f"- 干预状态：`{c['intervention_status']}`；不可用于证据依赖或门控有效性判断")
         lines.append(f"- 解释：{c['explanation']}")
         lines.append(f"- 原始文件：{', '.join(f'`{p}`' for p in c['source_files'])}")
 
@@ -246,9 +265,9 @@ def main() -> None:
         "",
         "## 统一结论",
         "",
-        "这 5 个案例覆盖候选召回/长文档截断、学习型重排序退化、跨数据集恢复、多证据失败和证据依赖诊断。它们支持“监督证据重排序存在总体收益，但收益依赖数据集、证据单位和文档长度”的结论；不支持“混合模型全面最好”或“已经证明了冗余感知忠实性”。",
+        "EC-01 至 EC-04 用于讨论候选召回、学习型重排序退化、QASPER 留出集恢复和多证据失败。它们支持“监督证据重排序存在总体收益，但收益依赖数据集、证据单位和文档长度”的结论；不支持“混合模型全面最好”。",
         "",
-        "EC-05 只作为 pilot 级策略诊断，不能写成事实忠实性或准确率证明。",
+        "EC-05 是失效干预示例：原答案仍存在于未修改页，无法判断模型是否使用被改证据。旧门控动作不代表门控有效，也不构成事实忠实性或引用依赖证明。",
     ]
     (OUT / "evidence_court_cases.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"cases": len(cases), "output": str(OUT)}, ensure_ascii=False))

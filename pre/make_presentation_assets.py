@@ -4,12 +4,20 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch, Rectangle
 
 
 OUT = Path(__file__).resolve().parent
+for font_path in (Path("C:/Windows/Fonts/msyh.ttc"), Path("C:/Windows/Fonts/simhei.ttf")):
+    if font_path.exists():
+        font_manager.fontManager.addfont(str(font_path))
+        font_family = font_manager.FontProperties(fname=str(font_path)).get_name()
+        break
+else:
+    font_family = "Noto Sans CJK SC"
 plt.rcParams.update({
-    "font.family": ["Noto Sans CJK SC", "DejaVu Sans"],
+    "font.family": [font_family, "DejaVu Sans"],
     "font.size": 8,
     "axes.unicode_minus": False,
     "axes.linewidth": 0.7,
@@ -45,7 +53,7 @@ def main_chart():
     ax_mm.set_yticks(y, [x[0] for x in mm], fontsize=7.1)
     ax_mm.set_xlim(0, .8)
     ax_mm.set_xlabel("Hit@1", fontsize=7.3, labelpad=1)
-    ax_mm.set_title("(a) MMLongBench-Doc（n=48）", fontsize=7.7, pad=3)
+    ax_mm.set_title("(a) MMLongBench 文本层子集（n=48）", fontsize=7.7, pad=3)
     ax_mm.tick_params(axis="x", labelsize=6.5, length=2, pad=1)
     ax_mm.tick_params(axis="y", length=0, pad=2)
     ax_mm.spines[["top", "right", "left"]].set_visible(False)

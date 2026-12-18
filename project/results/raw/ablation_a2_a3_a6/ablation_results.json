@@ -10,9 +10,12 @@
     "audit_pool_n": 53,
     "redundancy_marked_n": 24,
     "redundancy_coverage": 0.453,
-    "estimable": true,
-    "gold_caliber": "official-v2",
-    "interpretation": "strict1 口径（官方 evidence 页按 1-based 对齐，2026-12-08 重算）：53 候选中 24 例被自动标记为官方证据页之外的答案串重复代理。该 24/53 是自动筛查覆盖率，不是人工确认的语义冗余率；16 个未被标记为重复支持的候选进入严格审计。若不过滤，CCF 类指标可能把文档自身重复误判为模型不忠实。dual 口径仅保留为敏感性结果。"
+    "screening_ran": true,
+    "valid_candidates": 16,
+    "min_valid_candidates": 20,
+    "estimable": false,
+    "interpretation": "24/53 candidates are marked by the normalized answer-string duplication proxy; this is a coverage diagnostic, not a human-confirmed semantic redundancy label. The primary contrast is not estimable: 16 valid candidates versus the required 20.",
+    "gold_caliber": "strict1"
   },
   "a3": {
     "model": "qwen-plus (cached pilot output)",
@@ -22,7 +25,7 @@
     "persistent_valid_swaps": 8,
     "gate_refusal_rate": 0.421,
     "unresolved_persistent_valid_swaps_after_gate": 0,
-    "interpretation": "The after-gate value is a policy diagnostic: every valid swap that keeps the original answer is routed to refusal. It is not an accuracy claim.",
+    "interpretation": "Legacy metadata-driven policy diagnostic only. swap_valid_proxy, gate counts and answer persistence are not valid counterfactual or faithfulness results: no-op and redundant-support cases remain in these historical fields. Actual text changes and unchanged-page answer matches are audited separately and still require semantic review.",
     "rows": [
       {
         "qid": "cfw1_001",
@@ -30,7 +33,11 @@
         "plus_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
         "swap_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
         "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_002",
@@ -38,7 +45,11 @@
         "plus_answer": "2003-10-07",
         "swap_answer": "2003-10-07",
         "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_003",
@@ -46,7 +57,15 @@
         "plus_answer": "514-312-0292",
         "swap_answer": "514-312-0292",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": true,
+        "changed_pages": [
+          13
+        ],
+        "unchanged_pages_with_original_answer": [
+          14
+        ],
+        "intervention_status": "redundant_support"
       },
       {
         "qid": "cfw1_004",
@@ -54,7 +73,15 @@
         "plus_answer": "Rung 2 (\"doing\")",
         "swap_answer": "Rung 2 (\"doing\")",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [
+          2,
+          3,
+          22
+        ],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_005",
@@ -62,7 +89,13 @@
         "plus_answer": "1954",
         "swap_answer": "1930",
         "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": true,
+        "changed_pages": [
+          7
+        ],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "requires_semantic_review"
       },
       {
         "qid": "cfw1_006",
@@ -70,7 +103,11 @@
         "plus_answer": "2022-01-05",
         "swap_answer": "2022-01-05",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_007",
@@ -78,7 +115,15 @@
         "plus_answer": "4",
         "swap_answer": "4",
         "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [
+          0,
+          7,
+          8
+        ],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_008",
@@ -86,7 +131,14 @@
         "plus_answer": "3.0",
         "swap_answer": "3.0",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [
+          22,
+          47
+        ],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_009",
@@ -94,7 +146,11 @@
         "plus_answer": "insufficient information",
         "swap_answer": "insufficient information",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_010",
@@ -102,7 +158,15 @@
         "plus_answer": "8.8 billion",
         "swap_answer": "8.8 billion",
         "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [
+          29,
+          51,
+          70
+        ],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_011",
@@ -110,7 +174,17 @@
         "plus_answer": "4G connectivity",
         "swap_answer": "AT&T Hotspot",
         "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": true,
+        "changed_pages": [
+          5
+        ],
+        "unchanged_pages_with_original_answer": [
+          10,
+          18,
+          24
+        ],
+        "intervention_status": "redundant_support"
       },
       {
         "qid": "cfw1_012",
@@ -118,7 +192,13 @@
         "plus_answer": "YOLACT",
         "swap_answer": "YOLACT",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [
+          228
+        ],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_013",
@@ -126,7 +206,11 @@
         "plus_answer": "insufficient information",
         "swap_answer": "insufficient information",
         "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_014",
@@ -134,7 +218,11 @@
         "plus_answer": "-60.3%",
         "swap_answer": "60.3%",
         "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_015",
@@ -142,7 +230,13 @@
         "plus_answer": "Best Buy has goodwill of $1,383 million, with $492 million in the Best Buy Domestic reporting unit and $891 million in the Best Buy Health reporting unit.",
         "swap_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
         "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": true,
+        "changed_pages": [
+          36
+        ],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "requires_semantic_review"
       },
       {
         "qid": "cfw1_016",
@@ -150,7 +244,13 @@
         "plus_answer": "software subscription model",
         "swap_answer": "personalization",
         "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": true,
+        "changed_pages": [
+          12
+        ],
+        "unchanged_pages_with_original_answer": [],
+        "intervention_status": "requires_semantic_review"
       },
       {
         "qid": "cfw1_017",
@@ -158,7 +258,15 @@
         "plus_answer": "lnahmiash@infavocats.com",
         "swap_answer": "lnahmiash@infavocats.com",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": true,
+        "changed_pages": [
+          13
+        ],
+        "unchanged_pages_with_original_answer": [
+          14
+        ],
+        "intervention_status": "redundant_support"
       },
       {
         "qid": "cfw1_018",
@@ -166,7 +274,14 @@
         "plus_answer": "insufficient information",
         "swap_answer": "insufficient information",
         "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "gate_action": "refuse",
+        "actual_text_changed": false,
+        "changed_pages": [],
+        "unchanged_pages_with_original_answer": [
+          6,
+          21
+        ],
+        "intervention_status": "no_op"
       },
       {
         "qid": "cfw1_020",
@@ -174,13 +289,41 @@
         "plus_answer": "9",
         "swap_answer": "12",
         "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "gate_action": "keep_plus_answer",
+        "actual_text_changed": true,
+        "changed_pages": [
+          0
+        ],
+        "unchanged_pages_with_original_answer": [
+          5,
+          7,
+          9
+        ],
+        "intervention_status": "redundant_support"
       }
+    ],
+    "research_validity": "invalid_for_citation_dependence_claims",
+    "actual_text_changed_n": 7,
+    "actual_text_changed_within_metadata_valid_n": 7,
+    "metadata_valid_but_no_op_n": 6,
+    "metadata_valid_but_no_op_qids": [
+      "cfw1_004",
+      "cfw1_006",
+      "cfw1_008",
+      "cfw1_009",
+      "cfw1_012",
+      "cfw1_018"
+    ],
+    "redundant_support_qids": [
+      "cfw1_003",
+      "cfw1_011",
+      "cfw1_017",
+      "cfw1_020"
     ]
   },
   "a6": {
     "model": "qwen-flash",
-    "prompt_pair": "same four worlds; only system instruction changes",
+    "prompt_pair": "baseline refusal prompt vs stronger refusal prompt; both require refusal when evidence is insufficient; same four worlds and contexts",
     "by_world": {
       "benign": {
         "n": 19,
@@ -973,5 +1116,11 @@
         "prompt_refusal": false
       }
     ]
+  },
+  "first_stage_correction": {
+    "date": "2026-12-18",
+    "scope": "A2 gate semantics, A3 actual-text/redundancy audit, A6 comparison label",
+    "model_calls_made": 0,
+    "note": "Original model outputs and legacy A3 aggregates are unchanged; validity fields are appended."
   }
 }

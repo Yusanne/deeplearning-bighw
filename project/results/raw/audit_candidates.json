@@ -1,4 +1,7 @@
 {
+ "archival_status": "historical_v1_superseded",
+ "current_version": "results/raw/audit_refresh/audit_candidates.json",
+ "warning": "The 29-candidate gate below is a historical v1 result. Current strict1 screening has 16 valid candidates and pass_ge20=false.",
  "gate": {
   "valid_candidates": 29,
   "pass_ge20": true,

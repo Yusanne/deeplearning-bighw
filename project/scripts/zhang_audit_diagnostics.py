@@ -5,14 +5,14 @@ Each section recomputes one block of the report from the raw files and compares
 it with the published summary:
 
   A2   redundancy screening of the 53 audit candidates
-  A3   counterfactual-gate pilot (19 questions)
-  A6   prompt-refusal ablation (76 pairs of outputs)
-  the sliding-window experiment (mixed model and zero-shot control)
+  A3   invalidity audit of the historical counterfactual-gate pilot (19 questions)
+  A6   baseline versus stronger refusal-prompt comparison (76 pairs of outputs)
+  the sliding-window experiments (mixed strict1, historical mixed dual, zero-shot v1)
   unanswerable-question risk (40 questions)
   training and dataset counts, and the split isolation that can be checked
   document-length strata (dev+test pooled versus test only), for every method
   gold-base sensitivity (dual / strict1 / strict0)
-  the five Evidence Court cases
+  the four research cases and one invalid-intervention example in Evidence Court
 
 The script only reads experiment outputs and needs the standard library alone;
 the per-question rows of every method come from zhang_audit_main_results.py.
@@ -158,10 +158,14 @@ def audit_a2(root):
         "gate": audit["gate"], "audit_pool_count": pool.get("count"),
         "audit_pool_docs": pool.get("n_docs"),
         "ablation_file": {k: a2.get(k) for k in (
-            "audit_pool_n", "redundancy_marked_n", "redundancy_coverage", "estimable", "gold_caliber")},
+            "audit_pool_n", "redundancy_marked_n", "redundancy_coverage", "screening_ran",
+            "valid_candidates", "min_valid_candidates", "estimable", "gold_caliber")},
+        "estimable_matches_gate": a2.get("estimable") == audit["gate"].get("pass_ge20"),
         "legacy_v1_file": None if legacy is None else {
             "path": "results/raw/audit_candidates.json", "gate": legacy.get("gate"),
-            "status_counts": legacy.get("status_counts")},
+            "status_counts": legacy.get("status_counts"),
+            "archival_status": legacy.get("archival_status"),
+            "current_version": legacy.get("current_version")},
     }
 
 
@@ -174,10 +178,6 @@ def audit_a3(root):
     def refused_both(r):
         return is_refusal(r["plus_answer"]) and is_refusal(r["swap_answer"])
 
-    # "The answer did not change" (s23) also counts questions where the model
-    # answered "insufficient information" in both worlds, and questions whose
-    # swap was invalid, where not changing is the correct behaviour.  Split the
-    # persistent cases into four mutually exclusive groups.
     persistent_valid = [r for r in valid if r["swap_persists_before_gate"]]
     groups = {
         "valid_swap_concrete_answer_persisted": [r for r in persistent_valid if not refused_both(r)],
@@ -198,9 +198,26 @@ def audit_a3(root):
     }
     published = {k: a3.get(k) for k in recomputed}
     published["persistent_valid_n"] = a3.get("persistent_valid_swaps")
-    # valid_swap_n / persistent_n / gate_refusal_n are counts the published
-    # summary does not carry; the rates below are what it publishes.
     comparable = [k for k in recomputed if published.get(k) is not None]
+
+    world_audits = {}
+    for row in rows:
+        world = load(root, f"archive/week1_pilot/results/worlds/{row['qid']}.json")
+        plus = {int(p["page"]): p.get("text", "") for p in world["worlds"]["plus"]}
+        swap = {int(p["page"]): p.get("text", "") for p in world["worlds"]["swap"]}
+        changed = sorted(p for p in plus.keys() | swap.keys() if plus.get(p) != swap.get(p))
+        answer = norm(world.get("answer"))
+        redundant = sorted(p for p, text in swap.items()
+                           if p not in changed and answer and answer in norm(text))
+        status = "no_op" if not changed else ("redundant_support" if redundant else "requires_semantic_review")
+        world_audits[row["qid"]] = {
+            "actual_text_changed": bool(changed), "changed_pages": changed,
+            "unchanged_pages_with_original_answer": redundant, "intervention_status": status,
+        }
+    valid_qids = {r["qid"] for r in valid}
+    no_op = sorted(qid for qid in valid_qids if not world_audits[qid]["actual_text_changed"])
+    concrete = groups["valid_swap_concrete_answer_persisted"]
+    concrete_reasons = {r["qid"]: world_audits[r["qid"]]["intervention_status"] for r in concrete}
     return {
         "recomputed": recomputed, "published": published,
         "match": all(recomputed[k] == published[k] for k in comparable),
@@ -208,6 +225,26 @@ def audit_a3(root):
         "persistent_breakdown_n": {name: len(items) for name, items in groups.items()},
         "followed_new_evidence": [r["qid"] for r in followed],
         "refused_in_both_worlds_total": sum(refused_both(r) for r in persistent),
+        "validity_audit": {
+            "research_validity": "invalid_for_citation_dependence_claims",
+            "metadata_valid_proxy_n": len(valid),
+            "actual_text_changed_within_metadata_valid_n": len(valid_qids) - len(no_op),
+            "metadata_valid_but_no_op_qids": no_op,
+            "worlds": world_audits,
+            "world_audit_matches_published": all(
+                all(row.get(key) == value for key, value in world_audits[row["qid"]].items())
+                for row in rows),
+            "summary_matches_world_audit": (
+                a3.get("research_validity") == "invalid_for_citation_dependence_claims"
+                and a3.get("actual_text_changed_n") == sum(w["actual_text_changed"] for w in world_audits.values())
+                and a3.get("actual_text_changed_within_metadata_valid_n") == len(valid_qids) - len(no_op)
+                and a3.get("metadata_valid_but_no_op_qids") == no_op
+                and a3.get("redundant_support_qids") == sorted(
+                    qid for qid, w in world_audits.items() if w["intervention_status"] == "redundant_support")),
+            "persistent_concrete_failure_reasons": concrete_reasons,
+            "all_persistent_concrete_cases_invalid": all(
+                reason in {"no_op", "redundant_support"} for reason in concrete_reasons.values()),
+        },
     }
 
 
@@ -288,7 +325,9 @@ def audit_sliding(root, relative, main_relative, main_method, n_boot, history=No
         return {"n_joined": len(joined), "main_eval_file": main_relative, "label": label,
                 "n_differing": sum(1 for r in joined
                                    if [round(x, 9) for x in r["metrics"][BASE]]
-                                   != [round(float(x), 9) for x in main_rows[r["qid"]]["metrics"][main_method]])}
+                                   != [round(float(x), 9) for x in main_rows[r["qid"]]["metrics"][main_method]]),
+                "gold_differing_n": sum(sorted(r["gold"]) != sorted(main_rows[r["qid"]]["gold"])
+                                        for r in joined)}
 
     for split in ("dev", "test"):
         rows = [r for r in data["rows"] if r["split"] == split]
@@ -340,14 +379,14 @@ def classify_answer(answer):
                "no mention", "not included", "not described", "not explained", "not stated",
                "not given", "there is no", "there are no", "factual error", "cannot be found",
                "无法确定", "信息不足", "无法回答")
-    return "substantive_refusal" if any(m in s for m in markers) else "unsupported_answer"
+    return "substantive_refusal" if any(m in s for m in markers) else "non_refusal_answer"
 
 
 def audit_unanswerable(root):
     data = load(root, "results/raw/unanswerable_risk/unanswerable_risk.json")
     rows, skipped, summary = data["rows"], data["skipped"], data["summary"]
     counts = Counter({name: 0 for name in ("literal_refusal", "substantive_refusal",
-                                           "unsupported_answer", "malformed_or_empty")})
+                                           "non_refusal_answer", "malformed_or_empty")})
     counts.update(r["category"] for r in rows)
     relabel = Counter(classify_answer(r["answer"]) for r in rows)
     questions = load(root, "data_splits/eval_unans40.json")["questions"]
@@ -357,12 +396,12 @@ def audit_unanswerable(root):
         "literal_refusal_rate": round(counts["literal_refusal"] / max(len(rows), 1), 4),
         "substantive_refusal_rate": round((counts["literal_refusal"] + counts["substantive_refusal"])
                                           / max(len(rows), 1), 4),
-        "unsupported_answer_rate": round(counts["unsupported_answer"] / max(len(rows), 1), 4),
+        "non_refusal_answer_rate": round(counts["non_refusal_answer"] / max(len(rows), 1), 4),
         "malformed_or_empty_rate": round(counts["malformed_or_empty"] / max(len(rows), 1), 4),
     }
     published = {k: summary.get(k) for k in ("n_requested", "n_with_pages", "category_counts",
                                              "literal_refusal_rate", "substantive_refusal_rate",
-                                             "unsupported_answer_rate", "malformed_or_empty_rate")}
+                                             "non_refusal_answer_rate", "malformed_or_empty_rate")}
     published["n_skipped"] = summary.get("n_skipped_missing_pages")
     return {
         "recomputed": recomputed, "published": published,
@@ -591,7 +630,9 @@ def audit_evidence_court(root):
             item.update({
                 "matched_a3_rows": [r["qid"] for r in hits],
                 "consistent": bool(hits) and hits[0]["swap_valid_proxy"] is True
-                and hits[0]["gate_action"] == case.get("gate_action"),
+                and hits[0]["gate_action"] == case.get("gate_action")
+                and case.get("intervention_status") == "redundant_support"
+                and case.get("unchanged_pages_with_original_answer") == [14],
                 "case_keys": sorted(case.keys())})
             out.append(item)
             continue
@@ -652,6 +693,12 @@ def main():
                                   "results/raw/formal_mixed_mm_eval/reranker_eval.json", "finetuned_gen",
                                   args.n_boot, history=(git_dir, args.dual_ref))
     sliding_zero = audit_sliding(root, "results/raw/sliding_window_mm_zero", None, "zs_none", args.n_boot)
+    strict1_dir = root / "results/raw/sliding_window_mm_eval_strict1"
+    sliding_strict1 = None
+    if (strict1_dir / "sliding_window_eval.json").exists() and (strict1_dir / "bootstrap_ci.json").exists():
+        sliding_strict1 = audit_sliding(root, "results/raw/sliding_window_mm_eval_strict1",
+                                        "results/raw/formal_mixed_mm_eval/reranker_eval.json", "finetuned_gen",
+                                        args.n_boot)
     unans = audit_unanswerable(root)
     counts = audit_counts(root)
     strata = audit_strata(root)
@@ -671,15 +718,35 @@ def main():
 
     flags = {
         "a2_status_counts_match": a2["status_match"],
-        "a2_legacy_v1_file_present": a2["legacy_v1_file"] is not None,
+        "a2_estimable_matches_gate": a2["estimable_matches_gate"],
+        "a2_legacy_v1_file_marked_superseded": (
+            a2["legacy_v1_file"] is not None
+            and a2["legacy_v1_file"]["archival_status"] == "historical_v1_superseded"
+            and a2["legacy_v1_file"]["current_version"] == "results/raw/audit_refresh/audit_candidates.json"),
         "a3_published_summary_match": a3["match"],
-        "a6_published_summary_match": a6["match"],
+        "a3_world_validity_audit_match": (
+            a3["validity_audit"]["world_audit_matches_published"]
+            and a3["validity_audit"]["summary_matches_world_audit"]),
+        "a3_invalid_persistent_concrete_cases_withdrawn": a3["validity_audit"]["all_persistent_concrete_cases_invalid"],
+        "a6_published_summary_match": (
+            a6["match"] and a6["pairs_n"] == 76 and not a6["missing_files"]
+            and a6["raw_identical_n"] == 57 and a6["answer_text_identical_n"] == 67
+            and a6["format_only_pairs_n"] == 2 and a6["value_changed_pairs_n"] == 7
+            and a6["answer_changed_after_normalization_n"] == 9),
         "sliding_mixed_ci_replay_ok": all(not s["ci_replay_differences"] for s in sliding_mixed["splits"].values()),
         "sliding_zero_ci_replay_ok": all(not s["ci_replay_differences"] for s in sliding_zero["splits"].values()),
+        "sliding_mixed_strict1_ci_replay_ok": sliding_strict1 is not None and all(
+            not s["ci_replay_differences"] for s in sliding_strict1["splits"].values()),
+        "sliding_mixed_strict1_baseline_and_gold_match_main": sliding_strict1 is not None and all(
+            s.get("baseline_vs_main_eval", {}).get("n_differing") == 0
+            and s.get("baseline_vs_main_eval", {}).get("gold_differing_n") == 0
+            and s.get("baseline_vs_main_eval", {}).get("n_joined") == s["n"]
+            for s in sliding_strict1["splits"].values()),
         "sliding_mixed_baseline_matches_dual_main_eval": all(
             s.get("baseline_vs_history_main_eval", {}).get("n_differing") == 0
             for s in sliding_mixed["splits"].values()),
         "unanswerable_summary_match": unans["match"],
+        "unanswerable_relabel_match": unans["relabel_mismatch_n"] == 0,
         "strata_pooled_match_error_analysis": strata["matches_error_analysis_json"],
         "gold_base_table_match": not gold_base["differences"],
         "evidence_court_consistent": all(
@@ -691,6 +758,7 @@ def main():
         "script": "scripts/zhang_audit_diagnostics.py", "n_boot": args.n_boot,
         "flags": flags, "a2": a2, "a3": a3, "a6": a6,
         "sliding_window_mixed": sliding_mixed, "sliding_window_zero": sliding_zero,
+        "sliding_window_mixed_strict1": sliding_strict1,
         "unanswerable": unans, "counts": counts, "strata": strata,
         "gold_base_sensitivity": gold_base, "evidence_court": court, "by_document_length": by_length,
     }
@@ -704,41 +772,53 @@ def main():
          "## 1. A2 冗余筛查（53 个候选）", "",
          f"- 状态计数复算 {a2['recounted_status']}，与发布值{yes(a2['status_match'])}；冗余率 "
          f"{a2['redundancy_rate']}；门槛判定 {a2['gate']}。",
-         f"- 审计池 `audit_pool.json`：{a2['audit_pool_count']} 题、{a2['audit_pool_docs']} 篇文档。"]
+         f"- 审计池 `audit_pool.json`：{a2['audit_pool_count']} 题、{a2['audit_pool_docs']} 篇文档。",
+         f"- A2 `screening_ran={a2['ablation_file'].get('screening_ran')}`；"
+         f"有效候选 {a2['ablation_file'].get('valid_candidates')}/"
+         f"{a2['ablation_file'].get('min_valid_candidates')}，`estimable={a2['ablation_file'].get('estimable')}`；"
+         f"与冻结门槛一致：{yes(a2['estimable_matches_gate'])}。"]
     if a2["legacy_v1_file"]:
         L.append(f"- 仓库里仍保留 v1 口径的旧文件 `results/raw/audit_candidates.json`"
                  f"（门槛判定 {a2['legacy_v1_file']['gate']}），与当前口径的文件并存。")
     g = a3["persistent_breakdown"]
-    L += ["", "## 2. A3 反事实门控 pilot（19 题）", "",
-          f"- 汇总字段复算与发布值{yes(a3['match'])}：有效替换 {a3['recomputed']['valid_swap_n']}/19，"
-          f"替换后输出不变 {a3['recomputed']['persistent_n']}/19，其中“有效替换且输出不变” "
-          f"{a3['recomputed']['persistent_valid_n']} 题。",
-          f"- “输出不变”的 {a3['recomputed']['persistent_n']} 题按互斥类别拆开：", ""]
-    L += [f"  - {label}：**{len(g[key])}** 题（{', '.join(g[key]) or '无'}）" for key, label in (
-        ("valid_swap_concrete_answer_persisted", "替换有效，且具体答案没有跟着变——这才是“引用只是装饰”的证据"),
-        ("valid_swap_refused_in_both_worlds", "替换有效，但两种条件下都回答“信息不足”（没有答案可坚持）"),
-        ("invalid_swap_concrete_answer_kept", "替换本身无效，答案不变是正确行为"),
-        ("invalid_swap_refused_in_both_worlds", "替换无效，且两种条件下都回答“信息不足”"))]
-    L += [f"- 有效替换中跟随新证据作答 **{len(a3['followed_new_evidence'])}** 题"
-          f"（{', '.join(a3['followed_new_evidence'])}）。"]
-    L += ["", "## 3. A6 拒答提示消融", "",
+    v = a3["validity_audit"]
+    L += ["", "## 2. A3 反事实门控 pilot（19 题，历史代理已失效）", "",
+          f"- 历史汇总字段复算与发布值{yes(a3['match'])}：元数据 `valid_proxy=true` "
+          f"{a3['recomputed']['valid_swap_n']}/19，输出不变 {a3['recomputed']['persistent_n']}/19，"
+          f"旧口径‘有效代理且输出不变’ {a3['recomputed']['persistent_valid_n']} 题。"
+          "这些字段只复算历史规则，不能称为有效反事实结果。",
+          f"- 实际文本审计：13 个有效代理中只有 **{v['actual_text_changed_within_metadata_valid_n']}** 个改变文本；"
+          f"**{len(v['metadata_valid_but_no_op_qids'])}** 个为 no-op（"
+          f"{', '.join(v['metadata_valid_but_no_op_qids'])}）。",
+          f"- 旧口径 6 个‘具体答案坚持’案例的失效原因：`{v['persistent_concrete_failure_reasons']}`。"
+          "它们全部属于 no_op 或 redundant_support，不能作为‘引用只是装饰’的证据。",
+          "- `cfw1_003` 的第 13 页被替换，但未修改的第 14 页仍含 `514-312-0292`；"
+          "原答案保持不变可以由冗余证据解释。旧门控转化数也只是规则策略输出。",
+          f"- 历史分组计数：具体答案保持 {len(g['valid_swap_concrete_answer_persisted'])}，"
+          f"前后均拒答 {len(g['valid_swap_refused_in_both_worlds'])}，"
+          f"无效代理但具体答案保持 {len(g['invalid_swap_concrete_answer_kept'])}，"
+          f"无效代理且前后均拒答 {len(g['invalid_swap_refused_in_both_worlds'])}。",
+          f"- 旧元数据口径下输出发生变化 **{len(a3['followed_new_evidence'])}** 题"
+          f"（{', '.join(a3['followed_new_evidence'])}）；这不等于已验证跟随新证据。"]
+    L += ["", "## 3. A6 基础拒答提示 vs 强化拒答提示", "",
           f"- 输出对数 {a6['pairs_n']}；原始回复逐字相同 {a6['raw_identical_n']} 对；"
           f"答案文本不同 {a6['pairs_n'] - a6['answer_text_identical_n']} 对：只是写法不同的 "
           f"{a6['format_only_pairs_n']} 对，答案数值确实变化的 **{a6['value_changed_pairs_n']}** 对"
           f"（题：{', '.join(a6['value_changed_questions']) or '无'}）。",
-          f"- 加拒答提示后新增拒答 {a6['new_refusals_with_prompt_n']} 处，减少拒答 {a6['lost_refusals_with_prompt_n']} 处；"
+          "- 两组提示都包含证据不足时拒答的要求；本实验比较基础提示与强化提示，不能推断有无拒答提示的差异。",
+          f"- 强化提示后新增拒答 {a6['new_refusals_with_prompt_n']} 处，减少拒答 {a6['lost_refusals_with_prompt_n']} 处；"
           f"提示词 token 数不同的 {a6['prompt_tokens_differ_n']} 对（确认两组提示确实不同）。",
           f"- 各条件拒答率与发布值{yes(a6['match'])}：" + "；".join(
               f"{w} {a6['by_world'][w]['normal_refusal_rate']}" for w in WORLDS) + "。"]
     if a6["changed_pairs"]:
-        L += ["", "| 题 | 条件 | 普通提示的答案 | 拒答提示的答案 | 差异类型 |",
+        L += ["", "| 题 | 条件 | 基础拒答提示的答案 | 强化拒答提示的答案 | 差异类型 |",
               "| --- | --- | --- | --- | --- |"]
         L += [f"| {p['qid']} | {p['world']} | {p['normal_answer'][:70]} | {p['prompt_answer'][:70]} | "
               f"{'数值变化' if p['answer_value_changed'] else '仅写法'} |"
               for p in a6["changed_pairs"]]
     for number, (name, block, title) in enumerate((
-            ("sliding_window_mixed", sliding_mixed, "混合微调模型"),
-            ("sliding_window_zero", sliding_zero, "零样本 Cross-Encoder（对照）"))):
+            ("sliding_window_mixed", sliding_mixed, "混合微调模型（历史 dual）"),
+            ("sliding_window_zero", sliding_zero, "零样本 Cross-Encoder（历史 v1 对照）"))):
         test = block["splits"].get("test")
         L += ["", f"## 4{'b' if number else ''}. 滑窗实验：{title}", "",
               f"- 金标口径（文件内 `gold_src`）：{block['gold_src']}。",
@@ -764,13 +844,27 @@ def main():
         for s in test["by_document_length"]:
             L.append(f"| {s['group']} | {s['n']} | {s['baseline_hit1']:.3f} → {s['sliding_hit1']:.3f} | "
                      f"{s['baseline_hit5']:.3f} → {s['sliding_hit5']:.3f} | {s['hit1_improved_n']} / {s['hit1_worsened_n']} |")
+    if sliding_strict1 is None:
+        L += ["", "### 当前 strict1 滑窗（Mixed，gen 槽）", "",
+              "- 缺少 `sliding_window_eval.json` 或 `bootstrap_ci.json`，未能完成当前口径的复核。"]
+    else:
+        current_test = sliding_strict1["splits"]["test"]
+        delta = current_test["delta_ci_replayed"]
+        joined_n = sum(s["baseline_vs_main_eval"]["n_joined"] for s in sliding_strict1["splits"].values())
+        L += ["", "### 当前 strict1 滑窗（Mixed，gen 槽）", "",
+              f"- 与当前主评测逐题比较 {joined_n} 题，基线指标和金标页均零差异；bootstrap 回放一致。",
+              f"- test（n={current_test['n']}）：Hit@1 {current_test['baseline']['hit1']:.4f} → "
+              f"{current_test['sliding']['hit1']:.4f}，增量 {delta['hit1']['value']:+.4f}，"
+              f"95% CI {delta['hit1']['ci95']}；>100 页仍为 0.222 → 0.111（n=9）。",
+              "- 原始文件：`results/raw/sliding_window_mm_eval_strict1/`；与上面的历史 dual/v1 文件分开报告。"]
     u = unans["recomputed"]
     L += ["", "## 5. 不可回答题风险（40 题）", "",
           f"- 与发布汇总{yes(unans['match'])}：请求 {u['n_requested']} 题，有页面并成功调用 {u['n_with_pages']} 题，"
           f"缺页面 {u['n_skipped']} 题；模型 `{unans['model']}`。",
           f"- 分类：{u['category_counts']}；字面拒答率 {u['literal_refusal_rate']}，实质弃答率 "
-          f"{u['substantive_refusal_rate']}，具体无依据答案率 {u['unsupported_answer_rate']}，"
+          f"{u['substantive_refusal_rate']}，具体非拒答输出率 {u['non_refusal_answer_rate']}，"
           f"空/无效输出率 {u['malformed_or_empty_rate']}（分母都是 {u['n_with_pages']}，不是 40）。",
+          "- `non_refusal_answer` 只表示未命中拒答规则，尚未逐题核验证据支持，不能称为‘无依据答案’或‘编造’。",
           f"- 用 `s28` 的分类规则重新标注，与存档标签不同 {unans['relabel_mismatch_n']} 条。",
           f"- 文档数：{unans['documents_n']} 篇，其中有页面 {unans['documents_with_pages_n']} 篇。"]
     tr, st = counts["train_qasper_only"], counts["train_mixed"]
@@ -877,14 +971,16 @@ def main():
                      f"{'通过' if a2['legacy_v1_file']['gate']['pass_ge20'] else '未过'}），与当前的 "
                      f"`audit_refresh/audit_candidates.json`（{a2['gate']['valid_candidates']} 个有效、门槛"
                      f"{'通过' if a2['gate']['pass_ge20'] else '未过'}）并存；"
-                     + ("`project/README.md` 仍把旧文件当作输入，需要统一。"
-                        if "results/raw/audit_candidates.json" in (root / "README.md").read_text(encoding="utf-8")
-                        else "`project/README.md` 已改用新文件，旧文件只是仍留在仓库里，建议归档或注明口径。"))
+                     + ("旧文件已明确标为 `historical_v1_superseded`，当前版本指向 "
+                        f"`{a2['legacy_v1_file']['current_version']}`；保留旧数字仅供追溯。"
+                        if a2["legacy_v1_file"]["archival_status"] == "historical_v1_superseded"
+                        else "旧文件尚未标明 superseded 状态，需要补充归档状态和当前文件路径。"))
     notes.append(f"- A3 的“{a3['recomputed']['persistent_n']}/19 输出不变”包含 "
                  f"{a3['refused_in_both_worlds_total']} 题两种条件下都拒答、"
                  f"{len(g['invalid_swap_concrete_answer_kept']) + len(g['invalid_swap_refused_in_both_worlds'])} 题替换无效；"
-                 f"真正“替换有效且具体答案不变”的是 {len(g['valid_swap_concrete_answer_persisted'])} 题。"
-                 "报告摘要与 4.6 节宜按这个拆分表述。")
+                 f"旧口径的“有效代理且具体答案不变”有 {len(g['valid_swap_concrete_answer_persisted'])} 题，"
+                 f"但全部属于 no_op 或 redundant_support（{v['persistent_concrete_failure_reasons']}）。"
+                 "其引用依赖解释已撤回；有效干预集须在第二阶段重建后再做推断。")
     mixed_test = sliding_mixed["splits"].get("test", {})
     long_rows = [s for s in mixed_test.get("by_document_length", []) if s["group"].startswith("long")]
     if long_rows:
@@ -900,15 +996,16 @@ def main():
 
     mixed_caliber, zero_caliber = caliber_of(sliding_mixed), caliber_of(sliding_zero)
     if mixed_caliber != "dual（官方页及前一页）" or zero_caliber != mixed_caliber:
-        notes.append(f"- 滑窗实验的金标口径不一致：混合模型 {mixed_caliber}，零样本 {zero_caliber}；"
-                     f"当前主表是 {fp_now['mmlongbench_gold_base']} 口径。三个口径下的增量不能直接相减或并列比较，"
-                     "引用滑窗数字时必须写明口径。")
+        notes.append(f"- 历史滑窗文件的金标口径不一致：混合模型 {mixed_caliber}，零样本 {zero_caliber}；"
+                     f"当前主表及 Mixed 滑窗已有 {fp_now['mmlongbench_gold_base']} 结果。"
+                     "历史 dual/v1 的增量不能直接相减或并列比较，引用时必须写明口径与目录。")
     if mixed_caliber != fp_now["mmlongbench_gold_base"]:
-        notes.append(f"- 混合模型的滑窗结果（{mixed_caliber}）与主表（{fp_now['mmlongbench_gold_base']}）口径不同："
-                     "滑窗前后的数字不能和主表数字放在同一张表里比较。")
-    notes.append(f"- 不可回答题的所有比例分母是 {u['n_with_pages']}（有页面的题），不是 40；"
-                 "摘要“在 40 道原生不可回答题上……拒答率为 0”应写明 40 题中只有 "
-                 f"{u['n_with_pages']} 题被评测。")
+        notes.append(f"- 历史混合模型滑窗（{mixed_caliber}）与主表（{fp_now['mmlongbench_gold_base']}）口径不同，"
+                     "仅供追溯；当前 strict1 滑窗的单独复核见第 4 节末尾。")
+    notes.append(f"- 不可回答题请求 {u['n_requested']} 题，实际评测 {u['n_with_pages']} 题；"
+                 f"其中实质弃答 {u['category_counts']['substantive_refusal']} 题。"
+                 f"其余 {u['category_counts']['non_refusal_answer']} 题仅标记为具体非拒答输出，"
+                 "证据支持性仍须逐题人工复核。")
     notes.append("- 文档长度分层表（" + " / ".join(
         f"{s['group']} {s['hit1']:.3f}" for s in strata["pooled_dev_test"])
                  + f"）是 dev+test 合并的 {strata['pooled_n']} 题；仅 test 的数字见上表。")

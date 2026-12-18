@@ -83,7 +83,7 @@
     \textbf{数据集} & \textbf{证据单位} & \textbf{训练与测试规模} & \textbf{用途}\\
     \midrule
     QASPER & 论文段落 & 2,097 道训练题映射到 60,918 条正负样本；官方 test 为 1,241 题。 & 训练监督，并检验段落级证据定位。\\
-    \shortstack[l]{MMLongBench-\\Doc} & PDF 页面 & 48 道题采用 strict1 主口径；页码口径敏感性另行报告。 & 检验段落级监督迁移到页面级长文档后的表现。\\
+    \shortstack[l]{MMLongBench-\\Doc} & PDF 文本层 & 可复现文本层子集 test 48 题采用 strict1；15 道无文本层题被排除。 & 检验段落级监督迁移到页面级长文档后的表现，不外推到完整多模态基准。\\
     \bottomrule
   \end{tabularx}
   \vspace{0.18cm}
@@ -98,7 +98,7 @@
       \end{block}
     \column{.32\textwidth}
       \begin{block}{引用依赖}
-        比较替换证据前后的答案变化；19 道题的先导分析只用于展示可复核案例。
+        比较替换证据前后的答案变化；19 道题的历史 pilot 未通过实际输入与冗余复核，只用于失效分析。
       \end{block}
   \end{columns}
   \vspace{-0.06cm}
@@ -197,18 +197,18 @@
 \end{frame}
 
 % 8. Evidence-dependence diagnostic
-\begin{frame}{引用依赖诊断：替换证据后，答案是否随之变化？}
+\begin{frame}{引用依赖诊断：历史先导干预未通过有效性复核}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
-      \begin{block}{先导干预与观察}
-        {\scriptsize 对自动筛出的候选执行证据替换并比较模型输出。19 道题中 13 道替换有效；其中 8 道输出不变：6 道具体答案相同，2 道前后均拒答。}
+      \begin{block}{实际输入复核}
+        {\scriptsize 旧元数据将 19 题中的 13 题标为有效代理，但其中 6 题的 plus 与 swap 文本完全相同，只有 7 题实际改变输入。旧答案坚持率和门控转化数不再作为研究结论。}
       \end{block}
       \vspace{0.05cm}
       \begin{block}{自动筛查边界}
         {\scriptsize 53 个候选中，24 个被答案串规则标记为重复代理（45.3\%）；这是自动筛查覆盖率，不是人工确认的语义冗余率。}
       \end{block}
-      \begin{alertblock}{证据强度}
-        {\scriptsize 该分析展示可复核案例，不承担主实验效果证明；主要证据来自跨数据集定位、端到端配对评测和长文档误差分析。}
+      \begin{alertblock}{EC-05：失效干预示例}
+        {\scriptsize 第 13 页传真号虽被替换，第 14 页仍保留原号码。模型答案不变可由冗余证据解释，不能证明“引用只是装饰”或门控有效。}
       \end{alertblock}
     \column{.50\textwidth}
       \centering
@@ -227,7 +227,7 @@
   \vspace{0.07cm}
   \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
     \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
-      {\color{peking}\Large\bfseries 02} & {\normalsize\bfseries 页级迁移有限} & {\scriptsize MMLongBench strict1（n=48）：零样本 CE Hit@1=0.583，Mixed=0.458；官方页码异常限制了结论外推。}\\
+      {\color{peking}\Large\bfseries 02} & {\normalsize\bfseries 页级迁移有限} & {\scriptsize MMLongBench 可复现文本层子集 strict1（n=48）：零样本 CE Hit@1=0.583，Mixed=0.458；页码异常与文本筛选限制外推。}\\
     \end{tabularx}
   \end{beamercolorbox}
   \vspace{0.07cm}
@@ -279,7 +279,7 @@
     \toprule
     \textbf{数据集 / 方法} & \textbf{n} & \textbf{Hit@1 [95\% CI]} & \textbf{Hit@5 [95\% CI]} & \textbf{MRR [95\% CI]}\\
     \midrule
-    \multicolumn{5}{@{}l}{\textbf{MMLongBench-Doc test（页级，strict1；gen 与 none 分列）}}\\
+    \multicolumn{5}{@{}l}{\textbf{MMLongBench-Doc 可复现文本层子集 test（strict1；gen 与 none 分列）}}\\
     BM25 & 48 & 0.396 [0.271, 0.542] & 0.667 [0.521, 0.792] & 0.518 [0.397, 0.637]\\
     Dense MiniLM & 48 & 0.333 [0.208, 0.479] & 0.688 [0.563, 0.813] & 0.490 [0.385, 0.595]\\
     Dense BGE-M3 & 48 & 0.354 [0.229, 0.500] & 0.604 [0.479, 0.750] & 0.479 [0.369, 0.596]\\
@@ -359,8 +359,8 @@
       \begin{block}{长文档与候选召回}
         MMLongBench test Mixed Hit@1：≤20 页 0.583（n=12）、21–100 页 0.518（n=27）、>100 页 0.222（n=9）。13/48 金标页未进 Top-5；8/48 未进 RRF Top-20。
       \end{block}
-      \begin{block}{引用依赖先导统计}
-        19 题中 13 题替换有效；8 题输出不变（6 题具体答案相同、2 题前后均拒答）。自动规则标记 24/53 候选为答案串重复代理，不是人工语义冗余标签。
+      \begin{block}{引用依赖先导复核}
+        旧元数据的 13 个有效代理中，6 题实际未改变文本，仅 7 题发生变化；旧 6 个具体答案坚持案例均为 no-op 或冗余支持。自动规则标记 24/53 候选为答案串重复代理，不是人工语义冗余标签。
       \end{block}
   \end{columns}
 \end{frame}

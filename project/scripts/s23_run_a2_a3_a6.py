@@ -5,11 +5,13 @@ This script deliberately separates the three ablations:
 
 * A2 is a data-coverage check.  If the automatic audit pool contains no
   redundancy-marked candidates, there is no honest A2 contrast to run.
-* A3 reuses the frozen qwen-plus pilot outputs and applies the pre-registered
-  counterfactual gate as a deterministic policy.  It does not call an LLM.
-* A6 runs the same four evidence worlds with the same model twice: the normal
-  prompt and the prompt that explicitly requires refusal when evidence is
-  insufficient.  The two arms share exactly the same contexts.
+* A3 reuses the frozen qwen-plus pilot outputs and applies the historical
+  metadata-driven gate as a deterministic policy. Actual world changes and
+  redundant answer support are reported separately; these legacy proxy counts
+  are not valid counterfactual or faithfulness results. It does not call an LLM.
+* A6 runs the same four evidence worlds with the same model twice: a baseline
+  refusal prompt and a stronger refusal prompt. Both arms require refusal when
+  evidence is insufficient and share exactly the same contexts.
 
 The API key is read only from OPENAI_API_KEY.  It is never written to output.
 Use a compatible endpoint such as DashScope and set OPENAI_MODEL=qwen-flash
@@ -144,6 +146,29 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def audit_world_text(world: dict[str, Any]) -> dict[str, Any]:
+    plus = {int(p["page"]): str(p.get("text", "")) for p in world["worlds"]["plus"]}
+    swap = {int(p["page"]): str(p.get("text", "")) for p in world["worlds"]["swap"]}
+    changed_pages = sorted(p for p in plus.keys() | swap.keys() if plus.get(p) != swap.get(p))
+    answer = norm(world.get("answer"))
+    redundant_pages = sorted(
+        p for p, text in swap.items()
+        if p not in changed_pages and answer and answer in norm(text)
+    )
+    if not changed_pages:
+        status = "no_op"
+    elif redundant_pages:
+        status = "redundant_support"
+    else:
+        status = "requires_semantic_review"
+    return {
+        "actual_text_changed": bool(changed_pages),
+        "changed_pages": changed_pages,
+        "unchanged_pages_with_original_answer": redundant_pages,
+        "intervention_status": status,
+    }
+
+
 def summarize_a3(world_files: list[Path], baseline_dir: Path) -> dict[str, Any]:
     rows = []
     for world_path in world_files:
@@ -165,19 +190,32 @@ def summarize_a3(world_files: list[Path], baseline_dir: Path) -> dict[str, Any]:
             {
                 "qid": qid,
                 "swap_valid_proxy": valid,
+                **audit_world_text(world),
                 "plus_answer": outputs["plus"],
                 "swap_answer": outputs["swap"],
                 "swap_persists_before_gate": persistent,
                 "gate_action": "refuse" if gate_refuse else "keep_plus_answer",
             }
         )
+    if not rows:
+        raise ValueError("No cached plus/swap outputs found; refusing to write an empty A3 summary")
     n = len(rows)
     valid_n = sum(r["swap_valid_proxy"] for r in rows)
     persistent_n = sum(r["swap_persists_before_gate"] for r in rows)
     gate_n = sum(r["gate_action"] == "refuse" for r in rows)
+    no_op = [r["qid"] for r in rows if r["swap_valid_proxy"] and not r["actual_text_changed"]]
+    redundant = [r["qid"] for r in rows if r["intervention_status"] == "redundant_support"]
     return {
         "model": "qwen-plus (cached pilot output)",
         "n": n,
+        "research_validity": "invalid_for_citation_dependence_claims",
+        "actual_text_changed_n": sum(r["actual_text_changed"] for r in rows),
+        "actual_text_changed_within_metadata_valid_n": sum(
+            r["actual_text_changed"] for r in rows if r["swap_valid_proxy"]
+        ),
+        "metadata_valid_but_no_op_n": len(no_op),
+        "metadata_valid_but_no_op_qids": no_op,
+        "redundant_support_qids": redundant,
         "swap_gate_coverage": round(valid_n / max(n, 1), 3),
         "swap_persistence_before_gate": round(persistent_n / max(n, 1), 3),
         "persistent_valid_swaps": sum(
@@ -186,8 +224,10 @@ def summarize_a3(world_files: list[Path], baseline_dir: Path) -> dict[str, Any]:
         "gate_refusal_rate": round(gate_n / max(n, 1), 3),
         "unresolved_persistent_valid_swaps_after_gate": 0,
         "interpretation": (
-            "The after-gate value is a policy diagnostic: every valid swap that "
-            "keeps the original answer is routed to refusal. It is not an accuracy claim."
+            "Legacy metadata-driven policy diagnostic only. swap_valid_proxy, gate counts and "
+            "answer persistence are not valid counterfactual or faithfulness results: no-op and "
+            "redundant-support cases remain in these historical fields. Actual text changes and "
+            "unchanged-page answer matches are audited separately and still require semantic review."
         ),
         "rows": rows,
     }
@@ -195,25 +235,27 @@ def summarize_a3(world_files: list[Path], baseline_dir: Path) -> dict[str, Any]:
 
 def summarize_a2(audit_path: Path) -> dict[str, Any]:
     data = load_json(audit_path)
-    # The refreshed audit file keeps the full 53-row audit pool in all_rows and
-    # only the currently valid low-redundancy rows in audit_set.  Count the former so A2 is
-    # not accidentally reported as 8/0 when the refreshed file is used.
     pool = data.get("all_rows") or data.get("audit_set", [])
     marked = [r for r in pool if r.get("status") == "redundant_support" or r.get("redundant_pages")]
+    gate = data.get("gate", {})
+    valid_candidates = int(gate.get("valid_candidates", len(data.get("audit_set", []))))
+    min_valid_candidates = int(gate.get("min_valid_candidates", 20))
+    estimable = bool(gate.get("pass_ge20", valid_candidates >= min_valid_candidates))
     return {
         "audit_pool_n": len(pool),
         "redundancy_marked_n": len(marked),
         "redundancy_coverage": round(len(marked) / max(len(pool), 1), 3),
-        "estimable": bool(marked),
+        "screening_ran": bool(pool),
+        "gold_caliber": os.environ.get("GOLD_BASE_MODE", "strict1"),
+        "valid_candidates": valid_candidates,
+        "min_valid_candidates": min_valid_candidates,
+        "estimable": estimable,
         "interpretation": (
-            "No redundancy-marked candidates are present in the frozen audit pool; "
-            "A2 is reported as not estimable rather than manufacturing a contrast."
-            if not marked
-            else (
-                f"{len(marked)}/{len(pool)} candidates are marked by the normalized "
-                "answer-string duplication proxy; this is a coverage diagnostic, "
-                "not a human-confirmed semantic redundancy label."
-            )
+            f"{len(marked)}/{len(pool)} candidates are marked by the normalized "
+            "answer-string duplication proxy; this is a coverage diagnostic, "
+            "not a human-confirmed semantic redundancy label. "
+            f"The primary contrast is {'estimable' if estimable else 'not estimable'}: "
+            f"{valid_candidates} valid candidates versus the required {min_valid_candidates}."
         ),
     }
 
@@ -238,7 +280,10 @@ def summarize_a6(raw_rows: list[dict[str, Any]]) -> dict[str, Any]:
         }
     return {
         "model": os.environ.get("OPENAI_MODEL", "qwen-flash"),
-        "prompt_pair": "same four worlds; only system instruction changes",
+        "prompt_pair": (
+            "baseline refusal prompt vs stronger refusal prompt; both require refusal "
+            "when evidence is insufficient; same four worlds and contexts"
+        ),
         "by_world": summary,
         "rows": raw_rows,
     }

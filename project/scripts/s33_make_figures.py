@@ -31,7 +31,7 @@ plt.rcParams.update({
 
 INK = "black"
 BLUE = "#7D9CC0"        # 雾蓝：基线/弃答（莫兰迪）
-ROSE = "#A66E7F"        # 豆沙：微调/无依据作答（莫兰迪）
+ROSE = "#A66E7F"        # 豆沙：微调/具体非拒答输出（莫兰迪）
 PURPLE = "#9D8BB5"      # 雾紫（备用）
 GREEN = "#AEBFA8"       # 灰绿：Hit@5/良性（莫兰迪）
 EDGE = INK

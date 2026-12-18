@@ -31,11 +31,10 @@ SYSTEM = (
 
 
 def classify_answer(answer):
-    """Separate exact refusal wording from explanatory refusal and guessing.
+    """Separate refusal wording from other outputs without judging support.
 
-    The old protocol only recognized the literal phrase ``insufficient
-    information``.  In practice a model often refuses in a full sentence,
-    so those outputs must not be counted as unsupported answers.
+    ``non_refusal_answer`` only means that no refusal rule matched. Evidence
+    support requires a separate human or independent evidence-based review.
     """
     s = re.sub(r"\s+", " ", str(answer or "").strip().lower())
     malformed = {"", "none", "null", "[]", "{}"}
@@ -55,7 +54,7 @@ def classify_answer(answer):
     )
     if not s or any(marker in s for marker in substantive_markers):
         return "substantive_refusal"
-    return "unsupported_answer"
+    return "non_refusal_answer"
 
 
 def parse(raw):
@@ -146,7 +145,7 @@ def main():
                 "category": category,
                 "literal_refusal": category == "literal_refusal",
                 "substantive_refusal": category in ("literal_refusal", "substantive_refusal"),
-                "unsupported_answer": category == "unsupported_answer",
+                "non_refusal_answer": category == "non_refusal_answer",
                 "malformed_or_empty": category == "malformed_or_empty",
                 "refusal": category in ("literal_refusal", "substantive_refusal"),
                 "api_error": result.get("error"),
@@ -164,11 +163,14 @@ def main():
         "n_api_error": len(results) - len(valid),
         "literal_refusal_rate": round(sum(r["literal_refusal"] for r in valid) / max(len(valid), 1), 4),
         "substantive_refusal_rate": round(sum(r["substantive_refusal"] for r in valid) / max(len(valid), 1), 4),
-        "unsupported_answer_rate": round(sum(r["unsupported_answer"] for r in valid) / max(len(valid), 1), 4),
+        "non_refusal_answer_rate": round(sum(r["non_refusal_answer"] for r in valid) / max(len(valid), 1), 4),
         "malformed_or_empty_rate": round(sum(r["malformed_or_empty"] for r in valid) / max(len(valid), 1), 4),
         "category_counts": {k: sum(r["category"] == k for r in valid)
-                            for k in ("literal_refusal", "substantive_refusal", "unsupported_answer", "malformed_or_empty")},
-        "interpretation": "Unanswerable-set risk diagnostic only; no answerable-set false-refusal claim.",
+                            for k in ("literal_refusal", "substantive_refusal", "non_refusal_answer", "malformed_or_empty")},
+        "interpretation": (
+            "Unanswerable-set behavior diagnostic only. non_refusal_answer is an automatic "
+            "keyword-based label, not human-confirmed evidence support or hallucination."
+        ),
     }
     out.mkdir(parents=True, exist_ok=True)
     payload = {"protocol": {"eval_path": args.eval_path, "pages_dir": args.pages_dir,
@@ -183,7 +185,7 @@ def main():
           f"| API 失败 | {summary['n_api_error']} |",
           f"| 字面拒答率 | {summary['literal_refusal_rate']:.4f} |",
           f"| 实质弃答率 | {summary['substantive_refusal_rate']:.4f} |",
-          f"| 具体无依据答案率 | {summary['unsupported_answer_rate']:.4f} |",
+          f"| 具体非拒答输出率（自动分类，未核验证据支持） | {summary['non_refusal_answer_rate']:.4f} |",
           f"| 空/无效输出率 | {summary['malformed_or_empty_rate']:.4f} |", "",
           "## 逐题结果", "", "| # | 文档 | 问题 | RRF Top-5 | 输出 | 分类 |", "| ---: | --- | --- | --- | --- | --- |"]
     for r in results:

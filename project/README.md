@@ -165,8 +165,10 @@ OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mod
 OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
   archive/week1_pilot/results/worlds archive/week1_pilot/results/llm \
   results/raw/audit_refresh/audit_candidates.json results/raw/ablation_a2_a3_a6
-# A2 使用 audit_refresh 的完整 53 题池检查答案串重复代理覆盖率；strict1 下当前 24/53 被自动标记为重复代理，16 题进入低冗余审计集。
-# A3 复用已缓存的 qwen-plus pilot 输出；A6 在相同四种上下文上比较普通提示/拒答提示。
+# A2 使用 audit_refresh 的完整 53 题池检查答案串重复代理覆盖率；24/53 被自动标记，16 题进入低冗余审计集。
+# screening_ran=true 只表示筛查已运行；16/20 未过冻结门槛，因此 estimable=false。
+# A3 复用 qwen-plus 历史缓存；13 个旧有效代理中 6 个实际未改变文本，旧坚持率/门控数不得作为引用依赖结论。
+# A6 比较基础拒答提示与强化拒答提示；NORMAL_SYSTEM 本身已要求证据不足时拒答。
 # 结果：results/raw/ablation_a2_a3_a6/ablation_results.json
 
 # 16 自动误差分析（不新增人工标注）
@@ -192,7 +194,8 @@ $PY -I scripts/s27_bootstrap_sliding_ci.py \
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
 GOLD_BASE_MODE=strict1 OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
   data_splits/eval_unans40.json data/pages results/raw/unanswerable_risk --workers 4
-# 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题为字面拒答 0、实质弃答 14、具体无依据答案 12、空/无效输出 2。
+# 结果：40 道请求中 28 道可运行、12 道缺页面；字面拒答 0、实质弃答 14、具体非拒答输出 12、空/无效输出 2。
+# non_refusal_answer 只表示未命中拒答规则，12/28 尚需人工核验证据支持，不能称为无依据作答率。
 
 # 20 零样本 Cross-Encoder 在 QASPER 官方 test 1,241 题上的扩展对照
 GOLD_BASE_MODE=strict1 $PY -I scripts/s29_eval_expanded_zeroshot.py \
@@ -218,7 +221,8 @@ $PY -I scripts/zhang_audit_expanded_qasper.py --n-boot 2000
 # 结果：results/review/expanded_qasper_audit.{md,json}
 
 # 24 独立复核：A2/A3/A6、滑窗、不可回答题、训练计数、文档长度分层、金标敏感性、Evidence Court
-# （dual 口径的结果文件已不在工作区，脚本从 git 历史的 cbfc2b7 读取，可用 --dual-ref 指定）
+# （strict1 滑窗与当前主表逐题核对；历史 Mixed 滑窗为 dual、零样本滑窗为 v1，不跨口径比较）
+# （dual 主表结果文件已不在工作区，脚本从 git 历史的 cbfc2b7 读取，可用 --dual-ref 指定）
 $PY -I scripts/zhang_audit_diagnostics.py --n-boot 2000
 # 结果：results/review/diagnostics_crosscheck.{md,json}
 
@@ -309,7 +313,7 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 - `results/tables/answer_retrieval_linkage_expanded.*` 检索命中与答案质量的逐题配对分析
 - `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库
 - `models/` reranker checkpoint 与训练日志（ModelArts 侧产出后回传）
-- `archive/week1_pilot/` 前期 19 题自动 pilot 及四种证据条件，仅用于诊断复现和离线展示
+- `archive/week1_pilot/` 前期 19 题自动 pilot 及四种证据条件；含 no-op/冗余失效案例，仅用于历史追溯、失效复核和离线展示
 
 ## 证据干预案例文件（可选）
 
@@ -320,11 +324,12 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 - `results/raw/review_task_zhang.xlsx`：前期 pilot 任务文件，可选抽查时参考；
 - `results/raw/review_task_pan.csv` / `review_task_zhang.csv`：便于程序读取的任务清单。
 
-如果进行可选抽查，只填写对应案例的黄色列；不要求合并 20 题，也不计算大规模一致性。自动证据干预的主结果由程序直接生成。
+如果进行可选抽查，只填写对应案例的黄色列；不要求合并 20 题，也不计算大规模一致性。历史 pilot 的自动代理结果只用于失效分析；有效反事实需要另外通过实际文本变化、全文冗余和语义复核。
 
 ## 边界
 
 - API key 只走环境变量，绝不写入任何文件；
-- 运行时（审计与最终系统）答案槽一律用生成答案，金标只出现在 train split；
+- 主检索公平比较使用 `none` 答案槽，生成答案槽另行报告；金标答案槽只出现在 train split；
+- MMLongBench 结果仅来自可复现文本层子集（dev 17/test 48），不含图像与版面输入，不能外推为完整多模态榜单结果；
 - TF-IDF 只保留为历史代理对照；正式 Dense baseline 已使用 `sentence-transformers/all-MiniLM-L6-v2` 完成（`s18_dense_rerank.py`，输入上限 256 个 token），结果表必须明确区分代理结果和正式 Dense 结果。
 - LongDocURL 属于 MMLongBench 内的任务，且主要是页面图像，不是本项目默认的独立第二数据集；段落级训练与留出测试使用官方 QASPER evidence。
