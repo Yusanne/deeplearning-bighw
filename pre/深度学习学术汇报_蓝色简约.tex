@@ -94,7 +94,7 @@
       \end{block}
     \column{.32\textwidth}
       \begin{block}{答案质量}
-        EM 与 relaxed hit 衡量答案正确性；作答率和拒答行为描述模型是否回答。
+        EM 与已答宽松命中衡量答案正确性；作答率和拒答行为描述模型是否回答。
       \end{block}
     \column{.32\textwidth}
       \begin{block}{引用依赖}
@@ -147,13 +147,13 @@
 % 6. End-to-end results
 \section{答案质量}
 \begin{frame}{结果二：检索命中提升，没有传递到答案质量}
-  {\small QASPER 200 题 × 5 种配置，共 1,000 次生成；998 条有效，以下为描述性点估计。}\par\vspace{0.05cm}
+  {\small QASPER 200 题 × 5 种配置，共 1,000 次生成；998 条有效，各配置覆盖率 0.990–1.000；以下为描述性点估计。}\par\vspace{0.05cm}
   \begin{center}
     \small
     \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
     \begin{tabular}{@{}lrrrrr@{}}
       \toprule
-      \textbf{配置} & \textbf{作答率} & \textbf{已答 EM} & \textbf{relaxed hit} & \textbf{Hit@5} & \shortstack{\textbf{正确率}\\\textbf{已答且 Hit@5}}\\
+      \textbf{配置} & \textbf{作答率} & \textbf{已答 EM} & \shortstack{\textbf{已答宽松}\\\textbf{命中}} & \textbf{Hit@5} & \shortstack{\textbf{正确率}\\\textbf{已答且 Hit@5}}\\
       \midrule
       BM25 & 0.745 & 0.114 & 0.161 & 0.575 & \textbf{0.208}\\
       RRF & 0.715 & 0.126 & 0.154 & 0.570 & 0.198\\
@@ -165,7 +165,7 @@
   \end{center}
   \vspace{0.08cm}
   \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block body}
-    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210，但 relaxed hit 仅从 0.161 变为 0.159；BM25 条件正确率为 0.208，高于 Mixed 的 0.169。Direct 使用全文，不属于检索配置。
+    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210，但已答宽松命中仅从 0.161 变为 0.159；BM25 条件正确率为 0.208，高于 Mixed 的 0.169。Direct 使用全文，不属于检索配置。
   \end{beamercolorbox}
 \end{frame}
 
@@ -313,7 +313,7 @@
   \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.82}
   \begin{tabularx}{\linewidth}{@{}lrrrrrr@{}}
     \toprule
-    \textbf{配置} & \textbf{覆盖率} & \textbf{作答率} & \textbf{字面拒答} & \textbf{已答 EM} & \textbf{宽松命中} & \textbf{Hit@5}\\
+    \textbf{配置} & \textbf{覆盖率} & \textbf{作答率} & \textbf{字面拒答} & \textbf{已答 EM} & \textbf{已答宽松命中} & \textbf{Hit@5}\\
     \midrule
     BM25 & 1.000 & 0.745 & 0.255 & 0.114 & 0.161 & 0.575\\
     RRF & 1.000 & 0.715 & 0.285 & 0.126 & 0.154 & 0.570\\
