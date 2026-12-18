@@ -50,9 +50,8 @@
 % 顶部导航条统一为项目蓝色。
 \setbeamercolor{section in head/foot}{bg=peking,fg=white}
 \setbeamercolor{section in head/foot shaded}{bg=peking,fg=white!55!peking}
-% 条带高度：内容块（tab 文字 + mini-frame 圆点行，约 10.2pt）上下各留 ~1pt 呼吸空间，
-% 像素校准为 11.6pt（原版 6ex 在不同字体上下文下求值结果偏大，导致底部空 ~8px）
-\AtBeginDocument{\global\pku@headheight=20.5pt}
+% 压缩导航条高度以减少顶部留白，同时保留导航文字和圆点行的完整显示。
+\AtBeginDocument{\global\pku@headheight=18.5pt}
 \setbeamertemplate{headline}
 {%
   \begin{beamercolorbox}[wd=\paperwidth,colsep=0pt,ht=\pku@headheight,dp=0ex,vmode]{section in head/foot}%
@@ -64,7 +63,7 @@
 {%
   \nointerlineskip
   \usebeamerfont*{frametitle}%
-  \begin{beamercolorbox}[wd=\paperwidth,sep=0.40cm,leftskip=0.3cm,rightskip=0.3cm]{frametitle}%
+  \begin{beamercolorbox}[wd=\paperwidth,sep=0.22cm,leftskip=0.3cm,rightskip=0.3cm]{frametitle}%
     \strut\insertframetitle
     \ifx\insertframesubtitle\@empty\else
       \par{\usebeamerfont*{framesubtitle}\usebeamercolor[fg]{framesubtitle}\strut\insertframesubtitle}%

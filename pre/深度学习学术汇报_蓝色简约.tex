@@ -102,29 +102,26 @@
       \end{block}
   \end{columns}
   \vspace{-0.06cm}
-  {\scriptsize 端到端扩展评测采用 QASPER 200 题、5 种配置；生成结果是描述性点估计。}
+  {\scriptsize 端到端扩展评测采用 QASPER 200 题、5 种配置；绝对答案指标为点估计，混合模型与基线的全请求配对差另报论文聚类 95\% CI。}
 \end{frame}
 
-% 4. Method
-\begin{frame}{方法：公开监督训练轻量 Cross-Encoder}
-  \begin{columns}[T,onlytextwidth]
-    \column{.49\textwidth}
-      \begin{block}{01\quad 构造训练监督}
-        QASPER 官方 evidence 段落作为正例；同一文档中的非金标段落或页面作为负例，构造 60,918 对。
-      \end{block}
-      \begin{block}{02\quad 微调重排序器}
-        MiniLM-L6 Cross-Encoder（约 22M 参数）联合编码问题和候选证据；训练 2 轮，输入截断至 512 tokens。
-      \end{block}
-    \column{.49\textwidth}
-      \begin{block}{03\quad 固定候选后重排}
-        BM25 与 TF-IDF 先召回，RRF 合并为 Top-20；Cross-Encoder 对固定候选重新打分并排序。
-      \end{block}
-      \begin{block}{04\quad 设置对照与迁移实验}
-        比较 BM25、Dense、RRF、零样本 CE、BGE-Reranker-v2-m3、QASPER-only 与 Mixed；后者加入 990 条页面级样本。
-      \end{block}
-  \end{columns}
-  \vspace{0.04cm}
-  {\scriptsize 控制候选集合、答案槽与 strict1 gold 口径，分开评估域内训练效果和跨单位迁移。}
+% 4. Method framework
+\begin{frame}{方法框架：公开监督训练与端到端评测}
+  \centering
+  \vspace{-0.32cm}
+  \begin{minipage}{.85\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{architecture_framework_main.jpeg}\par
+    \vspace{0.01cm}
+    {\scriptsize
+    \renewcommand{\arraystretch}{0.85}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\color{peking}\bfseries}p{0.75cm}>{\raggedright\arraybackslash}X@{}}
+      训练 & QASPER 段落证据：60,918 个样本；微调 MiniLM-L6（2 轮，512 tokens）。\\[-1pt]
+      问答 & BM25/TF-IDF → RRF Top-20 → Cross-Encoder Top-5 → Qwen2.5-7B 生成。\\[-1pt]
+      数据 & QASPER 段落级域内；MMLongBench-Doc PDF 页级迁移。\\[-1pt]
+      指标 & 定位：Hit@1/5、MRR；答案：EM、宽松命中、作答率。
+    \end{tabularx}}
+  \end{minipage}
 \end{frame}
 
 % 5. Localization results
@@ -135,7 +132,7 @@
   \begin{columns}[T,onlytextwidth]
     \column{.49\textwidth}
       \begin{block}{QASPER 官方 test：监督带来稳定提升}
-        {\scriptsize Mixed 的 Hit@1/5 与 MRR 为 0.456/0.745/0.582；零样本 CE 为 0.331/0.693/0.487。Hit@1 分别高 +0.125（95\% CI [0.097, 0.153]）和 2024 年 BGE 重排器的 +0.090（其 Hit@1=0.366；95\% CI [0.060, 0.120]）。}
+        {\scriptsize Mixed 的 Hit@1/5 与 MRR 为 0.456/0.745/0.582；零样本 CE 为 0.331/0.693/0.487。Hit@1 分别高 +0.125（95\% CI [0.097, 0.153]）、+0.090 对 2024 年 BGE 重排器（Hit@1=0.366）与 +0.036 对 2025 年 Qwen3-Reranker-8B（Hit@1=0.420，CI [+0.008, +0.067]；其 Hit@5=0.776 为全场最高）。}
       \end{block}
     \column{.49\textwidth}
       \begin{block}{MMLongBench 页面级：迁移收益未出现}
@@ -153,19 +150,19 @@
     \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
     \begin{tabular}{@{}lrrrrr@{}}
       \toprule
-      \textbf{配置} & \textbf{作答率} & \textbf{已答 EM} & \shortstack{\textbf{已答宽松}\\\textbf{命中}} & \textbf{Hit@5} & \shortstack{\textbf{正确率}\\\textbf{已答且 Hit@5}}\\
+      \textbf{配置} & \textbf{作答率} & \textbf{已答 EM} & \shortstack{\textbf{全请求}\\\textbf{宽松命中}} & \textbf{Hit@5} & \shortstack{\textbf{宽松命中率}\\\textbf{已答且 Hit@5}}\\
       \midrule
-      BM25 & 0.745 & 0.114 & 0.161 & 0.575 & \textbf{0.208}\\
-      RRF & 0.715 & 0.126 & 0.154 & 0.570 & 0.198\\
-      Zero-shot CE & 0.830 & 0.120 & 0.157 & 0.690 & 0.182\\
-      Mixed & 0.820 & 0.122 & 0.159 & \textbf{0.785} & 0.169\\
-      Direct & \textbf{0.879} & \textbf{0.155} & \textbf{0.178} & — & —\\
+      BM25 & 0.745 & 0.114 & 0.115 & 0.575 & \textbf{0.208}\\
+      RRF & 0.715 & 0.126 & 0.105 & 0.570 & 0.198\\
+      Zero-shot CE & 0.830 & 0.120 & 0.125 & 0.690 & 0.182\\
+      Mixed & 0.825 & 0.121 & 0.120 & \textbf{0.785} & 0.153\\
+      Direct & \textbf{0.879} & \textbf{0.155} & \textbf{0.145} & — & —\\
       \bottomrule
     \end{tabular}
   \end{center}
   \vspace{0.08cm}
   \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block body}
-    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210，但已答宽松命中仅从 0.161 变为 0.159；BM25 条件正确率为 0.208，高于 Mixed 的 0.169。Direct 使用全文，不属于检索配置。
+    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210；全请求宽松命中差为 +0.005（95\% CI [−0.036, +0.053]），未确认答案收益。条件宽松命中率只在已答题中计算。Direct 使用全文，不属于检索配置。
   \end{beamercolorbox}
 \end{frame}
 
@@ -197,15 +194,15 @@
 \end{frame}
 
 % 8. Evidence-dependence diagnostic
-\begin{frame}{引用依赖诊断：替换证据后，答案是否随之变化？}
+\begin{frame}{诊断管线复核：替换输入是否真正改变？}
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
-      \begin{block}{先导干预与观察}
-        {\scriptsize 对自动筛出的候选执行证据替换并比较模型输出。19 道题中 13 道替换有效；其中 8 道输出不变：6 道具体答案相同，2 道前后均拒答。}
+      \begin{block}{19 题缓存输出的输入审计}
+        {\scriptsize 旧规则标记 13 题；逐页比较发现 6 题上下文未变、7 题确有变化。输出不变案例中仍有拒答或其他页面支持原答案的情况。}
       \end{block}
       \vspace{0.05cm}
       \begin{block}{自动筛查边界}
-        {\scriptsize 53 个候选中，24 个被答案串规则标记为重复代理（45.3\%）；这是自动筛查覆盖率，不是人工确认的语义冗余率。}
+        {\scriptsize 53 个候选中，24 个被答案串规则标记为重复代理（45.3\%）；16 个低冗余候选未达到 20 题门槛，CCF-lite 不估计。}
       \end{block}
       \begin{alertblock}{证据强度}
         {\scriptsize 该分析展示可复核案例，不承担主实验效果证明；主要证据来自跨数据集定位、端到端配对评测和长文档误差分析。}
@@ -233,7 +230,7 @@
   \vspace{0.07cm}
   \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
     \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
-      {\color{peking}\Large\bfseries 03} & {\normalsize\bfseries 定位提升未传到答案} & {\scriptsize 端到端 200 题：Mixed Hit@5=0.785，但已答宽松命中为 0.159，略低于 BM25 的 0.161。}\\
+      {\color{peking}\Large\bfseries 03} & {\normalsize\bfseries 答案层未确认同步收益} & {\scriptsize 端到端 200 题：Mixed Hit@5=0.785；全请求宽松命中 0.120 对 0.115，配对区间包含 0。}\\
     \end{tabularx}
   \end{beamercolorbox}
   \vspace{0.10cm}
@@ -286,6 +283,7 @@
     RRF（BM25+TF-IDF） & 48 & 0.375 [0.250, 0.521] & 0.688 [0.563, 0.813] & 0.516 [0.397, 0.628]\\
     Zero-shot CE（none） & 48 & 0.583 [0.438, 0.729] & 0.750 [0.625, 0.854] & 0.639 [0.517, 0.769]\\
     BGE reranker（none） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.875] & 0.592 [0.471, 0.713]\\
+    Qwen3 reranker（none） & 48 & 0.458 [0.313, 0.604] & 0.750 [0.625, 0.875] & 0.577 [0.463, 0.693]\\
     QASPER-only（none） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.875] & 0.590 [0.469, 0.702]\\
     Mixed（none） & 48 & 0.458 [0.313, 0.604] & 0.729 [0.604, 0.854] & 0.573 [0.456, 0.690]\\
     QASPER-only（gen） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.854] & 0.601 [0.486, 0.722]\\
@@ -297,6 +295,7 @@
     RRF（BM25+TF-IDF） & 1241 & 0.214 [0.192, 0.237] & 0.558 [0.530, 0.585] & 0.370 [0.351, 0.389]\\
     Zero-shot CE & 1241 & 0.331 [0.307, 0.358] & 0.693 [0.667, 0.719] & 0.487 [0.466, 0.509]\\
     BGE reranker & 1241 & 0.366 [0.338, 0.394] & 0.723 [0.698, 0.747] & 0.517 [0.494, 0.538]\\
+    Qwen3 reranker & 1241 & 0.420 [0.392, 0.448] & 0.776 [0.752, 0.799] & 0.565 [0.543, 0.586]\\
     Mixed reranker & 1241 & 0.456 [0.430, 0.484] & 0.745 [0.720, 0.770] & 0.582 [0.559, 0.605]\\
     \bottomrule
   \end{tabularx}
@@ -313,24 +312,24 @@
   \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.82}
   \begin{tabularx}{\linewidth}{@{}lrrrrrr@{}}
     \toprule
-    \textbf{配置} & \textbf{覆盖率} & \textbf{作答率} & \textbf{字面拒答} & \textbf{已答 EM} & \textbf{已答宽松命中} & \textbf{Hit@5}\\
+    \textbf{配置} & \textbf{覆盖率} & \textbf{作答率} & \textbf{字面拒答} & \textbf{已答 EM} & \textbf{全请求宽松命中} & \textbf{Hit@5}\\
     \midrule
-    BM25 & 1.000 & 0.745 & 0.255 & 0.114 & 0.161 & 0.575\\
-    RRF & 1.000 & 0.715 & 0.285 & 0.126 & 0.154 & 0.570\\
-    Zero-shot CE & 1.000 & 0.830 & 0.170 & 0.120 & 0.157 & 0.690\\
-    Mixed & 1.000 & 0.820 & 0.180 & 0.122 & 0.159 & 0.785\\
-    Direct（全文） & 0.990 & 0.879 & 0.121 & 0.155 & 0.178 & —\\
+    BM25 & 1.000 & 0.745 & 0.255 & 0.114 & 0.115 & 0.575\\
+    RRF & 1.000 & 0.715 & 0.285 & 0.126 & 0.105 & 0.570\\
+    Zero-shot CE & 1.000 & 0.830 & 0.170 & 0.120 & 0.125 & 0.690\\
+    Mixed & 1.000 & 0.825 & 0.175 & 0.121 & 0.120 & 0.785\\
+    Direct（全文） & 0.990 & 0.879 & 0.121 & 0.155 & 0.145 & —\\
     \bottomrule
   \end{tabularx}
   \vspace{-0.07cm}
   \begin{columns}[T,onlytextwidth]
     \column{.49\textwidth}
       \begin{block}{检索命中没有传递为答案提升}
-        {\scriptsize Mixed Hit@5 为 0.785，较 BM25 高 0.210；已答宽松命中为 0.159 对 0.161，未见同步答案收益。}
+        {\scriptsize Mixed Hit@5 为 0.785，较 BM25 高 0.210；全请求宽松命中为 0.120 对 0.115，差值 +0.005 [−0.036, +0.053]。}
       \end{block}
     \column{.49\textwidth}
-      \begin{block}{条件正确率与分层}
-        {\scriptsize P(正确\textbar Hit@5)：BM25 0.208、Mixed 0.169。多证据题检索配置字面拒答率 0.267–0.467，已答 EM 均为 0；此模式不证明因果。}
+      \begin{block}{条件宽松命中率与分层}
+        {\scriptsize P(宽松命中\textbar Hit@5，已答)：BM25 0.208、Mixed 0.153。多证据题检索配置字面拒答率 0.267–0.467，已答 EM 均为 0；此模式不证明因果。}
       \end{block}
   \end{columns}
 \end{frame}
@@ -360,7 +359,7 @@
         MMLongBench test Mixed Hit@1：≤20 页 0.583（n=12）、21–100 页 0.518（n=27）、>100 页 0.222（n=9）。13/48 金标页未进 Top-5；8/48 未进 RRF Top-20。
       \end{block}
       \begin{block}{引用依赖先导统计}
-        19 题中 13 题替换有效；8 题输出不变（6 题具体答案相同、2 题前后均拒答）。自动规则标记 24/53 候选为答案串重复代理，不是人工语义冗余标签。
+        19 题中旧规则标记 13 题；输入复核发现 6 题上下文未变、7 题有变化。未形成干净冲突坚持案例；24/53 是自动重复代理筛查，不是人工语义标签。
       \end{block}
   \end{columns}
 \end{frame}

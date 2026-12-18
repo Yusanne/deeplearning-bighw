@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.4.27)  18 DEC 2026 10:01
+This is XeTeX, Version 3.141592653-2.6-0.999998 (TeX Live 2026) (preloaded format=xelatex 2026.4.27)  18 DEC 2026 15:16
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1221,7 +1221,7 @@ Package: ragged2e 2023/06/22 v3.6 ragged2e Package
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 16.
 
-(./深度学习学术汇报_蓝色简约.aux)
+No file 深度学习学术汇报_蓝色简约.aux.
 \openout1 = `深度学习学术汇报_蓝色简约.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
@@ -1244,7 +1244,6 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
 LaTeX Font Info:    ... okay on input line 48.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
 LaTeX Font Info:    ... okay on input line 48.
-
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
 *geometry* verbose mode - [ preamble ] result:
@@ -1280,9 +1279,11 @@ LaTeX Font Info:    ... okay on input line 48.
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
 Package hyperref Info: Link coloring ON on input line 48.
-(./深度学习学术汇报_蓝色简约.out) (./深度学习学术汇报_蓝色简约.out)
 \@outlinefile=\write5
 \openout5 = `深度学习学术汇报_蓝色简约.out'.
+
+
+Package hyperref Warning: Rerun to get /PageLabels entry.
 
 \symnumbers=\mathgroup6
 \sympureletters=\mathgroup7
@@ -1422,19 +1423,26 @@ LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
 (Font)                  TU/lmss/b/n --> TU/lmss/b/n on input line 48.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
 (Font)                  TU/lmtt/b/n --> TU/lmtt/b/n on input line 48.
- (./深度学习学术汇报_蓝色简约.nav) [1
+
+No file 深度学习学术汇报_蓝色简约.nav.
+[1
 
 ] [2
 
-]
-(/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
+] (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsa.fd)
 (/usr/local/texlive/2026/texmf-dist/tex/latex/amsfonts/umsb.fd) [3
 
-] [4
+]
+File: architecture_framework_main.jpeg Graphic file (type bmp)
+<architecture_framework_main.jpeg>
+ [4
 
 ]
 File: fig2_main_blue.png Graphic file (type bmp)
 <fig2_main_blue.png>
+
+Overfull \vbox (6.8291pt too high) detected at line 142
+ []
 
 [5
 
@@ -1457,17 +1465,21 @@ File: evidence_court_preview.png Graphic file (type bmp)
 ]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\translate ' on input line 276.
+(hyperref)                removing `\translate ' on input line 271.
 
 
-Underfull \hbox (badness 10000) in alignment at lines 307--307
+Underfull \hbox (badness 10000) in alignment at lines 304--304
 [][][][][] 
+ []
+
+
+Overfull \vbox (0.44438pt too high) detected at line 304
  []
 
 [11
 
 ]
-Underfull \hbox (badness 10000) in alignment at lines 338--338
+Underfull \hbox (badness 10000) in alignment at lines 335--335
 [][][][][][][] 
  []
 
@@ -1496,16 +1508,22 @@ L3 programming layer <2022/07/14>
 
 LaTeX Font Warning: Some font shapes were not available, defaults substituted.
 
-Package rerunfilecheck Info: File `深度学习学术汇报_蓝色简约.out' has not changed.
-(rerunfilecheck)             Checksum: 6C1719C9F5ED91174C17B373FAA5E059;539.
+
+Package rerunfilecheck Warning: File `深度学习学术汇报_蓝色简约.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `深度学习学术汇报_蓝色简约.out':
+(rerunfilecheck)             Before: <no file>
+(rerunfilecheck)             After:  6C1719C9F5ED91174C17B373FAA5E059;539.
  ) 
 Here is how much of TeX's memory you used:
- 27718 strings out of 467992
- 644189 string characters out of 5429468
- 1024871 words of memory out of 5000000
- 56057 multiletter control sequences out of 15000+600000
+ 27642 strings out of 467992
+ 643324 string characters out of 5429468
+ 1023840 words of memory out of 5000000
+ 55987 multiletter control sequences out of 15000+600000
  635043 words of font info for 103 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 128i,20n,123p,446b,1150s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 128i,16n,123p,446b,1150s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 Output written on 深度学习学术汇报_蓝色简约.pdf (14 pages).

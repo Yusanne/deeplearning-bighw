@@ -1,0 +1,35 @@
+{
+  "a": "results/raw/qwen3_reranker_qasper_test1241/expanded_zeroshot_rerank.json",
+  "a_method": "zs_none",
+  "b": "results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json",
+  "b_method": "finetuned_none",
+  "n_boot": 2000,
+  "splits": {
+    "test": {
+      "n": 1241,
+      "delta_b_minus_a": {
+        "hit1": {
+          "value": 0.0363,
+          "ci95": [
+            0.0081,
+            0.0669
+          ]
+        },
+        "hit5": {
+          "value": -0.0314,
+          "ci95": [
+            -0.0532,
+            -0.0097
+          ]
+        },
+        "mrr": {
+          "value": 0.0168,
+          "ci95": [
+            -0.0029,
+            0.0381
+          ]
+        }
+      }
+    }
+  }
+}
