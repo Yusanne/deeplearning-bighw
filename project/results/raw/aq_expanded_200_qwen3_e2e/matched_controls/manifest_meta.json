@@ -1,0 +1,13 @@
+{
+  "purpose": "Same-run generator controls for the post-hoc Qwen3 end-to-end comparison",
+  "source_manifest": "results/raw/aq_expanded_200/aq_manifest_expanded.jsonl",
+  "questions": 200,
+  "rows": 400,
+  "config_counts": {
+    "bm25": 200,
+    "mixed": 200
+  },
+  "pairing": "BM25 and Mixed each cover the exact same 200 document-question pairs as the Qwen3 add-on",
+  "status": "manifest_only_generation_not_run",
+  "output_manifest": "results/raw/aq_expanded_200_qwen3_e2e/matched_controls/aq_manifest_matched_controls.jsonl"
+}

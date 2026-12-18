@@ -1,0 +1,38 @@
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:59: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:59: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.3.RC1/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:59: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/latest owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/torch_npu/utils/collect_env.py:59: UserWarning: Warning: The /usr/local/Ascend/ascend-toolkit/8.3.RC1/aarch64-linux/ascend_toolkit_install.info owner does not match the current owner.
+  warnings.warn(f"Warning: The {path} owner does not match the current owner.")
+total=200 done=0 todo=200
+Sliding Window Attention is enabled but not implemented for `sdpa`; unexpected results may be encountered.
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00, 29.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 32.28it/s]
+/home/ma-user/anaconda3/envs/MindSpore/lib/python3.11/site-packages/transformers/generation/configuration_utils.py:653: UserWarning: `do_sample` is set to `False`. However, `top_k` is set to `20` -- this flag is only used in sample-based generation modes. You should set `do_sample=True` or unset `top_k`.
+  warnings.warn(
+[group 1/25 rows=8 ok=8 fail=0 5s]
+[group 2/25 rows=8 ok=16 fail=0 15s]
+[group 3/25 rows=8 ok=24 fail=0 17s]
+[group 4/25 rows=8 ok=32 fail=0 24s]
+[group 5/25 rows=8 ok=40 fail=0 30s]
+[group 6/25 rows=8 ok=48 fail=0 34s]
+[group 7/25 rows=8 ok=56 fail=0 41s]
+[group 8/25 rows=8 ok=64 fail=0 46s]
+[group 9/25 rows=8 ok=72 fail=0 50s]
+[group 10/25 rows=8 ok=80 fail=0 55s]
+[group 11/25 rows=8 ok=88 fail=0 59s]
+[group 12/25 rows=8 ok=96 fail=0 65s]
+[group 13/25 rows=8 ok=104 fail=0 67s]
+[group 14/25 rows=8 ok=112 fail=0 70s]
+[group 15/25 rows=8 ok=120 fail=0 72s]
+[group 16/25 rows=8 ok=128 fail=0 74s]
+[group 17/25 rows=8 ok=136 fail=0 77s]
+[group 18/25 rows=8 ok=144 fail=0 82s]
+[group 19/25 rows=8 ok=152 fail=0 87s]
+[group 20/25 rows=8 ok=160 fail=0 89s]
+[group 21/25 rows=8 ok=168 fail=0 92s]
+[group 22/25 rows=8 ok=176 fail=0 95s]
+[group 23/25 rows=8 ok=184 fail=0 97s]
+[group 24/25 rows=8 ok=192 fail=0 104s]
+[group 25/25 rows=8 ok=200 fail=0 105s]

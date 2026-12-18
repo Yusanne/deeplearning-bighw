@@ -168,20 +168,21 @@ def fig2(out):
 def fig4(out):
     """双面板长度分层：(a) MM 页 (b) QASPER 扩展段。"""
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(6.6, 2.6), sharey=True)
-    groups = ("≤20", "21–100", ">100")
+    groups_mm = ("≤20\nn=25", "21–100\nn=30", ">100\nn=10")
+    groups_q = ("≤20", "21–100", ">100")
     mm = (0.720, 0.467, 0.300)
-    axa.bar(groups, mm, width=0.55, facecolor=BLUE, edgecolor=EDGE, lw=0.8)
+    axa.bar(groups_mm, mm, width=0.55, facecolor=BLUE, edgecolor=EDGE, lw=0.8)
     for xi, v in enumerate(mm):
         axa.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
-    axa.set_title("(a) MMLongBench（页）", fontsize=9.5)
+    axa.set_title("(a) MMLongBench（页，dev+test 合并）", fontsize=9.5)
     axa.set_ylabel("Hit@1", fontsize=9)
     axa.set_ylim(0, 0.85)
 
     qp = (0.612, 0.453, 0.225)
-    axb.bar(groups, qp, width=0.55, facecolor=ROSE, edgecolor=EDGE, lw=0.8)
+    axb.bar(groups_q, qp, width=0.55, facecolor=ROSE, edgecolor=EDGE, lw=0.8)
     for xi, v in enumerate(qp):
         axb.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
-    axb.set_title("(b) QASPER 扩展（段）", fontsize=9.5)
+    axb.set_title("(b) QASPER 扩展（段，n=200）", fontsize=9.5)
     axb.set_ylim(0, 0.85)
 
     for a in (axa, axb):

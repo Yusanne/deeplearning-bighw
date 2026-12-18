@@ -1,0 +1,17 @@
+{
+  "purpose": "Supplementary E2E evaluation of cached modern reranker outputs",
+  "base_manifest": "results/raw/aq_expanded_200/aq_manifest_expanded.jsonl",
+  "questions": 200,
+  "rows": 400,
+  "config_counts": {
+    "bge_reranker": 200,
+    "qwen3_reranker": 200
+  },
+  "ranking_files": {
+    "bge_reranker": "results/raw/bge_reranker_qasper_test1241/expanded_zeroshot_rerank.json",
+    "qwen3_reranker": "results/raw/qwen3_reranker_qasper_test1241/expanded_zeroshot_rerank.json"
+  },
+  "generator_protocol": "Reuse s40 Qwen2.5-7B-Instruct protocol; same frozen 200 questions and Top-5 context budget",
+  "status": "manifest_only_generation_not_run",
+  "note": "Post-hoc supplementary comparison; do not merge into the frozen primary E2E table."
+}
