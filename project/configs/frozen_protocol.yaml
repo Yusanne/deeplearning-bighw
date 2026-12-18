@@ -94,7 +94,7 @@ post_freeze_amendments:
       mmlongbench_doc_test_n: 48
       qasper_official_test_n: 1241
     artifacts:
-      script: scripts/s43_rerank_qwen3.py
+      script: scripts/s47_rerank_qwen3.py
       mmlongbench: results/raw/qwen3_reranker_mm/
       qasper: results/raw/qwen3_reranker_qasper_test1241/
       paired_qasper_comparison: results/raw/qwen3_vs_mixed_q1241_ci.json

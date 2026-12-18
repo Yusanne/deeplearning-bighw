@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""S43: Qwen3-Reranker-8B zero-shot reranking via the IAH gateway /v1/rerank.
+"""S47: Qwen3-Reranker-8B zero-shot reranking via the IAH gateway /v1/rerank.
 
 Mirrors s29 exactly: RRF Top-20 candidate pool, none answer slot
 ("Question: ...\\nAnswer: [NO_ANSWER]"), page text capped at 3500 chars,
@@ -9,7 +9,7 @@ s19 (per-method CI) and s30 (paired CI).
 Env: IAH_BASE_URL (default https://llm.ruciah.com/v1), IAH_API_KEY.
 
 Usage:
-  python -I s43_rerank_qwen3.py data_splits/eval_main80.json data/pages \
+  python -I s47_rerank_qwen3.py data_splits/eval_main80.json data/pages \
       results/raw/qwen3_reranker_mm --splits dev,test
 """
 import argparse

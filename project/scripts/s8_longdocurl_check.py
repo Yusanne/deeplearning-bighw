@@ -16,7 +16,7 @@ HF_API = "https://huggingface.co/api/datasets/ZhaoweiWang/MMLongBench"
 CANDIDATE_REPO = "ZhaoweiWang/MMLongBench"
 # NOTE: docqa pages are IMAGES (page_list -> *.jpg); no OCR text ships with the dataset.
 # External-validation pipeline: 0_mmlb_data.tar.gz (jsonl) + 5_docqa_image.tar.gz (jpg)
-# -> s10_ocr_longdocurl.py (qwen-vl-ocr via DashScope) -> pages json compatible with lib_cf.
+# -> ocr_longdocurl.py (qwen-vl-ocr via DashScope) -> pages json compatible with lib_cf.
 
 
 def main(outdir, download=False):

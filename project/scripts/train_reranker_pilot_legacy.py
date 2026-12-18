@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""S10: train a small pilot cross-encoder on the actually available pairs.
+"""Legacy pilot: train a small cross-encoder on the actually available pairs.
 
 This is deliberately a feasibility run, not the final A+ training recipe.  It
 uses the document-isolated pairs emitted by S5 and records the exact number of
@@ -7,7 +7,7 @@ questions/pairs, so a small corpus cannot be accidentally reported as a large
 supervised dataset.
 
 Usage:
-  python -I s10_train_reranker_pilot.py <train_pairs.jsonl> <out_model_dir> [epochs]
+  python -I train_reranker_pilot_legacy.py <train_pairs.jsonl> <out_model_dir> [epochs]
 """
 import json
 import os

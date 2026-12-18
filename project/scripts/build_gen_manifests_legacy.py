@@ -1,12 +1,12 @@
 #!/usr/bin/env python
-"""S15: build two generation-answer manifests for the frozen answer-slot protocol.
+"""Legacy helper: build two generation-answer manifests for the frozen answer-slot protocol.
 
 A) train-side (gold evidence in context): QASPER train questions with pairs + MM train pool.
    Used ONLY as the 'gen' answer-slot training variant (§3.6.2).
 B) eval-side (RRF top-5 retrieved context, no gold): MM dev+test, QASPER dev+test.
    Used as the runtime answer for B5a/B5b scoring and generation baselines.
 
-Usage: python -I s15_build_gen_manifests.py <outdir>
+Usage: python -I build_gen_manifests_legacy.py <outdir>
 """
 import json
 import os

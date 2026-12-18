@@ -1,11 +1,11 @@
 #!/usr/bin/env python
-"""S10: OCR LongDocURL page images into lib_cf-compatible pages json (qwen-vl-ocr via DashScope).
+"""OCR LongDocURL page images into lib_cf-compatible pages json (qwen-vl-ocr via DashScope).
 
 Selects the eval questions' docs from longdocurl jsonl, OCRs each page image once (cached),
 writes data/pages_longdocurl/<doc>.json. Only run after 5_docqa_image.tar.gz is unpacked.
 
 Env: OPENAI_API_KEY, OPENAI_BASE_URL (default dashscope compatible), OCR_MODEL (qwen-vl-ocr).
-Usage: python -I s10_ocr_longdocurl.py <longdocurl.jsonl> <images_dir> <out_pages_dir> <cache_dir>
+Usage: python -I ocr_longdocurl.py <longdocurl.jsonl> <images_dir> <out_pages_dir> <cache_dir>
 """
 import base64
 import json

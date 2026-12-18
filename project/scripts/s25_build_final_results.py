@@ -158,7 +158,7 @@ def main():
               "- QASPER-fixed 是 20 题冻结切片；QASPER-expanded 是官方 test 中 1,241 道可映射题，不能与 fixed 合并。",
               "- 证据定位表明确标注答案槽；QASPER-expanded 的混合模型使用 `finetuned_none`，因为该扩展评测不生成答案。",
               "- CI 是逐题 paired bootstrap 的绝对指标区间，不是跨数据集合并后的区间。",
-              "- Qwen3-Reranker-8B 是冻结后加入的补充零样本基线：沿用 RRF Top-20、none 答案槽与 strict1 gold，不参与训练或模型选择；其 API 成对重排评测脚本为 `project/scripts/s43_rerank_qwen3.py`。",
+              "- Qwen3-Reranker-8B 是冻结后加入的补充零样本基线：沿用 RRF Top-20、none 答案槽与 strict1 gold，不参与训练或模型选择；其 API 成对重排评测脚本为 `project/scripts/s47_rerank_qwen3.py`。",
               ""]
     (OUT / "final_main_results.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {len(rows)} rows")

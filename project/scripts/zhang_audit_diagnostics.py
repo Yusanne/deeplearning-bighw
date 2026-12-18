@@ -850,7 +850,7 @@ def main():
                      + ("`project/README.md` 仍把旧文件当作输入，需要统一。"
                         if "results/raw/audit_candidates.json" in (root / "README.md").read_text(encoding="utf-8")
                         else "`project/README.md` 已改用新文件，旧文件只是仍留在仓库里，建议归档或注明口径。"))
-    notes.append("- A3 输入有效性审计未产生干净冲突坚持案例；不能把旧规则标记的替换或答案不变直接解释为引用依赖。")
+    notes.append("- A3 输入有效性审计未产生干净冲突坚持案例；不能把旧规则标记的替换或答案不变直接解释为证据依赖。")
     mixed_test = sliding_mixed["splits"].get("test", {})
     long_rows = [s for s in mixed_test.get("by_document_length", []) if s["group"].startswith("long")]
     if long_rows:

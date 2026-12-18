@@ -837,7 +837,7 @@
 - [ ] 上面的解释与你自己读到的证据一致吗？
 - [ ] 这个案例适合在答辩里展示吗（会不会被追问到答不上来）？
 
-### [EC-03] QASPER 外部验证中恢复证据
+### [EC-03] QASPER 官方 test 留出评测中的恢复证据
 
 - 数据集：QASPER expanded test；文档：`qasper_1601.03313`
 - 问题：how was quality of sentence transition measured?

@@ -70,7 +70,7 @@
   \end{columns}
   \vspace{0.12cm}
   \begin{alertblock}{相关工作与本文位置}
-    {\scriptsize QASPER（Dasigi et al., 2021）提供段落级证据；MMLongBench-Doc（Ma et al., 2024）评测页级长文档问答；ContextCite（Cohen-Wang et al., 2024）研究上下文归因。本文逐题配对检索命中与答案质量，并用证据替换作探索性诊断。}
+    {\footnotesize QASPER（NAACL 2021）标注段落证据；MMLongBench-Doc（NeurIPS 2024）评测页级长文档问答。MMDocIR（EMNLP 2025）研究多模态文档检索；ContextCite（NeurIPS 2024）研究上下文归因。本文在 PDF 文本层评测跨粒度重排和答案传递。}
   \end{alertblock}
 \end{frame}
 
@@ -82,27 +82,27 @@
     \toprule
     \textbf{数据集} & \textbf{证据单位} & \textbf{训练与测试规模} & \textbf{用途}\\
     \midrule
-    QASPER & 论文段落 & 2,097 道训练题映射到 60,918 条正负样本；官方 test 为 1,241 题。 & 训练监督，并检验段落级证据定位。\\
+    QASPER & 论文段落 & 2,096 道题进入训练构造，展开为 60,918 条样本；官方 test 为 1,241 题。 & 训练监督，并检验段落级证据定位。\\
     \shortstack[l]{MMLongBench-\\Doc} & PDF 页面 & 48 道题采用 strict1 主口径；页码口径敏感性另行报告。 & 检验段落级监督迁移到页面级长文档后的表现。\\
     \bottomrule
   \end{tabularx}
-  \vspace{0.18cm}
+  \vspace{0cm}
   \begin{columns}[T,onlytextwidth]
     \column{.32\textwidth}
       \begin{block}{证据定位}
-        Hit@1、Hit@5 和 MRR 衡量金标证据在排序中的位置；主结果报告配对 bootstrap 区间。
+        Hit@1、Hit@5 和 MRR 衡量金标证据位置；结果附逐方法 bootstrap 区间，关键比较另报 paired 区间。
       \end{block}
     \column{.32\textwidth}
       \begin{block}{答案质量}
         EM 与已答宽松命中衡量答案正确性；作答率和拒答行为描述模型是否回答。
       \end{block}
     \column{.32\textwidth}
-      \begin{block}{引用依赖}
-        比较替换证据前后的答案变化；19 道题的先导分析只用于展示可复核案例。
+      \begin{block}{证据依赖}
+        删除或替换输入证据，观察答案是否变化；19 道题的先导分析只用于展示可复核案例。
       \end{block}
   \end{columns}
   \vspace{-0.06cm}
-  {\scriptsize 端到端扩展评测采用 QASPER 200 题、5 种配置；绝对答案指标为点估计，混合模型与基线的全请求配对差另报论文聚类 95\% CI。}
+  {\scriptsize QASPER 端到端评测采用 200 题、5 种配置；绝对答案指标为点估计，方法间全请求差另报论文聚类 paired 95\% CI。此表未评测 BGE 与 Qwen3 重排器。}
 \end{frame}
 
 % 4. Method framework
@@ -143,7 +143,7 @@
 
 % 6. End-to-end results
 \section{答案质量}
-\begin{frame}{结果二：检索命中提升，没有传递到答案质量}
+\begin{frame}{结果二：检索命中提升，未观察到可确认的答案收益}
   {\small QASPER 200 题 × 5 种配置，共 1,000 次生成；998 条有效，各配置覆盖率 0.990–1.000；以下为描述性点估计。}\par\vspace{0.05cm}
   \begin{center}
     \small
@@ -162,7 +162,7 @@
   \end{center}
   \vspace{0.08cm}
   \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block body}
-    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210；全请求宽松命中差为 +0.005（95\% CI [−0.036, +0.053]），未确认答案收益。条件宽松命中率只在已答题中计算。Direct 使用全文，不属于检索配置。
+    \small\textbf{主要发现：}Mixed 的 Hit@5 比 BM25 高 0.210；全请求宽松命中差为 +0.005（95\% CI [−0.036, +0.053]），未确认答案收益。条件宽松命中率只在已答题中计算。Direct 使用全文，不属于检索配置；BGE 与 Qwen3 未进入此端到端评测。
   \end{beamercolorbox}
 \end{frame}
 
@@ -243,7 +243,7 @@
   \vspace{0.08cm}
   \begin{center}
     {\footnotesize\bfseries 总括：监督改善段落级定位；页级迁移收益有限，命中提升未自动转化为更好的答案。}\\[0.07cm]
-    {\scriptsize 冻结协议与独立复核：主表 21 行 × 3 指标逐格重算，点估计 0 处不一致。}\\[0.07cm]
+    {\scriptsize 独立复核覆盖 Qwen3 追加前的 21 行快照；当前 27 行主表另含冻结后新增的 Qwen3 结果。}\\[0.07cm]
     {\large 谢谢大家，欢迎提问。}
   \end{center}
 \end{frame}
@@ -253,7 +253,7 @@
   \begin{columns}[T,onlytextwidth]
     \column{.48\textwidth}
       \begin{block}{潘雨萱（2024201433）}
-        {\scriptsize 数据管线、监督训练、8 配置基线与评测脚本、云上训练（V100 / 910B3 NPU）、消融与滑窗实验、端到端扩展评测、Evidence Court、图表与报告撰写。}
+        {\scriptsize 数据管线、监督训练、多类检索与重排基线、云上训练（V100 / 910B3 NPU）、补充诊断与滑窗实验、端到端扩展评测、Evidence Court、图表与报告撰写。}
       \end{block}
     \column{.48\textwidth}
       \begin{block}{张轩晨（2023201244）}
@@ -269,7 +269,7 @@
 % Backup slides for Q&A; excluded from the 5-minute talk.
 \appendix
 \section{问答备用}
-\begin{frame}{备用 A1：证据定位完整主表（95\% bootstrap CI）}
+\begin{frame}{备用 A1：核心留出集证据定位结果（95\% bootstrap CI）}
   \scriptsize
   \setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{0.93}
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
@@ -300,7 +300,7 @@
     \bottomrule
   \end{tabularx}
   \vspace{0.08cm}
-  {\tiny QASPER-fixed 20 题仅作开发切片描述，不作为独立测试证据；答案槽不同的 MMLongBench 行不可直接作公平比较。}
+  {\tiny 本页省略 QASPER-fixed 20 题开发切片；该切片仅作描述性结果，不作为独立测试证据。MMLongBench 中答案槽不同的行不可直接作公平比较。}
 \end{frame}
 
 \begin{frame}{备用 A2：端到端生成协议与 200 题结果}
@@ -358,7 +358,7 @@
       \begin{block}{长文档与候选召回}
         MMLongBench test Mixed Hit@1：≤20 页 0.583（n=12）、21–100 页 0.518（n=27）、>100 页 0.222（n=9）。13/48 金标页未进 Top-5；8/48 未进 RRF Top-20。
       \end{block}
-      \begin{block}{引用依赖先导统计}
+      \begin{block}{证据干预先导统计}
         19 题中旧规则标记 13 题；输入复核发现 6 题上下文未变、7 题有变化。未形成干净冲突坚持案例；24/53 是自动重复代理筛查，不是人工语义标签。
       \end{block}
   \end{columns}

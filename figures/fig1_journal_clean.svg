@@ -30,8 +30,8 @@
 
   <rect x="680" y="120" width="440" height="112" class="box"/>
   <text x="704" y="153" class="t body">Reranker variants</text>
-  <text x="704" y="184" class="t small">Zero-shot CE · BGE · supervised CE</text>
-  <text x="704" y="207" class="t small">QASPER-only and mixed training</text>
+  <text x="704" y="184" class="t small">Zero-shot CE · BGE · Qwen3 pairwise</text>
+  <text x="704" y="207" class="t small">Supervised CE: QASPER-only + mixed</text>
 
   <rect x="1290" y="120" width="440" height="112" class="box"/>
   <text x="1314" y="153" class="t body">Held-out benchmarks</text>
@@ -57,7 +57,7 @@
   <rect x="870" y="318" width="400" height="126" class="box"/>
   <text x="894" y="352" class="t body">Evidence reranking</text>
   <text x="894" y="383" class="t small">Question–slot–evidence scoring</text>
-  <text x="894" y="407" class="t small">CE / BGE / supervised model</text>
+  <text x="894" y="407" class="t small">CE / BGE / Qwen3 / supervised CE</text>
 
   <rect x="1340" y="318" width="390" height="126" class="box"/>
   <text x="1364" y="352" class="t body">Shared context</text>
@@ -90,9 +90,9 @@
   <text x="924" y="650" class="t small">paired by question</text>
 
   <rect x="1320" y="530" width="410" height="150" class="box"/>
-  <text x="1344" y="568" class="t body">Citation dependence</text>
+  <text x="1344" y="568" class="t body">Evidence intervention pilot</text>
   <text x="1344" y="600" class="t small">Deletion · swap · benign addition</text>
-  <text x="1344" y="625" class="t small">output change and refusal gating</text>
+  <text x="1344" y="625" class="t small">input validation and output change</text>
   <text x="1344" y="650" class="t small">pilot analysis</text>
 
   <line x1="70" y1="732" x2="1730" y2="732" class="fine"/>

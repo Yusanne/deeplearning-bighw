@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""S42: Qwen3-Embedding-8B dense retrieval baseline via the IAH gateway API.
+"""Unrun Qwen3-Embedding-8B dense retrieval prototype (not part of the results).
 
 Mirrors s18 exactly (standalone dense ranking over the full corpus, same gold
 logic, same skip rules, same text cap) so the row is comparable with the
@@ -8,8 +8,11 @@ document so an interrupted run resumes without re-billing.
 
 Env: IAH_BASE_URL (default https://llm.ruciah.com/v1), IAH_API_KEY.
 
+Status: the API attempt on 2026-12-18 returned HTTP 502; no benchmark result was produced.
+This script is retained as an optional prototype and is not required by the pipeline.
+
 Usage:
-  python -I s42_embed_qwen3.py data_splits/eval_main80.json data/pages \
+  python -I s46_embed_qwen3.py data_splits/eval_main80.json data/pages \
       results/raw/qwen3_embed_mm_eval
 """
 import argparse

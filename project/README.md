@@ -1,15 +1,18 @@
 # CiteFaith 项目工程目录
 
-题目：公开证据监督驱动的长文档问答证据重排序：跨数据集评测与引用依赖诊断
-策划文档：`../选题策划和可行性分析.md`（含冻结协议 §7 与冲刺执行清单）
+题目：公开证据监督驱动的长文档问答证据重排序：跨证据单位评测与答案传递分析
+研究说明：`../报告草稿.md`；历史策划版本保存在 `../_archive/`。
 
 ## 快速复现
 
 ```bash
+# 在仓库根目录运行
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r project/requirements.txt   # 环境依赖（版本为本机实测）
-# 之后按下方「运行顺序」逐条执行；评测口径冻结见 project/configs/frozen_protocol.yaml
+# 按下方步骤获取数据并进入 project/ 目录；评测口径见 configs/frozen_protocol.yaml
 ```
+
+脚本用途索引见 [`scripts/README.md`](scripts/README.md)。
 
 ## 华为云硬件兼容性提醒
 
@@ -26,10 +29,28 @@ python -c "import torch_npu; print('torch_npu ok')"
 
 如果只有 NPU 而没有可用的 `torch_npu`，需要先把训练脚本适配到 `torch_npu`/Ascend，或向老师申请 CUDA GPU 资源；不要自行混装不匹配的 PyTorch、CANN 和 `torch_npu` 版本。
 
+## QASPER 官方数据获取
+
+QASPER v0.3 原始包不随仓库分发。以下链接与 SHA-256 来自 [AllenAI 官方数据集页面](https://huggingface.co/datasets/allenai/qasper)。下载后先校验，再解压到运行顺序所用目录。
+
+```bash
+cd project
+mkdir -p data/qasper_official/raw_train_dev data/qasper_official/raw_test
+curl --fail --location --retry 3 https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-train-dev-v0.3.tgz -o /tmp/qasper-train-dev-v0.3.tgz
+echo "a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a  /tmp/qasper-train-dev-v0.3.tgz" | sha256sum -c -
+tar -xzf /tmp/qasper-train-dev-v0.3.tgz -C data/qasper_official/raw_train_dev
+curl --fail --location --retry 3 https://qasper-dataset.s3.us-west-2.amazonaws.com/qasper-test-and-evaluator-v0.3.tgz -o /tmp/qasper-test-v0.3.tgz
+echo "72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72  /tmp/qasper-test-v0.3.tgz" | sha256sum -c -
+tar -xzf /tmp/qasper-test-v0.3.tgz -C data/qasper_official/raw_test
+```
+
+解压后确认以下文件存在：`data/qasper_official/raw_train_dev/qasper-train-v0.3.json`、`qasper-dev-v0.3.json` 和 `data/qasper_official/raw_test/qasper-test-v0.3.json`。
+
 ## 运行顺序（venv python -I，脚本与数据分离）
 
 ```bash
-PY=/path/to/venv/bin/python   # 换成自己虚拟环境里的 python
+cd project
+PY=../.venv/bin/python   # 仓库根目录创建的虚拟环境
 W1=archive/week1_pilot/data # samples.json / doc_list.json（复用 pilot 已下载的 16 篇 PDF）
 
 # 1 冻结划分（秒级）
@@ -180,15 +201,15 @@ $PY -I scripts/s25_build_final_results.py
 # 当前机器无法访问 Hugging Face 时，不把旧的零样本 Cross-Encoder 结果混入 n=48 主表。
 
 # 17a 冻结后追加的 Qwen3-Reranker-8B 成对零样本基线（不参与训练或模型选择）
-# 运行 s43 前请通过安全方式导出 IAH_BASE_URL 与 IAH_API_KEY；脚本只读环境变量。
+# 运行 s47 前请通过安全方式导出 IAH_BASE_URL 与 IAH_API_KEY；脚本只读环境变量。
 # 不要把 key 写入命令、配置文件或仓库。
-$PY -I scripts/s43_rerank_qwen3.py \
+$PY -I scripts/s47_rerank_qwen3.py \
   data_splits/eval_main80.json data/pages results/raw/qwen3_reranker_mm \
   --model Qwen3-Reranker-8B --splits test
 $PY -I scripts/s19_bootstrap_ci.py \
   results/raw/qwen3_reranker_mm/expanded_zeroshot_rerank.json \
   results/raw/qwen3_reranker_mm/bootstrap_ci.json 2000 rrf
-$PY -I scripts/s43_rerank_qwen3.py \
+$PY -I scripts/s47_rerank_qwen3.py \
   data_splits/eval_qasper_test1241.json data/qasper_pages \
   results/raw/qwen3_reranker_qasper_test1241 \
   --model Qwen3-Reranker-8B --splits test
@@ -351,11 +372,16 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 主实验不要求完成 20 题人工标注，也不把人工复核作为训练或主指标的前置条件。下面文件是前期 pilot 的历史任务包；如果时间允许，可从中挑选不超过 5 个案例用于答辩展示和定性说明：
 
 - `results/raw/review_assignments.csv`：历史 20 题分工表；
-- `results/raw/review_task_pan.xlsx`：前期 pilot 任务文件，可选抽查时参考；
-- `results/raw/review_task_zhang.xlsx`：前期 pilot 任务文件，可选抽查时参考；
-- `results/raw/review_task_pan.csv` / `review_task_zhang.csv`：便于程序读取的任务清单。
+- `results/raw/review_task_pan.xlsx` 与 `review_task_zhang.xlsx`：前期 pilot 任务文件，可选抽查时参考；
+- `results/raw/review_task_pan.csv` 与 `review_task_zhang.csv`：对应的程序可读任务清单。
 
 如果进行可选抽查，只填写对应案例的黄色列；不要求合并 20 题，也不计算大规模一致性。自动证据干预的主结果由程序直接生成。
+
+## 最新结果与复现边界
+
+- Qwen3-Reranker-8B 是冻结后追加的成对零样本重排基线，只进入证据定位表，没有进入端到端答案生成评测。
+- Qwen3-Embedding-8B 的 API 请求返回 HTTP 502，未形成可用检索结果；对应脚本 `scripts/s46_embed_qwen3.py` 为未运行的备用实现，不属于复现主线。
+- 运行主线不需要该备用脚本，也不需要任何 API 密钥；密钥仅在调用相应在线服务时通过环境变量提供。
 
 ## 边界
 
