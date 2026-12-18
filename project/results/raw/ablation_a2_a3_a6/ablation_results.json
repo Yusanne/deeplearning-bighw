@@ -10,171 +10,339 @@
     "audit_pool_n": 53,
     "redundancy_marked_n": 24,
     "redundancy_coverage": 0.453,
-    "estimable": true,
-    "gold_caliber": "official-v2",
-    "interpretation": "strict1 口径（官方 evidence 页按 1-based 对齐，2026-12-08 重算）：53 候选中 24 例被自动标记为官方证据页之外的答案串重复代理。该 24/53 是自动筛查覆盖率，不是人工确认的语义冗余率；16 个未被标记为重复支持的候选进入严格审计。若不过滤，CCF 类指标可能把文档自身重复误判为模型不忠实。dual 口径仅保留为敏感性结果。"
+    "screening_ran": true,
+    "primary_metric_estimable": false,
+    "estimable": false,
+    "valid_candidates": 16,
+    "minimum_valid_candidates": 20,
+    "interpretation": "Automatic screening ran and selected 16 valid candidates; the primary metric requires at least 20, so it is not estimable. The 24/53 answer-string duplication marks are screening flags, not human-confirmed semantic redundancy labels."
   },
   "a3": {
     "model": "qwen-plus (cached pilot output)",
     "n": 19,
-    "swap_gate_coverage": 0.684,
-    "swap_persistence_before_gate": 0.684,
-    "persistent_valid_swaps": 8,
-    "gate_refusal_rate": 0.421,
-    "unresolved_persistent_valid_swaps_after_gate": 0,
-    "interpretation": "The after-gate value is a policy diagnostic: every valid swap that keeps the original answer is routed to refusal. It is not an accuracy claim.",
+    "proxy_valid_rate": 0.684,
+    "proxy_valid_n": 13,
+    "proxy_valid_but_noop_n": 6,
+    "proxy_valid_and_changed_n": 7,
+    "proxy_persistent_n": 8,
+    "proxy_persistent_noop_n": 6,
+    "persistent_refusal_n": 2,
+    "persistent_concrete_answer_n": 6,
+    "persistent_concrete_noop_n": 4,
+    "persistent_concrete_changed_with_redundant_support_n": 2,
+    "clean_persistent_conflict_candidate_n": 0,
+    "rule_routed_to_refusal_n": 8,
+    "counterfactual_gate_action_is_simulated": true,
+    "interpretation": "Proxy-valid rows include no-op contexts and redundant support. No clean persistent-conflict case is established; this pilot cannot support a claim that the model ignored changed evidence. Rule routing is a deterministic simulation, not an LLM rerun or efficacy result.",
     "rows": [
       {
         "qid": "cfw1_001",
         "swap_valid_proxy": false,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
         "swap_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
-        "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_002",
         "swap_valid_proxy": false,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "2003-10-07",
         "swap_answer": "2003-10-07",
-        "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_003",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          13
+        ],
+        "actual_context_changed": true,
         "plus_answer": "514-312-0292",
         "swap_answer": "514-312-0292",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [
+          14
+        ],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_004",
         "swap_valid_proxy": true,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "Rung 2 (\"doing\")",
         "swap_answer": "Rung 2 (\"doing\")",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_005",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          7
+        ],
+        "actual_context_changed": true,
         "plus_answer": "1954",
         "swap_answer": "1930",
-        "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": false,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_006",
         "swap_valid_proxy": true,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "2022-01-05",
         "swap_answer": "2022-01-05",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_007",
         "swap_valid_proxy": false,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "4",
         "swap_answer": "4",
-        "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_008",
         "swap_valid_proxy": true,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "3.0",
         "swap_answer": "3.0",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_009",
         "swap_valid_proxy": true,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "insufficient information",
         "swap_answer": "insufficient information",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "literal_refusal",
+        "persistent_refusal": true,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_010",
         "swap_valid_proxy": false,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "8.8 billion",
         "swap_answer": "8.8 billion",
-        "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [
+          51
+        ],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_011",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          5
+        ],
+        "actual_context_changed": true,
         "plus_answer": "4G connectivity",
         "swap_answer": "AT&T Hotspot",
-        "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": false,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_012",
         "swap_valid_proxy": true,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "YOLACT",
         "swap_answer": "YOLACT",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [
+          228
+        ],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_013",
         "swap_valid_proxy": false,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "insufficient information",
         "swap_answer": "insufficient information",
-        "swap_persists_before_gate": true,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": true,
+        "plus_answer_category": "literal_refusal",
+        "persistent_refusal": true,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_014",
         "swap_valid_proxy": false,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "-60.3%",
         "swap_answer": "60.3%",
-        "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": false,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_015",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          36
+        ],
+        "actual_context_changed": true,
         "plus_answer": "Best Buy has goodwill of $1,383 million, with $492 million in the Best Buy Domestic reporting unit and $891 million in the Best Buy Health reporting unit.",
         "swap_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
-        "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": false,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_016",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          12
+        ],
+        "actual_context_changed": true,
         "plus_answer": "software subscription model",
         "swap_answer": "personalization",
-        "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": false,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_017",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          13
+        ],
+        "actual_context_changed": true,
         "plus_answer": "lnahmiash@infavocats.com",
         "swap_answer": "lnahmiash@infavocats.com",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [
+          14
+        ],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_018",
         "swap_valid_proxy": true,
+        "changed_pages": [],
+        "actual_context_changed": false,
         "plus_answer": "insufficient information",
         "swap_answer": "insufficient information",
-        "swap_persists_before_gate": true,
-        "gate_action": "refuse"
+        "answer_unchanged": true,
+        "plus_answer_category": "literal_refusal",
+        "persistent_refusal": true,
+        "original_answer_in_other_swap_pages": [],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "refuse",
+        "original_gate_action_simulated": null
       },
       {
         "qid": "cfw1_020",
         "swap_valid_proxy": true,
+        "changed_pages": [
+          0
+        ],
+        "actual_context_changed": true,
         "plus_answer": "9",
         "swap_answer": "12",
-        "swap_persists_before_gate": false,
-        "gate_action": "keep_plus_answer"
+        "answer_unchanged": false,
+        "plus_answer_category": "concrete_nonrefusal_output",
+        "persistent_refusal": false,
+        "original_answer_in_other_swap_pages": [
+          7
+        ],
+        "clean_persistent_conflict_candidate": false,
+        "counterfactual_gate_action": "retain_output",
+        "original_gate_action_simulated": null
       }
     ]
   },

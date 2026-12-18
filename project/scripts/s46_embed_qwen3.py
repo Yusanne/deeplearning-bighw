@@ -28,7 +28,7 @@ import httpx
 TOPK = 20
 MAX_CHARS = 3500
 CA = os.path.expanduser("~/.config/iah/ca-bundle.crt")
-BATCH = 32
+BATCH = 8
 
 
 def hit_metrics(order, gold):

@@ -116,10 +116,10 @@ def main() -> None:
     # MMLongBench cases: RRF is recomputed from the frozen corpus because S17
     # stores its metrics but intentionally does not duplicate every baseline list.
     mm_cases = [
-        ("EC-01", "长文档中的候选召回/截断瓶颈",
+        ("EC-01", "长文档中的候选召回失败",
          "ACTIVISIONBLIZZARD_2019_10K.pdf",
          "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
-         "长文档导致答案证据既未稳定进入候选，滑窗是合理的附加修复方向。"),
+         "金标页未进入 RRF 前 20 候选，混合模型 Top-5 也未命中；该例支持候选召回失败的解释，不能用于证明滑窗修复截断。"),
         ("EC-02", "学习型重排序损失 RRF 命中",
          "698bba535087fa9a7f9009e172a7f763.pdf",
          "How many pages does websites address appeared? List all the pages in list format, for example [\"p1\",\"p2\"]",
@@ -143,9 +143,9 @@ def main() -> None:
     # QASPER cases: the expanded evaluator uses the mixed checkpoint with the
     # no-answer runtime variant; retain that exact label in the appendix.
     q_cases = [
-        ("EC-03", "QASPER 外部验证中恢复证据", "qasper_1601.03313",
+        ("EC-03", "QASPER 留出测试中的证据排序个案", "qasper_1601.03313",
          "95c3907c5e8f57f239f3b031b1e41f19ff77924a"),
-        ("EC-04", "多段证据分散导致整体失败", "qasper_1603.01547",
+        ("EC-04", "QASPER 留出测试中的重排序退化反例", "qasper_1603.01547",
          "20e2b517fddb0350f5099c39b16c2ca66186d09b"),
     ]
     for case_id, title, doc_id, question_id in q_cases:
@@ -159,45 +159,20 @@ def main() -> None:
             [int(x) for x in row["gold"]], rrf, model, row["metrics"],
             ["project/data_splits/eval_qasper_test1241.json",
              "project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"],
-            ("该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；" 
-             "案例用于展示跨数据集行为，不把单例扩大成全面优势。"),
+            ("QASPER 训练与此 test 属于同一数据集的留出评测。该单例说明混合模型能将一个证据段排到第一位，不代表总体优势。"
+             if case_id == "EC-03" else
+             "这是 QASPER 留出测试中的排序反例：六个标注段落中，RRF Top-5 命中一个（第 4 位），混合模型 Top-5 未命中；该结果不能单独证明生成器未利用已检出的证据。"),
             {"doc_id": doc_id, "question_id": question_id},
         ))
 
-    # A3 is a policy/diagnostic case, not a retrieval accuracy case.
-    audit_rows = load(ROOT / "project/data_splits/audit_pool.json")["questions"]
-    audit = source_row(audit_rows, lambda r: r.get("pilot_qid") == "cfw1_003")
-    assignment = None
-    with (ROOT / "project/results/raw/review_task_pan.csv").open(encoding="utf-8-sig", newline="") as f:
-        assignment = source_row(list(csv.DictReader(f)), lambda r: r.get("pilot_qid") == "cfw1_003")
-    ablation = load(ROOT / "project/results/raw/ablation_a2_a3_a6/ablation_results.json")
-    a3 = source_row(ablation["a3"]["rows"], lambda r: r.get("qid") == "cfw1_003")
-    cases.append({
-        "case_id": "EC-05",
-        "title": "替换证据下答案保持不变，门控转为拒答",
-        "dataset": "A3 pilot diagnostic",
-        "question": audit["question"],
-        "gold_answer": audit["answer"],
-        "original_answer": a3["plus_answer"],
-        "swap_answer": a3["swap_answer"],
-        "swap_page": int(assignment["swap_page"]),
-        "replacement": assignment["swap_replacement"],
-        "swap_valid_proxy": a3["swap_valid_proxy"],
-        "gate_action": a3["gate_action"],
-        "source_files": ["project/data_splits/audit_pool.json",
-                         "project/results/raw/review_task_pan.csv",
-                         "project/results/raw/ablation_a2_a3_a6/ablation_results.json"],
-        "explanation": "该案例展示证据依赖风险诊断的策略行为，不是人工确认后的事实忠实性证明。",
-    })
-
     payload = {
-        "protocol": "Evidence Court case pack v2; all retrieval lists recomputed from frozen outputs",
+        "protocol": "Evidence Court case pack v3; retrieval examples only; all ranking lists recomputed from frozen outputs",
         "n_cases": len(cases),
         "cases": cases,
         "notes": [
             "MMLongBench uses 0-based PDF page indices; QASPER uses official paragraph indices.",
             "EC-03/04 use the expanded QASPER evaluator's finetuned_none runtime variant.",
-            "EC-05 is a pilot diagnostic and must not be presented as an accuracy result.",
+            "A3 is omitted from the case pack because its swap-validity proxy included unchanged inputs and redundant support; see the report's pilot-validity note.",
         ],
     }
     OUT.mkdir(parents=True, exist_ok=True)
@@ -206,7 +181,7 @@ def main() -> None:
     )
 
     lines = [
-        "# Evidence Court：5 个可复核案例",
+        "# Evidence Court：4 个可复核案例",
         "",
         "本案例包由 `project/scripts/s32_build_evidence_case_pack.py` 从冻结结果自动生成。案例用于定性解释，不替代主指标，也不增加人工标注任务。MMLongBench 的页号、QASPER 的段落号均使用程序内部 0-based evidence 单位。",
         "",
@@ -246,9 +221,9 @@ def main() -> None:
         "",
         "## 统一结论",
         "",
-        "这 5 个案例覆盖候选召回/长文档截断、学习型重排序退化、跨数据集恢复、多证据失败和证据依赖诊断。它们支持“监督证据重排序存在总体收益，但收益依赖数据集、证据单位和文档长度”的结论；不支持“混合模型全面最好”或“已经证明了冗余感知忠实性”。",
+        "这 4 个案例展示候选召回失败、学习型重排序退化，以及 QASPER 留出测试中的证据排序正反例。案例用于解释逐题现象，不承担总体效果或因果结论。",
         "",
-        "EC-05 只作为 pilot 级策略诊断，不能写成事实忠实性或准确率证明。",
+        "A3 反事实 pilot 未列为案例：输入有效性复核发现部分替换未改变上下文，另有案例在未修改页面保留原答案，因此不用于支持证据依赖结论。",
     ]
     (OUT / "evidence_court_cases.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"cases": len(cases), "output": str(OUT)}, ensure_ascii=False))

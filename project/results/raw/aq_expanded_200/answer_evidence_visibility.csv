@@ -1,0 +1,5 @@
+config,requested,annotated_hit5_questions,hit5_with_full_gold_passage,hit5_with_partial_only,full_gold_units_in_top5,truncated_gold_units_in_top5,full_passage_rate_given_hit5
+bm25,200,115,112,3,134,3,0.9739130434782609
+mixed,200,157,152,5,198,7,0.9681528662420382
+rrf,200,114,112,2,133,3,0.9824561403508771
+zs_ce,200,138,132,6,168,7,0.9565217391304348

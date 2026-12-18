@@ -1,5 +1,7 @@
 # 固定切片主表独立复核（MMLongBench-Doc 当前主表口径 strict1）
 
+> **审计范围说明（2026-12-18）：** 本复核对应 Qwen3-Reranker-8B 冻结后补充之前的 21 行主表快照，不包含新增的 Qwen3 两数据集结果。当前 27 行表由 `scripts/s25_build_final_results.py` 从原始 JSON 生成；Qwen3 的原始结果与 CI 见 `results/raw/qwen3_reranker_mm/`、`results/raw/qwen3_reranker_qasper_test1241/` 及 `results/raw/qwen3_vs_mixed_q1241_ci.json`。
+
 由 `scripts/zhang_audit_main_results.py` 从逐题结果重新计算，再与仓库已发布的汇总逐格比对；脚本只读实验输出，不改写任何结果。完整检查项见 `main_results_crosscheck.json`，bootstrap 次数 2000，随机种子 2024201433。
 
 **总体状态：`differences_found`**

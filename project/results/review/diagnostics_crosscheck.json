@@ -67,60 +67,62 @@
   "a3": {
     "recomputed": {
       "n": 19,
-      "valid_swap_n": 13,
-      "persistent_n": 13,
-      "persistent_valid_n": 8,
-      "gate_refusal_n": 8,
-      "swap_gate_coverage": 0.684,
-      "swap_persistence_before_gate": 0.684
+      "proxy_valid_n": 13,
+      "proxy_valid_rate": 0.684,
+      "proxy_valid_but_noop_n": 6,
+      "proxy_valid_and_changed_n": 7,
+      "proxy_persistent_n": 8,
+      "persistent_refusal_n": 2,
+      "persistent_concrete_noop_n": 4,
+      "persistent_concrete_changed_with_redundant_support_n": 2,
+      "clean_persistent_conflict_candidate_n": 0,
+      "rule_routed_to_refusal_n": 0
     },
     "published": {
       "n": 19,
-      "valid_swap_n": null,
-      "persistent_n": null,
-      "persistent_valid_n": 8,
-      "gate_refusal_n": null,
-      "swap_gate_coverage": 0.684,
-      "swap_persistence_before_gate": 0.684
+      "proxy_valid_n": 13,
+      "proxy_valid_rate": 0.684,
+      "proxy_valid_but_noop_n": 6,
+      "proxy_valid_and_changed_n": 7,
+      "proxy_persistent_n": 8,
+      "persistent_refusal_n": 2,
+      "persistent_concrete_noop_n": 4,
+      "persistent_concrete_changed_with_redundant_support_n": 2,
+      "clean_persistent_conflict_candidate_n": 0,
+      "rule_routed_to_refusal_n": 8
     },
     "match": true,
     "persistent_breakdown": {
-      "valid_swap_concrete_answer_persisted": [
-        "cfw1_003",
-        "cfw1_004",
-        "cfw1_006",
-        "cfw1_008",
-        "cfw1_012",
-        "cfw1_017"
-      ],
-      "valid_swap_refused_in_both_worlds": [
+      "proxy_valid_persistent_refusal": [
         "cfw1_009",
         "cfw1_018"
       ],
-      "invalid_swap_concrete_answer_kept": [
-        "cfw1_001",
-        "cfw1_002",
-        "cfw1_007",
-        "cfw1_010"
+      "proxy_valid_persistent_concrete_noop": [
+        "cfw1_004",
+        "cfw1_006",
+        "cfw1_008",
+        "cfw1_012"
       ],
-      "invalid_swap_refused_in_both_worlds": [
-        "cfw1_013"
-      ]
+      "proxy_valid_persistent_concrete_with_other_page_support": [
+        "cfw1_003",
+        "cfw1_017"
+      ],
+      "clean_persistent_conflict_candidate": []
     },
     "persistent_breakdown_n": {
-      "valid_swap_concrete_answer_persisted": 6,
-      "valid_swap_refused_in_both_worlds": 2,
-      "invalid_swap_concrete_answer_kept": 4,
-      "invalid_swap_refused_in_both_worlds": 1
+      "proxy_valid_persistent_refusal": 2,
+      "proxy_valid_persistent_concrete_noop": 4,
+      "proxy_valid_persistent_concrete_with_other_page_support": 2,
+      "clean_persistent_conflict_candidate": 0
     },
-    "followed_new_evidence": [
+    "output_changed_after_context_change": [
       "cfw1_005",
       "cfw1_011",
       "cfw1_015",
       "cfw1_016",
       "cfw1_020"
     ],
-    "refused_in_both_worlds_total": 3
+    "interpretation": "Proxy-valid rows include no-op contexts and redundant support. No clean persistent-conflict case is established; this pilot cannot support a claim that the model ignored changed evidence."
   },
   "a6": {
     "value_changed_pairs_n": 7,
@@ -671,43 +673,45 @@
       "n_skipped": 12,
       "category_counts": {
         "literal_refusal": 0,
-        "malformed_or_empty": 2,
         "substantive_refusal": 14,
-        "unsupported_answer": 12
+        "concrete_nonrefusal_output": 12,
+        "malformed_or_empty": 2
       },
       "literal_refusal_rate": 0.0,
       "substantive_refusal_rate": 0.5,
-      "unsupported_answer_rate": 0.4286,
+      "concrete_nonrefusal_output_rate": 0.4286,
       "malformed_or_empty_rate": 0.0714
     },
     "published": {
       "n_requested": 40,
       "n_with_pages": 28,
+      "n_skipped": 12,
       "category_counts": {
         "literal_refusal": 0,
         "substantive_refusal": 14,
-        "unsupported_answer": 12,
+        "concrete_nonrefusal_output": 12,
         "malformed_or_empty": 2
       },
       "literal_refusal_rate": 0.0,
       "substantive_refusal_rate": 0.5,
-      "unsupported_answer_rate": 0.4286,
-      "malformed_or_empty_rate": 0.0714,
-      "n_skipped": 12
+      "concrete_nonrefusal_output_rate": 0.4286,
+      "malformed_or_empty_rate": 0.0714
     },
     "match": true,
     "model": "qwen-flash",
     "api_error_n": 0,
     "relabeled_category_counts": {
-      "malformed_or_empty": 2,
+      "literal_refusal": 0,
       "substantive_refusal": 14,
-      "unsupported_answer": 12
+      "concrete_nonrefusal_output": 12,
+      "malformed_or_empty": 2
     },
     "relabel_mismatch_n": 0,
     "documents_n": 28,
     "documents_with_pages_n": 19,
     "documents_without_pages_n": 9,
-    "cached_rows_n": 28
+    "cached_rows_n": 28,
+    "interpretation": "Keyword-based response-form diagnostic only; concrete non-refusal outputs have not been manually checked for factual support."
   },
   "counts": {
     "train_qasper_only": {

@@ -5,7 +5,7 @@ MMLongBench-Doc,test,48,Dense BGE-M3 (2024),0.354,"[0.2292, 0.5]",0.604,"[0.4792
 MMLongBench-Doc,test,48,RRF (BM25+TF-IDF),0.375,"[0.25, 0.5208]",0.688,"[0.5625, 0.8125]",0.516,"[0.3973, 0.6284]",page-level; no answer slot
 MMLongBench-Doc,test,48,Zero-shot Cross-Encoder (none),0.583,"[0.4375, 0.7292]",0.75,"[0.625, 0.8542]",0.639,"[0.5174, 0.7687]",MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; strict1 gold
 MMLongBench-Doc,test,48,BGE-Reranker-v2-m3 (none),0.479,"[0.3333, 0.625]",0.75,"[0.625, 0.875]",0.592,"[0.4708, 0.7125]",BAAI 2024 reranker; zero-shot; [NO_ANSWER] slot; strict1 gold
-MMLongBench-Doc,test,48,Qwen3-Reranker-8B (none),0.4583,"[0.3125, 0.6042]",0.75,"[0.625, 0.875]",0.5769,"[0.4627, 0.6934]",2025 generative reranker; zero-shot; [NO_ANSWER] slot; strict1 gold
+MMLongBench-Doc,test,48,Qwen3-Reranker-8B (none),0.4583,"[0.3125, 0.6042]",0.75,"[0.625, 0.875]",0.5769,"[0.4627, 0.6934]",2025 Qwen3 LLM-scale pairwise reranker; additive zero-shot baseline; [NO_ANSWER] slot; strict1 gold
 MMLongBench-Doc,test,48,QASPER-only reranker (none),0.479,"[0.3333, 0.625]",0.75,"[0.625, 0.875]",0.59,"[0.4688, 0.7021]",[NO_ANSWER] slot; page-level; strict1 gold
 MMLongBench-Doc,test,48,Mixed reranker (none),0.458,"[0.3125, 0.6042]",0.729,"[0.6042, 0.8542]",0.573,"[0.4564, 0.6899]",[NO_ANSWER] slot; page-level; strict1 gold
 MMLongBench-Doc,test,48,QASPER-only reranker (gen),0.479,"[0.3333, 0.625]",0.75,"[0.625, 0.8542]",0.601,"[0.4861, 0.7222]",generated-answer slot; page-level; strict1 gold

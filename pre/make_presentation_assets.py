@@ -1,5 +1,7 @@
 """Generate the presentation-only chart and Evidence Court interface preview."""
 from pathlib import Path
+import csv
+import json
 
 import matplotlib
 matplotlib.use("Agg")
@@ -8,6 +10,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 
 
 OUT = Path(__file__).resolve().parent
+ROOT = OUT.parent
 plt.rcParams.update({
     "font.family": ["Noto Sans CJK SC", "DejaVu Sans"],
     "font.size": 8,
@@ -23,58 +26,66 @@ SOFT = "#f7fafb"
 
 
 def main_chart():
-    fig, (ax_mm, ax_q) = plt.subplots(1, 2, figsize=(8.2, 2.9),
+    fig, (ax_mm, ax_q) = plt.subplots(1, 2, figsize=(9.6, 2.45),
                                       gridspec_kw={"width_ratios": [1.15, 1]})
-    mm = [
-        ("BM25", .396, .271, .542),
-        ("Dense", .333, .208, .479),
-        ("RRF", .375, .250, .521),
-        ("零样本 CE", .583, .438, .729),
-        ("BGE 重排器", .479, .333, .625),
-        ("QASPER-only", .479, .333, .625),
-        ("混合微调", .458, .313, .604),
-    ]
+    with (ROOT / "project/results/final_main_results.csv").open(encoding="utf-8", newline="") as f:
+        source = list(csv.DictReader(f))
+
+    def chart_rows(dataset, methods, labels):
+        selected = {r["method"]: r for r in source if r["dataset"] == dataset}
+        out = []
+        for method, label in zip(methods, labels):
+            r = selected[method]
+            lo, hi = json.loads(r["hit1_ci95"])
+            out.append((label, float(r["hit1"]), float(lo), float(hi)))
+        return out
+
+    mm = chart_rows("MMLongBench-Doc", [
+        "BM25", "RRF (BM25+TF-IDF)", "Zero-shot Cross-Encoder (none)",
+        "BGE-Reranker-v2-m3 (none)",
+        "Qwen3-Reranker-8B (none)", "QASPER-only reranker (none)",
+        "Mixed reranker (none)"], [
+        "BM25", "RRF", "零样本 CE",
+        "BGE 重排器", "Qwen3（8B）", "QASPER-only", "混合微调"])
     y = list(range(len(mm)))[::-1]
     for yi, (name, val, lo, hi) in zip(y, mm):
         color = "#8c9ec4" if name == "零样本 CE" else (
             "#9d8bb5" if name == "BGE 重排器" else
+            "#5f819f" if name == "Qwen3（8B）" else
             "#c99bb1" if name in ("QASPER-only", "混合微调") else "#d9dfe4")
         ax_mm.barh(yi, val, height=.60, color=color, edgecolor=INK, linewidth=.6)
         ax_mm.errorbar(val, yi, xerr=[[val - lo], [hi - val]], fmt="none",
                        ecolor=INK, elinewidth=.65, capsize=2.2)
-    ax_mm.set_yticks(y, [x[0] for x in mm], fontsize=7.1)
+    ax_mm.set_yticks(y, [x[0] for x in mm], fontsize=10.5)
     ax_mm.set_xlim(0, .8)
-    ax_mm.set_xlabel("Hit@1", fontsize=7.3, labelpad=1)
-    ax_mm.set_title("(a) MMLongBench-Doc（n=48）", fontsize=7.7, pad=3)
-    ax_mm.tick_params(axis="x", labelsize=6.5, length=2, pad=1)
+    ax_mm.set_xlabel("Hit@1", fontsize=8.5, labelpad=1)
+    ax_mm.set_title("(a) MMLongBench-Doc（n=48）", fontsize=9.5, pad=3)
+    ax_mm.tick_params(axis="x", labelsize=7.5, length=2, pad=1)
     ax_mm.tick_params(axis="y", length=0, pad=2)
     ax_mm.spines[["top", "right", "left"]].set_visible(False)
     ax_mm.grid(axis="x", color="#e8edef", linewidth=.5)
     ax_mm.set_axisbelow(True)
 
-    q = [
-        ("BM25", .206, .184, .228),
-        ("RRF", .214, .192, .237),
-        ("零样本\nCE", .331, .307, .358),
-        ("BGE\n重排器", .366, .338, .394),
-        ("混合\n微调", .456, .430, .484),
-    ]
-    colors = ["#d9dfe4", "#d9dfe4", "#8c9ec4", "#9d8bb5", "#c99bb1"]
+    q = chart_rows("QASPER-expanded", [
+        "BM25", "RRF (BM25+TF-IDF)", "Zero-shot Cross-Encoder",
+        "BGE-Reranker-v2-m3", "Qwen3-Reranker-8B", "Mixed reranker"], [
+        "BM25", "RRF", "零样本\nCE", "BGE\n重排器", "Qwen3\n（8B）", "混合\n微调"])
+    colors = ["#d9dfe4", "#d9dfe4", "#8c9ec4", "#9d8bb5", "#5f819f", "#c99bb1"]
     for i, ((name, val, lo, hi), color) in enumerate(zip(q, colors)):
         ax_q.bar(i, val, width=.62, color=color, edgecolor=INK, linewidth=.6)
         ax_q.errorbar(i, val, yerr=[[val - lo], [hi - val]], fmt="none",
                       ecolor=INK, elinewidth=.65, capsize=2.2)
-    ax_q.set_xticks(range(len(q)), [x[0] for x in q], fontsize=6.8)
+    ax_q.set_xticks(range(len(q)), [x[0] for x in q], fontsize=8.7)
     ax_q.set_ylim(0, .55)
-    ax_q.set_xlim(-.55, 4.55)
-    ax_q.set_ylabel("Hit@1", fontsize=7.2, labelpad=1)
-    ax_q.set_title("(b) QASPER 扩展 test（n=1,241）", fontsize=7.7, pad=3)
-    ax_q.tick_params(axis="y", labelsize=6.4, length=2, pad=1)
+    ax_q.set_xlim(-.55, len(q) - .45)
+    ax_q.set_ylabel("Hit@1", fontsize=8.5, labelpad=1)
+    ax_q.set_title("(b) QASPER 扩展 test（n=1,241）", fontsize=9.5, pad=3)
+    ax_q.tick_params(axis="y", labelsize=7.5, length=2, pad=1)
     ax_q.tick_params(axis="x", length=0, pad=2)
     ax_q.spines[["top", "right"]].set_visible(False)
     ax_q.grid(axis="y", color="#e8edef", linewidth=.5)
     ax_q.set_axisbelow(True)
-    fig.subplots_adjust(left=.13, right=.99, top=.84, bottom=.19, wspace=.29)
+    fig.subplots_adjust(left=.15, right=.99, top=.84, bottom=.22, wspace=.27)
     fig.savefig(OUT / "fig2_main_blue.png", dpi=300, facecolor="white")
     plt.close(fig)
 

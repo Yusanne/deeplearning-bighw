@@ -12,6 +12,8 @@ Usage: python -I s33_make_figures.py <outdir>
 import json
 import os
 import sys
+import csv
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -101,23 +103,40 @@ def fig1(out):
 
 
 def fig2(out):
-    """双面板主结果：(a) MM strict1 none 槽（CI 重叠=无增益）(b) QASPER 扩展（显著增益）。"""
-    fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.6, 2.9))
+    """双面板主结果；点估计和 CI 直接读取自动生成的最终结果 CSV。"""
+    root = Path(__file__).resolve().parents[1]
+    with (root / "results/final_main_results.csv").open(encoding="utf-8", newline="") as f:
+        source = list(csv.DictReader(f))
 
-    mm = [
-        ("BM25",   0.396, (0.271, 0.542)),
-        ("Dense",  0.333, (0.208, 0.479)),
-        ("RRF",    0.375, (0.250, 0.521)),
-        ("零样本 CE", 0.583, (0.438, 0.729)),
-        ("BGE重排器", 0.479, (0.333, 0.625)),
-        ("Q-only", 0.479, (0.333, 0.625)),
-        ("混合",   0.458, (0.313, 0.604)),
-    ]
+    def rows(dataset, methods, labels):
+        selected = {r["method"]: r for r in source if r["dataset"] == dataset}
+        out = []
+        for method, label in zip(methods, labels):
+            r = selected[method]
+            ci = json.loads(r["hit1_ci95"])
+            out.append((label, float(r["hit1"]), (float(ci[0]), float(ci[1]))))
+        return out
+
+    mm = rows("MMLongBench-Doc", [
+        "BM25", "Dense MiniLM", "Dense BGE-M3 (2024)", "RRF (BM25+TF-IDF)",
+        "Zero-shot Cross-Encoder (none)", "BGE-Reranker-v2-m3 (none)",
+        "Qwen3-Reranker-8B (none)", "QASPER-only reranker (none)",
+        "Mixed reranker (none)"], [
+        "BM25", "Dense MiniLM", "Dense BGE-M3", "RRF", "零样本 CE",
+        "BGE 重排器", "Qwen3（8B）", "QASPER-only", "混合微调"])
+    qp = rows("QASPER-expanded", [
+        "BM25", "RRF (BM25+TF-IDF)", "Zero-shot Cross-Encoder",
+        "BGE-Reranker-v2-m3", "Qwen3-Reranker-8B", "Mixed reranker"], [
+        "BM25", "RRF", "CE", "BGE", "Qwen3", "Mixed"])
+
+    fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.6, 3.35),
+                                   gridspec_kw={"width_ratios": [1.15, 1]})
     ypos = range(len(mm))[::-1]
     for y, (name, v, (lo, hi)) in zip(ypos, mm):
         fc = ("#8c9ec4" if name == "零样本 CE" else
-              ("#c99bb1" if name in ("Q-only", "混合") else
-               ("#9d8bb5" if name == "BGE重排器" else "#d9d9d9")))
+              ("#c99bb1" if name in ("QASPER-only", "混合微调") else
+               ("#9d8bb5" if name == "BGE 重排器" else
+                ("#5f819f" if name == "Qwen3（8B）" else "#d9d9d9"))))
         axa.barh(y, v, height=0.62, facecolor=fc, edgecolor=EDGE, lw=0.8)
         axa.plot([lo, hi], [y, y], color=EDGE, lw=0.9)
         axa.plot([lo, lo], [y - 0.12, y + 0.12], color=EDGE, lw=0.9)
@@ -127,19 +146,16 @@ def fig2(out):
     axa.set_title("(a) MMLongBench-Doc（n=48）", fontsize=9.5)
     _style(axa)
 
-    qp = [("BM25", 0.206, (0.184, 0.228)), ("RRF", 0.214, (0.192, 0.237)),
-          ("零样本 CE", 0.331, (0.307, 0.358)),
-          ("BGE重排器", 0.366, (0.338, 0.394)), ("混合微调", 0.456, (0.430, 0.484))]
     xpos = range(len(qp))
     for xi, (name, v, (lo, hi)) in zip(xpos, qp):
         fc = ("#8c9ec4" if name == "零样本 CE" else
-              ("#c99bb1" if name == "混合微调" else
-               ("#9d8bb5" if name == "BGE重排器" else "#d9d9d9")))
+              ("#c99bb1" if name == "Mixed" else
+               ("#9d8bb5" if name == "BGE" else
+                ("#5f819f" if name == "Qwen3" else "#d9d9d9"))))
         axb.bar(xi, v, width=0.6, facecolor=fc, edgecolor=EDGE, lw=0.8)
         axb.errorbar(xi, v, yerr=[[v - lo], [hi - v]], color=EDGE, lw=0.9, capsize=3)
-    axb.set_xticks(list(xpos)); axb.set_xticklabels([d[0] for d in qp], fontsize=8.5,
-                                                    rotation=12)
-    axb.set_xlim(-0.6, 4.6); axb.set_ylim(0, 0.55)
+    axb.set_xticks(list(xpos)); axb.set_xticklabels([d[0] for d in qp], fontsize=8.5)
+    axb.set_xlim(-0.6, len(qp) - 0.4); axb.set_ylim(0, 0.55)
     axb.set_ylabel("Hit@1", fontsize=9)
     axb.set_title("(b) QASPER 扩展 test（n=1,241）", fontsize=9.5)
     _style(axb)

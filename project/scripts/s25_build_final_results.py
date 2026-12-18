@@ -89,7 +89,7 @@ def main():
         ("RRF (BM25+TF-IDF)", mm_eval, mm_ci, "rrf", "page-level; no answer slot"),
         ("Zero-shot Cross-Encoder (none)", mm_zs_eval, mm_zs_ci, "zs_none", "MS MARCO initialization; no target fine-tuning; [NO_ANSWER] slot; strict1 gold"),
         ("BGE-Reranker-v2-m3 (none)", mm_bge_eval, mm_bge_ci, "zs_none", "BAAI 2024 reranker; zero-shot; [NO_ANSWER] slot; strict1 gold"),
-        ("Qwen3-Reranker-8B (none)", mm_qwen3_eval, mm_qwen3_ci, "zs_none", "2025 generative reranker; zero-shot; [NO_ANSWER] slot; strict1 gold"),
+        ("Qwen3-Reranker-8B (none)", mm_qwen3_eval, mm_qwen3_ci, "zs_none", "2025 Qwen3 LLM-scale pairwise reranker; additive zero-shot baseline; [NO_ANSWER] slot; strict1 gold"),
         ("QASPER-only reranker (none)", mm_q_eval, mm_q_ci, "finetuned_none", "[NO_ANSWER] slot; page-level; strict1 gold"),
         ("Mixed reranker (none)", mm_eval, mm_ci, "finetuned_none", "[NO_ANSWER] slot; page-level; strict1 gold"),
         ("QASPER-only reranker (gen)", mm_q_eval, mm_q_ci, "finetuned_gen", "generated-answer slot; page-level; strict1 gold"),
@@ -158,6 +158,7 @@ def main():
               "- QASPER-fixed 是 20 题冻结切片；QASPER-expanded 是官方 test 中 1,241 道可映射题，不能与 fixed 合并。",
               "- 证据定位表明确标注答案槽；QASPER-expanded 的混合模型使用 `finetuned_none`，因为该扩展评测不生成答案。",
               "- CI 是逐题 paired bootstrap 的绝对指标区间，不是跨数据集合并后的区间。",
+              "- Qwen3-Reranker-8B 是冻结后加入的补充零样本基线：沿用 RRF Top-20、none 答案槽与 strict1 gold，不参与训练或模型选择；其 API 成对重排评测脚本为 `project/scripts/s43_rerank_qwen3.py`。",
               ""]
     (OUT / "final_main_results.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {len(rows)} rows")

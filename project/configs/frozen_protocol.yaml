@@ -24,7 +24,7 @@ retrieval:
   topk_generation: 5
   topk_candidates_rerank: 20
   rrf_k0: 60
-  mmlongbench_gold_base: strict1  # final main table and audit; dual is sensitivity-only
+  mmlongbench_gold_base: strict1  # p-1 under the dataset's intended 1-based convention; strict0/dual are sensitivity-only
   dense_model: sentence-transformers/all-MiniLM-L6-v2
   dense_status: completed_formal_cpu_run
 
@@ -64,6 +64,38 @@ cost_budget:
 # 2026-12-08 dual->strict1: 只保留"官方页码减 1"对应页。原因：答案串定位与官方证据在
 #   test 中 9/23 题零交集，dual 过宽；且数据集存在官方证据页为 [0] 的题（strict1 下该题
 #   金标为空）。影响：test 47/48 题金标变化，零样本 0.604->0.583、混合(none) 0.500->0.458、
-#   Dense 0.458->0.333；audit 池冗余标记 0->24。排名结论不变。
+#   Dense 0.458->0.333；audit 池冗余标记 0->24。strict1 与 dual 的相对排序结论不变，
+#   但 strict0 会使两种模型的 Hit@1 均为 0.104，故不能把排序推广到所有口径。
 # 已知边界：strict1 对官方证据页为 [0] 的 1 题不成立（该题金标为空，保留在分母中并披露，
 #   见报告 3.2 节）。
+# 2026-12-15 page-convention audit: 官方作者在 Issue #6 说明设计意图为 1-based，
+#   但官方发布数据仍有 [0]、越界及印刷页码/PDF 页索引混用。strict1 保留为主口径，
+#   不声称它已修正每条官方标注；strict0 与 dual 必须在敏感性分析中并列披露。
+
+# 2026-12-18 post-freeze additive baseline amendment.
+# This baseline was added after the original freeze; it does not alter training,
+# checkpoint selection, the original method comparisons, or the primary protocol.
+post_freeze_amendments:
+  - id: qwen3_reranker_8b_pairwise_baseline
+    date: 2026-12-18
+    status: completed_additive_zero_shot_baseline
+    model: Qwen3-Reranker-8B
+    mode: pairwise_query_document_reranking
+    endpoint: IAH /v1/rerank
+    training_or_tuning: none
+    selection_use: none
+    candidate_pool: frozen_RRF_top20
+    answer_slot: none
+    document_text_cap_chars: 3500
+    gold_protocol:
+      mmlongbench_doc: strict1
+      qasper: official_evidence
+    evaluation:
+      mmlongbench_doc_test_n: 48
+      qasper_official_test_n: 1241
+    artifacts:
+      script: scripts/s43_rerank_qwen3.py
+      mmlongbench: results/raw/qwen3_reranker_mm/
+      qasper: results/raw/qwen3_reranker_qasper_test1241/
+      paired_qasper_comparison: results/raw/qwen3_vs_mixed_q1241_ci.json
+    reporting_scope: supplemental_baseline; not_listwise_reranking

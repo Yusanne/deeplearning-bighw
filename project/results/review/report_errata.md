@@ -1,9 +1,40 @@
 # 报告与结果文档勘误清单
 
+> **范围补记（2026-12-18）：** 本清单中关于 21 行主表的历史复核记录对应 Qwen3-Reranker-8B 追加前的快照，不覆盖后来新增的 Qwen3 两数据集结果。当前主表为 27 行，由 `scripts/s25_build_final_results.py` 从结果文件生成；新增结果见 `results/raw/qwen3_reranker_mm/`、`results/raw/qwen3_reranker_qasper_test1241/` 和 `results/raw/qwen3_vs_mixed_q1241_ci.json`。
+
 - **核对对象**：`报告草稿.md`（`ac6d726` 版，2026-12-09，主表口径 strict1）、`project/results/main_results.md`、`project/results/final_main_results.md|csv`、`project/README.md`、`project/configs/frozen_protocol.yaml`、`对接说明.md`。
 - **核对方式**：张轩晨用 `project/scripts/zhang_audit_main_results.py`、`zhang_audit_expanded_qasper.py`、`zhang_audit_diagnostics.py`、`zhang_build_case_pack.py` 从原始结果文件逐项重算（AI 辅助：ZCode）。三份核对报告在同目录：`main_results_crosscheck.md`、`expanded_qasper_audit.md`、`diagnostics_crosscheck.md`。参考文献与数据集规模见 `literature_check.md`。
 - **原则**：本清单只列不改。上述文档的正文一处都没有动，是否采纳由作者决定。
 - **严重度**：**A** = 数字错误、与数据不符，或把没做过的工作写成做过，必须改；**B** = 表述不严谨或前后不一致，建议改；**C** = 文字与格式。
+
+## 2026-12-15 定稿处理状态（历史记录）
+
+本清单以下条目已在最终草稿或结果目录中处理：
+
+| 条目 | 定稿处理 |
+| --- | --- |
+| 页码金标与 strict1/strict0/dual | 新增 `results/review/mmlongbench_page_convention_audit.md`；正文并列报告三种口径。strict1 仅表示按官方 1-based 设计意图映射，不声称逐题人工校正。 |
+| 人工审计、交叉复核与“6 题事实重复” | 删除无可查记录的人工审计与人工观察性表述；19 题和 53 题池统一写成自动规则与模型输出诊断。 |
+| 反事实摘要数字 | 当时按旧代理口径拆分；2026-12-18 已经实际输入审计进一步收窄，当前数字见下方更新。 |
+| strict1 滑窗 | 新增 `sliding_window_mm_eval_strict1/bootstrap_ci.json`；正文改为 `0.479→0.563`，Hit@1 增量 `+0.0833`，95% CI `[-0.0625,+0.2083]`，并更新长度分层数字。 |
+| QASPER 固定 40 题切片 | 明确为开发阶段协议核对与描述性 sanity check；训练日志 `skip_eval: true`，没有用该 test 选择 checkpoint 或调参；独立留出结论使用 1,241 题官方 test。 |
+
+本文件前面的条目保留为历史复核记录，不应被当作当前未处理状态。
+
+## 2026-12-18 后续收口
+
+以下为按新一轮输入和评分复核落实的改动，当前正文以 `报告草稿.md` 和对应机器可读结果为准：
+
+| 复核项 | 已完成修改 |
+| --- | --- |
+| A3 替换输入有效性 | 比较 19 题实际送入模型的页面文本：旧规则标记 13 题，其中 6 题输入未变化、7 题有变化；没有干净冲突坚持案例。报告移除忠实性效果表述，A3 案例移出 Evidence Court。 |
+| A2 候选门槛 | 自动筛出 16 个低冗余候选，低于 20 题门槛；结果 JSON 标记 `primary_metric_estimable=false`，不声称完成语义人工审计。 |
+| 固定端到端答案评分 | 修正宽松字符串边界与数字判分，缓存答案重新评分；输入、输出与复现命令归档于 `results/reproducibility/aq_fixed_kimi/`。失败、拒答和缺失按全部请求题分母另报。 |
+| 200 题配对结果 | 补充全请求 EM/宽松命中及论文聚类配对区间；混合相对 BM25 的全请求宽松命中差 +0.005，95% CI [−0.036, +0.053]。 |
+| 答案风险分类 | “具体无依据答案”改为“具体非拒答输出”；未完成人工事实核验，不把形式分类称作幻觉。 |
+| QASPER 参考标注 | 明确扩展构建脚本按发布顺序取第一个可回答标注及其 evidence，结论限定于该参考标注。 |
+| 展示案例 | Evidence Court 更新为 4 个检索案例；A3 不再作为证据依赖案例，QASPER 标为同数据集留出测试。 |
+| 机器可读结果与脚本 | 更新 A2/A3 JSON、拒答风险摘要、答案评分和配对分析脚本；独立复核脚本使用同一响应形式分类口径。 |
 
 行号指 `ac6d726` 版文件；每条都附了原文，改过后行号会移动，可按原文检索。
 

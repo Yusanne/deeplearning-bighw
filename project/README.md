@@ -165,8 +165,9 @@ OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mod
 OPENAI_MODEL=qwen-flash $PY -I scripts/s23_run_a2_a3_a6.py \
   archive/week1_pilot/results/worlds archive/week1_pilot/results/llm \
   results/raw/audit_refresh/audit_candidates.json results/raw/ablation_a2_a3_a6
-# A2 使用 audit_refresh 的完整 53 题池检查答案串重复代理覆盖率；strict1 下当前 24/53 被自动标记为重复代理，16 题进入低冗余审计集。
-# A3 复用已缓存的 qwen-plus pilot 输出；A6 在相同四种上下文上比较普通提示/拒答提示。
+python3 scripts/s45_audit_a3_world_validity.py
+# A2 使用 audit_refresh 的完整 53 题池检查答案串重复代理覆盖率；strict1 下当前 24/53 被自动标记为重复代理，另有 16 个自动筛得的低冗余候选（未完成人工语义复核，且未达到 20 题指标门槛）。
+# A3 复用已缓存的 qwen-plus pilot 输出，s45 会审计实际输入变化并刷新汇总；A6 在相同四种上下文上比较基础/加严拒答提示。
 # 结果：results/raw/ablation_a2_a3_a6/ablation_results.json
 
 # 16 自动误差分析（不新增人工标注）
@@ -177,6 +178,31 @@ $PY -I scripts/s24_error_analysis.py
 $PY -I scripts/s25_build_final_results.py
 # 结果：results/final_main_results.csv、results/final_main_results.md
 # 当前机器无法访问 Hugging Face 时，不把旧的零样本 Cross-Encoder 结果混入 n=48 主表。
+
+# 17a 冻结后追加的 Qwen3-Reranker-8B 成对零样本基线（不参与训练或模型选择）
+# 运行 s43 前请通过安全方式导出 IAH_BASE_URL 与 IAH_API_KEY；脚本只读环境变量。
+# 不要把 key 写入命令、配置文件或仓库。
+$PY -I scripts/s43_rerank_qwen3.py \
+  data_splits/eval_main80.json data/pages results/raw/qwen3_reranker_mm \
+  --model Qwen3-Reranker-8B --splits test
+$PY -I scripts/s19_bootstrap_ci.py \
+  results/raw/qwen3_reranker_mm/expanded_zeroshot_rerank.json \
+  results/raw/qwen3_reranker_mm/bootstrap_ci.json 2000 rrf
+$PY -I scripts/s43_rerank_qwen3.py \
+  data_splits/eval_qasper_test1241.json data/qasper_pages \
+  results/raw/qwen3_reranker_qasper_test1241 \
+  --model Qwen3-Reranker-8B --splits test
+$PY -I scripts/s19_bootstrap_ci.py \
+  results/raw/qwen3_reranker_qasper_test1241/expanded_zeroshot_rerank.json \
+  results/raw/qwen3_reranker_qasper_test1241/bootstrap_ci.json 2000 rrf
+# 对照 Mixed 的逐题差异：结果在 results/raw/qwen3_vs_mixed_q1241_ci.json。
+# Qwen3 是成对 query-document 重排；真正把候选列表整体交给 LLM 的 listwise 实验仍未完成。
+$PY -I scripts/s30_compare_methods_ci.py \
+  results/raw/qwen3_reranker_qasper_test1241/expanded_zeroshot_rerank.json zs_none \
+  results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json finetuned_none \
+  results/raw/qwen3_vs_mixed_q1241_ci.json 2000
+$PY -I scripts/s25_build_final_results.py
+# 重新生成包含 Qwen3 行的 results/final_main_results.csv 和 .md。
 
 # 18 长文档截断风险附加实验（不改冻结主表）
 GOLD_BASE_MODE=strict1 $PY -I scripts/s26_eval_sliding_window.py \
@@ -192,7 +218,7 @@ $PY -I scripts/s27_bootstrap_sliding_ci.py \
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 \
 GOLD_BASE_MODE=strict1 OPENAI_MODEL=qwen-flash $PY -I scripts/s28_eval_unanswerable_risk.py \
   data_splits/eval_unans40.json data/pages results/raw/unanswerable_risk --workers 4
-# 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题为字面拒答 0、实质弃答 14、具体无依据答案 12、空/无效输出 2。
+# 结果：results/raw/unanswerable_risk/unanswerable_risk.md/json；当前 28 个可运行题为字面拒答 0、实质弃答 14、具体非拒答输出 12、空/无效输出 2。具体输出未逐题核验事实支持，不等同于已确认的无依据答案。
 
 # 20 零样本 Cross-Encoder 在 QASPER 官方 test 1,241 题上的扩展对照
 GOLD_BASE_MODE=strict1 $PY -I scripts/s29_eval_expanded_zeroshot.py \
@@ -209,7 +235,7 @@ $PY -I scripts/s30_compare_methods_ci.py \
   results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json finetuned_none \
   results/raw/formal_mixed_qasper_test1241_eval/mixed_vs_zeroshot_ci.json 2000
 
-# 22 独立复核：主表 21 行逐格比对、成对比较与 bootstrap 回放、金标口径变更的影响（只读，不改任何结果）
+# 22 独立复核：复核原 21 行主表快照；不含后续追加的 Qwen3 行（只读，不改任何结果）
 $PY -I scripts/zhang_audit_main_results.py --n-boot 2000
 # 结果：results/review/main_results_crosscheck.{md,json}；中间表格在 results/tables/（不入库）
 
@@ -242,9 +268,14 @@ $PY -I scripts/s19_bootstrap_ci.py \
 # 如需评测生成答案槽，增加：--answer-slot gen --answers results/raw/gen_answers_eval.jsonl
 # 结果仅作为额外 baseline；只有完成实际运行、解析率检查和 CI 后才写入报告。
 
-# 27 端到端答案质量评测（已完成固定切片；不改冻结证据定位主表）
-# 先按题目建立每个检索配置的 Top-5 证据上下文，再用同一生成模型统一回答。
-# 必须先重新生成 manifest；旧版按文档复用 Top-5，不能继续使用。旧失败缓存不会被计入评分。
+# 27 端到端答案质量评测（固定切片缓存已归档；不改冻结证据定位主表）
+# 报告表 4 的准确输入已纳入版本控制，按当前评分规则重新计算可复核：
+$PY -I scripts/s36_score_answer_quality.py \
+  results/reproducibility/aq_fixed_kimi/aq_manifest.jsonl \
+  results/reproducibility/aq_fixed_kimi/aq_answers_kimi_cached.jsonl \
+  /tmp/aq_fixed_kimi_rescored
+# 该重算不调用生成 API。历史原始缓存有 544 个请求；当前评分输出按 qid 去重后有效 441 条。
+# 如要另做新一轮生成，才需重新构建 manifest 并运行以下可选 API 流程；不能覆盖上面的报告缓存。
 $PY -I scripts/s35_build_answerquality_manifest.py results/raw
 OPENAI_API_KEY=... OPENAI_BASE_URL=https://你的华为云兼容接口/v1 \
 $PY -I scripts/s6b_gen_answers_concurrent.py \
@@ -253,7 +284,7 @@ $PY -I scripts/s36_score_answer_quality.py \
   results/raw/aq_manifest.jsonl results/raw/aq_answers.jsonl results/tables
 # 输出：results/tables/answer_quality.{md,csv}；API 只通过环境变量注入，不写入仓库。
 # 已入报告的固定表使用 kimi-k3.1-pro、temperature=0，MMLongBench test 48 题 + QASPER development-slice test 20 题；后者只作开发阶段描述性结果。
-# 当前固定表有 441/544 条有效生成记录；覆盖率必须与请求 n、有效 n 一并报告，不能把部分缓存当成满覆盖结果。
+# 固定报告表使用的精确 manifest、缓存输出、评分结果与 SHA-256 见 results/reproducibility/aq_fixed_kimi/。
 
 # 28 QASPER 端到端扩展评测（固定种子 200 题；已完成）
 # 该扩展与固定 20 题表分开报告，不替换冻结的证据定位主表。
@@ -276,7 +307,7 @@ $PY -I scripts/s38_answer_retrieval_linkage.py \
   results/tables/answer_retrieval_linkage_expanded.md
 # 当前结果：998/1,000 条有效，配置级覆盖率为 0.990–1.000；失败记录计入分母。
 # 生成缓存可能包含重试产生的重复 qid，评分脚本按 qid 保留最后一条记录。
-# 表格与配对分析已进入报告正文，但仍按描述性结果解读，不作因果或显著性断言。
+# 绝对答案指标按点估计描述；混合模型与基线的全请求配对差附论文聚类区间。区间包含 0，不宣称答案质量改善；条件比例不作因果解释。
 
 # 29 重跑报告中的推理成本微基准（本机 CPU，100 个真实问句—段落对）
 $PY -I scripts/s42_benchmark_inference_cost.py \
@@ -303,8 +334,12 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 - `results/raw/zeroshot_current_qasper_test1241/` QASPER 扩展零样本对照
 - `results/raw/bge_reranker_mm/` BGE-Reranker-v2-m3 的 MMLongBench 零样本结果与 CI
 - `results/raw/bge_reranker_qasper_test1241/` BGE-Reranker-v2-m3 的 QASPER 扩展结果与 CI
+- `results/raw/qwen3_reranker_mm/` Qwen3-Reranker-8B 的 MMLongBench strict1 成对零样本结果与 CI（n=48）
+- `results/raw/qwen3_reranker_qasper_test1241/` Qwen3-Reranker-8B 的 QASPER 官方 test 成对零样本结果与 CI（n=1,241）
+- `results/raw/qwen3_vs_mixed_q1241_ci.json` Qwen3 与 Mixed 的 QASPER 配对 bootstrap 比较
 - `results/raw/llm_listwise_mm/` LLM listwise rerank 扩展实验（运行后生成，不进入冻结主表）
 - `results/raw/aq_expanded_200/` 固定种子 QASPER 端到端扩展评测清单与生成缓存
+- `results/reproducibility/aq_fixed_kimi/` 固定表 kimi-k3.1-pro 答案评测的版本化输入、修正评分结果与复现说明
 - `results/tables/answer_quality_expanded/` 扩展答案质量表（Qwen2.5-7B-Instruct，998/1,000 有效）
 - `results/tables/answer_retrieval_linkage_expanded.*` 检索命中与答案质量的逐题配对分析
 - `results/review/` 独立复核报告、勘误清单、文献核对与案例核查单（第 22–25 步 `zhang_*` 脚本的输出）；`results/tables/` 是这些脚本的中间表格，不入库

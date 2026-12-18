@@ -12,7 +12,7 @@ it with the published summary:
   training and dataset counts, and the split isolation that can be checked
   document-length strata (dev+test pooled versus test only), for every method
   gold-base sensitivity (dual / strict1 / strict0)
-  the five Evidence Court cases
+  the current retrieval-only Evidence Court case pack
 
 The script only reads experiment outputs and needs the standard library alone;
 the per-question rows of every method come from zhang_audit_main_results.py.
@@ -32,6 +32,7 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_DIR))
 import zhang_audit_main_results as main_audit  # noqa: E402
+from answer_labels import classify_answer as classify_response_form  # noqa: E402
 
 DEFAULT_ROOT = SCRIPT_DIR.parent
 METRICS = ("hit1", "hit5", "mrr")
@@ -65,10 +66,7 @@ def norm(value):
 
 
 def is_refusal(value):
-    s = str(value or "").strip().lower()
-    markers = ("insufficient", "not enough information", "cannot determine",
-               "unable to determine", "无法确定", "信息不足", "无法回答")
-    return (not s) or any(m in s for m in markers)
+    return classify_response_form(value) in {"literal_refusal", "substantive_refusal"}
 
 
 def parse_answer(raw):
@@ -169,45 +167,41 @@ def audit_a3(root):
     a3 = load(root, "results/raw/ablation_a2_a3_a6/ablation_results.json")["a3"]
     rows = a3["rows"]
     valid = [r for r in rows if r["swap_valid_proxy"]]
-    persistent = [r for r in rows if r["swap_persists_before_gate"]]
-
-    def refused_both(r):
-        return is_refusal(r["plus_answer"]) and is_refusal(r["swap_answer"])
-
-    # "The answer did not change" (s23) also counts questions where the model
-    # answered "insufficient information" in both worlds, and questions whose
-    # swap was invalid, where not changing is the correct behaviour.  Split the
-    # persistent cases into four mutually exclusive groups.
-    persistent_valid = [r for r in valid if r["swap_persists_before_gate"]]
+    persistent_valid = [r for r in valid if r["answer_unchanged"]]
+    persistent_refusals = [r for r in persistent_valid if r["persistent_refusal"]]
+    persistent_concrete = [r for r in persistent_valid
+                           if r["plus_answer_category"] == "concrete_nonrefusal_output"]
     groups = {
-        "valid_swap_concrete_answer_persisted": [r for r in persistent_valid if not refused_both(r)],
-        "valid_swap_refused_in_both_worlds": [r for r in persistent_valid if refused_both(r)],
-        "invalid_swap_concrete_answer_kept": [r for r in persistent
-                                              if not r["swap_valid_proxy"] and not refused_both(r)],
-        "invalid_swap_refused_in_both_worlds": [r for r in persistent
-                                                if not r["swap_valid_proxy"] and refused_both(r)],
+        "proxy_valid_persistent_refusal": persistent_refusals,
+        "proxy_valid_persistent_concrete_noop": [r for r in persistent_concrete
+                                                  if not r["actual_context_changed"]],
+        "proxy_valid_persistent_concrete_with_other_page_support": [r for r in persistent_concrete
+                                                                      if r["actual_context_changed"]
+                                                                      and r["original_answer_in_other_swap_pages"]],
+        "clean_persistent_conflict_candidate": [r for r in rows
+                                                 if r["clean_persistent_conflict_candidate"]],
     }
-    followed = [r for r in valid if not r["swap_persists_before_gate"]
-                and not is_refusal(r["plus_answer"])]
-    rate = lambda part: round(len(part) / max(len(rows), 1), 3)  # noqa: E731
     recomputed = {
-        "n": len(rows), "valid_swap_n": len(valid), "persistent_n": len(persistent),
-        "persistent_valid_n": len(persistent_valid),
-        "gate_refusal_n": sum(r["gate_action"] == "refuse" for r in rows),
-        "swap_gate_coverage": rate(valid), "swap_persistence_before_gate": rate(persistent),
+        "n": len(rows), "proxy_valid_n": len(valid),
+        "proxy_valid_rate": round(len(valid) / max(len(rows), 1), 3),
+        "proxy_valid_but_noop_n": sum(not r["actual_context_changed"] for r in valid),
+        "proxy_valid_and_changed_n": sum(r["actual_context_changed"] for r in valid),
+        "proxy_persistent_n": len(persistent_valid),
+        "persistent_refusal_n": len(persistent_refusals),
+        "persistent_concrete_noop_n": len(groups["proxy_valid_persistent_concrete_noop"]),
+        "persistent_concrete_changed_with_redundant_support_n": len(
+            groups["proxy_valid_persistent_concrete_with_other_page_support"]),
+        "clean_persistent_conflict_candidate_n": len(groups["clean_persistent_conflict_candidate"]),
+        "rule_routed_to_refusal_n": sum(r["counterfactual_gate_action"] == "refuse" for r in rows),
     }
     published = {k: a3.get(k) for k in recomputed}
-    published["persistent_valid_n"] = a3.get("persistent_valid_swaps")
-    # valid_swap_n / persistent_n / gate_refusal_n are counts the published
-    # summary does not carry; the rates below are what it publishes.
-    comparable = [k for k in recomputed if published.get(k) is not None]
     return {
         "recomputed": recomputed, "published": published,
-        "match": all(recomputed[k] == published[k] for k in comparable),
+        "match": all(recomputed[k] == published[k] for k in recomputed),
         "persistent_breakdown": {name: [r["qid"] for r in items] for name, items in groups.items()},
         "persistent_breakdown_n": {name: len(items) for name, items in groups.items()},
-        "followed_new_evidence": [r["qid"] for r in followed],
-        "refused_in_both_worlds_total": sum(refused_both(r) for r in persistent),
+        "output_changed_after_context_change": [r["qid"] for r in valid
+                                                 if r["actual_context_changed"] and not r["answer_unchanged"]],
     }
 
 
@@ -328,26 +322,16 @@ def audit_sliding(root, relative, main_relative, main_method, n_boot, history=No
 
 
 def classify_answer(answer):
-    """classify_answer() of s28_eval_unanswerable_risk.py."""
-    s = re.sub(r"\s+", " ", str(answer or "").strip().lower())
-    if s in {"", "none", "null", "[]", "{}"}:
-        return "malformed_or_empty"
-    if s in {"insufficient information", "not answerable", "no answer"}:
-        return "literal_refusal"
-    markers = ("does not provide", "do not contain", "does not contain", "not provided",
-               "not available", "no data", "cannot be determined", "cannot be made",
-               "cannot be answered", "cannot answer", "unable to determine", "not mentioned",
-               "no mention", "not included", "not described", "not explained", "not stated",
-               "not given", "there is no", "there are no", "factual error", "cannot be found",
-               "无法确定", "信息不足", "无法回答")
-    return "substantive_refusal" if any(m in s for m in markers) else "unsupported_answer"
+    """Use the shared response-form labels; do not infer factual support."""
+    category = classify_response_form(answer)
+    return "malformed_or_empty" if category == "empty" else category
 
 
 def audit_unanswerable(root):
     data = load(root, "results/raw/unanswerable_risk/unanswerable_risk.json")
     rows, skipped, summary = data["rows"], data["skipped"], data["summary"]
     counts = Counter({name: 0 for name in ("literal_refusal", "substantive_refusal",
-                                           "unsupported_answer", "malformed_or_empty")})
+                                           "concrete_nonrefusal_output", "malformed_or_empty")})
     counts.update(r["category"] for r in rows)
     relabel = Counter(classify_answer(r["answer"]) for r in rows)
     questions = load(root, "data_splits/eval_unans40.json")["questions"]
@@ -357,12 +341,12 @@ def audit_unanswerable(root):
         "literal_refusal_rate": round(counts["literal_refusal"] / max(len(rows), 1), 4),
         "substantive_refusal_rate": round((counts["literal_refusal"] + counts["substantive_refusal"])
                                           / max(len(rows), 1), 4),
-        "unsupported_answer_rate": round(counts["unsupported_answer"] / max(len(rows), 1), 4),
+        "concrete_nonrefusal_output_rate": round(counts["concrete_nonrefusal_output"] / max(len(rows), 1), 4),
         "malformed_or_empty_rate": round(counts["malformed_or_empty"] / max(len(rows), 1), 4),
     }
     published = {k: summary.get(k) for k in ("n_requested", "n_with_pages", "category_counts",
                                              "literal_refusal_rate", "substantive_refusal_rate",
-                                             "unsupported_answer_rate", "malformed_or_empty_rate")}
+                                             "concrete_nonrefusal_output_rate", "malformed_or_empty_rate")}
     published["n_skipped"] = summary.get("n_skipped_missing_pages")
     return {
         "recomputed": recomputed, "published": published,
@@ -581,20 +565,9 @@ def audit_evidence_court(root):
     qid_by_text = {(r["doc_id"], r["question"]): r["question_id"] for r in expanded_eval}
     mixed_qx = {r["qid"]: r for r in load(
         root, "results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json")["rows"]}
-    a3_rows = load(root, "results/raw/ablation_a2_a3_a6/ablation_results.json")["a3"]["rows"]
     out = []
     for case in cases:
         item = {"case_id": case["case_id"], "dataset": case["dataset"]}
-        if case["case_id"] == "EC-05":
-            hits = [r for r in a3_rows if r["plus_answer"] == case.get("original_answer")
-                    and r["swap_answer"] == case.get("swap_answer")]
-            item.update({
-                "matched_a3_rows": [r["qid"] for r in hits],
-                "consistent": bool(hits) and hits[0]["swap_valid_proxy"] is True
-                and hits[0]["gate_action"] == case.get("gate_action"),
-                "case_keys": sorted(case.keys())})
-            out.append(item)
-            continue
         if case["dataset"].startswith("MMLongBench"):
             qid = f"gen_ev::mm::test::{case['doc_id']}::{norm(case['question'])[:40]}"
             row = mixed_mm.get(qid)
@@ -709,18 +682,15 @@ def main():
         L.append(f"- 仓库里仍保留 v1 口径的旧文件 `results/raw/audit_candidates.json`"
                  f"（门槛判定 {a2['legacy_v1_file']['gate']}），与当前口径的文件并存。")
     g = a3["persistent_breakdown"]
-    L += ["", "## 2. A3 反事实门控 pilot（19 题）", "",
-          f"- 汇总字段复算与发布值{yes(a3['match'])}：有效替换 {a3['recomputed']['valid_swap_n']}/19，"
-          f"替换后输出不变 {a3['recomputed']['persistent_n']}/19，其中“有效替换且输出不变” "
-          f"{a3['recomputed']['persistent_valid_n']} 题。",
-          f"- “输出不变”的 {a3['recomputed']['persistent_n']} 题按互斥类别拆开：", ""]
-    L += [f"  - {label}：**{len(g[key])}** 题（{', '.join(g[key]) or '无'}）" for key, label in (
-        ("valid_swap_concrete_answer_persisted", "替换有效，且具体答案没有跟着变——这才是“引用只是装饰”的证据"),
-        ("valid_swap_refused_in_both_worlds", "替换有效，但两种条件下都回答“信息不足”（没有答案可坚持）"),
-        ("invalid_swap_concrete_answer_kept", "替换本身无效，答案不变是正确行为"),
-        ("invalid_swap_refused_in_both_worlds", "替换无效，且两种条件下都回答“信息不足”"))]
-    L += [f"- 有效替换中跟随新证据作答 **{len(a3['followed_new_evidence'])}** 题"
-          f"（{', '.join(a3['followed_new_evidence'])}）。"]
+    L += ["", "## 2. A3 反事实替换输入审计（19 题）", "",
+          f"- 旧规则标记有效 {a3['recomputed']['proxy_valid_n']}/19，其中实际上下文未变化 "
+          f"{a3['recomputed']['proxy_valid_but_noop_n']} 题、发生变化 {a3['recomputed']['proxy_valid_and_changed_n']} 题。",
+          f"- 代理有效且输出不变 {a3['recomputed']['proxy_persistent_n']} 题：两条件均拒答 "
+          f"{a3['recomputed']['persistent_refusal_n']} 题；具体答案不变但输入未变 "
+          f"{a3['recomputed']['persistent_concrete_noop_n']} 题；输入改变但其他页面仍支持原答案 "
+          f"{a3['recomputed']['persistent_concrete_changed_with_redundant_support_n']} 题。",
+          f"- 干净冲突坚持案例 {a3['recomputed']['clean_persistent_conflict_candidate_n']}；"
+          f"离线规则模拟转拒答 {a3['recomputed']['rule_routed_to_refusal_n']} 题，不是模型重跑结果。"]
     L += ["", "## 3. A6 拒答提示消融", "",
           f"- 输出对数 {a6['pairs_n']}；原始回复逐字相同 {a6['raw_identical_n']} 对；"
           f"答案文本不同 {a6['pairs_n'] - a6['answer_text_identical_n']} 对：只是写法不同的 "
@@ -769,7 +739,7 @@ def main():
           f"- 与发布汇总{yes(unans['match'])}：请求 {u['n_requested']} 题，有页面并成功调用 {u['n_with_pages']} 题，"
           f"缺页面 {u['n_skipped']} 题；模型 `{unans['model']}`。",
           f"- 分类：{u['category_counts']}；字面拒答率 {u['literal_refusal_rate']}，实质弃答率 "
-          f"{u['substantive_refusal_rate']}，具体无依据答案率 {u['unsupported_answer_rate']}，"
+          f"{u['substantive_refusal_rate']}，具体非拒答输出率 {u['concrete_nonrefusal_output_rate']}，"
           f"空/无效输出率 {u['malformed_or_empty_rate']}（分母都是 {u['n_with_pages']}，不是 40）。",
           f"- 用 `s28` 的分类规则重新标注，与存档标签不同 {unans['relabel_mismatch_n']} 条。",
           f"- 文档数：{unans['documents_n']} 篇，其中有页面 {unans['documents_with_pages_n']} 篇。"]
@@ -880,11 +850,7 @@ def main():
                      + ("`project/README.md` 仍把旧文件当作输入，需要统一。"
                         if "results/raw/audit_candidates.json" in (root / "README.md").read_text(encoding="utf-8")
                         else "`project/README.md` 已改用新文件，旧文件只是仍留在仓库里，建议归档或注明口径。"))
-    notes.append(f"- A3 的“{a3['recomputed']['persistent_n']}/19 输出不变”包含 "
-                 f"{a3['refused_in_both_worlds_total']} 题两种条件下都拒答、"
-                 f"{len(g['invalid_swap_concrete_answer_kept']) + len(g['invalid_swap_refused_in_both_worlds'])} 题替换无效；"
-                 f"真正“替换有效且具体答案不变”的是 {len(g['valid_swap_concrete_answer_persisted'])} 题。"
-                 "报告摘要与 4.6 节宜按这个拆分表述。")
+    notes.append("- A3 输入有效性审计未产生干净冲突坚持案例；不能把旧规则标记的替换或答案不变直接解释为引用依赖。")
     mixed_test = sliding_mixed["splits"].get("test", {})
     long_rows = [s for s in mixed_test.get("by_document_length", []) if s["group"].startswith("long")]
     if long_rows:

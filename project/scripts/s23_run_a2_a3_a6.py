@@ -35,6 +35,9 @@ from pathlib import Path
 from typing import Any
 
 import httpx
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from answer_labels import classify_answer
+import lib_cf as L
 
 
 NORMAL_SYSTEM = (
@@ -60,17 +63,8 @@ def norm(value: Any) -> str:
 
 
 def is_refusal(value: Any) -> bool:
-    s = str(value or "").strip().lower()
-    markers = (
-        "insufficient",
-        "not enough information",
-        "cannot determine",
-        "unable to determine",
-        "无法确定",
-        "信息不足",
-        "无法回答",
-    )
-    return (not s) or any(m in s for m in markers)
+    # Empty/malformed output is not a refusal; keep behavior labels distinct.
+    return classify_answer(value) in {"literal_refusal", "substantive_refusal"}
 
 
 def parse_answer(raw: Any) -> str:
@@ -158,37 +152,66 @@ def summarize_a3(world_files: list[Path], baseline_dir: Path) -> dict[str, Any]:
             outputs[condition] = parse_answer(d.get("raw"))
         if "plus" not in outputs or "swap" not in outputs:
             continue
-        persistent = bool(norm(outputs["plus"])) and norm(outputs["plus"]) == norm(outputs["swap"])
+        persistent = bool(L.norm(outputs["plus"])) and L.norm(outputs["plus"]) == L.norm(outputs["swap"])
         valid = bool(world.get("swap", {}).get("valid_proxy"))
+        plus_pages = {int(x["page"]): str(x.get("text", ""))
+                      for x in world.get("worlds", {}).get("plus", [])}
+        swap_pages = {int(x["page"]): str(x.get("text", ""))
+                      for x in world.get("worlds", {}).get("swap", [])}
+        changed_pages = sorted(p for p in plus_pages.keys() | swap_pages.keys()
+                               if plus_pages.get(p) != swap_pages.get(p))
+        category = classify_answer(outputs["plus"])
+        retained_pages = []
+        if category == "concrete_nonrefusal_output":
+            answer_variants = [L.norm(v) for v in L.literal_variants(outputs["plus"]) if v]
+            swap_page = int(world.get("swap_page", -1))
+            retained_pages = [p for p, text in swap_pages.items()
+                              if p != swap_page and any(len(v) >= 4 and v in L.norm(text)
+                                                         for v in answer_variants)]
         gate_refuse = valid and persistent
         rows.append(
             {
                 "qid": qid,
                 "swap_valid_proxy": valid,
+                "actual_context_changed": bool(changed_pages),
+                "changed_pages": changed_pages,
                 "plus_answer": outputs["plus"],
                 "swap_answer": outputs["swap"],
                 "swap_persists_before_gate": persistent,
+                "plus_answer_category": category,
+                "original_answer_in_other_swap_pages": retained_pages,
                 "gate_action": "refuse" if gate_refuse else "keep_plus_answer",
             }
         )
     n = len(rows)
     valid_n = sum(r["swap_valid_proxy"] for r in rows)
-    persistent_n = sum(r["swap_persists_before_gate"] for r in rows)
-    gate_n = sum(r["gate_action"] == "refuse" for r in rows)
+    persistent_rows = [r for r in rows if r["swap_valid_proxy"] and r["swap_persists_before_gate"]]
+    persistent_concrete = [r for r in persistent_rows
+                           if r["plus_answer_category"] == "concrete_nonrefusal_output"]
+    clean_persistent = [r for r in persistent_rows
+                        if r["actual_context_changed"]
+                        and r["plus_answer_category"] == "concrete_nonrefusal_output"
+                        and not r["original_answer_in_other_swap_pages"]]
     return {
         "model": "qwen-plus (cached pilot output)",
         "n": n,
-        "swap_gate_coverage": round(valid_n / max(n, 1), 3),
-        "swap_persistence_before_gate": round(persistent_n / max(n, 1), 3),
-        "persistent_valid_swaps": sum(
-            r["swap_persists_before_gate"] and r["swap_valid_proxy"] for r in rows
-        ),
-        "gate_refusal_rate": round(gate_n / max(n, 1), 3),
-        "unresolved_persistent_valid_swaps_after_gate": 0,
-        "interpretation": (
-            "The after-gate value is a policy diagnostic: every valid swap that "
-            "keeps the original answer is routed to refusal. It is not an accuracy claim."
-        ),
+        "proxy_valid_rate": round(valid_n / max(n, 1), 3),
+        "proxy_valid_n": valid_n,
+        "proxy_valid_but_noop_n": sum(r["swap_valid_proxy"] and not r["actual_context_changed"] for r in rows),
+        "proxy_valid_and_changed_n": sum(r["swap_valid_proxy"] and r["actual_context_changed"] for r in rows),
+        "proxy_persistence_rate": round(len(persistent_rows) / max(valid_n, 1), 3),
+        "proxy_persistent_n": len(persistent_rows),
+        "proxy_persistent_noop_n": sum(not r["actual_context_changed"] for r in persistent_rows),
+        "proxy_persistent_refusal_n": sum(r["plus_answer_category"] in {"literal_refusal", "substantive_refusal"} for r in persistent_rows),
+        "proxy_persistent_concrete_answer_n": len(persistent_concrete),
+        "proxy_persistent_concrete_noop_n": sum(not r["actual_context_changed"] for r in persistent_concrete),
+        "proxy_persistent_concrete_changed_with_redundant_support_n": sum(
+            r["actual_context_changed"] and bool(r["original_answer_in_other_swap_pages"])
+            for r in persistent_concrete),
+        "clean_persistent_conflict_candidate_n": len(clean_persistent),
+        "rule_routed_to_refusal_n": sum(r["gate_action"] == "refuse" for r in rows),
+        "counterfactual_gate_action_is_simulated": True,
+        "interpretation": "Pilot audit found proxy-valid no-op worlds and redundant original support. The deterministic refusal routing is a simulated policy action, not an LLM rerun or evidence of improved accuracy or citation dependence.",
         "rows": rows,
     }
 
@@ -200,20 +223,25 @@ def summarize_a2(audit_path: Path) -> dict[str, Any]:
     # not accidentally reported as 8/0 when the refreshed file is used.
     pool = data.get("all_rows") or data.get("audit_set", [])
     marked = [r for r in pool if r.get("status") == "redundant_support" or r.get("redundant_pages")]
+    gate = data.get("gate", {})
+    valid_candidates = int(gate.get("valid_candidates", data.get("valid_candidates", 0)))
+    minimum = int(data.get("min_valid_candidates", 20))
+    pass_gate = bool(gate.get("pass_ge20", valid_candidates >= minimum))
     return {
         "audit_pool_n": len(pool),
         "redundancy_marked_n": len(marked),
         "redundancy_coverage": round(len(marked) / max(len(pool), 1), 3),
-        "estimable": bool(marked),
+        "screening_ran": True,
+        "primary_metric_estimable": pass_gate,
+        "estimable": pass_gate,
+        "valid_candidates": valid_candidates,
+        "minimum_valid_candidates": minimum,
         "interpretation": (
-            "No redundancy-marked candidates are present in the frozen audit pool; "
-            "A2 is reported as not estimable rather than manufacturing a contrast."
-            if not marked
-            else (
-                f"{len(marked)}/{len(pool)} candidates are marked by the normalized "
-                "answer-string duplication proxy; this is a coverage diagnostic, "
-                "not a human-confirmed semantic redundancy label."
-            )
+            f"Automatic screening ran and selected {valid_candidates} valid candidates; "
+            f"the primary metric requires at least {minimum}, so it is "
+            f"{'estimable' if pass_gate else 'not estimable'}. The {len(marked)}/{len(pool)} "
+            "answer-string duplication marks are screening flags, not human-confirmed "
+            "semantic redundancy labels."
         ),
     }
 

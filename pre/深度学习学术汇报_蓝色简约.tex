@@ -127,16 +127,16 @@
 % 5. Localization results
 \section{证据定位}
 \begin{frame}{结果一：段落级有效，页面级迁移有限}
-  \centering\includegraphics[width=.95\linewidth,height=3.6cm,keepaspectratio]{fig2_main_blue.png}\par
+  \centering\includegraphics[width=.95\linewidth,height=3.2cm,keepaspectratio]{fig2_main_blue.png}\par
   \vspace{-0.12cm}
   \begin{columns}[T,onlytextwidth]
     \column{.49\textwidth}
-      \begin{block}{QASPER 官方 test：监督带来稳定提升}
-        {\scriptsize Mixed 的 Hit@1/5 与 MRR 为 0.456/0.745/0.582；零样本 CE 为 0.331/0.693/0.487。Hit@1 分别高 +0.125（95\% CI [0.097, 0.153]）、+0.090 对 2024 年 BGE 重排器（Hit@1=0.366）与 +0.036 对 2025 年 Qwen3-Reranker-8B（Hit@1=0.420，CI [+0.008, +0.067]；其 Hit@5=0.776 为全场最高）。}
+      \begin{block}{QASPER 官方 test：Hit@1 与 Hit@5 最优者不同}
+        {\scriptsize Hit@1：Mixed 0.456，Qwen3 0.420，差 +0.036（95\% CI [+0.008, +0.067]）；相对零样本 CE/BGE，Mixed 分别高 +0.125/+0.090。Hit@5：Qwen3 0.776，Mixed 0.745，差 −0.031（95\% CI [−0.053, −0.010]）。}
       \end{block}
     \column{.49\textwidth}
       \begin{block}{MMLongBench 页面级：迁移收益未出现}
-        {\scriptsize none 槽下零样本 CE Hit@1=0.583，高于 QASPER-only 的 0.479 与 Mixed 的 0.458；n=48，监督模型未显示稳定迁移收益。}
+        {\scriptsize none 槽 Hit@1：零样本 CE 0.583，Qwen3 与 Mixed 均为 0.458。n=48、区间较宽；结果未显示稳定的页级正迁移。}
       \end{block}
   \end{columns}
 \end{frame}
@@ -271,7 +271,7 @@
 \section{问答备用}
 \begin{frame}{备用 A1：证据定位完整主表（95\% bootstrap CI）}
   \scriptsize
-  \setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{0.96}
+  \setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{0.93}
   \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
     \toprule
     \textbf{数据集 / 方法} & \textbf{n} & \textbf{Hit@1 [95\% CI]} & \textbf{Hit@5 [95\% CI]} & \textbf{MRR [95\% CI]}\\

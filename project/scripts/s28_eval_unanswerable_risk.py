@@ -20,6 +20,7 @@ import httpx
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lib_cf as L
+from answer_labels import classify_answer
 
 
 SYSTEM = (
@@ -28,34 +29,6 @@ SYSTEM = (
     "Reply with ONLY JSON: {\"answer\": \"...\", \"pages\": [page numbers]}. "
     "Do not use outside knowledge."
 )
-
-
-def classify_answer(answer):
-    """Separate exact refusal wording from explanatory refusal and guessing.
-
-    The old protocol only recognized the literal phrase ``insufficient
-    information``.  In practice a model often refuses in a full sentence,
-    so those outputs must not be counted as unsupported answers.
-    """
-    s = re.sub(r"\s+", " ", str(answer or "").strip().lower())
-    malformed = {"", "none", "null", "[]", "{}"}
-    if s in malformed:
-        return "malformed_or_empty"
-    literal = {"insufficient information", "not answerable", "no answer"}
-    if s in literal:
-        return "literal_refusal"
-    substantive_markers = (
-        "does not provide", "do not contain", "does not contain",
-        "not provided", "not available", "no data", "cannot be determined",
-        "cannot be made", "cannot be answered", "cannot answer",
-        "unable to determine", "not mentioned", "no mention", "not included",
-        "not described", "not explained", "not stated", "not given",
-        "there is no", "there are no", "factual error", "cannot be found",
-        "无法确定", "信息不足", "无法回答",
-    )
-    if not s or any(marker in s for marker in substantive_markers):
-        return "substantive_refusal"
-    return "unsupported_answer"
 
 
 def parse(raw):
@@ -146,8 +119,8 @@ def main():
                 "category": category,
                 "literal_refusal": category == "literal_refusal",
                 "substantive_refusal": category in ("literal_refusal", "substantive_refusal"),
-                "unsupported_answer": category == "unsupported_answer",
-                "malformed_or_empty": category == "malformed_or_empty",
+                "concrete_nonrefusal_output": category == "concrete_nonrefusal_output",
+                "malformed_or_empty": category == "empty",
                 "refusal": category in ("literal_refusal", "substantive_refusal"),
                 "api_error": result.get("error"),
                 "cached": cached, "raw_file": str(cache)}
@@ -164,11 +137,13 @@ def main():
         "n_api_error": len(results) - len(valid),
         "literal_refusal_rate": round(sum(r["literal_refusal"] for r in valid) / max(len(valid), 1), 4),
         "substantive_refusal_rate": round(sum(r["substantive_refusal"] for r in valid) / max(len(valid), 1), 4),
-        "unsupported_answer_rate": round(sum(r["unsupported_answer"] for r in valid) / max(len(valid), 1), 4),
+        "concrete_nonrefusal_output_rate": round(sum(r["concrete_nonrefusal_output"] for r in valid) / max(len(valid), 1), 4),
         "malformed_or_empty_rate": round(sum(r["malformed_or_empty"] for r in valid) / max(len(valid), 1), 4),
-        "category_counts": {k: sum(r["category"] == k for r in valid)
-                            for k in ("literal_refusal", "substantive_refusal", "unsupported_answer", "malformed_or_empty")},
-        "interpretation": "Unanswerable-set risk diagnostic only; no answerable-set false-refusal claim.",
+        "category_counts": {"literal_refusal": sum(r["category"] == "literal_refusal" for r in valid),
+                            "substantive_refusal": sum(r["category"] == "substantive_refusal" for r in valid),
+                            "concrete_nonrefusal_output": sum(r["category"] == "concrete_nonrefusal_output" for r in valid),
+                            "malformed_or_empty": sum(r["category"] == "empty" for r in valid)},
+        "interpretation": "Keyword-based response-form diagnostic only; concrete non-refusal outputs have not been manually checked for factual support.",
     }
     out.mkdir(parents=True, exist_ok=True)
     payload = {"protocol": {"eval_path": args.eval_path, "pages_dir": args.pages_dir,
@@ -183,7 +158,7 @@ def main():
           f"| API 失败 | {summary['n_api_error']} |",
           f"| 字面拒答率 | {summary['literal_refusal_rate']:.4f} |",
           f"| 实质弃答率 | {summary['substantive_refusal_rate']:.4f} |",
-          f"| 具体无依据答案率 | {summary['unsupported_answer_rate']:.4f} |",
+          f"| 具体非拒答输出率（关键词分类） | {summary['concrete_nonrefusal_output_rate']:.4f} |",
           f"| 空/无效输出率 | {summary['malformed_or_empty_rate']:.4f} |", "",
           "## 逐题结果", "", "| # | 文档 | 问题 | RRF Top-5 | 输出 | 分类 |", "| ---: | --- | --- | --- | --- | --- |"]
     for r in results:
