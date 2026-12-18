@@ -106,6 +106,10 @@ A6 的 qwen-flash 成对结果不能与 qwen-plus 主结果直接合并；它回
 
 端到端扩展评测已完成：QASPER 200 题 × 5 种配置，共 1,000 次生成、998 条有效，使用统一的本地 Qwen2.5-7B-Instruct 生成器。混合模型相对 BM25 的 Hit@5 高 +0.210，但全请求宽松命中为 0.120 对 0.115，配对差 +0.005（按论文聚类 bootstrap 95% CI [−0.036, +0.053]）；答案层差异未获确认。完整结果、拒答分层和逐题配对分析见根目录报告 §4.1–§4.2 与 `results/raw/aq_expanded_200/`。端到端绝对值为描述性点估计，配对差异另附区间。
 
+### 冻结后补充：Qwen3-Reranker-8B 端到端对照
+
+为保证比较使用同一推理栈，Qwen3、BM25 与混合微调各在相同 200 题上重新生成（共 600 条，全部有效），均使用 `Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28`、910B3、bf16、贪心解码。Qwen3 的 Hit@5 为 0.785，与混合微调持平，高于 BM25 的 0.575；其全请求宽松命中为 0.130，BM25 为 0.125、混合微调为 0.110。按论文聚类 bootstrap，Qwen3−BM25 的答案宽松命中差为 +0.005（95% CI [−0.036, +0.048]），Qwen3−混合微调为 +0.020（[−0.005, +0.049]）；区间均含 0。该结果为冻结后的同环境补充，不替换原五配置主表。原主表缓存的模型 revision 与运行栈记录不完整，因此新控制结果独立存档。逐题评分与区间见 `results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/qwen3_paired/`，运行版本见 `results/raw/aq_expanded_200_qwen3_e2e/run_meta.json`。
+
 ## 主结论口径
 
 - MMLongBench：strict1 none 槽下零样本 Cross-Encoder 的 Hit@1/MRR 为 0.583/0.639；Qwen3 与 Mixed 的 Hit@1 点估计均约 0.458。页级样本 n=48，结论限定为未观察到稳定正迁移。
