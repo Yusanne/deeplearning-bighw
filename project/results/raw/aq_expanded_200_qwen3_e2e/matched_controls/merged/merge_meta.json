@@ -1,0 +1,24 @@
+{
+  "purpose": "Post-hoc supplementary paired comparison; frozen 200-question base plus Qwen3 reranker",
+  "base_questions": 200,
+  "addon_questions": 200,
+  "manifest_rows": 600,
+  "config_rows": {
+    "bm25": 200,
+    "mixed": 200,
+    "qwen3_reranker": 200
+  },
+  "unique_answer_records": 600,
+  "missing_answer_records": 0,
+  "answer_lines_read": {
+    "base": 400,
+    "addon": 200
+  },
+  "duplicate_answer_lines_dropped": {},
+  "duplicate_policy": "last record per qid, consistent with s36/s38 scoring",
+  "question_pairing": "doc_id + question_id; exact same 200 questions required",
+  "outputs": {
+    "manifest": "results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_manifest_merged.jsonl",
+    "answers": "results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_answers_merged.jsonl"
+  }
+}

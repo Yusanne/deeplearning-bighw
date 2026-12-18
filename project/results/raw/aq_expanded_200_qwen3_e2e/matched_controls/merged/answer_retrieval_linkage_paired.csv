@@ -1,0 +1,2 @@
+comparison,n_questions,n_documents,delta_all_request_lenient,lenient_ci_low,lenient_ci_high,delta_all_request_em,em_ci_low,em_ci_high
+mixed - bm25,200,161,-0.015,-0.05208456753554502,0.024752475247524754,-0.005,-0.0392156862745098,0.030303030303030304
