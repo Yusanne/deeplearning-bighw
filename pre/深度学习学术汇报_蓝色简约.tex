@@ -69,6 +69,8 @@
       \end{block}
   \end{columns}
   \vspace{0.12cm}
+  {\scriptsize 与已有评测研究的差异：多数工作分别报告检索指标或答案分数；我们把同一批题的证据定位、答案质量与引用依赖放进同一协议下逐题配对。}
+  \vspace{0.08cm}
   \begin{alertblock}{由此形成的研究主线}
     我们先检验公开监督能否提升证据定位，再检验定位收益能否传递到答案质量。
   \end{alertblock}
@@ -249,6 +251,24 @@
     {\scriptsize 冻结协议与独立复核：主表 21 行 × 3 指标逐格重算，点估计 0 处不一致。}\\[0.07cm]
     {\large 谢谢大家，欢迎提问。}
   \end{center}
+\end{frame}
+
+% 10. Member contributions
+\begin{frame}{成员分工}
+  \begin{columns}[T,onlytextwidth]
+    \column{.48\textwidth}
+      \begin{block}{潘雨萱（2024201433）}
+        {\scriptsize 数据管线、监督训练、8 配置基线与评测脚本、云上训练（V100 / 910B3 NPU）、消融与滑窗实验、端到端扩展评测、Evidence Court、图表与报告撰写。}
+      \end{block}
+    \column{.48\textwidth}
+      \begin{block}{张轩晨（2023201244）}
+        {\scriptsize 独立复核：主表逐格重算、bootstrap 回放、扩展集抽样与文档隔离核查、诊断类数字复核；勘误清单、文献核对、误差分析章节与答辩材料。}
+      \end{block}
+  \end{columns}
+  \vspace{0.10cm}
+  \begin{alertblock}{共同}
+    {\scriptsize 评测协议冻结、结论措辞、答辩准备。全部代码、冻结协议与原始结果归档于公开仓库，主表数字由脚本从原始 JSON 自动生成。}
+  \end{alertblock}
 \end{frame}
 
 % Backup slides for Q&A; excluded from the 5-minute talk.
