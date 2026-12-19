@@ -446,11 +446,13 @@ singlelinecheck=off,%
 \captionsetup{figurename=图, tablename=表, font=small, labelfont=bf, skip=2pt, justification=centering}
 \newcommand{\papernote}[1]{\par\smallskip{\footnotesize\color{IronGrey}\textit{注：} #1}\par}
 \newcommand{\tabletitle}[1]{%
-  \par\nointerlineskip\vspace{2pt}%
-  {\small\bfseries #1\par}%
-  \vspace{-\parskip}%
+  \par\vspace{0.6em}%
+  {\noindent\small\bfseries #1\par}%
+  \vspace{0.15em}%
 }
-\setlength{\LTpre}{2pt}
+\setlength\LTleft{\fill}
+\setlength\LTright{\fill}
+\setlength{\LTpre}{6pt}
 \setlength{\LTpost}{5pt}
 \setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
 \setlength{\intextsep}{10pt plus 2pt minus 2pt}
@@ -994,12 +996,27 @@ QASPER 开发切片 & Direct（全文） & 20 & 13 & 0.650 & 0.923 & 0.083 & 0.2
 \end{Highlighting}
 \end{Shaded}
 
-补充基线 Qwen3-Reranker-8B 的复现信息：模型为 Hugging Face \texttt{Qwen/Qwen3-Reranker-8B} 官方权重（模型卡见 {[}36{]}），经实验室 IAH 网关 \texttt{/v1/rerank} 接口调用，调用日期 2026-12-15；输入为 query（"Question: \ldots\textbackslash nAnswer: {[}NO\_ANSWER{]}"）与 RRF Top-20 页面文本（每页截断 3,500 字符），返回按 relevance\_score 排序的候选索引，温度参数不适用；内部网关不单独计费。冻结协议见 \texttt{project/configs/frozen\_protocol.yaml}；数据划分见 \texttt{project/data\_splits/}；训练、评测、消融、误差分析、端到端扩展、案例生成、平滑变体与现代基线脚本为 \texttt{project/scripts/s1–s52}；Qwen3 同栈答案层补充结果、匹配控制和运行环境元数据存于 \texttt{project/results/raw/aq\_expanded\_200\_qwen3\_e2e/}。全部原始结果（含逐方法 bootstrap 置信区间）位于 \texttt{project/results/}。代码与结果仓库：\texttt{github.com/Yusanne/deeplearning-bighw}。API 密钥仅通过环境变量注入，不入库。
+补充基线 Qwen3-Reranker-8B 的复现信息：
+\begin{itemize}
+  \item \textbf{模型}：Hugging Face \texttt{Qwen/Qwen3-Reranker-8B} 官方权重（模型卡见 [36]）；
+  \item \textbf{接口与时间}：实验室 IAH 网关 \texttt{/v1/rerank}，调用日期 2026-12-15；
+  \item \textbf{输入构造}：query 为 "Question: \ldots\textbackslash{}nAnswer: {[}NO\_ANSWER{]}"，documents 为 RRF Top-20 页面文本（每页不超过 3,500 字符）；返回按 relevance\_score 排序的候选索引；
+  \item \textbf{计费}：内部网关，不单独计费。
+\end{itemize}
+冻结协议见 \texttt{project/configs/frozen\_protocol.yaml}；数据划分见 \texttt{project/data\_splits/}；训练、评测、消融、误差分析、端到端扩展、案例生成、平滑变体与现代基线脚本为 \texttt{project/scripts/s1–s52}；Qwen3 同栈答案层补充结果、匹配控制和运行环境元数据存于 \texttt{project/results/raw/aq\_expanded\_200\_qwen3\_e2e/}。全部原始结果（含逐方法 bootstrap 置信区间）位于 \texttt{project/results/}。代码与结果仓库：\texttt{github.com/Yusanne/deeplearning-bighw}。API 密钥仅通过环境变量注入，不入库。
 复核与回归保障：\texttt{project/tests/} 包含 78 项回归测试（判分规则边界、A3 输入有效性重算、配对统计、数据完整性与离线重算逐字节一致），\texttt{results/reproducibility/artifact\_manifest.json} 登记全部结果工件的 SHA-256、生成命令与提交号，并支持漂移检测。
 
 \section{补充结果}\label{ux9644ux5f55-d-ux8865ux5145ux7ed3ux679c}
 
-固定 40 题切片全表、oracle 答案槽与运行时槽一致性分析、长文档滑窗明细、不可回答题逐题分类，以及 QASPER 200 题端到端扩展清单，见 \texttt{project/results/} 下对应 JSON/CSV 文件与 \texttt{MODELARTS\_STEPS.md} 中的训练运行记录。固定 Kimi 表的精确清单、缓存答案、重评分输出与复现命令见 \texttt{project/results/reproducibility/aq\_fixed\_kimi/}。冻结后 Qwen3 同环境答案层补充比较（600 条生成、逐题配对区间及环境元数据）见 \texttt{project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/}。主扩展答案评测的产出为：清单与元信息（\texttt{results/raw/aq\_expanded\_200/}，含种子与分层）、生成结果（\texttt{aqx\_answers\_qwen7b.jsonl}，含缓存输出）、修正评分表（\texttt{results/raw/aq\_expanded\_200/answer\_quality\_rescored/}）、配对分析与论文聚类区间（\texttt{results/raw/aq\_expanded\_200/answer\_retrieval\_linkage\_rescored.md} 及配对 CSV）、Top-5 段落可见性审计（\texttt{answer\_evidence\_visibility.md/csv}）；平滑变体的逐题输出与 γ 敏感性见 \texttt{results/raw/smooth\_mm/} 与 \texttt{results/raw/smooth\_qasper/}。分层表的补充模式为：单证据题已答 EM 0.139--0.182，三证据及以上题在四个检索配置下字面拒答率 0.267--0.467 且已答 EM 均为 0，Direct 下为 0.133 与 0.077。
+补充结果按主题归档（路径均相对 \texttt{project/results/}）：
+\begin{itemize}
+  \item \textbf{开发切片与协议}：固定 Kimi 表的清单、缓存答案与重评分输出见 \texttt{reproducibility/aq\_fixed\_kimi/}；40 题切片仅作开发阶段校验；
+  \item \textbf{端到端扩展主评测}：清单、元信息与生成结果见 \texttt{raw/aq\_expanded\_200/}，修正评分表见 \texttt{answer\_quality\_rescored/}，配对分析与聚类区间见 \texttt{answer\_retrieval\_linkage\_rescored.md}；
+  \item \textbf{可见性审计}：段落级见 \texttt{answer\_evidence\_visibility.md/csv}，答案串级见 \texttt{answer\_sentence\_visibility.md}；
+  \item \textbf{Qwen3 同环境补充}：600 条生成、配对区间与环境元数据见 \texttt{raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/}；
+  \item \textbf{平滑变体}：逐题输出与 γ 敏感性见 \texttt{raw/smooth\_mm/} 与 \texttt{raw/smooth\_qasper/}；
+  \item \textbf{其他}：40 题切片全表、oracle 槽一致性、滑窗明细与不可回答题逐题分类散见对应 JSON/CSV；训练运行记录见 \texttt{MODELARTS\_STEPS.md}。
+\end{itemize}
 
 \textbf{分层补充表（QASPER 200 题，按官方 evidence 数量分层）}
 
