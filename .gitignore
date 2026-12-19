@@ -57,3 +57,7 @@ pre/*.nav
 pre/*.out
 pre/*.snm
 pre/*.toc
+报告.aux
+报告.log
+报告.out
+.typeset/
