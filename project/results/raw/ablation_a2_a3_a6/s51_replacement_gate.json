@@ -1,0 +1,176 @@
+{
+ "protocol": {
+  "gate1": "plus 与 swap 上下文规范化后不同（实际输入变化）",
+  "gate2": "金标答案串在 swap 世界的全部上下文中不可见（规范化包含，变体长度>=4）",
+  "v2_valid": "gate1 AND gate2"
+ },
+ "funnel": {
+  "pilot_questions": 19,
+  "v1_proxy_valid": 13,
+  "v1_false_positive_vs_manual": 6,
+  "gate1_changed": 7,
+  "gate2_removed_after_gate1": 5,
+  "v2_valid": 2
+ },
+ "ablation_v1_vs_v2": {
+  "v1_marked_valid": 13,
+  "v2_marked_valid": 2,
+  "v1_and_v2_agree_valid": 2,
+  "v1_marked_but_v2_rejected": 11,
+  "manual_audit_changed": 7
+ },
+ "rows": [
+  {
+   "qid": "cfw1_001",
+   "v1_proxy_valid": false,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_002",
+   "v1_proxy_valid": false,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_003",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_004",
+   "v1_proxy_valid": true,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_005",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": false
+  },
+  {
+   "qid": "cfw1_006",
+   "v1_proxy_valid": true,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_007",
+   "v1_proxy_valid": false,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_008",
+   "v1_proxy_valid": true,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_009",
+   "v1_proxy_valid": true,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_010",
+   "v1_proxy_valid": false,
+   "gate1_changed": false,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_011",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": false
+  },
+  {
+   "qid": "cfw1_012",
+   "v1_proxy_valid": true,
+   "gate1_changed": false,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_013",
+   "v1_proxy_valid": false,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_014",
+   "v1_proxy_valid": false,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": false
+  },
+  {
+   "qid": "cfw1_015",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": true,
+   "v2_valid": true,
+   "answer_unchanged": false
+  },
+  {
+   "qid": "cfw1_016",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": false
+  },
+  {
+   "qid": "cfw1_017",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": false,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_018",
+   "v1_proxy_valid": true,
+   "gate1_changed": false,
+   "gate2_answer_invisible": true,
+   "v2_valid": false,
+   "answer_unchanged": true
+  },
+  {
+   "qid": "cfw1_020",
+   "v1_proxy_valid": true,
+   "gate1_changed": true,
+   "gate2_answer_invisible": true,
+   "v2_valid": true,
+   "answer_unchanged": false
+  }
+ ]
+}
