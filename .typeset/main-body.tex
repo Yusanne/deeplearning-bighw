@@ -1,0 +1,555 @@
+
+\section{引言}\label{1-ux5f15ux8a00}
+
+检索增强生成（Retrieval-Augmented Generation, RAG）{[}1{]} 是长文档问答的主流技术路线之一。现有评估常聚焦最终答案正确性与检索证据相关性，而证据质量改善能否稳定传递到答案层，仍需要在统一生成协议下开展配对评测。与之配套的另一重要问题是模型对输入证据的依赖程度：可通过修改、删除或补充证据，观察模型输出的变化特征。本研究不将引用格式规范作为评估目标，而是将证据依赖作为探索性干预分析。
+
+本文围绕两个核心研究问题，辅以证据依赖方向的探索性分析：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{RQ1}：依托公开证据标注训练得到的轻量证据重排序器，能否跨数据集、跨证据单位实现有效迁移？
+\item
+  \textbf{RQ2}：证据定位效果提升是否稳定传递至端到端答案质量，还是会被召回覆盖、文档长度、答案格式等因素截断？
+\item
+  \textbf{探索性问题}：自动构造反事实证据时，输出不变可能源于证据冗余、模型未使用证据或干预本身失效；如何低成本区分这几种情形？
+\end{enumerate}
+
+本文分层开展证据定位、答案生成与证据依赖诊断评估，将 Hit@k 作为检索指标独立于答案质量分析。全部对比保持固定的数据划分、提示词与答案槽；MMLongBench-Doc 采用 strict1 页码主口径，QASPER 使用官方段落证据标注；证据定位主结果附带 bootstrap 置信区间，端到端结果以描述性点估计为主，扩展表补充配对差值与聚类 bootstrap 区间。实验过程完整记录全部观测结果，包括未取得提升、提示消融未带来行为变化等负向结果。
+
+本文的核心主张是：证据重排序的效果取决于证据单位与评测指标；检索命中不能替代端到端答案检验；自动反事实干预未经有效性审计时不能作为忠实性证据。本文的贡献是：第一，建立可复现的段落级监督训练和页级、段落级评测流程，并在评测阶段隔离测试金标；第二，在两个公开基准上量化监督收益的适用边界，并通过逐题配对评测检验检索指标与答案质量的关系；第三，对自动证据替换进行输入有效性审计，记录其当前失效模式。冻结后追加的 Qwen3 同环境比较是对第二项发现的补充稳健性检查，不作为独立方法贡献。
+
+论文结构安排如下：第 2 节梳理相关工作；第 3 节介绍实验方法与评测协议；第 4 节汇报实验结果、消融与误差分析；第 5 节总结发现、讨论局限并展望后续方向。
+
+\section{相关工作}\label{2-ux76f8ux5173ux5de5ux4f5c}
+
+\textbf{检索与重排序。} BM25 {[}3{]} 是稀疏检索标准；Dense 检索以双编码器做语义匹配 {[}2{]}；RRF 对多路排名无参数融合 {[}4{]}；Cross-Encoder 在 MS MARCO 等数据上训练后广泛用作重排序器，本研究以 \texttt{cross-encoder/ms-marco-MiniLM-L6-v2} 同时作为零样本基线与微调初始化。与本文的区别：上述方法不使用 QASPER 之外的 evidence 监督做跨证据单位迁移检验。
+
+\textbf{长文档问答基准。} MMLongBench-Doc 提供 135 篇 PDF、1,091 题与页级证据标注，约 22.5\% 题目原生不可回答 {[}19, 20{]}；QASPER 提供 NLP 论文的段落级 evidence 标注 {[}18{]}；MMDocIR 进一步给出多模态检索基准 {[}35{]}。与本文的区别：两类证据单位的指标独立报告，便于分别解读。
+
+\textbf{忠实性与引用评测。} Jacovi 与 Goldberg 区分忠实性与合理性 {[}12{]}；ERASER 以删除/保留检验度量归因 {[}13{]}；ContextCite 将消融归因用于上下文 {[}14{]}；RAGTruth 与 LongCite 评测 RAG 幻觉与细粒度引用 {[}22, 23{]}；知识冲突方向有 Longpre 等 {[}16{]}；ALCE 提供带引用生成的评测协议 {[}9{]}；相关还包括 Self-RAG、CRAG、FLARE {[}6--8{]} 与 RAGAS、SelfCheckGPT、AIS、FActScore {[}10, 11, 15, 21{]}。与本文的区别：这些工作多属离线测量或依赖高成本人工标注，本文在公开 evidence 监督下以低人工成本干预检验引用依赖，并如实报告其证据边界。
+
+\textbf{近期方法学进展与本文定位。} Sun 等 {[}24{]} 将 LLM 用作列表式重排代理，本文未评测该 listwise 设置；BGE-M3 {[}25{]} 与 Qwen3-Embedding {[}26{]} 统一检索与重排基座，bge-reranker-v2-m3 {[}30{]} 与 Qwen3-Reranker-8B {[}26{]} 作为现代成对重排基线纳入零样本比较；Li 等 {[}27{]} 与 RAPTOR {[}28{]} 代表长上下文与检索之争；Joren 等 {[}29{]} 论证上下文不足时的正确行为是弃答，与本文引用依赖诊断同向。本文的定位是互补而非竞争：检验低监督成本重排序的跨证据单位迁移，并给出引用依赖诊断工具与失效模式刻画；不把所用模型或二分类微调包装为新架构，方法学定位是严格控制变量的实证研究。
+
+\section{方法}\label{3-ux65b9ux6cd5}
+
+\subsection{总体框架}\label{31-ux603bux4f53ux6846ux67b6}
+
+整体流程分为候选召回、证据排序和答案评测三层（见图 1）。所有重排方法使用统一候选集合：BM25 与 TF-IDF 分别召回并经 RRF 融合，保留 Top-20 候选；不同实验再比较稀疏检索、稠密检索、RRF 与 Cross-Encoder 重排器。排序器对问题、可选答案槽和候选证据文本计算相关性分数。端到端评测将各配置的 Top-5 证据交给固定生成器并单独评分。诊断实验对候选上下文施加删除、替换或良性增补，并先检查实际输入是否改变；由于替换语义未完成人工复核，诊断结果不用于证明模型忠实性。
+
+为避免将证据定位指标误读为答案指标，端到端评测单独固定生成模型、提示词、温度、Top-5 上下文预算和答案规范化规则。对每个检索方法，取其 Top-5 证据页或段落交给同一生成模型，要求模型仅依据这些上下文输出答案；测试集参考答案只在离线评分阶段使用。MMLongBench-Doc 与 QASPER 分别报告 EM、宽松命中、作答率、实质弃答率、字面拒答率和覆盖率，并在扩展集上报告逐题检索---答案配对关系。完整命令见附录 C；新增的 Qwen3 同环境比较单独存档，不修改冻结的五配置主结果。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_journal_clean.png}
+\end{figure}
+
+\textbf{图 1　实验设计与评测框架。} 上部展示监督来源、重排器变体与两个留出测试集；中部为统一候选召回---证据重排管线；下部为证据定位、检索---答案传递和证据依赖三个评测出口。图中标签采用英文以适应论文版式，完整协议说明见正文。
+
+\subsection{数据与划分}\label{32-ux6570ux636eux4e0eux5212ux5206}
+
+\textbf{MMLongBench-Doc（页级主实验）。} 从本地 samples.json 的 1,082 题中按 \texttt{answer\_format\ ×\ evidence\_sources} 分层抽样（官方当前发布版本为 1,091 题，差 9 题为版本差异） 80 道可回答题（dev 20 / test 60，按文档隔离），另取 40 道原生不可回答题。评测阶段按"可复现文本层"原则过滤：15 题所在文档为扫描件或文本层为空（dev 3、test 12），不计入主表，作为文本抽取失败样本单独记录。最终可评测集合为 dev 17、test 48。需要披露的是：test 中有 3 题任何方法都不可能命中，仍保留在分母中------2 题在 strict1 口径下没有金标页（1 题官方证据页为空，1 题官方证据页为第 0 页），1 题所在文档几乎无文本层（54 页中仅 1 页可检索，金标页不在检索索引内）；这 3 题使所有方法的 Hit@1 上限同减 0.0625，不影响方法间相对比较。
+
+\textbf{页码金标核验与敏感性。} 官方仓库的作者回复明确说明 \texttt{evidence\_pages} 的设计意图是从 1 开始 {[}31{]}，因此主口径将官方页码 \texttt{p} 映射为本地文本页索引 \texttt{p-1}，称为 \texttt{strict1}。但官方仓库的后续 Issue 已公开记录 \texttt{{[}0{]}}、越界页码、印刷页码与 PDF 页索引混用以及疑似错误页标注 {[}32--34{]}；因此 strict1 是按官方设计意图统一对齐的可复现口径，不是经过人工逐题校正的真值。本项目不擅自修改官方字段，异常题保留在共同分母中，并将 \texttt{strict0}（直接使用 \texttt{p}）和 \texttt{dual}（同时使用 \texttt{p-1}、\texttt{p}）作为敏感性分析。MMLongBench test 的公平 none 槽结果如下，完整核验记录见 \texttt{project/results/review/mmlongbench\_page\_convention\_audit.md}。
+
+\begin{longtable}[]{@{}llrr@{}}
+\toprule\noalign{}
+页码口径 & 规则 & 零样本 CE Hit@1 / Hit@5 / MRR & 混合微调 Hit@1 / Hit@5 / MRR \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+strict1（主口径） & \texttt{p\ →\ p-1} & 0.583 / 0.750 / 0.639 & 0.458 / 0.729 / 0.573 \\
+dual（敏感性） & \texttt{p-1} 与 \texttt{p} 均保留 & 0.604 / 0.750 / 0.652 & 0.500 / 0.729 / 0.599 \\
+strict0（敏感性） & \texttt{p\ →\ p} & 0.104 / 0.375 / 0.216 & 0.104 / 0.354 / 0.217 \\
+\end{longtable}
+
+因此页级结论必须限定为``在 strict1 主口径下的结果''：strict0 下两种模型的 Hit@1 相同，说明页码发布质量和 PDF---文本页映射会显著影响绝对值及排序解释。
+
+\textbf{QASPER（段落级监督与留出测试）。} train 集 2,593 题中 2,097 题可映射至官方 evidence 段落（其中 2,096 题进入样本构造），经三种答案槽展开为 60,918 条训练样本；证据定位使用官方 test 全量 1,241 道可映射题（覆盖 405 篇论文）。对包含多个人工答案标注的问题，评测构建脚本按发布顺序选取第一个可回答标注及其 evidence；因此结论对应这一参考标注，不等于对所有标注者答案的完整覆盖。另固定 40 题切片（dev 20 / test 20）用于开发阶段的协议核对和描述性 sanity check，而不是用于选择 checkpoint 或调超参数：两次正式训练日志均记录 \texttt{skip\_eval:\ true}，训练轮数、学习率和 checkpoint 由冻结配置预先固定，没有依据这 20 题 test 结果做模型选择。因此固定 20 题表只作为开发切片的描述性结果，不作为独立测试证据；QASPER 官方 test 的 1,241 题才承担留出测试结论。端到端答案层另按 evidence 数量分层、固定种子 \texttt{20261214} 抽取 200 题作为补充留出测试。两个数据源的证据单位不同，所有指标分别报告。
+
+\textbf{CiteFaith 候选筛查。} 在 Pure-text 题池上按 strict1 规则运行答案串重复代理检测、冲突候选识别与良性页选取。53 个候选中，24 例被自动标记为重复代理，7 例被规则判为替换构造无效，16 例被筛入低冗余候选集，另 6 例因证据不可定位、无文本层或候选较弱而排除。16 例低于冻结协议要求的 20 题门槛，故按预案不估计 CCF-lite 主指标；这些候选没有完成逐题人工语义复核。24 个重复代理也只是规则筛查标签，不代表已确认的语义冗余。
+
+\subsection{训练与答案槽协议}\label{33-ux8badux7ec3ux4e0eux7b54ux6848ux69fdux534fux8bae}
+
+基座模型为 \texttt{cross-encoder/ms-marco-MiniLM-L6-v2}（22M 参数）。训练目标为二分类支持判定：正类为金标证据（QASPER 中为 evidence 段落，MMLongBench-Doc 中为证据页），负类为与金标无内容重叠的高相似候选（硬负例）------QASPER 采用与问题词重叠分数最高的前 8 个非金标段落，MMLongBench-Doc 取自 BM25/TF-IDF/RRF 融合排名的 Top-k 非金标页；并以 \texttt{pos\_weight} 缓解约 1:4.5 的类别不平衡。每个问题构造三种答案槽变体：金标答案（仅训练集可用）、生成模型（qwen-plus）在训练集上产生的答案，以及无答案的纯支持性打分。训练于华为云 ModelArts GPU 完成，共 2 个 epoch，batch size 32，学习率 2e-5，最大长度 512；两个版本的训练量分别为 60,918 条（QASPER-only）与 61,908 条（Mixed，额外包含 15 道页级题 × 三种答案槽共 990 条样本）。QASPER-only 版本训练损失由 0.824 降至 0.546，Mixed 版本由 0.807 降至 0.538。
+
+\textbf{现代零样本重排基线（冻结后追加）。} 为补充 2025 年模型对照，我们以官方 Qwen3-Reranker-8B 作为大规模成对重排器，通过托管接口对 RRF Top-20 候选逐题排序，不参与训练或模型选择。该补充评测覆盖 MMLongBench-Doc test 48 题和 QASPER 官方 test 1,241 题；页级结果按 strict1 页码口径计分，QASPER 结果按官方段落 evidence 计分。官方模型卡提供 Cross-Encoder 的 query-passage 成对评分用法 {[}36{]}；因此本文不将其称作 listwise reranker，也不将此次结果等同于列表式 LLM 重排实验。
+
+防泄漏协议约定：dev/test 文档不进入任何训练集；运行时（评测与诊断）答案槽仅使用生成答案或无答案变体，金标答案槽仅存在于训练集。作为参考，附录报告了金标答案槽（oracle）的结果，但它在 MMLongBench 上并非性能上限（见 4.1 节）。
+
+\subsection{证据依赖诊断协议}\label{34-ux8bc1ux636eux4f9dux8d56ux8bcaux65adux534fux8bae}
+
+先导管线为每题构造原始证据、删除证据、替换证据和加入良性证据四种条件，并观察同一模型输出如何变化。初始替换筛查依赖自动规则。事后逐题比较实际送入模型的页面文本后发现，19 题中旧规则标记的 13 题有 6 题的输入文本实际上没有变化，另 7 题输入发生变化；在输出保持不变的案例中，部分答案仍可由其他保留页支持。仓库没有可审计的人工替换语义标注、交叉复核或一致性统计。因此本实验作为诊断管线的先导与有效性检查报告，不作为模型证据依赖或忠实性的效果证据。
+
+\subsection{评测指标}\label{35-ux8bc4ux6d4bux6307ux6807}
+
+证据定位采用 Hit@1、Hit@5 与 MRR，页级与段落级指标独立报告。端到端生成采用规范化 EM、宽松命中、作答率与覆盖率，并分开报告已答子集和全部请求题：全部请求指标将拒答、空输出及生成失败计为错误。字符串宽松命中要求答案作为完整词或短语出现，纯数值答案按数值比较并保留小数；不使用任意子串命中。扩展集进一步报告已答子集中的 \texttt{P(宽松命中\ \textbar{}\ Hit@5)} 与 \texttt{P(宽松命中\ \textbar{}\ Hit@5\ 未命中)}，以及混合模型相对基线的全请求配对差；区间按论文聚类 bootstrap 估计。逐方法绝对指标区间由 2,000 次 bootstrap 估计；方法间差值使用 paired bootstrap，按论文聚类的端到端区间另行报告。固定端到端表是小样本描述性点估计，扩展表提供统一协议下的配对统计。成本指标包括可训练参数量、固定 CPU 条件下的重排序延迟，以及生成器输入上下文的平均字符数（作为 token 成本的可复核代理，不将字符数称作 token 数）。诊断层只报告自动规则命中、输入实际变化与输出变化等先导检查；不可回答风险采用字面拒答、实质弃答和具体非拒答输出三层形式分类，具体非拒答输出不等同于事实错误。
+
+\subsection{冻结后 Qwen3 的端到端稳健性检查}\label{36-ux51bbux7ed3ux540e-qwen3-ux7684ux7aefux5230ux7aefux7a33ux5065ux6027ux68c0ux67e5}
+
+本文所称``同环境''特指答案生成阶段的同一推理栈；Qwen3 的重排序调用仍通过独立的实验室网关完成，原五配置缓存与本次补充实验也不混合。
+
+证据定位主结果和五配置端到端评测完成后，我们追加一项针对 Qwen3-Reranker-8B 的答案层检查。固定使用与主扩展评测相同的 200 道 QASPER 题、Qwen3 缓存的 Top-5 排序，以及同一 Qwen2.5-7B-Instruct checkpoint revision、提示词、bf16 和贪心解码。为控制运行栈差异，BM25 与混合微调两个对照也在同一环境中重新生成，因此共 600 条输出。此分析不进行提示词、阈值或模型选择；原有五配置结果仍是主要端到端评测，Qwen3 与同环境控制组作为单独的事后稳健性检查。原五配置缓存未保存完整 checkpoint revision 和推理栈，故两轮结果不合并。
+
+\section{实验}\label{4-ux5b9eux9a8c}
+
+\subsection{证据定位结果与迁移（RQ1）}\label{41-ux8bc1ux636eux5b9aux4f4dux7ed3ux679cux4e0eux8fc1ux79fbrq1}
+
+页级主实验在 MMLongBench-Doc test 上进行，strict1 为主口径（口径敏感性见 3.2 节）。
+
+\textbf{表 1　MMLongBench-Doc test（n=48，strict1 gold）}
+
+\begin{longtable}[]{@{}llrrr@{}}
+\toprule\noalign{}
+方法 & 答案槽 & Hit@1 & Hit@5 & MRR \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BM25 & --- & 0.396 & 0.667 & 0.518 \\
+Dense MiniLM（2021） & --- & 0.333 & 0.688 & 0.490 \\
+Dense BGE-M3（2024） & --- & 0.354 & 0.604 & 0.479 \\
+RRF（BM25+TF-IDF） & --- & 0.375 & 0.688 & 0.516 \\
+零样本 Cross-Encoder & none & \textbf{0.583} & 0.750 & \textbf{0.639} \\
+bge-reranker-v2-m3（2024，零样本） & none & 0.479 & 0.750 & 0.592 \\
+Qwen3-Reranker-8B（2025，成对零样本） & none & 0.458 & 0.750 & 0.577 \\
+QASPER-only 微调 & none & 0.479 & 0.750 & 0.590 \\
+混合微调 & none & 0.458 & 0.729 & 0.573 \\
+QASPER-only 微调 & gen & 0.479 & 0.750 & 0.601 \\
+混合微调 & gen & 0.479 & 0.729 & 0.585 \\
+\end{longtable}
+
+\emph{注：} 零样本与微调模型的首要比较采用相同的 none 答案槽，生成答案槽单独列出；页码口径敏感性（dual、strict0）见 3.2 节，不替代 strict1 主表。全部数字与逐方法 95\% 置信区间见 \texttt{project/results/final\_main\_results.md}。
+
+段落级留出测试使用 QASPER 官方 test 全量 1,241 道可映射题。
+
+\textbf{表 2　QASPER 官方 test（n=1,241，无答案槽）}
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+方法 & Hit@1 & Hit@5 & MRR \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BM25 & 0.206 & 0.546 & 0.365 \\
+TF-IDF & 0.210 & 0.544 & 0.366 \\
+RRF & 0.214 & 0.558 & 0.370 \\
+零样本 Cross-Encoder & 0.331 & 0.693 & 0.487 \\
+bge-reranker-v2-m3（2024） & 0.366 & 0.723 & 0.517 \\
+Qwen3-Reranker-8B（2025） & 0.420 & \textbf{0.776} & 0.565 \\
+微调模型（混合训练） & \textbf{0.456} & 0.745 & \textbf{0.582} \\
+\end{longtable}
+
+主实验结果见图 2 与表 1--2。段落级结果稳定且样本充分：监督微调 Hit@1 为 0.456，相对 RRF 的成对增量为 +0.242（95\% CI {[}+0.211, +0.274{]}），相对零样本 Cross-Encoder 为 +0.125（{[}+0.097, +0.153{]}），相对两类现代重排基线分别为 +0.090（{[}+0.060, +0.120{]}）与 +0.036（{[}+0.008, +0.067{]}），区间均不含 0。页级结果则方向相反：strict1 与 none 槽公平比较下，零样本 Cross-Encoder（0.583/0.639）高于混合微调（0.458/0.573），成对差异 −0.125（按题重采样 95\% CI {[}−0.250, 0.000{]}；按文档聚类 {[}−0.250, −0.020{]}）；QASPER-only（0.479）与 Qwen3-Reranker-8B（0.458）同样未超过零样本。strict0 敏感性口径下零样本与混合微调的 Hit@1 均为 0.104，因此页级排序不写成与页码解释无关的普遍结论。指标间还存在分化：Qwen3 的 Hit@5（0.776）为全部配置最高，高于混合微调的 0.745（Mixed−Qwen3 = −0.031，95\% CI {[}−0.053, −0.010{]}），但其首位判别仍显著低于监督微调。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_main_two_panel.png}
+\end{figure}
+
+\textbf{图 2　两数据集证据定位主结果（无答案槽；误差线为 2,000 次 bootstrap 的 95\% 区间）。} (a) 页级（n=48）：零样本 Cross-Encoder 点估计最高；(b) 段落级（n=1,241）：Mixed Hit@1 最高，Qwen3 Hit@5 最高。横轴缩写 CE、BGE、Qwen3、Mixed 见表 2。
+
+在主比较之外，我们报告一个预注册的零训练方法变体及其负结果。受多证据题退化（4.3 节）启发，检验"证据邻接平滑"重排后处理：score′(p) = max(score(p), γ·score(p 的候选集邻页最大值))，γ 在各自 dev 上从冻结网格选出（两个数据源均选出 0.2），test 只评一次。两种证据单位结果一致：Hit@1 逐题不变（构造性：max 传播下最高分页面的第一名位置保持不变），Hit@5 与 MRR 微小但显著下降（QASPER ΔHit@5 {[}−0.022, −0.006{]}）。该负结果说明页级排序的残余瓶颈不在分数层面的后处理。
+
+页级比较的推断方式需要一层修正：同一篇文档的多道题共享页面质量与解析效果，不满足逐题独立假设。按文档整篇重采样（cluster bootstrap）后，混合模型相对零样本的 Hit@1 成对差异 95\% CI 为 {[}−0.250, −0.020{]}，不再包含 0------退化在文档层面系统性存在，而非逐题噪声。
+
+综合三类重排基线对照，结果显示监督重排的迁移表现随证据粒度、标注分布和文档结构而变。RQ1 的回答是：在 QASPER 段落级留出测试中，混合微调模型的 Hit@1 高于传统检索、零样本 Cross-Encoder 及两种现代成对重排基线；但 Qwen3 在 Hit@5 上更优，故不能概括为所有排序指标全面领先。在 MMLongBench 页级测试中，纯段落监督的 QASPER-only 模型 Hit@1 为 0.479，加入 15 道页级训练题的 Mixed 为 0.458，均低于零样本 Cross-Encoder 的 0.583；因此未观察到稳定的段落到页面迁移，也未观察到少量页级补充样本带来改善。文档聚类区间提示该差异并非仅由逐题噪声造成，但证据仍受 42 个文档聚类和 48 道题限制，不能推广为所有页级任务的负迁移。方法学启示是跨证据单位评测应报告聚类稳健区间，并用同槽、同金标的配对比较判断微调收益。
+
+\subsection{检索---答案传递检验（RQ2）}\label{42-ux68c0ux7d22ux7b54ux6848ux4f20ux9012ux68c0ux9a8crq2}
+
+\subsubsection{主要证据：五配置端到端配对评测}\label{ux4e3bux8981ux8bc1ux636eux4e94ux914dux7f6eux7aefux5230ux7aefux914dux5bf9ux8bc4ux6d4b}
+
+端到端评测的主证据来自 QASPER 200 题扩展配对评测：按证据数量分层（138/32/30）、固定种子抽取，BM25、RRF、零样本 CE、混合微调与 Direct 五个配置配对生成。统一生成器为 Qwen2.5-7B-Instruct（昇腾 910B3 本地推理，bf16，温度 0 贪心解码，提示词与固定表协议逐字一致）；998/1,000 条有效，覆盖率 0.990--1.000，失败计入分母。
+
+\textbf{表 3　端到端答案质量扩展评测（QASPER 200 题，Qwen2.5-7B-Instruct 生成，官方参考答案）}
+
+\begin{longtable}[]{@{}lrrrrrrrr@{}}
+\toprule\noalign{}
+检索配置 & 请求 n & 有效 n & 覆盖率 & 作答率 & 已答 EM & 已答宽松命中 & 全请求 EM & 全请求宽松命中 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BM25 & 200 & 200 & 1.000 & 0.745 & 0.114 & 0.154 & 0.085 & 0.115 \\
+RRF & 200 & 200 & 1.000 & 0.715 & 0.126 & 0.147 & 0.090 & 0.105 \\
+零样本 CE & 200 & 200 & 1.000 & 0.830 & 0.120 & 0.151 & 0.100 & 0.125 \\
+混合微调 & 200 & 200 & 1.000 & 0.825 & 0.121 & 0.145 & 0.100 & 0.120 \\
+Direct（全文） & 200 & 198 & 0.990 & 0.879 & 0.155 & 0.167 & 0.135 & 0.145 \\
+\end{longtable}
+
+\emph{注：} 已答指标以有效且实际作答题为分母；全请求指标将拒答、生成失败与空输出计为错误。本表为统一协议下的描述性点估计。
+
+\textbf{表 4　检索---答案配对描述（条件宽松命中率仅在已答题上计算）}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\toprule\noalign{}
+配置 & 检索 Hit@5 & 检索 MRR & P(宽松命中\textbar Hit@5，已答) & P(宽松命中\textbar 未命中，已答) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BM25 & 0.575 & 0.336 & 0.208 & 0.057 \\
+RRF & 0.570 & 0.344 & 0.198 & 0.058 \\
+零样本 CE & 0.690 & 0.479 & 0.182 & 0.067 \\
+混合微调 & 0.785 & 0.590 & 0.153 & 0.107 \\
+\end{longtable}
+
+核心发现是检索层与答案层的脱钩。混合微调的检索 Hit@5 为 0.785，BM25 为 0.575，差 +0.210；答案层按全部请求计宽松命中仅 0.120 对 0.115，配对差 +0.005（按论文聚类 bootstrap 95\% CI {[}−0.036, +0.053{]}），区间覆盖 0；已答子集宽松命中为 0.145 对 0.154。条件比例呈同向模式："命中且已作答"题的宽松命中率 BM25 为 0.208、混合微调为 0.153，仅作描述。这一脱钩至少存在两种待区分的解释：其一，Hit@k 只度量金标证据是否进入前列，不度量进入上下文的证据是否足以回答问题（指标充分性）；其二，证据充分时生成模型仍可能存在利用瓶颈（多证据整合、表格内容、长上下文注意力）。Top-5 可见性审计为区分二者提供了部分证据：混合模型 157 道 Hit@5 题中 152 道至少有一个完整标注段落进入上下文（提示指标充分性并非唯一瓶颈），5 道只出现被截断段落（覆盖不足的少数情形）。两个逐题例子展示不同的传递失败路径：
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+案例 & 检索与答案 & 可观察到的错误 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+单证据：Twitter 用户类别 & Top-5 为 {[}3, 0, 14, 6, 5{]}，唯一金标段落 3 排第一；问题问用户数据集特征，模型回答语料来源与样本规模。 & 金标段落同时写明三类的数量和比例，模型未抽取问题所需事实。 \\
+多证据：模型使用的显著特征 & 金标段落 {[}15,16,17{]}，Top-5 含 {[}15,17{]}；模型列出 unigrams、bigrams、人工词典与情感嵌入，漏掉 word2vec。 & Top-5 命中两段金标但漏掉段落 16，答案只覆盖部分所需要点。 \\
+\end{longtable}
+
+\subsubsection{冻结后现代重排器的同一答案生成推理栈稳健性检查}\label{ux51bbux7ed3ux540eux73b0ux4ee3ux91cdux6392ux5668ux7684ux540cux4e00ux7b54ux6848ux751fux6210ux63a8ux7406ux6808ux7a33ux5065ux6027ux68c0ux67e5}
+
+主评测完成后，我们对 Qwen3-Reranker-8B 做一次冻结后补充比较。三组使用相同的 200 道题、同一 Qwen2.5-7B-Instruct checkpoint revision、提示词、bf16 与贪心解码；BM25 与混合微调的 400 条控制输出也在本轮重跑。Qwen3 相对 BM25 的 Hit@5 提高 +0.210（95\% CI {[}+0.141, +0.277{]}），相对混合微调持平；两项答案差的区间均包含 0。由于原五配置缓存缺少精确 checkpoint revision 和完整推理栈，本轮控制组全请求宽松命中（BM25 0.125、混合微调 0.110）与主表（0.115、0.120）略有差异。因此本结果只作为同环境稳健性检查单独报告，不覆盖或混算冻结主表。
+
+\textbf{表 5　冻结后补充：同一答案生成推理栈下的 Qwen3 与关键对照点估计（QASPER 200 题）}
+
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+检索配置 & 请求 n & 覆盖率 & 作答率 & 全请求 EM & 全请求宽松命中 & Hit@5 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+BM25（同一答案生成推理栈重跑） & 200 & 1.000 & 0.750 & 0.100 & 0.125 & 0.575 \\
+混合微调（同一答案生成推理栈重跑） & 200 & 1.000 & 0.830 & 0.095 & 0.110 & 0.785 \\
+Qwen3-Reranker-8B & 200 & 1.000 & 0.865 & 0.100 & 0.130 & 0.785 \\
+\end{longtable}
+
+\textbf{表 6　Qwen3 相对同一答案生成推理栈对照的同题配对差值（95\% CI）}
+
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+比较 & 题数 & 论文数 & 全请求宽松命中差 & 全请求 EM 差 & Hit@5 差 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Qwen3 − BM25 & 200 & 161 & +0.005 {[}−0.036, +0.048{]} & +0.000 {[}−0.035, +0.036{]} & +0.210 {[}+0.141, +0.277{]} \\
+Qwen3 − 混合微调 & 200 & 161 & +0.020 {[}−0.005, +0.049{]} & +0.005 {[}−0.020, +0.031{]} & +0.000 {[}−0.054, +0.055{]} \\
+\end{longtable}
+
+\emph{注：} 表 5--6 使用 checkpoint \texttt{Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28}、Ascend 910B3、bf16 贪心解码；200 个 Qwen3 请求与 400 个 BM25/Mixed 控制请求全部有效。逐题输出、运行日志、版本信息和评分脚本输出见 \texttt{project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/} 与其上级目录。
+
+\subsubsection{固定切片端到端结果（开发性描述）}\label{ux56faux5b9aux5207ux7247ux7aefux5230ux7aefux7ed3ux679cux5f00ux53d1ux6027ux63cfux8ff0}
+
+固定端到端表使用另一生成器（kimi-k3.1-pro，温度 0），在 MMLongBench test（n=48）与 QASPER 开发切片（n=20）上生成，评分规则复核收紧后重算（表 7；复现材料见 \texttt{results/reproducibility/aq\_fixed\_kimi/}）。QASPER 20 题仅用于开发期协议核对，不作为独立测试证据；两个切片覆盖率为 0.60--0.94，均为小样本描述性结果。Direct 作答率最高（0.775/0.923），但全请求宽松命中未在两个切片同时占优。
+
+\textbf{表 7　固定端到端答案质量（kimi-k3.1-pro 生成；MMLongBench 采用 strict1 页码口径，QASPER 采用官方参考答案；描述性）}
+
+\begin{longtable}[]{@{}llrrrrrrrr@{}}
+\toprule\noalign{}
+数据集 & 检索配置 & 请求 n & 有效 n & 覆盖率 & 作答率 & 已答 EM & 已答宽松命中 & 全请求 EM & 全请求宽松命中 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+MMLongBench & BM25 & 48 & 45 & 0.938 & 0.578 & 0.192 & 0.423 & 0.104 & 0.229 \\
+MMLongBench & 零样本 CE & 48 & 42 & 0.875 & 0.643 & 0.259 & 0.556 & 0.146 & 0.312 \\
+MMLongBench & 混合微调 & 48 & 42 & 0.875 & 0.619 & 0.269 & 0.615 & 0.146 & 0.333 \\
+MMLongBench & Direct（全文） & 48 & 40 & 0.833 & 0.775 & 0.258 & 0.548 & 0.167 & 0.354 \\
+QASPER 开发切片 & BM25 & 20 & 13 & 0.650 & 0.692 & 0.111 & 0.222 & 0.050 & 0.100 \\
+QASPER 开发切片 & 混合微调 & 20 & 13 & 0.650 & 0.769 & 0.100 & 0.300 & 0.050 & 0.150 \\
+QASPER 开发切片 & Direct（全文） & 20 & 13 & 0.650 & 0.923 & 0.083 & 0.250 & 0.050 & 0.150 \\
+\end{longtable}
+
+\emph{注：} 完整 16 行（含 Dense、RRF、QASPER-only 等）见附录 D 所引 \texttt{results/reproducibility/aq\_fixed\_kimi/} 与 \texttt{results/tables/}；bge-reranker-v2-m3 尚未进入端到端生成评测。此表使用不同生成器和小样本切片，不参与主结论的效应推断。
+
+综合表 3--7，RQ2 的主要证据来自表 3--4：主五配置评测中，混合模型的 Hit@5 比 BM25 高 +0.210，但全请求宽松命中差为 +0.005（95\% CI {[}−0.036, +0.053{]}），没有区间外确认的答案收益。表 5--6 的 Qwen3 同环境比较复现了相同方向：其 Hit@5 比 BM25 高 +0.210，但答案差为 +0.005（{[}−0.036, +0.048{]}）；对混合模型的答案差为 +0.020（{[}−0.005, +0.049{]}），区间均包含 0。表 7 的小样本固定切片仅作描述性参照。整体结果支持分开报告检索和答案指标，但不证明检索排序变化导致答案变化。多证据题拒答、段落可见性审计与逐题失败案例提供描述性线索，不能单独建立因果机制。案例见 \texttt{project/results/error\_analysis/answer\_failure\_cases.md}。
+
+\subsection{稳健性与误差瓶颈分析}\label{43-ux7a33ux5065ux6027ux4e0eux8befux5deeux74f6ux9888ux5206ux6790}
+
+页级与段落级的失败可以拆成四个瓶颈，按证据流顺序排列。
+
+\textbf{瓶颈一：候选召回（13/48 未进 Top-5 的三类归因）。} 8 题的金标页根本不在 RRF Top-20 候选中------重排序无从补救；2 题在候选集中但被重排到 Top-5 之外------这是重排器本身的直接失败证据；3 题属金标为空或文本索引缺失（3.2 节披露的结构性不可命中题，保留在共同分母中）。未命中题以证据来源含表格者为主（12/13，全部 test 为 38/48），对应瓶颈四。
+
+\textbf{瓶颈二：输入截断。} 滑窗对照（1,200 字符、步长 900，窗口最大分）下混合模型 test Hit@1 由 0.479 升至 0.563（成对增量 +0.083，95\% CI {[}−0.063, +0.208{]}），短文档 0.583→0.667、中等文档 0.519→0.667，但 \textgreater100 页文档反降至 0.111------截断是中等长度文档的部分错误来源，不能修复召回缺失。
+
+\textbf{瓶颈三：多证据跨页整合。} 按金标证据数量分层，单证据题 Hit@1=0.629（n=35，dev 与 test 合并），2--4 页多证据题仅 0.407（n=27）；200 题扩展集中多证据题在检索配置下的字面拒答率升至 0.267--0.467 且已答 EM 为 0（Direct 为 0.133）。跨页整合是独立于文档长度的失败维度。
+
+\textbf{瓶颈四：表格证据。} 未命中题以证据来源含表格为主（12/13），文本抽取视图对表格的覆盖限制（见结论边界 (5)）在此显形。
+
+按文档长度分层的结果（图 3）是上述瓶颈的汇总表现：dev 与 test 合并（n=65）下 \textgreater100 页 Hit@1 为 0.300、21--100 页 0.467、≤20 页 0.720；QASPER 扩展集同样退化（0.225/0.453/0.612）。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_length_two_panel.png}
+\end{figure}
+
+\textbf{图 3　按文档（段落）长度分层的 Hit@1：两个数据源一致呈长文档退化；柱下标注各分组样本数，结果为描述性分层统计。}
+
+定性方面，\texttt{s32\_build\_evidence\_case\_pack.py} 从冻结结果生成 4 个可复核检索案例（\texttt{results/error\_analysis/}），覆盖候选召回失败与学习型重排序退化等模式；案例仅作定性解释，EC-02 显示混合模型在个别问题上会丢失 RRF 已命中的证据。
+
+\subsection{探索性证据依赖与不可回答风险}\label{44-ux63a2ux7d22ux6027ux8bc1ux636eux4f9dux8d56ux4e0eux4e0dux53efux56deux7b54ux98ceux9669}
+
+本节合并反事实干预先导、自动筛查与不可回答题行为分析。本节评估的对象是自动反事实干预方案本身的有效性：在这个设置下，它不足以可靠地评估模型忠实性。
+
+反事实先导为 19 题构造原始证据、删除证据、替换证据和无关增补四种证据条件。输入级逐题复核发现：旧自动规则标记有效的 13 题中 6 题的实际输入没有变化（6/13，46.2\%），7 题输入确实变化。8 道输出不变的案例分解为：2 道前后均拒答、4 道输入未变、2 道虽替换页已变但原答案仍可由其他保留页支持------即没有形成"输入确实改变、原答案不再可见、模型仍坚持原答案"的干净冲突案例。据此可将自动替换规则的失效方式归纳为三类：规则假阳性、文档内重复混淆、拒答混淆。这三类失效模式是后续构建引用忠实性基准的前置知识；良性增补条件下输出保持率 100\% 亦仅作该先导的描述性结果。
+
+自动筛查层面，53 个候选中 24 个被答案串规则标记为重复代理（45.3\%，筛查覆盖率而非语义冗余率），16 个低冗余候选低于冻结协议的 20 题门槛且未完成人工语义复核，CCF-lite 主指标按预案不估计。提示消融（A6）在同一样本与提示设置下比较基础与加严拒答指令：76 对输出拒答行为无差异（57 对逐字相同，7 对答案数值变化），即在本实验设置下该提示调整未观测到拒答行为变化，不排除其他提示设计有效。
+
+不可回答题风险分析覆盖 28 道具备可复现文本层的原生不可回答题：字面拒答 0\%，实质弃答 50\%，具体非拒答输出 42.9\%（12/28）：该分类仅记录作答行为，不直接判定事实正误，空或无效输出 7.1\%。该分布说明无答案场景中拒答与作答形式并存，提供风险线索，但不足以评估事实错误率。
+
+\subsection{计算成本}\label{45-ux8ba1ux7b97ux6210ux672c}
+
+为补充成本指标，在固定 CPU 条件（Intel Xeon Silver 4510，PyTorch 2.14.0+cpu，4 线程，批量 16，最长 512 token）下对两种重排序器做微基准：100 个真实问句---段落对，10 次计时取中位，不计模型加载。
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+重排序器 & 参数量 & 单对延迟中位数 & 吞吐量 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+零样本 MiniLM Cross-Encoder & 22.71M & 27.01 ms & 37.02 对/s \\
+混合微调 MiniLM Cross-Encoder & 22.71M & 27.10 ms & 36.90 对/s \\
+\end{longtable}
+
+微调未增加参数，也未测得可辨别的推理开销差异；该基准不代表 GPU/NPU 部署延迟。生成阶段 Qwen2.5-7B 在 910B3 上运行，日志未保留可比的单题墙钟时间，故不报告生成延迟。作为输入规模代理，200 题清单中各配置的平均上下文字符数为：BM25 3,401、RRF 3,352、零样本 CE 3,411、混合微调 3,272、Direct 23,123（约为混合微调 Top-5 的 7.1 倍）。字符数与 token 数不同，仅用于比较输入规模，不据此推算费用。
+
+\section{结论}\label{5-ux7ed3ux8bba}
+
+针对 RQ1，基于 QASPER 段落级证据标注微调的轻量 Cross-Encoder 在段落级留出测试上取得稳定提升------Hit@1 0.456，较零样本 Cross-Encoder +0.125（95\% CI {[}+0.097, +0.153{]}），较 2024 与 2025 两代成对重排基线分别 +0.090 与 +0.036，区间均不含 0。跨到 MMLongBench-Doc 页级设置时，纯段落监督 QASPER-only 的 Hit@1 为 0.479，加入 15 道页级训练题的 Mixed 为 0.458，均低于 strict1 口径下零样本 Cross-Encoder 的 0.583；文档聚类区间 {[}−0.250, −0.020{]} 显示 Mixed 与零样本之间的差异在文档层面系统性存在。该页级结果受样本规模、页码标注口径与文档结构（表格、跨页证据）共同约束，不宜泛化为普遍的负迁移结论。
+
+针对 RQ2，主五配置评测中混合模型的 Hit@5 为 0.785，BM25 为 0.575；但全请求宽松命中差仅 +0.005（95\% CI {[}−0.036, +0.053{]}），没有区间外确认的答案收益。冻结后同环境补充中，Qwen3 的 Hit@5 同样比 BM25 高 +0.210，答案层仍未见区间外确认的差异（Qwen3−BM25 宽松命中差 +0.005，{[}−0.036, +0.048{]}；Qwen3−混合微调 +0.020，{[}−0.005, +0.049{]}）。因此本文将发现限定为``检索优势未稳定传递到答案层''，不将观察到的相关性解释为因果效应。分层分析提示，多证据整合困难、表格证据文本覆盖不足、长文档召回失败以及生成模型对证据的利用瓶颈，可能共同构成 RAG 链路中的误差来源；当前实验尚不能确认各因素的相对贡献。
+
+证据依赖与忠实性评测的先导实验显示，直接依靠自动规则构造反事实证据存在 46.2\%（6/13）的输入假阳性率，难以生成干净的冲突干预案例；在完成人工语义复核与干预有效性审计之前，该类自动干预方案不能可靠用于量化模型证据依赖。诊断层的实际交付是四种证据条件的干预管线、输入有效性审计与逐例可复核的 Evidence Court 工件。
+
+上述结论的适用范围：页级实验基于 48 题小样本与 strict1 口径，用于展示证据单位切换的评测风险，核心证据来自 QASPER 千题留出测试；固定 Kimi 表、冻结五配置 Qwen2.5 表与冻结后 Qwen3 同环境补充分别报告，不混合其缓存口径；主五配置缓存未保存完整 checkpoint revision 与推理栈，补充对照因此单独呈现，不能据此改写主表。评分规则经复核收紧，扩展集以首个可映射证据标注为参考；全部结果基于文本抽取视图，与多模态检索基准 {[}35{]} 不可直接比较；重复代理比例为筛查覆盖率，反事实干预为未完成人工语义复核的先导。方法上本研究属受控实证与诊断，覆盖主流零样本重排基线，暂未纳入 LLM listwise 重排范式，不提出新型重排架构。
+
+后续工作按当前发现排序：在更大规模页级监督数据上重复迁移实验；引入表格序列化与跨页证据整合以缓解多证据与表格瓶颈；修正替换构造规则并扩大经有效性审计的反事实诊断集；比较不同生成器与答案校准策略对传递断点的影响。研究过程中被尝试、被修正乃至被放弃的探索整理于附录 E。
+
+\section*{参考文献}\label{6-ux53c2ux8003ux6587ux732e}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Lewis P, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS 2020.
+\item
+  Karpukhin V, et al. Dense Passage Retrieval for Open-Domain Question Answering. EMNLP 2020.
+\item
+  Robertson S, Zaragoza H. The Probabilistic Relevance Framework: BM25 and Beyond. Foundations and Trends in Information Retrieval, 2009.
+\item
+  Cormack G, Clarke C, Buettcher S. Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods. SIGIR 2009.
+\item
+  Liu N F, et al. Lost in the Middle: How Language Models Use Long Contexts. TACL 2024.
+\item
+  Asai A, et al. Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. ICLR 2024.
+\item
+  Yan S Q, et al. Corrective Retrieval Augmented Generation. arXiv:2401.15884, 2024.
+\item
+  Jiang Z, et al. Active Retrieval Augmented Generation. EMNLP 2023.
+\item
+  Gao T, et al. Enabling Large Language Models to Generate Text with Citations (ALCE). EMNLP 2023.
+\item
+  Es S, et al. RAGAS: Automated Evaluation of Retrieval Augmented Generation. EACL 2024 (demo).
+\item
+  Manakul P, et al. SelfCheckGPT: Zero-Resource Black-Box Hallucination Detection for Large Language Models. EMNLP 2023.
+\item
+  Jacovi A, Goldberg Y. Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness? ACL 2020.
+\item
+  DeYoung J, et al. ERASER: A Benchmark to Evaluate Rationalized NLP Models. ACL 2020.
+\item
+  Cohen-Wang B, et al. ContextCite: Attributing Model Generation to Context. NeurIPS 2024.
+\item
+  Rashkin H, et al. Measuring Attribution in Natural Language Generation Models. Computational Linguistics, 2023.
+\item
+  Longpre S, et al. Entity-Based Knowledge Conflicts in Question Answering. EMNLP 2021.
+\item
+  Shi F, et al. Large Language Models Can Be Easily Distracted by Irrelevant Context. ICML 2023.
+\item
+  Dasigi P, et al. A Dataset of Information-Seeking Questions and Answers Anchored in Research Papers (QASPER). NAACL 2021.
+\item
+  Ma Y, et al. MMLongBench-Doc: Benchmarking Long-Context Document Understanding with Visualizations. NeurIPS 2024.
+\item
+  Wang Z, et al. MMLongBench: Benchmarking Long-Context Vision-Language Models Effectively and Thoroughly. NeurIPS 2025.
+\item
+  Min S, et al. FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation. EMNLP 2023.
+\item
+  Niu C, et al. RAGTruth: A Hallucination Corpus for Developing Trustworthy Retrieval-Augmented Language Models. ACL 2024.
+\item
+  Zhang J, et al. LongCite: Enabling LLMs to Generate Fine-grained Citations in Long-Context QA. Findings of ACL 2025.
+\item
+  Sun W, et al. Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents. Proceedings of EMNLP 2023, pp. 14918--14937. DOI: 10.18653/v1/2023.emnlp-main.923. \url{https://aclanthology.org/2023.emnlp-main.923/}.
+\item
+  Chen N, et al. M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation. arXiv:2402.03216, 2024.
+\item
+  Zhang Y, et al. Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models. arXiv:2506.05176, 2025.
+\item
+  Li Z, et al. Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach. EMNLP 2024.
+\item
+  Sarthi P, et al. RAPTOR: Recursive Abstractive Processing for Tree-Organized Retrieval. ICLR 2024.
+\item
+  Joren H, et al. Sufficient Context: A New Lens on Retrieval Augmented Generation Systems. ICLR 2025.
+\item
+  BAAI. BGE-Reranker-v2-m3 Model Card. Hugging Face, 2024. huggingface.co/BAAI/bge-reranker-v2-m3.
+\item
+  Ma Y, et al. MMLongBench-Doc official repository and dataset README. 2024. \url{https://github.com/mayubo2333/MMLongBench-Doc}.
+\item
+  MMLongBench-Doc Issue \#6. What is the start number of evidence\_pages? \url{https://github.com/mayubo2333/MMLongBench-Doc/issues/6}.
+\item
+  MMLongBench-Doc Issue \#12. Inconsistent page numbering in golden annotations. \url{https://github.com/mayubo2333/MMLongBench-Doc/issues/12}.
+\item
+  MMLongBench-Doc Issue \#13. Clarification and possible corrections for evidence\_page annotations. \url{https://github.com/mayubo2333/MMLongBench-Doc/issues/13}.
+\item
+  Wang Z, et al. MMDocIR: Benchmarking Multimodal Retrieval for Long Documents. Proceedings of EMNLP 2025, pp. 30971--31005. \url{https://aclanthology.org/2025.emnlp-main.1576/}.
+\item
+  Qwen. Qwen3-Reranker-8B Model Card. Hugging Face. \url{https://huggingface.co/Qwen/Qwen3-Reranker-8B}.
+\end{enumerate}
+
+ppendix
+\section{AI 使用说明}\label{ux9644ux5f55-a-ai-ux4f7fux7528ux8bf4ux660e}
+
+本项目全程使用 AI 辅助：Claude Code 承担脚手架搭建、实验管线、数据分析与文档起草，Codex 承担交叉评审。以下记录关键案例。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{采纳}：Codex 指出训练脚本若在运行时使用金标答案将构成数据泄漏。经核实采纳，冻结为"运行时只使用生成或无答案槽、金标槽仅限训练集"的协议，并追加 oracle 槽与运行时槽的一致性分析。
+\item
+  \textbf{采纳}：Codex 主张正式训练不应在本机 CPU 长时间运行，应按协议在华为云 GPU 执行。采纳并完成迁移，本机仅保留分钟级冒烟验证。
+\item
+  \textbf{未采纳}：AI 曾建议将段落级留出测试扩展至 LongDocURL（约 9.98 GB 图像档并需 OCR）。经成本与任务独立性分析------该任务与 MMLongBench-Doc 同属 MMLongBench 族，且页面为图像、无文本层------放弃该方案，保留官方 QASPER 作为段落级训练与留出测试基准。
+\item
+  \textbf{修正 AI 产出}：A6 消融初步结果显示四种证据条件的输出高度相似，疑似缓存错误；经逐对核查提示词 token 数与全部 76 对输出，确认拒答行为无差异，但有 7 处答案数值变化，遂按``行为无差异、局部数值变化''如实报告。
+\item
+  \textbf{成本与错误案例收口}：Codex 辅助编写 MiniLM CPU 成本微基准脚本，并从已冻结的 200 题清单和逐题生成输出中筛选``命中证据但答案错误''的案例；脚本在本机运行后生成原始计时 JSON，报告仅呈现可复核的 CPU 微基准和上下文字符数，不推算未记录的 NPU 生成耗时或 token 费用。
+\item
+  \textbf{评分与诊断复核}：针对独立评审指出的宽松答案匹配和反事实替换有效性问题，Codex 辅助修改评分器与输入审计脚本，并仅用已缓存输出重算固定答案表、200 题配对统计和 A3 输入有效性；本次没有重新训练模型或调用生成 API。
+\item
+  \textbf{冻结后 Qwen3 端到端复核}：在现代重排器已进入证据定位表、但缺少答案层对照时，Codex 协助构造 Qwen3 的 Top-5 生成清单，并建议在同一推理栈重跑 BM25/Mixed 控制以避免框架差异混入比较。潘雨萱确认追加范围后，完成 600 条同题生成、聚类区间计算与报告整合；旧五配置主表保留，控制组与旧缓存的点估计差异作为局限披露。
+\end{enumerate}
+
+\section{队员分工与 AI 使用补充}\label{ux9644ux5f55-b-ux961fux5458ux5206ux5de5ux4e0e-ai-ux4f7fux7528ux8865ux5145}
+
+\textbf{队员分工（按实际交付）}
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+成员 & 实际负责 & 仓库内可查的交付 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+潘雨萱（2024201433） & 数据管线、训练、基线与评测脚本、华为云训练、A2/A3/A6 消融、滑窗与不可回答题实验、Evidence Court、Qwen3 端到端同栈补充复核、图表、报告草稿 & \texttt{project/scripts/s1–s52}、\texttt{configs/}、训练日志、主结果表、\texttt{figures/}、\texttt{报告草稿.md} \\
+张轩晨（2023201244） & 独立复核（主表逐格重算、bootstrap 回放、扩展集筛选与文档隔离核查、诊断类数字复核）、勘误清单、文献核对、误差分析章节、答辩材料 & \texttt{project/scripts/zhang\_*.py}、\texttt{project/results/review/}、\texttt{project/results/error\_analysis/}、答辩讲稿与问答 \\
+共同 & 协议冻结、结论措辞、答辩 & 主结果表、论文、PPT \\
+\end{longtable}
+
+\section{运行命令与资产}\label{ux9644ux5f55-c-ux8fd0ux884cux547dux4ee4ux4e0eux8d44ux4ea7}
+
+以下命令从仓库根目录执行；将 \texttt{PY} 设为已安装依赖的 Python 解释器，并将 \texttt{QWEN\_MODEL\_DIR} 替换为 ModelArts 上的 Qwen2.5-7B-Instruct 本地目录。原五配置扩展表留存的运行记录为昇腾 910B3、PyTorch 2.1.0、torch-npu 2.1.0、CANN 7.0.RC1；冻结后 Qwen3 同环境补充使用 Python 3.11.10、PyTorch 2.1.0、torch-npu 2.1.0.post17、Transformers 4.51.3、CANN 8.3.RC1。模型固定为 \texttt{Qwen/Qwen2.5-7B-Instruct@a09a35458c702b33eeacc393d103063234e8bc28}，bf16、贪心解码。运行训练与评测前需按 README 准备数据、checkpoint 和硬件环境。
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PY}\OperatorTok{=}\NormalTok{python3.11}
+\VariableTok{QWEN\_MODEL\_DIR}\OperatorTok{=}\NormalTok{/path/to/Qwen2.5{-}7B{-}Instruct  }\CommentTok{\# 替换为 ModelArts 上的模型目录}
+\CommentTok{\# 训练混合 Cross{-}Encoder（需 CUDA GPU 及已经构造的训练输入）}
+\VariableTok{GOLD\_BASE\_MODE}\OperatorTok{=}\NormalTok{strict1 }\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s16\_train\_formal.py }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}pairs}\NormalTok{ project/results/raw/mixed\_train\_pairs.jsonl }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}gen}\NormalTok{ project/results/raw/gen\_answers\_train.jsonl }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}manifest}\NormalTok{ project/results/raw/gen\_manifest\_train.jsonl }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}out}\NormalTok{ /tmp/formal\_mixed\_reproduction }\AttributeTok{{-}{-}epochs}\NormalTok{ 2 }\AttributeTok{{-}{-}max{-}length}\NormalTok{ 512 }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}batch{-}size}\NormalTok{ 32 }\AttributeTok{{-}{-}device}\NormalTok{ cuda}
+\CommentTok{\# 评测页级/段落级证据定位（以已训练 checkpoint 为例）}
+\VariableTok{GOLD\_BASE\_MODE}\OperatorTok{=}\NormalTok{strict1 }\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s17\_eval\_reranker.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/models/formal\_mixed/epoch2.pt project/data\_splits/eval\_main80.json }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/data/pages /tmp/mm\_eval }\AttributeTok{{-}{-}device}\NormalTok{ cuda}
+\CommentTok{\# 在 ModelArts 生成扩展答案，再评分并计算检索—答案配对统计}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s40\_gen\_local\_qwen\_npu.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200/aq\_manifest\_expanded.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /tmp/aq\_answers\_qwen7b.jsonl }\StringTok{"}\VariableTok{$QWEN\_MODEL\_DIR}\StringTok{"}\NormalTok{ 8}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s36\_score\_answer\_quality.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200/aq\_manifest\_expanded.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /tmp/aq\_answers\_qwen7b.jsonl /tmp/aq\_scored}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s38\_answer\_retrieval\_linkage.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200/aq\_manifest\_expanded.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  /tmp/aq\_answers\_qwen7b.jsonl /tmp/answer\_linkage.md}
+\CommentTok{\# 冻结后 Qwen3 端到端补充比较：构建 Qwen3 与同栈 BM25/Mixed 清单}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s49\_build\_answerquality\_modern\_e2e\_manifest.py }\AttributeTok{{-}{-}config}\NormalTok{ qwen3\_reranker}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s52\_build\_qwen3\_matched\_controls.py}
+\CommentTok{\# 在 ModelArts 上分别对两个清单运行 s40，输出必须使用新文件名，不覆盖原始五配置缓存。}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s40\_gen\_local\_qwen\_npu.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/aq\_manifest\_qwen3\_e2e.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/aqx\_answers\_qwen3\_qwen7b.jsonl }\DataTypeTok{\textbackslash{}}
+  \StringTok{"}\VariableTok{$QWEN\_MODEL\_DIR}\StringTok{"}\NormalTok{ 8}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s40\_gen\_local\_qwen\_npu.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/aq\_manifest\_matched\_controls.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/aqx\_answers\_controls\_qwen7b.jsonl }\DataTypeTok{\textbackslash{}}
+  \StringTok{"}\VariableTok{$QWEN\_MODEL\_DIR}\StringTok{"}\NormalTok{ 8}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s50\_merge\_qwen3\_e2e\_addon.py}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s36\_score\_answer\_quality.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/aq\_manifest\_merged.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/aq\_answers\_merged.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/answer\_quality}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s38\_answer\_retrieval\_linkage.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/aq\_manifest\_merged.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/aq\_answers\_merged.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/answer\_retrieval\_linkage.md}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s51\_qwen3\_e2e\_paired\_analysis.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/aq\_manifest\_merged.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/aq\_answers\_merged.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/merged/qwen3\_paired}
+\CommentTok{\# 重跑本报告的 CPU 成本微基准}
+\VariableTok{$PY} \AttributeTok{{-}I}\NormalTok{ project/scripts/s42\_benchmark\_inference\_cost.py }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/results/raw/aq\_expanded\_200/aq\_manifest\_expanded.jsonl }\DataTypeTok{\textbackslash{}}
+\NormalTok{  project/models/formal\_mixed/epoch2.pt /tmp/inference\_cost\_cpu.json }\DataTypeTok{\textbackslash{}}
+  \AttributeTok{{-}{-}pairs}\NormalTok{ 100 }\AttributeTok{{-}{-}batch{-}size}\NormalTok{ 16 }\AttributeTok{{-}{-}repeats}\NormalTok{ 10 }\AttributeTok{{-}{-}threads}\NormalTok{ 4}
+\end{Highlighting}
+\end{Shaded}
+
+补充基线 Qwen3-Reranker-8B 的复现信息：模型为 Hugging Face \texttt{Qwen/Qwen3-Reranker-8B} 官方权重（模型卡见 {[}36{]}），经实验室 IAH 网关 \texttt{/v1/rerank} 接口调用，调用日期 2026-12-15；输入为 query（"Question: \ldots\textbackslash nAnswer: {[}NO\_ANSWER{]}"）与 RRF Top-20 页面文本（每页截断 3,500 字符），返回按 relevance\_score 排序的候选索引，温度参数不适用；内部网关不单独计费。冻结协议见 \texttt{project/configs/frozen\_protocol.yaml}；数据划分见 \texttt{project/data\_splits/}；训练、评测、消融、误差分析、端到端扩展、案例生成、平滑变体与现代基线脚本为 \texttt{project/scripts/s1–s52}；Qwen3 同栈答案层补充结果、匹配控制和运行环境元数据存于 \texttt{project/results/raw/aq\_expanded\_200\_qwen3\_e2e/}。全部原始结果（含逐方法 bootstrap 置信区间）位于 \texttt{project/results/}。代码与结果仓库：\texttt{github.com/Yusanne/deeplearning-bighw}。API 密钥仅通过环境变量注入，不入库。
+
+\section{补充结果}\label{ux9644ux5f55-d-ux8865ux5145ux7ed3ux679c}
+
+固定 40 题切片全表、oracle 答案槽与运行时槽一致性分析、长文档滑窗明细、不可回答题逐题分类，以及 QASPER 200 题端到端扩展清单，见 \texttt{project/results/} 下对应 JSON/CSV 文件与 \texttt{MODELARTS\_STEPS.md} 中的训练运行记录。固定 Kimi 表的精确清单、缓存答案、重评分输出与复现命令见 \texttt{project/results/reproducibility/aq\_fixed\_kimi/}。冻结后 Qwen3 同环境答案层补充比较（600 条生成、逐题配对区间及环境元数据）见 \texttt{project/results/raw/aq\_expanded\_200\_qwen3\_e2e/matched\_controls/}。主扩展答案评测的产出为：清单与元信息（\texttt{results/raw/aq\_expanded\_200/}，含种子与分层）、生成结果（\texttt{aqx\_answers\_qwen7b.jsonl}，含缓存输出）、修正评分表（\texttt{results/raw/aq\_expanded\_200/answer\_quality\_rescored/}）、配对分析与论文聚类区间（\texttt{results/raw/aq\_expanded\_200/answer\_retrieval\_linkage\_rescored.md} 及配对 CSV）、Top-5 段落可见性审计（\texttt{answer\_evidence\_visibility.md/csv}）；平滑变体的逐题输出与 γ 敏感性见 \texttt{results/raw/smooth\_mm/} 与 \texttt{results/raw/smooth\_qasper/}。分层表的补充模式为：单证据题已答 EM 0.139--0.182，三证据及以上题在四个检索配置下字面拒答率 0.267--0.467 且已答 EM 均为 0，Direct 下为 0.133 与 0.077。
+
+\textbf{分层补充表（QASPER 200 题，按官方 evidence 数量分层）}
+
+\begin{longtable}[]{@{}rlrrrr@{}}
+\toprule\noalign{}
+证据数 & 配置 & 有效 n & 作答率 & 字面拒答率 & 已答 EM \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & BM25 / RRF / 零样本 CE / 混合微调 / Direct & 138 & 0.754--0.883 & 0.117--0.246 & 0.139--0.182 \\
+2 & 同上 & 32 & 0.719--0.871 & 0.129--0.281 & 0.083--0.120 \\
+3+ & 同上 & 30 & 0.533--0.867 & 0.133--0.467 & 0.000--0.077 \\
+\end{longtable}
+
+\section{尝试过但未纳入主线的探索与修正}\label{ux9644ux5f55-e-ux5c1dux8bd5ux8fc7ux4f46ux672aux7eb3ux5165ux4e3bux7ebfux7684ux63a2ux7d22ux4e0eux4feeux6b63}
+
+本附录按时间顺序记录研究过程中被尝试、被修正或被放弃的技术路线。每一条都可在仓库中复核（脚本、日志或被注释的代码），列出它们既是对工作量的如实交代，也说明最终方案的每个设计决定都有对应的失败或对照依据。
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\# & 尝试 & 结果与放弃原因 & 仓库证据 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+E1 & 以 LongDocURL 作为第二数据集与训练扩容源 & 探明官方仓库有访问限制、改用镜像后确认页面为图像（无文本层），需约 9.98 GB 下载加全量 OCR；经成本与任务独立性分析放弃，保留官方 QASPER 作为段落级训练与留出测试基准 & \texttt{s8\_longdocurl\_check.py}、\texttt{ocr\_longdocurl.py}、\texttt{results/raw/longdocurl\_check/} \\
+E2 & 在本机 CPU 上执行正式训练（两轮） & 第一轮触发答案槽字典解包错误；修复后发现逐条在线分词使训练耗时超出可接受范围（预估 26 小时），改为批量预分词后恢复可行；最终按冻结协议将正式训练迁移至华为云 GPU，本机仅保留冒烟验证 & \texttt{s16\_train\_formal.py}、\texttt{models/}、\texttt{results/raw/gold\_v2\_rerun\_chain*.log} \\
+E3 & MMLongBench-Doc 页级训练语料扩容 & 严格文档隔离下仅能构造 660 对（15 题）：Pure-text 题高度集中于被评测与审计占用的文档。据此转向 QASPER 段落级监督（60,918 样本），页级 660 对保留为对照性附加数据 & \texttt{s5\_build\_train\_pairs.py}、\texttt{results/raw/train\_pairs\_stats.json} \\
+E4 & 金标口径 v1（答案串优先） & 与官方 evidence 页在 test 中 9 题零交集，Hit@k 可信度受损；经 dual（页码 p 与 p−1 并存）过渡后冻结为 strict1（仅官方页码减 1），全链路重算并附三口径敏感性对照 & \texttt{lib\_cf.py}（\texttt{GOLD\_BASE\_MODE}）、\texttt{results/raw/gold\_base\_sensitivity.md} \\
+E5 & 冗余检测 v1 逻辑 & 存在循环定义：gold 先吸收全部答案串出现页，导致冗余标记恒为 0。改为官方 gold 之外的答案串页后，53 候选检出 24 例重复代理，冗余分析由此获得实证材料 & \texttt{s4\_autofilter\_audit.py} 修改前后对照、\texttt{results/raw/audit\_refresh/} \\
+E6 & QASPER 早期评测数字（0.450/0.750/0.587） & 复核发现使用了答案串定位金标（虚高），strict 口径重算后为 0.350/0.700/0.502；旧数字废弃存档 & \texttt{results/raw/qasper\_zeroshot\_strict/}、\texttt{review/main\_results\_crosscheck.md} \\
+E7 & A6 消融结果真实性核查 & 四条件输出高度相似疑似缓存错误；逐对核查 76 对的提示词 token 数与输出文本，确认拒答行为无差异，但有 7 处答案数值变化 & \texttt{results/raw/ablation\_a2\_a3\_a6/raw/}、\texttt{review/diagnostics\_crosscheck.md} \\
+E8 & 被否决的备选方案 & EG-RAG 主线（v1 方案，被反事实忠实性方向替代后又被本方向替代）；20 题双人完整标注（降级为自动筛选加少量复核）；答案-证据蕴含判断等额外基线（与现有对照重叠，避免范围膨胀） & \texttt{选题策划和可行性分析.md} 各修订版 \\
+E9 & 扩展表生成器的 API 配额路线 & 先后用 qwen3.8-omni-flash 等 API 生成，1000 条请求在 178 条后因免费配额耗尽失败（错误码 Arrearage）；改为昇腾 910B3 本地 Qwen2.5-7B-Instruct。本地链路亦经三轮数值修复：fp16+eager 注意力在长答案上退化为重复 token（NaN logits），强制 NPU 融合 sdpa 并切换 bf16 后消除；已产出的 178 条 API 结果不与本地结果混用，留档作废 & \texttt{scripts/s6b\_gen\_answers\_concurrent.py}、\texttt{scripts/s39\_resume\_when\_quota.sh}、\texttt{scripts/s40\_gen\_local\_qwen\_npu.py}、\texttt{results/raw/aq\_expanded\_200/aqx\_answers\_omni.jsonl}（作废存档） \\
+\end{longtable}
