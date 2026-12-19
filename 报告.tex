@@ -541,7 +541,7 @@ singlelinecheck=off,%
 
 \textbf{页码金标核验与敏感性。} 官方仓库的作者回复明确说明 \texttt{evidence\_pages} 的设计意图是从 1 开始 {[}31{]}，因此主口径将官方页码 \texttt{p} 映射为本地文本页索引 \texttt{p-1}，称为 \texttt{strict1}。但官方仓库的后续 Issue 已公开记录 \texttt{{[}0{]}}、越界页码、印刷页码与 PDF 页索引混用以及疑似错误页标注 {[}32--34{]}；因此 strict1 是按官方设计意图统一对齐的可复现口径，不是经过人工逐题校正的真值。本项目不擅自修改官方字段，异常题保留在共同分母中，并将 \texttt{strict0}（直接使用 \texttt{p}）和 \texttt{dual}（同时使用 \texttt{p-1}、\texttt{p}）作为敏感性分析。MMLongBench test 的公平 none 槽结果如下，完整核验记录见 \texttt{project/results/review/mmlongbench\_page\_convention\_audit.md}。
 
-\begin{longtable}[]{@{}llrr@{}}
+@\begin{longtable}[c]{@{}llrr@{}}
 \toprule\noalign{}
 页码口径 & 规则 & 零样本 CE Hit@1 / Hit@5 / MRR & 混合微调 Hit@1 / Hit@5 / MRR \\
 \midrule\noalign{}
@@ -589,7 +589,7 @@ strict0（敏感性） & \texttt{p\ →\ p} & 0.104 / 0.375 / 0.216 & 0.104 / 0.
 
 \tabletitle{表 1　MMLongBench-Doc test（n=48，strict1 gold）}
 
-\begin{longtable}[]{@{}llrrr@{}}
+@\begin{longtable}[c]{@{}llrrr@{}}
 \toprule\noalign{}
 方法 & 答案槽 & Hit@1 & Hit@5 & MRR \\
 \midrule\noalign{}
@@ -615,7 +615,7 @@ QASPER-only 微调 & gen & 0.479 & 0.750 & 0.601 \\
 
 \tabletitle{表 2　QASPER 官方 test（n=1,241，无答案槽）}
 
-\begin{longtable}[]{@{}lrrr@{}}
+@\begin{longtable}[c]{@{}lrrr@{}}
 \toprule\noalign{}
 方法 & Hit@1 & Hit@5 & MRR \\
 \midrule\noalign{}
@@ -654,7 +654,7 @@ Qwen3-Reranker-8B（2025） & 0.420 & \textbf{0.776} & 0.565 \\
 
 \tabletitle{表 3　端到端答案质量扩展评测（QASPER 200 题，Qwen2.5-7B-Instruct 生成，官方参考答案）}
 
-\begin{longtable}[]{@{}lrrrrrrrr@{}}
+@\begin{longtable}[c]{@{}lrrrrrrrr@{}}
 \toprule\noalign{}
 检索配置 & 请求 n & 有效 n & 覆盖率 & 作答率 & 已答 EM & 已答宽松命中 & 全请求 EM & 全请求宽松命中 \\
 \midrule\noalign{}
@@ -672,7 +672,7 @@ Direct（全文） & 200 & 198 & 0.990 & 0.879 & 0.155 & 0.167 & 0.135 & 0.145 \
 
 \tabletitle{表 4　检索---答案配对描述（条件宽松命中率仅在已答题上计算）}
 
-\begin{longtable}[]{@{}lrrrr@{}}
+@\begin{longtable}[c]{@{}lrrrr@{}}
 \toprule\noalign{}
 配置 & 检索 Hit@5 & 检索 MRR & P(宽松命中\textbar Hit@5，已答) & P(宽松命中\textbar 未命中，已答) \\
 \midrule\noalign{}
@@ -687,7 +687,7 @@ RRF & 0.570 & 0.344 & 0.198 & 0.058 \\
 
 核心发现是检索层与答案层的脱钩。混合微调的检索 Hit@5 为 0.785，BM25 为 0.575，差 +0.210；答案层按全部请求计宽松命中仅 0.120 对 0.115，配对差 +0.005（按论文聚类 bootstrap 95\% CI {[}−0.036, +0.053{]}），区间覆盖 0；已答子集宽松命中为 0.145 对 0.154。条件比例呈同向模式："命中且已作答"题的宽松命中率 BM25 为 0.208、混合微调为 0.153，仅作描述。这一脱钩至少存在两种待区分的解释：其一，Hit@k 只度量金标证据是否进入前列，不度量进入上下文的证据是否足以回答问题（指标充分性）；其二，证据充分时生成模型仍可能存在利用瓶颈（多证据整合、表格内容、长上下文注意力）。Top-5 可见性审计为区分二者提供了部分证据：混合模型 157 道 Hit@5 题中 152 道至少有一个完整标注段落进入上下文（提示指标充分性并非唯一瓶颈），5 道只出现被截断段落（覆盖不足的少数情形）。进一步的答案串可见性代理审计（规范化包含匹配）显示：混合微调命中且已答的 157 题中，55 题（35%）的 Top-5 上下文包含与金标答案匹配的片段、102 题不含——答案串层面的可见性缺口大于段落级审计所示；可见且答对与可见但答错并存，两类解释的定量区分仍需答案句级人工审计。明细见 `results/raw/aq_expanded_200/answer_sentence_visibility.md`。两个逐题例子展示不同的传递失败路径：
 
-\begin{longtable}[]{@{}p{.16\linewidth}p{.39\linewidth}p{.39\linewidth}@{}}
+@\begin{longtable}[c]{@{}p{.16\linewidth}p{.39\linewidth}p{.39\linewidth}@{}}
 \toprule\noalign{}
 案例 & 检索与答案 & 可观察到的错误 \\
 \midrule\noalign{}
@@ -704,7 +704,7 @@ RRF & 0.570 & 0.344 & 0.198 & 0.058 \\
 
 \tabletitle{表 5　冻结后补充：同一答案生成推理栈下的 Qwen3 与关键对照点估计（QASPER 200 题）}
 
-\begin{longtable}[]{@{}p{.29\linewidth}rrrrrr@{}}
+@\begin{longtable}[c]{@{}p{.29\linewidth}rrrrrr@{}}
 \toprule\noalign{}
 检索配置 & 请求 n & 覆盖率 & 作答率 & 全请求 EM & 全请求宽松命中 & Hit@5 \\
 \midrule\noalign{}
@@ -719,7 +719,7 @@ Qwen3-Reranker-8B & 200 & 1.000 & 0.865 & 0.100 & 0.130 & 0.785 \\
 \tabletitle{表 6　Qwen3 相对同一答案生成推理栈对照的同题配对差值（95\% CI）}
 
 \scriptsize
-\begin{longtable}[]{@{}p{.27\linewidth}rrrrr@{}}
+@\begin{longtable}[c]{@{}p{.27\linewidth}rrrrr@{}}
 \toprule\noalign{}
 比较 & n & 论文数 & 宽松命中差 & EM 差 & Hit@5 差 \\
 \midrule\noalign{}
@@ -740,7 +740,7 @@ Qwen3 − 混合微调 & 200 & 161 & +0.020 {[}−0.005, +0.049{]} & +0.005 {[}�
 \tabletitle{表 7　固定端到端答案质量（kimi-k3.1-pro 生成；MMLongBench 采用 strict1 页码口径，QASPER 采用官方参考答案；描述性）}
 
 \scriptsize
-\begin{longtable}[]{@{}p{.16\linewidth}p{.19\linewidth}rrrrrrrr@{}}
+@\begin{longtable}[c]{@{}p{.16\linewidth}p{.19\linewidth}rrrrrrrr@{}}
 \toprule\noalign{}
 数据集 & 配置 & n & 有效 n & 覆盖率 & 作答率 & 已答 EM & 已答命中 & 全请求 EM & 全请求命中 \\
 \midrule\noalign{}
@@ -798,7 +798,7 @@ QASPER 开发切片 & Direct（全文） & 20 & 13 & 0.650 & 0.923 & 0.083 & 0.2
 
 为补充成本指标，在固定 CPU 条件（Intel Xeon Silver 4510，PyTorch 2.14.0+cpu，4 线程，批量 16，最长 512 token）下对两种重排序器做微基准：100 个真实问句---段落对，10 次计时取中位，不计模型加载。
 
-\begin{longtable}[]{@{}lrrr@{}}
+@\begin{longtable}[c]{@{}lrrr@{}}
 \toprule\noalign{}
 重排序器 & 参数量 & 单对延迟中位数 & 吞吐量 \\
 \midrule\noalign{}
@@ -922,7 +922,7 @@ QASPER 开发切片 & Direct（全文） & 20 & 13 & 0.650 & 0.923 & 0.083 & 0.2
 
 \textbf{队员分工（按实际交付）}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
+@\begin{longtable}[c]{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}@{}}
 \toprule\noalign{}
 成员 & 实际负责 & 仓库内可查的交付 \\
 \midrule\noalign{}
@@ -1020,7 +1020,7 @@ QASPER 开发切片 & Direct（全文） & 20 & 13 & 0.650 & 0.923 & 0.083 & 0.2
 
 \textbf{分层补充表（QASPER 200 题，按官方 evidence 数量分层）}
 
-\begin{longtable}[]{@{}r p{.42\linewidth} rrrr@{}}
+@\begin{longtable}[c]{@{}r p{.42\linewidth} rrrr@{}}
 \toprule\noalign{}
 证据数 & 配置 & 有效 n & 作答率 & 字面拒答率 & 已答 EM \\
 \midrule\noalign{}
@@ -1037,7 +1037,7 @@ QASPER 开发切片 & Direct（全文） & 20 & 13 & 0.650 & 0.923 & 0.083 & 0.2
 本附录按时间顺序记录研究过程中被尝试、被修正或被放弃的技术路线。每一条都可在仓库中复核（脚本、日志或被注释的代码），列出它们既是对工作量的如实交代，也说明最终方案的每个设计决定都有对应的失败或对照依据。
 
 \scriptsize
-\begin{longtable}[]{@{}p{.06\linewidth}p{.18\linewidth}p{.46\linewidth}p{.25\linewidth}@{}}
+@\begin{longtable}[c]{@{}p{.06\linewidth}p{.18\linewidth}p{.46\linewidth}p{.25\linewidth}@{}}
 \toprule\noalign{}
 \# & 尝试 & 结果与放弃原因 & 仓库证据 \\
 \midrule\noalign{}
