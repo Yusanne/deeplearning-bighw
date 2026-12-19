@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Merge the supplementary Qwen3 end-to-end run with the frozen 200-question run.
+"""Merge Qwen3 answers with the same-run BM25/Mixed controls for paired analysis.
 
-The original five-config experiment stays intact. This script creates a separate
-paired analysis bundle containing its 1,000 rows plus 200 Qwen3 reranker rows.
+The frozen five-config experiment remains separate. The default output contains
+600 rows from the exact same 200 questions and Qwen2.5 inference environment.
 Duplicate answer records are resolved by keeping the last record for each qid,
 matching the existing scoring scripts' behavior.
 """
@@ -49,11 +49,11 @@ def unique_by_qid(rows, source):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base-manifest", default="results/raw/aq_expanded_200/aq_manifest_expanded.jsonl")
-    ap.add_argument("--base-answers", default="results/raw/aq_expanded_200/aqx_answers_qwen7b.jsonl")
+    ap.add_argument("--base-manifest", default="results/raw/aq_expanded_200_qwen3_e2e/matched_controls/aq_manifest_matched_controls.jsonl")
+    ap.add_argument("--base-answers", default="results/raw/aq_expanded_200_qwen3_e2e/matched_controls/aqx_answers_controls_qwen7b.jsonl")
     ap.add_argument("--addon-manifest", default="results/raw/aq_expanded_200_qwen3_e2e/aq_manifest_qwen3_e2e.jsonl")
     ap.add_argument("--addon-answers", default="results/raw/aq_expanded_200_qwen3_e2e/aqx_answers_qwen3_qwen7b.jsonl")
-    ap.add_argument("--outdir", default="results/raw/aq_expanded_200_qwen3_e2e/merged")
+    ap.add_argument("--outdir", default="results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged")
     args = ap.parse_args()
 
     base_rows = read_jsonl(args.base_manifest)
@@ -95,7 +95,7 @@ def main():
     write_jsonl(answers_path, [answer_by_qid[qid] for qid in all_qids if qid in answer_by_qid])
     config_counts = Counter(row["config"] for row in manifest_rows)
     meta = {
-        "purpose": "Post-hoc supplementary paired comparison; frozen 200-question base plus Qwen3 reranker",
+        "purpose": "Post-hoc same-stack paired comparison: BM25/Mixed controls plus Qwen3 on the same 200 questions",
         "base_questions": len(base_pairs),
         "addon_questions": len(addon_pairs),
         "manifest_rows": len(manifest_rows),

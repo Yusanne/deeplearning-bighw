@@ -1,5 +1,5 @@
 {
-  "purpose": "Post-hoc supplementary paired comparison; frozen 200-question base plus Qwen3 reranker",
+  "purpose": "Post-hoc same-stack paired comparison: BM25/Mixed controls plus Qwen3 on the same 200 questions",
   "base_questions": 200,
   "addon_questions": 200,
   "manifest_rows": 600,

@@ -6,7 +6,7 @@ results/raw/aq_expanded_200/aq_manifest_expanded.jsonl. It does not rerank,
 resample, or change the existing five-configuration experiment.
 
 Run from the project directory:
-  python -I scripts/s48_build_answerquality_modern_e2e_manifest.py
+  python -I scripts/s49_build_answerquality_modern_e2e_manifest.py
 """
 import json
 import os

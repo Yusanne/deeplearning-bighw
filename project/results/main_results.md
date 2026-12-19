@@ -6,7 +6,7 @@
 
 所有指标均为 Evidence Hit@1 / Hit@5 / MRR。MMLongBench 使用可复现文本层子集；最终主表采用官方页码 `strict1` gold 口径，`dual`（同时保留 p 与 p-1）只放敏感性分析；QASPER 固定切片与扩展 test 分开报告。
 
-最新自动生成、带逐项 95% bootstrap CI 的证据定位表见 [`final_main_results.md`](final_main_results.md)，CSV 见 [`final_main_results.csv`](final_main_results.csv)。Qwen3-Reranker-8B 是冻结后追加的成对零样本基线，未用于训练或模型选择；端到端答案质量和成本指标的当前结果见根目录 [`报告草稿.md`](../../报告草稿.md) §4.1、§4.7。
+最新自动生成、带逐项 95% bootstrap CI 的证据定位表见 [`final_main_results.md`](final_main_results.md)，CSV 见 [`final_main_results.csv`](final_main_results.csv)。Qwen3-Reranker-8B 是冻结后追加的成对零样本基线，未用于训练或模型选择；端到端答案质量和成本指标的当前结果见根目录 [`报告草稿.md`](../../报告草稿.md) §4.2、§4.5。Qwen3 同环境端到端比较是稳健性补充，单独报告且不替换五配置主结果。
 
 ## 固定主实验
 
@@ -104,7 +104,7 @@ A6 的 qwen-flash 成对结果不能与 qwen-plus 主结果直接合并；它回
 
 ## 端到端答案质量
 
-端到端扩展评测已完成：QASPER 200 题 × 5 种配置，共 1,000 次生成、998 条有效，使用统一的本地 Qwen2.5-7B-Instruct 生成器。混合模型相对 BM25 的 Hit@5 高 +0.210，但全请求宽松命中为 0.120 对 0.115，配对差 +0.005（按论文聚类 bootstrap 95% CI [−0.036, +0.053]）；答案层差异未获确认。完整结果、拒答分层和逐题配对分析见根目录报告 §4.1–§4.2 与 `results/raw/aq_expanded_200/`。端到端绝对值为描述性点估计，配对差异另附区间。
+端到端扩展评测已完成：QASPER 200 题 × 5 种配置，共 1,000 次生成、998 条有效，使用统一的本地 Qwen2.5-7B-Instruct 生成器。混合模型相对 BM25 的 Hit@5 高 +0.210，但全请求宽松命中为 0.120 对 0.115，配对差 +0.005（按论文聚类 bootstrap 95% CI [−0.036, +0.053]）；答案层差异未获确认。完整结果、拒答分层和逐题配对分析见根目录报告 §4.2 与 `results/raw/aq_expanded_200/`。端到端绝对值为描述性点估计，配对差异另附区间。
 
 ### 冻结后补充：Qwen3-Reranker-8B 端到端对照
 

@@ -339,6 +339,38 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 # 各生成配置的上下文字符数。字符数是输入规模代理，不等同于 tokenizer token 数。
 ```
 
+# 30 冻结后 Qwen3-Reranker-8B 端到端补充比较
+# 结果单独报告，不替换原五配置主表；200 道题保持不变，BM25/Mixed 在同一推理栈重跑。
+$PY -I scripts/s49_build_answerquality_modern_e2e_manifest.py --config qwen3_reranker
+$PY -I scripts/s52_build_qwen3_matched_controls.py
+# ModelArts 使用 CANN 8.3.RC1、PyTorch 2.1.0、torch-npu 2.1.0.post17、Transformers 4.51.3。
+# 权重固定为 Qwen/Qwen2.5-7B-Instruct revision a09a35458c702b33eeacc393d103063234e8bc28。
+# 在 ModelArts 上分别对下列两个清单运行 s40，输出路径必须使用新文件名：
+$PY -I scripts/s40_gen_local_qwen_npu.py \
+  results/raw/aq_expanded_200_qwen3_e2e/aq_manifest_qwen3_e2e.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/aqx_answers_qwen3_qwen7b.jsonl \
+  <QWEN_MODEL_DIR> 8
+$PY -I scripts/s40_gen_local_qwen_npu.py \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/aq_manifest_matched_controls.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/aqx_answers_controls_qwen7b.jsonl \
+  <QWEN_MODEL_DIR> 8
+# 将 200 条 Qwen3 与 400 条同栈 BM25/Mixed 输出放回仓库相应目录后，合并并评分：
+$PY -I scripts/s50_merge_qwen3_e2e_addon.py
+$PY -I scripts/s36_score_answer_quality.py \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_manifest_merged.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_answers_merged.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/answer_quality
+$PY -I scripts/s38_answer_retrieval_linkage.py \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_manifest_merged.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_answers_merged.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/answer_retrieval_linkage.md
+$PY -I scripts/s51_qwen3_e2e_paired_analysis.py \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_manifest_merged.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/aq_answers_merged.jsonl \
+  results/raw/aq_expanded_200_qwen3_e2e/matched_controls/merged/qwen3_paired
+# 600/600 条有效；Qwen3 Hit@5 比 BM25 高 +0.210，但答案宽松命中差 +0.005、95% CI [−0.036,+0.048]。
+# Qwen3 相对 Mixed 的答案差 +0.020、95% CI [−0.005,+0.049]；两区间均含 0。详见报告 §4.2 表 5–6。
+
 ## 目录
 
 - `scripts/` 全部实验脚本（自包含，`lib_cf.py` 为共享库）
@@ -360,6 +392,7 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 - `results/raw/qwen3_vs_mixed_q1241_ci.json` Qwen3 与 Mixed 的 QASPER 配对 bootstrap 比较
 - `results/raw/llm_listwise_mm/` LLM listwise rerank 扩展实验（运行后生成，不进入冻结主表）
 - `results/raw/aq_expanded_200/` 固定种子 QASPER 端到端扩展评测清单与生成缓存
+- `results/raw/aq_expanded_200_qwen3_e2e/` 冻结后 Qwen3 端到端补充评测；同栈 BM25/Mixed 对照共 600 条、全部有效，含逐题配对区间和模型运行信息
 - `results/reproducibility/aq_fixed_kimi/` 固定表 kimi-k3.1-pro 答案评测的版本化输入、修正评分结果与复现说明
 - `results/tables/answer_quality_expanded/` 扩展答案质量表（Qwen2.5-7B-Instruct，998/1,000 有效）
 - `results/tables/answer_retrieval_linkage_expanded.*` 检索命中与答案质量的逐题配对分析
@@ -379,7 +412,7 @@ $PY -I scripts/s42_benchmark_inference_cost.py \
 
 ## 最新结果与复现边界
 
-- Qwen3-Reranker-8B 是冻结后追加的成对零样本重排基线，只进入证据定位表，没有进入端到端答案生成评测。
+- Qwen3-Reranker-8B 是冻结后追加的成对零样本基线；除了证据定位结果，还在相同 200 题上完成了独立的端到端补充对照。其答案差区间包含 0，不能据此宣称答案质量提升。
 - Qwen3-Embedding-8B 的 API 请求返回 HTTP 502，未形成可用检索结果；对应脚本 `scripts/s46_embed_qwen3.py` 为未运行的备用实现，不属于复现主线。
 - 运行主线不需要该备用脚本，也不需要任何 API 密钥；密钥仅在调用相应在线服务时通过环境变量提供。
 
