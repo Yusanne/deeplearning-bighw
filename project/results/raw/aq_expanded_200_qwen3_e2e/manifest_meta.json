@@ -1,0 +1,32 @@
+{
+  "purpose": "Supplementary E2E evaluation of cached modern reranker outputs",
+  "base_manifest": "results/raw/aq_expanded_200/aq_manifest_expanded.jsonl",
+  "questions": 200,
+  "rows": 200,
+  "config_counts": {
+    "qwen3_reranker": 200
+  },
+  "ranking_files": {
+    "qwen3_reranker": "results/raw/qwen3_reranker_qasper_test1241/expanded_zeroshot_rerank.json"
+  },
+  "generator_protocol": "Reuse s40 Qwen2.5-7B-Instruct protocol; same frozen 200 questions and Top-5 context budget",
+  "status": "generation_complete",
+  "generation": {
+    "requests": 200,
+    "valid": 200,
+    "failed": 0,
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "torch": "2.1.0",
+    "torch_npu": "2.1.0.post17",
+    "transformers": "4.51.3",
+    "python": "3.11.10",
+    "device": "Ascend910B3",
+    "dtype": "bfloat16",
+    "decode": "greedy, temperature=0",
+    "generation_seconds_after_model_load": 105,
+    "answers": "aqx_answers_qwen3_qwen7b.jsonl",
+    "log": "generation.log"
+  },
+  "note": "Post-hoc supplementary comparison; do not merge into the frozen primary E2E table."
+}

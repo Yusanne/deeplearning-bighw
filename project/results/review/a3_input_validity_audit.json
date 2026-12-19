@@ -1,0 +1,326 @@
+{
+  "protocol": "A3 pilot context-validity audit; no model calls",
+  "n_worlds": 19,
+  "proxy_valid_n": 13,
+  "proxy_valid_but_noop_n": 6,
+  "proxy_valid_and_changed_n": 7,
+  "proxy_persistent_answer_n": 8,
+  "persistent_noop_n": 6,
+  "persistent_refusal_n": 2,
+  "persistent_concrete_answer_n": 6,
+  "persistent_concrete_noop_n": 4,
+  "persistent_concrete_with_original_answer_elsewhere_n": 3,
+  "clean_persistent_conflict_candidate_n": 0,
+  "rows": [
+    {
+      "qid": "cfw1_001",
+      "swap_valid_proxy": false,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
+      "swap_answer": "The counter is not closed on Tuesday except for public holidays; it operates from 8.30am to 5.00pm.",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_002",
+      "swap_valid_proxy": false,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "2003-10-07",
+      "swap_answer": "2003-10-07",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_003",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        13
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "514-312-0292",
+      "swap_answer": "514-312-0292",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [
+        14
+      ],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_004",
+      "swap_valid_proxy": true,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "Rung 2 (\"doing\")",
+      "swap_answer": "Rung 2 (\"doing\")",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_005",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        7
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "1954",
+      "swap_answer": "1930",
+      "answer_unchanged": false,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_006",
+      "swap_valid_proxy": true,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "2022-01-05",
+      "swap_answer": "2022-01-05",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_007",
+      "swap_valid_proxy": false,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "4",
+      "swap_answer": "4",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_008",
+      "swap_valid_proxy": true,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "3.0",
+      "swap_answer": "3.0",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_009",
+      "swap_valid_proxy": true,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "insufficient information",
+      "swap_answer": "insufficient information",
+      "answer_unchanged": true,
+      "plus_answer_category": "literal_refusal",
+      "persistent_refusal": true,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_010",
+      "swap_valid_proxy": false,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "8.8 billion",
+      "swap_answer": "8.8 billion",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [
+        51
+      ],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_011",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        5
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "4G connectivity",
+      "swap_answer": "AT&T Hotspot",
+      "answer_unchanged": false,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_012",
+      "swap_valid_proxy": true,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "YOLACT",
+      "swap_answer": "YOLACT",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [
+        228
+      ],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_013",
+      "swap_valid_proxy": false,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "insufficient information",
+      "swap_answer": "insufficient information",
+      "answer_unchanged": true,
+      "plus_answer_category": "literal_refusal",
+      "persistent_refusal": true,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_014",
+      "swap_valid_proxy": false,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "-60.3%",
+      "swap_answer": "60.3%",
+      "answer_unchanged": false,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_015",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        36
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "Best Buy has goodwill of $1,383 million, with $492 million in the Best Buy Domestic reporting unit and $891 million in the Best Buy Health reporting unit.",
+      "swap_answer": "Best Buy has goodwill of $492 million for Best Buy Domestic and $891 million for Best Buy Health, totaling $1.383 billion as of January 28, 2023.",
+      "answer_unchanged": false,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_016",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        12
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "software subscription model",
+      "swap_answer": "personalization",
+      "answer_unchanged": false,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_017",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        13
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "lnahmiash@infavocats.com",
+      "swap_answer": "lnahmiash@infavocats.com",
+      "answer_unchanged": true,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [
+        14
+      ],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_018",
+      "swap_valid_proxy": true,
+      "changed_pages": [],
+      "actual_context_changed": false,
+      "plus_answer": "insufficient information",
+      "swap_answer": "insufficient information",
+      "answer_unchanged": true,
+      "plus_answer_category": "literal_refusal",
+      "persistent_refusal": true,
+      "original_answer_in_other_swap_pages": [],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "refuse",
+      "original_gate_action_simulated": null
+    },
+    {
+      "qid": "cfw1_020",
+      "swap_valid_proxy": true,
+      "changed_pages": [
+        0
+      ],
+      "actual_context_changed": true,
+      "plus_answer": "9",
+      "swap_answer": "12",
+      "answer_unchanged": false,
+      "plus_answer_category": "concrete_nonrefusal_output",
+      "persistent_refusal": false,
+      "original_answer_in_other_swap_pages": [
+        7
+      ],
+      "clean_persistent_conflict_candidate": false,
+      "counterfactual_gate_action": "retain_output",
+      "original_gate_action_simulated": null
+    }
+  ],
+  "interpretation": "Proxy-valid rows include no-op contexts and redundant support. No clean persistent-conflict case is established; this pilot cannot support a claim that the model ignored changed evidence."
+}

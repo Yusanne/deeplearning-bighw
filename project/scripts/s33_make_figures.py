@@ -12,6 +12,8 @@ Usage: python -I s33_make_figures.py <outdir>
 import json
 import os
 import sys
+import csv
+from pathlib import Path
 
 import matplotlib
 matplotlib.use("Agg")
@@ -73,10 +75,10 @@ def fig1(out):
     # 主流程（上排）
     box(0.005, 0.40, 0.135, 0.50, "输入", ["长文档 PDF", "问题 q", "生成答案 a"], "#EAE7E1")
     box(0.165, 0.40, 0.185, 0.50, "证据层", ["PDF 逐页解析", "BM25 + TF-IDF 召回", "RRF 融合 → Top-20"], "#D8E1EC")
-    box(0.375, 0.40, 0.185, 0.50, "排序层", ["Cross-Encoder", "s(q, a, e) 打分", "重排 → Top-5 + 引用"], "#DCE4D6")
-    box(0.585, 0.40, 0.235, 0.50, "诊断层（引用依赖）",
+    box(0.375, 0.40, 0.185, 0.50, "排序层", ["Cross-Encoder", "s(q, a, e) 打分", "重排 → Top-5 证据"], "#DCE4D6")
+    box(0.585, 0.40, 0.235, 0.50, "诊断层（证据依赖）",
         ["自动筛选：冗余 / 冲突候选", "四证据条件干预：", "原始 · 删除 · 替换 · 良性", "行为判定 → 门控"], "#EAD6DC", hfull=True)
-    box(0.845, 0.40, 0.150, 0.50, "输出", ["证据定位指标", "引用依赖判定", "重检索 / 拒答"], "#EAE7E1")
+    box(0.845, 0.40, 0.150, 0.50, "输出", ["证据定位指标", "证据依赖观察", "重检索 / 拒答"], "#EAE7E1")
     arrow(0.140, 0.65, 0.163, 0.65)
     arrow(0.350, 0.65, 0.373, 0.65)
     arrow(0.560, 0.65, 0.583, 0.65)
@@ -101,23 +103,40 @@ def fig1(out):
 
 
 def fig2(out):
-    """双面板主结果：(a) MM strict1 none 槽（CI 重叠=无增益）(b) QASPER 扩展（显著增益）。"""
-    fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.6, 2.9))
+    """双面板主结果；点估计和 CI 直接读取自动生成的最终结果 CSV。"""
+    root = Path(__file__).resolve().parents[1]
+    with (root / "results/final_main_results.csv").open(encoding="utf-8", newline="") as f:
+        source = list(csv.DictReader(f))
 
-    mm = [
-        ("BM25",   0.396, (0.271, 0.542)),
-        ("Dense",  0.333, (0.208, 0.479)),
-        ("RRF",    0.375, (0.250, 0.521)),
-        ("零样本 CE", 0.583, (0.438, 0.729)),
-        ("BGE重排器", 0.479, (0.333, 0.625)),
-        ("Q-only", 0.479, (0.333, 0.625)),
-        ("混合",   0.458, (0.313, 0.604)),
-    ]
+    def rows(dataset, methods, labels):
+        selected = {r["method"]: r for r in source if r["dataset"] == dataset}
+        out = []
+        for method, label in zip(methods, labels):
+            r = selected[method]
+            ci = json.loads(r["hit1_ci95"])
+            out.append((label, float(r["hit1"]), (float(ci[0]), float(ci[1]))))
+        return out
+
+    mm = rows("MMLongBench-Doc", [
+        "BM25", "Dense MiniLM", "Dense BGE-M3 (2024)", "RRF (BM25+TF-IDF)",
+        "Zero-shot Cross-Encoder (none)", "BGE-Reranker-v2-m3 (none)",
+        "Qwen3-Reranker-8B (none)", "QASPER-only reranker (none)",
+        "Mixed reranker (none)"], [
+        "BM25", "Dense MiniLM", "Dense BGE-M3", "RRF", "零样本 CE",
+        "BGE 重排器", "Qwen3（8B）", "QASPER-only", "混合微调"])
+    qp = rows("QASPER-expanded", [
+        "BM25", "RRF (BM25+TF-IDF)", "Zero-shot Cross-Encoder",
+        "BGE-Reranker-v2-m3", "Qwen3-Reranker-8B", "Mixed reranker"], [
+        "BM25", "RRF", "CE", "BGE", "Qwen3", "Mixed"])
+
+    fig, (axa, axb) = plt.subplots(1, 2, figsize=(7.6, 3.35),
+                                   gridspec_kw={"width_ratios": [1.15, 1]})
     ypos = range(len(mm))[::-1]
     for y, (name, v, (lo, hi)) in zip(ypos, mm):
         fc = ("#8c9ec4" if name == "零样本 CE" else
-              ("#c99bb1" if name in ("Q-only", "混合") else
-               ("#9d8bb5" if name == "BGE重排器" else "#d9d9d9")))
+              ("#c99bb1" if name in ("QASPER-only", "混合微调") else
+               ("#9d8bb5" if name == "BGE 重排器" else
+                ("#5f819f" if name == "Qwen3（8B）" else "#d9d9d9"))))
         axa.barh(y, v, height=0.62, facecolor=fc, edgecolor=EDGE, lw=0.8)
         axa.plot([lo, hi], [y, y], color=EDGE, lw=0.9)
         axa.plot([lo, lo], [y - 0.12, y + 0.12], color=EDGE, lw=0.9)
@@ -127,19 +146,16 @@ def fig2(out):
     axa.set_title("(a) MMLongBench-Doc（n=48）", fontsize=9.5)
     _style(axa)
 
-    qp = [("BM25", 0.206, (0.184, 0.228)), ("RRF", 0.214, (0.192, 0.237)),
-          ("零样本 CE", 0.331, (0.307, 0.358)),
-          ("BGE重排器", 0.366, (0.338, 0.394)), ("混合微调", 0.456, (0.430, 0.484))]
     xpos = range(len(qp))
     for xi, (name, v, (lo, hi)) in zip(xpos, qp):
         fc = ("#8c9ec4" if name == "零样本 CE" else
-              ("#c99bb1" if name == "混合微调" else
-               ("#9d8bb5" if name == "BGE重排器" else "#d9d9d9")))
+              ("#c99bb1" if name == "Mixed" else
+               ("#9d8bb5" if name == "BGE" else
+                ("#5f819f" if name == "Qwen3" else "#d9d9d9"))))
         axb.bar(xi, v, width=0.6, facecolor=fc, edgecolor=EDGE, lw=0.8)
         axb.errorbar(xi, v, yerr=[[v - lo], [hi - v]], color=EDGE, lw=0.9, capsize=3)
-    axb.set_xticks(list(xpos)); axb.set_xticklabels([d[0] for d in qp], fontsize=8.5,
-                                                    rotation=12)
-    axb.set_xlim(-0.6, 4.6); axb.set_ylim(0, 0.55)
+    axb.set_xticks(list(xpos)); axb.set_xticklabels([d[0] for d in qp], fontsize=8.5)
+    axb.set_xlim(-0.6, len(qp) - 0.4); axb.set_ylim(0, 0.55)
     axb.set_ylabel("Hit@1", fontsize=9)
     axb.set_title("(b) QASPER 扩展 test（n=1,241）", fontsize=9.5)
     _style(axb)
@@ -152,20 +168,21 @@ def fig2(out):
 def fig4(out):
     """双面板长度分层：(a) MM 页 (b) QASPER 扩展段。"""
     fig, (axa, axb) = plt.subplots(1, 2, figsize=(6.6, 2.6), sharey=True)
-    groups = ("≤20", "21–100", ">100")
+    groups_mm = ("≤20\nn=25", "21–100\nn=30", ">100\nn=10")
+    groups_q = ("≤20\nn=85", "21–100\nn=1,116", ">100\nn=40")
     mm = (0.720, 0.467, 0.300)
-    axa.bar(groups, mm, width=0.55, facecolor=BLUE, edgecolor=EDGE, lw=0.8)
+    axa.bar(groups_mm, mm, width=0.55, facecolor=BLUE, edgecolor=EDGE, lw=0.8)
     for xi, v in enumerate(mm):
         axa.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
-    axa.set_title("(a) MMLongBench（页）", fontsize=9.5)
+    axa.set_title("(a) MMLongBench（页，dev+test 合并）", fontsize=9.5)
     axa.set_ylabel("Hit@1", fontsize=9)
     axa.set_ylim(0, 0.85)
 
     qp = (0.612, 0.453, 0.225)
-    axb.bar(groups, qp, width=0.55, facecolor=ROSE, edgecolor=EDGE, lw=0.8)
+    axb.bar(groups_q, qp, width=0.55, facecolor=ROSE, edgecolor=EDGE, lw=0.8)
     for xi, v in enumerate(qp):
         axb.text(xi, v + 0.015, f"{v:.2f}", ha="center", fontsize=8.5, color=INK)
-    axb.set_title("(b) QASPER 扩展（段）", fontsize=9.5)
+    axb.set_title("(b) QASPER 官方 test 扩展（段，n=1,241）", fontsize=9.5)
     axb.set_ylim(0, 0.85)
 
     for a in (axa, axb):

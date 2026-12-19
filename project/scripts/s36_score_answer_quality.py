@@ -16,22 +16,29 @@ import re
 import sys
 from collections import defaultdict
 
-PUNCT = re.compile(r"[%$€£'\"\s(),.:;!?]+")
+PUNCT = re.compile(r"[^\w]+", re.UNICODE)
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
-ABSTAIN = re.compile(
-    r"insufficient|do(es)? not (provide|contain|mention)|cannot be (answered|determined)|"
-    r"no (information|mention|data)|not described|not specified", re.I)
+from answer_labels import classify_answer
 
 
 def norm(s):
-    return PUNCT.sub("", str(s)).lower()
+    """Legacy normalization for stable question keys."""
+    return re.sub(r"[%$€£'\"\s(),.:;!?]+", "", str(s)).lower()
+
+
+def norm_answer(s):
+    """Normalize text while preserving decimal points and token boundaries."""
+    text = str(s or "").lower()
+    text = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", text)
+    text = re.sub(r"(?<=\d)\.(?=\d)", " decimalpoint ", text)
+    return " ".join(PUNCT.sub(" ", text).split())
 
 
 def parse_list(s):
     items = re.findall(r'"([^"]*)"', str(s)) or re.findall(r"'([^']*)'", str(s))
     if not items:
         items = NUM.findall(str(s))
-    return sorted(norm(x) for x in items)
+    return sorted(norm_answer(x) for x in items)
 
 
 def extract_answer(raw):
@@ -52,35 +59,54 @@ def extract_answer(raw):
 
 
 def tier_of(a):
-    a = (a or "").strip()
-    if not a:
-        return "empty"
-    low = a.lower()
-    if "insufficient" in low:
-        return "literal_refusal"
-    if ABSTAIN.search(low):
+    category = classify_answer(a)
+    if category == "concrete_nonrefusal_output":
+        return "answered"
+    if category == "substantive_refusal":
         return "substantive_abstain"
-    return "answered"
+    return category
+
+
+def _first_number(value):
+    cleaned = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", str(value or ""))
+    values = NUM.findall(cleaned)
+    return float(values[0]) if values else None
 
 
 def score(gold, fmt, out):
     a = (out or "").strip()
-    low = a.lower()
-    g = norm(gold)
-    em = int(norm(a) == g and bool(g))
-    hit_len = int((g in norm(a) or (norm(a) in g and len(norm(a)) >= max(3, len(g) - 4))) and bool(g))
+    g = norm_answer(gold)
+    na = norm_answer(a)
+    em = int(na == g and bool(g))
     fl = fmt.lower()
     if fl == "int":
-        na = NUM.findall(a.replace(",", ""))
-        ok = bool(na) and int(float(na[0])) == int(float(g))
-        return max(ok, hit_len), em
+        actual, expected = _first_number(a), _first_number(gold)
+        ok = actual is not None and expected is not None and int(actual) == int(expected)
+        return int(ok), em
     if fl == "float":
-        na = NUM.findall(a.replace(",", ""))
-        ok = bool(na) and abs(float(na[0]) - float(g)) <= max(0.01, abs(float(g)) * 0.005)
-        return max(ok, hit_len), em
+        actual, expected = _first_number(a), _first_number(gold)
+        ok = (actual is not None and expected is not None
+              and abs(actual - expected) <= max(0.01, abs(expected) * 0.005))
+        return int(ok), em
     if fl == "list":
         return int(parse_list(a) == parse_list(gold)), em
-    return max(hit_len, em), em
+    # Numeric-only answers use a numeric comparison, never substring matching
+    # (e.g. 3 must not match 13, and 1.9 must not match 19).
+    gold_num = _first_number(gold) if re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*", str(gold or "")) else None
+    if gold_num is not None:
+        answer_nums = NUM.findall(re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", a))
+        if len(answer_nums) == 1:
+            return int(float(answer_nums[0]) == gold_num), em
+    # Lenient text hit requires token/phrase boundaries. Very short answers
+    # are exact-match only because words such as "yes" often occur in
+    # contradictory sentences.
+    tokens = g.split()
+    answer_tokens = na.split()
+    phrase_hit = False
+    if g and (len(tokens) >= 2 or len(g) >= 5) and len(tokens) <= len(answer_tokens):
+        phrase_hit = any(answer_tokens[i:i + len(tokens)] == tokens
+                         for i in range(len(answer_tokens) - len(tokens) + 1))
+    return int(bool(em or phrase_hit)), em
 
 
 def load_gold_by_key():
@@ -160,16 +186,22 @@ def main(manifest_path, answers_path, outdir):
         h, e = score(g, fmt, a)
         st["ans_em"] += e
         st["ans_len"] += h
+        st["all_request_em"] += e
+        st["all_request_len"] += h
         if sst is not None:
             sst["n_ans"] += 1
             sst["ans_em"] += e
             sst["ans_len"] += h
+            sst["all_request_em"] += e
+            sst["all_request_len"] += h
 
     lines = ["# 答案质量统一表（strict1 gold；统一生成模型，温度 0）", "",
-             "| 数据集 | 检索配置 | 请求 n | 有效 n | 覆盖率 | 作答率 | 实质弃答率 | 字面拒答率 | 已答 EM | 已答宽松命中 |",
-             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+             "修正版评分。已答指标以作答题为分母；全请求指标将拒答、空输出和生成失败计为错误。", "",
+             "| 数据集 | 检索配置 | 请求 n | 有效 n | 覆盖率 | 作答率 | 实质弃答率 | 字面拒答率 | 已答 EM | 已答宽松命中 | 全请求 EM | 全请求宽松命中 |",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     csv_rows = [["dataset", "config", "requested_n", "valid_n", "coverage", "answer_rate",
-                 "substantive_refusal_rate", "literal_refusal_rate", "ans_em", "ans_lenient"]]
+                 "substantive_refusal_rate", "literal_refusal_rate", "answered_em", "answered_lenient",
+                 "all_request_em", "all_request_lenient"]]
     for (ds, cfg), st in sorted(stats.items()):
         requested = st["requested"]
         n = st["valid"]
@@ -178,12 +210,15 @@ def main(manifest_path, answers_path, outdir):
         coverage = n / max(requested, 1)
         ans_em = round(st.get("ans_em", 0) / max(ans_n, 1), 3)
         ans_len = round(st.get("ans_len", 0) / max(ans_n, 1), 3)
+        all_em = round(st.get("all_request_em", 0) / max(requested, 1), 3)
+        all_len = round(st.get("all_request_len", 0) / max(requested, 1), 3)
         lines.append(f"| {ds} | {cfg} | {requested} | {n} | {coverage:.3f} | "
                      f"{ans_n/max(n, 1):.3f} | {rate('sub'):.3f} | "
-                     f"{rate('literal'):.3f} | {ans_em:.3f} | {ans_len:.3f} |")
+                     f"{rate('literal'):.3f} | {ans_em:.3f} | {ans_len:.3f} | {all_em:.3f} | {all_len:.3f} |")
         csv_rows.append([ds, cfg, requested, n, f"{coverage:.4f}",
                          f"{ans_n/max(n, 1):.4f}", f"{rate('sub'):.4f}",
-                         f"{rate('literal'):.4f}", f"{ans_em:.4f}", f"{ans_len:.4f}"])
+                         f"{rate('literal'):.4f}", f"{ans_em:.4f}", f"{ans_len:.4f}",
+                         f"{all_em:.4f}", f"{all_len:.4f}"])
     md = "\n".join(lines) + "\n"
     open(os.path.join(outdir, "answer_quality.md"), "w", encoding="utf-8").write(md)
     with open(os.path.join(outdir, "answer_quality.csv"), "w", encoding="utf-8") as f:
@@ -193,7 +228,7 @@ def main(manifest_path, answers_path, outdir):
         with open(os.path.join(outdir, "answer_quality_by_stratum.csv"), "w",
                   encoding="utf-8") as f:
             f.write("dataset,config,stratum,requested,valid,answer_rate,"
-                    "sub_rate,literal_rate,ans_em,ans_lenient\n")
+                    "sub_rate,literal_rate,answered_em,answered_lenient,all_request_em,all_request_lenient\n")
             for (ds, cfg, st_name), s in sorted(strat.items()):
                 n = s["valid"]
                 ans_n = s.get("n_ans", 0)
@@ -201,7 +236,9 @@ def main(manifest_path, answers_path, outdir):
                 f.write(f"{ds},{cfg},{st_name},{s['requested']},{n},"
                         f"{ans_n/max(n,1):.4f},{rate('sub'):.4f},{rate('literal'):.4f},"
                         f"{s.get('ans_em',0)/max(ans_n,1):.4f},"
-                        f"{s.get('ans_len',0)/max(ans_n,1):.4f}\n")
+                        f"{s.get('ans_len',0)/max(ans_n,1):.4f},"
+                        f"{s.get('all_request_em',0)/max(s['requested'],1):.4f},"
+                        f"{s.get('all_request_len',0)/max(s['requested'],1):.4f}\n")
     print(md)
 
 

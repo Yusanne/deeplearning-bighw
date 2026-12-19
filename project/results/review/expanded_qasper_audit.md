@@ -1,5 +1,7 @@
 # QASPER 扩展集独立审计
 
+> **审计范围说明（2026-12-18）：** 本审计核对的是 Qwen3-Reranker-8B 追加前的原始扩展集基线，不包含后续新增的 Qwen3 结果。当前 Qwen3 结果及配对区间见 `results/raw/qwen3_reranker_qasper_test1241/` 和 `results/raw/qwen3_vs_mixed_q1241_ci.json`；当前汇总表由 `scripts/s25_build_final_results.py` 生成。
+
 由 `scripts/zhang_audit_expanded_qasper.py` 完成：从官方 QASPER v0.3 原始文件独立重建筛选过程，再从逐题结果重算指标与置信区间，并与仓库发布的数字比较。脚本只读实验输出。
 
 **总体状态：`pass`**（结构与统计复核：通过；原始文件重建：通过；文档隔离：pass）。

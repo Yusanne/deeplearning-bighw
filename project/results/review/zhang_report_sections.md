@@ -1,6 +1,6 @@
 # 张轩晨补充章节与待确认事项（主表口径 strict1）
 
-> **历史版本说明（2026-12-15）：** 本文件是早期独立复核材料，记录当时的待确认事项；其中关于“生成侧没有评测”“B1/B4/B6 未做”的内容已经过期，不代表最终项目状态。当前端到端结果以 `报告草稿.md`、`results/tables/answer_quality_expanded/` 和 `results/tables/answer_retrieval_linkage_expanded.md` 为准。
+> **历史版本说明（2026-12-15；范围补记于 2026-12-18）：** 本文件是早期独立复核材料，记录当时的待确认事项；其中关于“生成侧没有评测”“B1/B4/B6 未做”的内容已经过期，不代表最终项目状态。文中的 21 行主表逐格核对也早于 Qwen3-Reranker-8B 追加实验，不覆盖新增结果。当前汇总表以 `results/final_main_results.md` 为准，Qwen3 原始结果与 CI 见 `results/raw/qwen3_reranker_mm/`、`results/raw/qwen3_reranker_qasper_test1241/` 和 `results/raw/qwen3_vs_mixed_q1241_ci.json`。
 
 > 用途：给《报告草稿.md》的补充材料，供潘雨萱取舍后并入正文，不是一份平行论文。
 > 数字来源：主表为 strict1 口径（潘雨萱 `ac6d726` 版），由 `project/scripts/zhang_audit_main_results.py`、`zhang_audit_expanded_qasper.py`、`zhang_audit_diagnostics.py`、`zhang_build_case_pack.py` 从原始结果文件重算，核对报告在 `project/results/review/` 下。与草稿不一致的地方集中在 `report_errata.md`。
@@ -18,7 +18,7 @@
 - **test 里有 3 道任何方法都不可能命中的题**：`52b3137455e7ca4df65021a200aef724.pdf` 的官方证据页本身就是 `[]`；`edb88a99…pdf` 的官方证据页是 `[0]`，第 0 页没有“前一页”，strict1 下金标为空；`bdf54dxa.pdf` 的金标页 29–31 不在检索索引里。三题都保留在分母里，所有方法的 Hit@1 上限因此同减 0.0625。
 - 口径变更历史：v1（答案串所在页）→ dual（{p−1, p}）→ strict1（现主表）。v1 到 strict1：test 44/48 题的金标集合变了（6 题与 v1 的金标完全不相交），v1 下 test 平均每题 11.92 个金标页（最多 177 个）。dual 到 strict1：test 47/48 题变了（2 题不相交），dual 下平均 2.77 个（最多 7 个）。
 
-**QASPER（段落级监督与外部验证）**
+**QASPER（段落级监督与同数据集留出测试；历史补充材料）**
 
 - 官方发布文件：train-dev 888 篇 / 2,593 题，test 416 篇 / 1,451 题。
 - 训练：2,097 题可映射到官方 evidence（训练日志记 2,096 题进入训练），三种答案槽各 20,306 条，共 60,918 条；混合训练追加 15 道页级题的样本，每槽 330 条，共 61,908 条。

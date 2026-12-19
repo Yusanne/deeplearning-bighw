@@ -1,0 +1,10 @@
+dataset,config,stratum,requested,valid,answer_rate,sub_rate,literal_rate,answered_em,answered_lenient,all_request_em,all_request_lenient
+qasper_expanded,bm25,1,138,138,0.7899,0.0000,0.2101,0.1651,0.2110,0.1304,0.1667
+qasper_expanded,bm25,2,32,32,0.7188,0.0000,0.2812,0.0870,0.0870,0.0625,0.0625
+qasper_expanded,bm25,3+,30,30,0.6000,0.0000,0.4000,0.0000,0.0000,0.0000,0.0000
+qasper_expanded,mixed,1,138,138,0.8406,0.0000,0.1594,0.1293,0.1466,0.1087,0.1232
+qasper_expanded,mixed,2,32,32,0.8125,0.0000,0.1875,0.1538,0.1538,0.1250,0.1250
+qasper_expanded,mixed,3+,30,30,0.8000,0.0000,0.2000,0.0000,0.0417,0.0000,0.0333
+qasper_expanded_supplementary,qwen3_reranker,1,138,138,0.8768,0.0000,0.1232,0.1240,0.1653,0.1087,0.1449
+qasper_expanded_supplementary,qwen3_reranker,2,32,32,0.8750,0.0000,0.1250,0.1786,0.1786,0.1562,0.1562
+qasper_expanded_supplementary,qwen3_reranker,3+,30,30,0.8000,0.0000,0.2000,0.0000,0.0417,0.0000,0.0333

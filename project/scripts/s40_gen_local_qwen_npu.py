@@ -77,7 +77,15 @@ def main(manifest_path, out_path, model_dir, batch=8):
         enc = tok(text, return_tensors="pt", truncation=True, max_length=30000).to("npu")
         out = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False,
                              temperature=None, top_p=None, pad_token_id=tok.pad_token_id)
-        return tok.decode(out[0, enc["input_ids"].shape[1]:], skip_special_tokens=True).strip()
+        generated = out[0, enc["input_ids"].shape[1]:].tolist()
+        completion_tokens = len(generated)
+        if tok.eos_token_id in generated:
+            completion_tokens = generated.index(tok.eos_token_id) + 1
+        return {
+            "text": tok.decode(generated, skip_special_tokens=True).strip(),
+            "prompt_tokens": int(enc["attention_mask"].sum().item()),
+            "completion_tokens": completion_tokens,
+        }
 
     def run_group(chunk):
         prompts = []
@@ -92,9 +100,22 @@ def main(manifest_path, out_path, model_dir, batch=8):
         out = model.generate(**enc, max_new_tokens=MAX_NEW, do_sample=False,
                              temperature=None, top_p=None, pad_token_id=tok.pad_token_id)
         new = out[:, enc["input_ids"].shape[1]:]
-        return [tok.decode(new[j], skip_special_tokens=True).strip() for j in range(len(chunk))]
+        records = []
+        prompt_lengths = enc["attention_mask"].sum(dim=1).tolist()
+        for j in range(len(chunk)):
+            generated = new[j].tolist()
+            completion_tokens = len(generated)
+            if tok.eos_token_id in generated:
+                completion_tokens = generated.index(tok.eos_token_id) + 1
+            records.append({
+                "text": tok.decode(generated, skip_special_tokens=True).strip(),
+                "prompt_tokens": int(prompt_lengths[j]),
+                "completion_tokens": completion_tokens,
+            })
+        return records
 
-    def emit(m, text, out_f):
+    def emit(m, record, out_f):
+        text = record["text"]
         ans = ""
         try:
             parsed = json.loads(text.removeprefix("```json").removesuffix("```").strip())
@@ -112,8 +133,11 @@ def main(manifest_path, out_path, model_dir, batch=8):
                 if mm:
                     ans = mm.group(1).rstrip('"\'}`\n ').strip()
         failed = not ans
-        d = {"qid": m["qid"], "gen_answer": ans, "prompt_tokens": 0,
-             "completion_tokens": 0, "failed": failed,
+        d = {"qid": m["qid"], "gen_answer": ans,
+             "prompt_tokens": record["prompt_tokens"],
+             "completion_tokens": record["completion_tokens"],
+             "token_count_status": "tokenizer_count_including_generated_eos",
+             "failed": failed,
              "error": "no_answer_extracted" if failed else None,
              "raw": text}
         out_f.write(json.dumps(d, ensure_ascii=False) + "\n")
@@ -124,9 +148,9 @@ def main(manifest_path, out_path, model_dir, batch=8):
     with open(out_path, "a", encoding="utf-8") as out_f, torch.no_grad():
         for gi, chunk in enumerate(groups):
             try:
-                texts = run_group(chunk)
-                for m, text in zip(chunk, texts):
-                    ok = emit(m, text, out_f)
+                records = run_group(chunk)
+                for m, record in zip(chunk, records):
+                    ok = emit(m, record, out_f)
                     n_ok += int(ok)
                     n_fail += int(not ok)
             except RuntimeError as e:
@@ -136,14 +160,15 @@ def main(manifest_path, out_path, model_dir, batch=8):
                 print(f"[group {gi+1}] OOM, falling back to row-by-row", flush=True)
                 for m in chunk:
                     try:
-                        text = answer_one(m)
-                        ok = emit(m, text, out_f)
+                        record = answer_one(m)
+                        ok = emit(m, record, out_f)
                     except RuntimeError as e2:
                         torch.npu.empty_cache()
                         ok = False
                         out_f.write(json.dumps(
-                            {"qid": m["qid"], "gen_answer": "", "prompt_tokens": 0,
-                             "completion_tokens": 0, "failed": True,
+                            {"qid": m["qid"], "gen_answer": "", "prompt_tokens": None,
+                             "completion_tokens": None, "token_count_status": "unavailable_due_to_generation_error",
+                             "failed": True,
                              "error": f"oom:{str(e2)[:80]}"}, ensure_ascii=False) + "\n")
                     n_ok += int(ok)
                     n_fail += int(not ok)

@@ -1,4 +1,4 @@
-# Evidence Court：4 个研究案例与 1 个失效干预示例
+# Evidence Court：4 个可复核案例
 
 本案例包由 `project/scripts/s32_build_evidence_case_pack.py` 从冻结结果自动生成。案例用于定性解释，不替代主指标，也不增加人工标注任务。MMLongBench 的页号、QASPER 的段落号均使用程序内部 0-based evidence 单位。
 
@@ -6,13 +6,12 @@
 
 | ID | 数据集 | 现象 | RRF Hit@1/5 | 模型 Hit@1/5 |
 | --- | --- | --- | ---: | ---: |
-| EC-01 | MMLongBench-Doc test | 长文档中的候选召回/截断瓶颈 | 0/0 | 0/0 |
+| EC-01 | MMLongBench-Doc test | 长文档中的候选召回失败 | 0/0 | 0/0 |
 | EC-02 | MMLongBench-Doc test | 学习型重排序损失 RRF 命中 | 0/1 | 0/0 |
-| EC-03 | QASPER expanded test | QASPER 留出测试中恢复证据 | 0/0 | 1/1 |
-| EC-04 | QASPER expanded test | 多段证据分散导致整体失败 | 0/1 | 0/0 |
-| EC-05 | A3 historical invalid-intervention example | 失效干预示例：未修改页仍保留原答案 | — | — |
+| EC-03 | QASPER expanded test | QASPER 留出测试中的证据排序个案 | 0/0 | 1/1 |
+| EC-04 | QASPER expanded test | QASPER 留出测试中的重排序退化反例 | 0/1 | 0/0 |
 
-## EC-01：长文档中的候选召回/截断瓶颈
+## EC-01：长文档中的候选召回失败
 
 - 数据集：MMLongBench-Doc test
 - 问题：what is the FY2019 fixed asset turnover ratio for Activision Blizzard?
@@ -21,7 +20,7 @@
 - RRF Top-5：`[79, 78, 77, 173, 58]`；Hit@1/Hit@5=`0/0`
 - 混合训练模型 Top-5：`[174, 108, 173, 115, 172]`；Hit@1/Hit@5=`0/0`
 - 文档页数：`198`
-- 解释：长文档导致答案证据既未稳定进入候选，滑窗是合理的附加修复方向。
+- 解释：金标页未进入 RRF 前 20 候选，混合模型 Top-5 也未命中；该例支持候选召回失败的解释，不能用于证明滑窗修复截断。
 - 原始文件：`project/data_splits/eval_main80.json`, `project/results/raw/formal_mixed_mm_eval/reranker_eval.json`
 
 ## EC-02：学习型重排序损失 RRF 命中
@@ -36,7 +35,7 @@
 - 解释：这是真实的反例：在主数据集上，混合训练模型并非所有问题都优于 RRF。
 - 原始文件：`project/data_splits/eval_main80.json`, `project/results/raw/formal_mixed_mm_eval/reranker_eval.json`
 
-## EC-03：QASPER 留出测试中恢复证据
+## EC-03：QASPER 留出测试中的证据排序个案
 
 - 数据集：QASPER expanded test
 - 问题：how was quality of sentence transition measured?
@@ -44,10 +43,10 @@
 - 金标证据：`[42]`
 - RRF Top-5：`[33, 44, 37, 35, 40]`；Hit@1/Hit@5=`0/0`
 - 混合训练模型 Top-5：`[42, 38, 40, 17, 34]`；Hit@1/Hit@5=`1/1`
-- 解释：该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示 QASPER 同数据集留出测试行为，不把单例扩大成全面优势。
+- 解释：QASPER 训练与此 test 属于同一数据集的留出评测。该单例说明混合模型能将一个证据段排到第一位，不代表总体优势。
 - 原始文件：`project/data_splits/eval_qasper_test1241.json`, `project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json`
 
-## EC-04：多段证据分散导致整体失败
+## EC-04：QASPER 留出测试中的重排序退化反例
 
 - 数据集：QASPER expanded test
 - 问题：What baseline do they compare against?
@@ -55,24 +54,11 @@
 - 金标证据：`[14, 23, 24, 29, 31, 34]`
 - RRF Top-5：`[3, 5, 45, 23, 10]`；Hit@1/Hit@5=`0/1`
 - 混合训练模型 Top-5：`[55, 25, 52, 15, 13]`；Hit@1/Hit@5=`0/0`
-- 解释：该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示 QASPER 同数据集留出测试行为，不把单例扩大成全面优势。
+- 解释：这是 QASPER 留出测试中的排序反例：六个标注段落中，RRF Top-5 命中一个（第 4 位），混合模型 Top-5 未命中；该结果不能单独证明生成器未利用已检出的证据。
 - 原始文件：`project/data_splits/eval_qasper_test1241.json`, `project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json`
-
-## EC-05：失效干预示例：未修改页仍保留原答案
-
-- 数据集：A3 historical invalid-intervention example
-- 问题：What is INF SERCRL LLP FAX No on page fourteen?
-- 参考答案：`514-312-0292`
-- 原始答案：`514-312-0292`；替换证据答案：`514-312-0292`
-- 替换页/替换字符串：`13` / `infavocats`
-- 历史元数据代理（不是有效性证明）：`True`；历史门控动作：`refuse`
-- 实际修改页：`[13]`；未修改但仍含原答案的页：`[14]`
-- 干预状态：`redundant_support`；不可用于证据依赖或门控有效性判断
-- 解释：第 13 页虽被替换，但未修改的第 14 页仍含原传真号，因此无法判断模型是否依赖被改证据。历史门控动作只记录规则行为；本案例不支持事实忠实性、引用依赖或门控有效性结论。
-- 原始文件：`project/data_splits/audit_pool.json`, `project/results/raw/review_task_pan.csv`, `project/archive/week1_pilot/results/worlds/cfw1_003.json`, `project/results/raw/ablation_a2_a3_a6/ablation_results.json`
 
 ## 统一结论
 
-EC-01 至 EC-04 用于讨论候选召回、学习型重排序退化、QASPER 留出集恢复和多证据失败。它们支持“监督证据重排序存在总体收益，但收益依赖数据集、证据单位和文档长度”的结论；不支持“混合模型全面最好”。
+这 4 个案例展示候选召回失败、学习型重排序退化，以及 QASPER 留出测试中的证据排序正反例。案例用于解释逐题现象，不承担总体效果或因果结论。
 
-EC-05 是失效干预示例：原答案仍存在于未修改页，无法判断模型是否使用被改证据。旧门控动作不代表门控有效，也不构成事实忠实性或引用依赖证明。
+A3 反事实 pilot 未列为案例：输入有效性复核发现部分替换未改变上下文，另有案例在未修改页面保留原答案，因此不用于支持证据依赖结论。

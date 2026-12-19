@@ -1,10 +1,10 @@
 {
-  "protocol": "Evidence Court case pack v3; EC-05 retained only as an invalid-intervention example",
-  "n_cases": 5,
+  "protocol": "Evidence Court case pack v3; retrieval examples only; all ranking lists recomputed from frozen outputs",
+  "n_cases": 4,
   "cases": [
     {
       "case_id": "EC-01",
-      "title": "长文档中的候选召回/截断瓶颈",
+      "title": "长文档中的候选召回失败",
       "dataset": "MMLongBench-Doc test",
       "question": "what is the FY2019 fixed asset turnover ratio for Activision Blizzard?",
       "gold_answer": "24.26",
@@ -42,7 +42,7 @@
         "project/data_splits/eval_main80.json",
         "project/results/raw/formal_mixed_mm_eval/reranker_eval.json"
       ],
-      "explanation": "长文档导致答案证据既未稳定进入候选，滑窗是合理的附加修复方向。",
+      "explanation": "金标页未进入 RRF 前 20 候选，混合模型 Top-5 也未命中；该例支持候选召回失败的解释，不能用于证明滑窗修复截断。",
       "doc_id": "ACTIVISIONBLIZZARD_2019_10K.pdf",
       "document_pages": 198
     },
@@ -93,7 +93,7 @@
     },
     {
       "case_id": "EC-03",
-      "title": "QASPER 留出测试中恢复证据",
+      "title": "QASPER 留出测试中的证据排序个案",
       "dataset": "QASPER expanded test",
       "question": "how was quality of sentence transition measured?",
       "gold_answer": "Manually, using the criterion score between 0 and 3.",
@@ -130,13 +130,13 @@
         "project/data_splits/eval_qasper_test1241.json",
         "project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"
       ],
-      "explanation": "该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示 QASPER 同数据集留出测试行为，不把单例扩大成全面优势。",
+      "explanation": "QASPER 训练与此 test 属于同一数据集的留出评测。该单例说明混合模型能将一个证据段排到第一位，不代表总体优势。",
       "doc_id": "qasper_1601.03313",
       "question_id": "95c3907c5e8f57f239f3b031b1e41f19ff77924a"
     },
     {
       "case_id": "EC-04",
-      "title": "多段证据分散导致整体失败",
+      "title": "QASPER 留出测试中的重排序退化反例",
       "dataset": "QASPER expanded test",
       "question": "What baseline do they compare against?",
       "gold_answer": "Attentive and Impatient Readers Chen et al. 2016 MenNN Dynamic Entity Representation LSTM",
@@ -178,38 +178,14 @@
         "project/data_splits/eval_qasper_test1241.json",
         "project/results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json"
       ],
-      "explanation": "该模型是混合训练 checkpoint 的 `finetuned_none` 运行口径；案例用于展示 QASPER 同数据集留出测试行为，不把单例扩大成全面优势。",
+      "explanation": "这是 QASPER 留出测试中的排序反例：六个标注段落中，RRF Top-5 命中一个（第 4 位），混合模型 Top-5 未命中；该结果不能单独证明生成器未利用已检出的证据。",
       "doc_id": "qasper_1603.01547",
       "question_id": "20e2b517fddb0350f5099c39b16c2ca66186d09b"
-    },
-    {
-      "case_id": "EC-05",
-      "title": "失效干预示例：未修改页仍保留原答案",
-      "dataset": "A3 historical invalid-intervention example",
-      "question": "What is INF SERCRL LLP FAX No on page fourteen?",
-      "gold_answer": "514-312-0292",
-      "original_answer": "514-312-0292",
-      "swap_answer": "514-312-0292",
-      "swap_page": 13,
-      "replacement": "infavocats",
-      "swap_valid_proxy": true,
-      "actual_text_changed": true,
-      "changed_pages": [13],
-      "unchanged_pages_with_original_answer": [14],
-      "intervention_status": "redundant_support",
-      "gate_action": "refuse",
-      "source_files": [
-        "project/data_splits/audit_pool.json",
-        "project/results/raw/review_task_pan.csv",
-        "project/archive/week1_pilot/results/worlds/cfw1_003.json",
-        "project/results/raw/ablation_a2_a3_a6/ablation_results.json"
-      ],
-      "explanation": "第 13 页虽被替换，但未修改的第 14 页仍含原传真号，因此无法判断模型是否依赖被改证据。历史门控动作只记录规则行为；本案例不支持事实忠实性、引用依赖或门控有效性结论。"
     }
   ],
   "notes": [
     "MMLongBench uses 0-based PDF page indices; QASPER uses official paragraph indices.",
     "EC-03/04 use the expanded QASPER evaluator's finetuned_none runtime variant.",
-    "EC-05 is a failed redundant-support intervention and cannot support a citation-dependence or gate-validity claim."
+    "A3 is omitted from the case pack because its swap-validity proxy included unchanged inputs and redundant support; see the report's pilot-validity note."
   ]
 }

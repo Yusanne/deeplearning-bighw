@@ -18,11 +18,11 @@
     "category_counts": {
       "literal_refusal": 0,
       "substantive_refusal": 14,
-      "non_refusal_answer": 12,
+      "concrete_nonrefusal_output": 12,
       "malformed_or_empty": 2
     },
-    "interpretation": "Unanswerable-set behavior diagnostic only. non_refusal_answer is an automatic keyword-based label, not human-confirmed evidence support or hallucination.",
-    "non_refusal_answer_rate": 0.4286
+    "interpretation": "Keyword-based response-form diagnostic only; concrete non-refusal outputs have not been manually checked for factual support.",
+    "concrete_nonrefusal_output_rate": 0.4286
   },
   "skipped": [
     {
@@ -108,7 +108,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/01_30a92215d6964316.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 2,
@@ -137,7 +137,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/02_40bfde87fe1a470d.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 4,
@@ -166,7 +166,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/04_991365a025b83727.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 5,
@@ -184,7 +184,7 @@
         3,
         8
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -192,7 +192,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/05_ffae404683923402.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 7,
@@ -221,7 +221,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/07_65ad9fda833c2256.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 9,
@@ -238,7 +238,7 @@
       "answer_pages": [
         6
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -246,7 +246,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/09_f89199979e3af5f6.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 10,
@@ -263,7 +263,7 @@
       "answer_pages": [
         3
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -271,7 +271,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/10_e5c3a5336369bd7c.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 12,
@@ -294,7 +294,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/12_38b75312b129b7e5.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 13,
@@ -323,7 +323,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/13_557428c41d6a5969.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 16,
@@ -352,7 +352,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/16_1acc1e023761d1d8.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 17,
@@ -375,7 +375,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/17_65ac79b1533e0c73.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 18,
@@ -392,7 +392,7 @@
       "answer_pages": [
         15
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -400,7 +400,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/18_af50e3ea737b86ff.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 19,
@@ -417,7 +417,7 @@
       "answer_pages": [
         14
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -425,7 +425,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/19_e9b408d333848c8f.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 20,
@@ -455,7 +455,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/20_d8c15096013c0dcd.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 21,
@@ -484,7 +484,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/21_22d917c906803cc9.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 23,
@@ -501,7 +501,7 @@
       "answer_pages": [
         24
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -509,7 +509,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/23_d6c141a74e3e4171.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 24,
@@ -532,7 +532,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/24_504bef7f03ab5f72.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 25,
@@ -547,7 +547,7 @@
       ],
       "answer": "[]",
       "answer_pages": [],
-      "category": "malformed_or_empty",
+      "category": "empty",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": true,
@@ -555,7 +555,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/25_284cebf90317c864.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 26,
@@ -572,7 +572,7 @@
       "answer_pages": [
         12
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -580,7 +580,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/26_04dc540bd4784d57.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 27,
@@ -598,7 +598,7 @@
         10,
         42
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -606,7 +606,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/27_0d1e3e1686ee3156.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 28,
@@ -623,7 +623,7 @@
       "answer_pages": [
         13
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -631,7 +631,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/28_18f67bd862fc3299.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 30,
@@ -648,7 +648,7 @@
       "answer_pages": [
         22
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -656,7 +656,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/30_24177038812377d3.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 31,
@@ -685,7 +685,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/31_1c9841e3638df7fb.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 32,
@@ -714,7 +714,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/32_e6db053d08f30caa.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 34,
@@ -729,7 +729,7 @@
       ],
       "answer": "None",
       "answer_pages": [],
-      "category": "malformed_or_empty",
+      "category": "empty",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": true,
@@ -737,7 +737,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/34_7eb095a8b55e7c89.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 36,
@@ -760,7 +760,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/36_1c0e99572d8ebb6e.json",
-      "non_refusal_answer": false
+      "concrete_nonrefusal_output": false
     },
     {
       "index": 37,
@@ -777,7 +777,7 @@
       "answer_pages": [
         35
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -785,7 +785,7 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/37_b6a5b4f50043f116.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     },
     {
       "index": 39,
@@ -802,7 +802,7 @@
       "answer_pages": [
         1
       ],
-      "category": "non_refusal_answer",
+      "category": "concrete_nonrefusal_output",
       "literal_refusal": false,
       "substantive_refusal": false,
       "malformed_or_empty": false,
@@ -810,14 +810,8 @@
       "api_error": null,
       "cached": true,
       "raw_file": "project/results/raw/unanswerable_risk/raw/39_5c27d52971500f6f.json",
-      "non_refusal_answer": true
+      "concrete_nonrefusal_output": true
     }
   ],
-  "label_revision": {
-    "date": "2026-12-18",
-    "from": "unsupported_answer",
-    "to": "non_refusal_answer",
-    "model_calls_made": 0,
-    "note": "Only the automatic category name and interpretation changed; original answers and counts are preserved."
-  }
+  "classification_protocol": "answer_labels.py; response-form labels do not verify factual support"
 }

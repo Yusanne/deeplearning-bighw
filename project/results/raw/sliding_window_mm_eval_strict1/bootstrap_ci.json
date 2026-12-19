@@ -1,5 +1,5 @@
 {
-  "source": "results/raw/sliding_window_mm_eval_strict1/sliding_window_eval.json",
+  "source": "project/results/raw/sliding_window_mm_eval_strict1/sliding_window_eval.json",
   "n_boot": 2000,
   "splits": {
     "dev": {
