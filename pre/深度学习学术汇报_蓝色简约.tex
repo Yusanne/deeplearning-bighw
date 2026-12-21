@@ -39,400 +39,462 @@
 \setbeamertemplate{itemize subitem}{\color{peking_blue}\raisebox{0.15ex}{\scriptsize$\bullet$}}
 \setlength{\parskip}{2pt}
 
-\title[公开监督与证据重排序]{公开证据监督驱动的长文档问答证据重排序}
-\subtitle{自选题目：长文档问答证据重排序与答案质量评测}
+% 每次编译都直接加载课程原版 PekingU.sty。主讲页和附录分别计数。
+\usepackage{appendixnumberbeamer}
+\usefonttheme{professionalfonts}
+\usepackage{tikz,trimclip}
+% 论文图 1 的两个分图分别用于主实验和训练对照，原图保持不变。
+\newcommand{\frameworkpanel}[2]{%
+  \clipbox{0 {#1\height} 0 {#2\height}}{%
+    \includegraphics[width=.985\linewidth]{../figures/report_framework.png}}}
+\usetikzlibrary{arrows.meta,calc}
+\title[段落选择与呈现顺序]{长文档问答中段落选择与呈现顺序的相对贡献}
+\subtitle{基于 QASPER 的双因素交叉实验}
 \author[潘雨萱、张轩晨]{潘雨萱 \and 张轩晨}
 \institute{深度学习课程大作业\quad 中国人民大学}
 \date{2026 年秋季学期}
 
+\newcommand{\key}[1]{{\color{peking}\bfseries #1}}
+\newcommand{\detail}[1]{{\footnotesize\color{peking_darkblue}#1\par}}
+\newcommand{\focusline}[1]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=0.13cm,center]{block body}%
+    \color{peking_darkblue}\small\bfseries #1%
+  \end{beamercolorbox}}
+\newcommand{\topiclink}[2]{\hyperlink{#1}{\textcolor{peking}{\bfseries #2}}}
+\newcommand{\backlink}{\par\smallskip\hfill{\footnotesize\topiclink{summary}{$\leftarrow$ 返回结论与分工}}}
+
+% 原文段号从 0 起计，深蓝色表示编号为 30 的段落。
+\newcommand{\passages}[3]{%
+  \foreach \p [count=\j from 0] in {#3}{
+    \ifnum\p=30
+      \node[fill=peking,text=white,pid] at ({#1+.66*\j},#2){\bfseries \p};
+    \else
+      \node[fill=peking_blue!11,text=peking_darkblue,pid] at ({#1+.66*\j},#2){\p};
+    \fi}}
+\newcommand{\checkanswer}[3]{%
+  \draw[peking_blue,semithick,-{Stealth[length=4pt]}] (#1,#2) -- ++(.53,0);
+  \node[font=\small\bfseries,text=peking_darkblue] at ({#1+1.47},#2) {#3};}
+
 \begin{document}
 
-% 1. Cover
-\begin{frame}
+% 01 | 00:00--00:12
+\begin{frame}[label=cover]
   \titlepage
 \end{frame}
 
-% 2. Research questions
-\section{问题}
-\begin{frame}{长文档问答的难点：证据找对，答案就一定答对吗？}
+% 02 | 00:12--00:44
+\section{研究动机}
+\begin{frame}[label=motivation]{证据重排同时影响段落选择与呈现顺序}
+  本实验让阅读器每次只看论文中的五段原文。重排可能带来两种变化。\par
+  \medskip
   \begin{columns}[T,onlytextwidth]
-    \column{.49\textwidth}
-      \begin{block}{研究动机}
-        长文档问答系统要先从几十页材料中找出证据，再据此生成答案。证据排得更靠前，不一定意味着最终答案更准确，因此需要把定位和回答放在同一评测框架中观察。
+    \column{.482\textwidth}
+      \begin{block}{段落选择改变可用信息}
+        原来漏掉的关键段落进入前五，阅读器获得了新的作答依据。\par\medskip
+        \href{https://aclanthology.org/2025.acl-long.861/}{Lee 等（ACL 2025）}\par
+        SetR 从整体信息需求出发选择段落集合。
       \end{block}
-    \column{.49\textwidth}
-      \begin{block}{两个研究问题}
-        \begin{enumerate}
-          \item QASPER 的段落级证据监督，能否迁移到以 PDF 页面为证据单位的 MMLongBench-Doc？
-          \item 检索器找回更多金标证据后，生成答案的正确率是否随之提高？
-        \end{enumerate}
+    \column{.482\textwidth}
+      \begin{block}{呈现顺序改变信息位置}
+        五段原文保持不变，关键证据从中间移到开头，回答也可能变化。\par\medskip
+        \href{https://aclanthology.org/2024.tacl-1.9/}{Liu 等（TACL 2024）}\par
+        关键信息的位置会影响长上下文问答表现。
       \end{block}
   \end{columns}
-  \vspace{0.12cm}
-  \begin{alertblock}{相关工作与本文位置}
-    {\footnotesize QASPER（NAACL 2021）标注段落证据；MMLongBench-Doc（NeurIPS 2024）评测页级长文档问答。MMDocIR（EMNLP 2025）研究多模态文档检索；ContextCite（NeurIPS 2024）研究上下文归因。本文在 PDF 文本层评测跨粒度重排和答案传递。}
+  \smallskip
+  \begin{alertblock}{本文的研究问题}
+    对同一道题，混合重排系统相对 BM25 的答案得分增益中，段落选择与呈现顺序各贡献多少？
   \end{alertblock}
 \end{frame}
 
-% 3. Data and metrics
-\section{设计与方法}
-\begin{frame}{数据集、评测口径与指标}
-  \small
-  \begin{tabularx}{\linewidth}{@{}p{2.7cm}p{2.0cm}X X@{}}
-    \toprule
-    \textbf{数据集} & \textbf{证据单位} & \textbf{训练与测试规模} & \textbf{用途}\\
-    \midrule
-    QASPER & 论文段落 & 2,096 道题进入训练构造，展开为 60,918 条样本；官方 test 为 1,241 题。 & 训练监督，并检验段落级证据定位。\\
-    \shortstack[l]{MMLongBench-\\Doc} & PDF 页面 & 48 道题采用 strict1 主口径；页码口径敏感性另行报告。 & 检验段落级监督迁移到页面级长文档后的表现。\\
-    \bottomrule
-  \end{tabularx}
-  \vspace{0cm}
-  \begin{columns}[T,onlytextwidth]
-    \column{.32\textwidth}
-      \begin{block}{证据定位}
-        Hit@1、Hit@5 和 MRR 衡量金标证据位置；结果附逐方法 bootstrap 区间，关键比较另报 paired 区间。
-      \end{block}
-    \column{.32\textwidth}
-      \begin{block}{答案质量}
-        EM 与已答宽松命中衡量答案正确性；作答率和拒答行为描述模型是否回答。
-      \end{block}
-    \column{.32\textwidth}
-      \begin{block}{证据依赖}
-        删除或替换输入证据，观察答案是否变化；19 道题的先导分析只用于展示可复核案例。
-      \end{block}
-  \end{columns}
-  \vspace{-0.06cm}
-  {\scriptsize QASPER 主端到端表采用 200 题、5 种配置；绝对答案指标为点估计，方法间全请求差另报论文聚类 paired 95\% CI。Qwen3 另有 200 题 × 3 配置的同栈补充比较（600 条），单独报告；BGE 未进入答案生成评测。}
-\end{frame}
-
-% 4. Method framework
-\begin{frame}{方法框架：公开监督训练与端到端评测}
+% 03 | 00:44--01:21
+\section{交叉设计}
+\begin{frame}[label=example]{同一问题的四种输入与回答}
+  \key{QASPER 论文问答实例}\quad Phoenix 事件数据集使用哪种语言？\par
+  \smallskip
+  {\small \href{https://arxiv.org/abs/1612.00866}{原论文}中编号为 \key{30} 的段落提到 450 家英文新闻网站。该段在 BM25 中排第 11 位。}\par
+  \medskip
   \centering
-  \vspace{-0.32cm}
-  \begin{minipage}{.85\linewidth}
-    \centering
-    \includegraphics[width=\linewidth]{architecture_framework_main.jpeg}\par
-    \vspace{0.01cm}
-    {\scriptsize
-    \renewcommand{\arraystretch}{0.85}
-    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\color{peking}\bfseries}p{0.75cm}>{\raggedright\arraybackslash}X@{}}
-      训练 & QASPER 段落证据 60,918 条；Mixed 另加 990 条页级样本。MiniLM-L6 微调 2 轮，512 tokens。\\[-1pt]
-      问答 & BM25/TF-IDF → RRF Top-20 → Cross-Encoder Top-5 → Qwen2.5-7B 生成。\\[-1pt]
-      数据 & QASPER 段落级域内；MMLongBench-Doc PDF 页级迁移。\\[-1pt]
-      指标 & 定位：Hit@1/5、MRR；答案：EM、宽松命中、作答率。
-    \end{tabularx}}
-  \end{minipage}
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=0pt,
+     pid/.style={minimum width=.57cm,minimum height=.57cm,inner sep=0pt,font=\small}]
+    \fill[peking_blue!7] (0,1.94) rectangle (14.25,2.61);
+    \draw[peking_darkblue,semithick] (0,2.61)--(14.25,2.61) (0,0)--(14.25,0);
+    \draw[peking_blue!42] (0,1.94)--(14.25,1.94) (0,.97)--(14.25,.97)
+      (2.45,0)--(2.45,2.61) (8.35,0)--(8.35,2.61);
+    \node[text=peking, font=\small\bfseries] at (1.225,2.27) {选段策略};
+    \node[text=peking, font=\small\bfseries] at (5.4,2.27) {BM25 排序};
+    \node[text=peking, font=\small\bfseries] at (11.30,2.27) {混合系统排序};
+    \node[font=\small\bfseries] at (1.225,1.455) {BM25};
+    \node[font=\small\bfseries] at (1.225,.485) {混合系统};
+    \passages{2.98}{1.455}{0,45,33,5,2}
+    \passages{8.88}{1.455}{33,5,2,45,0}
+    \passages{2.98}{.485}{33,3,11,30,1}
+    \passages{8.88}{.485}{30,3,11,33,1}
+    \checkanswer{6.10}{1.455}{拒答}
+    \checkanswer{12.00}{1.455}{拒答}
+    \checkanswer{6.10}{.485}{English}
+    \checkanswer{12.00}{.485}{English}
+  \end{tikzpicture}\par
+  \smallskip
+  \detail{原文段号从 0 起计，深蓝色标出证据段。每格列出 Qwen2.5 与 Mistral 的共同回答。}
+  \smallskip
+  \focusline{本例中，换序未改变回答。换用混合系统选出的段落后，两种阅读器都答对了。}
 \end{frame}
 
-% 5. Localization results
-\section{证据定位}
-\begin{frame}{结果一：段落级有效，页面级迁移有限}
-  \centering\includegraphics[width=.95\linewidth,height=3.2cm,keepaspectratio]{fig2_main_blue.png}\par
-  \vspace{-0.12cm}
-  \begin{columns}[T,onlytextwidth]
-    \column{.49\textwidth}
-      \begin{block}{QASPER 官方 test：Hit@1 与 Hit@5 最优者不同}
-        {\scriptsize Hit@1：Mixed 0.456，Qwen3 0.420，差 +0.036（95\% CI [+0.008, +0.067]）；相对零样本 CE/BGE，Mixed 分别高 +0.125/+0.090。Hit@5：Qwen3 0.776，Mixed 0.745，差 −0.031（95\% CI [−0.053, −0.010]）。}
-      \end{block}
-    \column{.49\textwidth}
-      \begin{block}{MMLongBench 页面级：迁移收益未出现}
-        {\scriptsize none 槽 Hit@1：零样本 CE 0.583；QASPER-only 0.479，Qwen3 与 Mixed 均为 0.458。n=48、区间较宽；未观察到稳定的页级正迁移。}
-      \end{block}
-  \end{columns}
+% 04 | 01:21--02:08
+\begin{frame}[label=method]{研究框架与双因素 Shapley 分解}
+  \centering
+  \frameworkpanel{.483}{.097}\par
+  \smallskip
+  {\small \key{B} 使用 BM25。\key{M} 融合 BM25 与 TF-IDF，用既有 MiniLM 重排前 20 段。\key{本实验固定权重。}}\par
+  \smallskip
+  \begin{tikzpicture}[x=1cm,y=1cm,inner sep=1pt, font=\small,
+    state/.style={minimum width=1.50cm,minimum height=.65cm,font=\normalsize\bfseries},
+    arrow/.style={-{Stealth[length=5pt]},semithick,peking_blue}]
+    \node[state,fill=peking,text=white] (bb) at (.80,0){BB};
+    \node[state,draw=peking_blue,fill=peking_blue!9,text=peking] (mb) at (6.45,.55) {MB};
+    \node[state,draw=peking_blue,fill=peking_blue!9,text=peking] (bm) at (6.45,-.55){BM};
+    \node[state,fill=peking,text=white] (mm) at (12.10,0){MM};
+    \draw[arrow] (bb.east)--node[above=1pt]{先换选段} (mb.west);
+    \draw[arrow] (mb.east)--node[above=1pt]{再换排序} (mm.west);
+    \draw[arrow] (bb.east)--node[below=1pt]{先换排序} (bm.west);
+    \draw[arrow] (bm.east)--node[below=1pt]{再换选段} (mm.west);
+  \end{tikzpicture}\par
+  \smallskip
+  \focusline{同一因素在两条路径上的 F1 变化取平均，两项贡献之和等于系统总增益。}
 \end{frame}
 
-% 6. End-to-end results
-\section{答案质量}
-\begin{frame}{结果二：检索命中提升，未观察到可确认的答案收益}
-  {\small QASPER 200 题 × 5 种配置，共 1,000 次生成；998 条有效，各配置覆盖率 0.990–1.000；以下为描述性点估计。}\par\vspace{0.05cm}
-  \begin{center}
-    \small
-    \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.0}
-    \begin{tabular}{@{}lrrrrr@{}}
-      \toprule
-      \textbf{配置} & \textbf{作答率} & \textbf{已答 EM} & \shortstack{\textbf{全请求}\\\textbf{宽松命中}} & \textbf{Hit@5} & \shortstack{\textbf{宽松命中率}\\\textbf{已答且 Hit@5}}\\
-      \midrule
-      BM25 & 0.745 & 0.114 & 0.115 & 0.575 & \textbf{0.208}\\
-      RRF & 0.715 & 0.126 & 0.105 & 0.570 & 0.198\\
-      Zero-shot CE & 0.830 & 0.120 & 0.125 & 0.690 & 0.182\\
-      Mixed & 0.825 & 0.121 & 0.120 & \textbf{0.785} & 0.153\\
-      Direct & \textbf{0.879} & \textbf{0.155} & \textbf{0.145} & — & —\\
-      \bottomrule
-    \end{tabular}
-  \end{center}
-  \vspace{0.08cm}
-  \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block body}
-    {\scriptsize
-    \textbf{主评测：}Mixed 的 Hit@5 比 BM25 高 0.210；全请求宽松命中差 +0.005（95\% CI [−0.036, +0.053]），未确认答案收益。\par\vspace{0.03cm}
-    \textbf{Qwen3 同栈补充：}600/600 条有效；Hit@5 比 BM25 高 0.210，答案差 +0.005（95\% CI [−0.036, +0.048]），区间仍含 0。}
-  \end{beamercolorbox}
+% 05 | 02:08--02:41
+\section{实验结果}
+\begin{frame}[label=raw]{原始输入下，两种阅读器的答案 F1 均有提升}
+  \key{QASPER}\quad 244 篇论文，657 道问题。每题输入五段，固定阅读器和提示词。\par
+  \medskip
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1pt]
+    \draw[peking_blue!35] (0,3.37)--(14.35,3.37) (10.26,.39)--(10.26,3.80);
+    \node[anchor=west,font=\small\bfseries,text=peking] at (.05,3.65) {阅读器};
+    \draw[peking,thick,fill=white] (4.12,3.65) circle (.087);
+    \node[anchor=west] at (4.30,3.65) {BM25};
+    \fill[peking] (6.45,3.65) circle (.095);
+    \node[anchor=west] at (6.64,3.65) {混合系统};
+    \node[font=\small\bfseries,text=peking] at (12.32,3.65) {F1 增益及 95\% 区间};
+    \foreach \x/\t in {2.55/0.30,4.35/0.35,6.15/0.40,7.95/0.45,9.75/0.50}{
+      \draw[peking_blue!20] (\x,.55)--(\x,3.20);
+      \node[font=\footnotesize,text=peking_darkblue] at (\x,.29){\t};}
+    \draw[peking_blue!65] (2.55,.55)--(9.75,.55);
+    \foreach \yy/\model/\b/\m/\delta/\lo/\hi in
+      {2.43/Qwen2.5-7B/0.3640/0.4525/0.0884/0.061/0.116,
+       1.13/Mistral-7B/0.3459/0.4088/0.0629/0.038/0.089}{
+      \node[anchor=west,font=\small\bfseries] at (0,\yy){\model};
+      \draw[peking_blue!65,line width=1.8pt] ({2.55+36*(\b-.30)},\yy)--({2.55+36*(\m-.30)},\yy);
+      \draw[peking,line width=1.1pt,fill=white] ({2.55+36*(\b-.30)},\yy) circle (.115);
+      \fill[peking] ({2.55+36*(\m-.30)},\yy) circle (.125);
+      \node[fill=white] at ({2.55+36*(\b-.30)},\yy+.33){\b};
+      \node[fill=white,font=\small\bfseries,text=peking] at ({2.55+36*(\m-.30)},\yy+.33){\m};
+      \node[font=\large\bfseries,text=peking] at (12.32,\yy+.20){+\delta};
+      \node[font=\small] at (12.32,\yy-.25){[\lo, \hi]};}
+  \end{tikzpicture}\par
+  \smallskip
+  \begin{block}{评价方法}
+    逐题计算回答与各参考答案的词元 F1，取最高分后按题平均。\\
+    用未舍入的逐题得分计算增益，按论文整组重采样 10,000 次估计区间。
+  \end{block}
 \end{frame}
 
-% 7. Error analysis
-\section{诊断与结论}
-\begin{frame}{误差分析：长度与候选召回限制了定位}
-  \begin{center}
-    \includegraphics[width=.92\linewidth,height=2.25cm,keepaspectratio]{fig3_length_blue.png}
-  \end{center}
-  \vspace{-0.05cm}
-  \begin{columns}[T,onlytextwidth]
-    \column{.32\textwidth}
-      \begin{block}{长度越长越难}
-        {\scriptsize MMLongBench test Hit@1：≤20 页 0.583、21–100 页 0.518、>100 页 0.222（n=12/27/9）；QASPER >100 段为 0.225。}
-      \end{block}
-    \column{.32\textwidth}
-      \begin{block}{有些金标进不了重排器}
-        {\scriptsize 13/48 金标页未进 Top-5，8/48 未进 RRF Top-20；>100 页题中 6/9 金标页未被召回。}
-      \end{block}
-    \column{.32\textwidth}
-      \begin{block}{多证据题更难}
-        {\scriptsize 合并 dev+test 分层中，多证据题 Hit@1=0.407（n=27），单证据题 0.629（n=35）；仅为相关性观察。}
-      \end{block}
-  \end{columns}
-  \vspace{0.04cm}
-  \begin{beamercolorbox}[wd=\linewidth,sep=0.07cm]{block body}
-    \scriptsize\textbf{滑窗诊断（strict1）：}Hit@1 从 0.479 升至 0.563，Δ=+0.083（95\% CI [−0.063, +0.208]）；>100 页题反从 0.222 降至 0.111（n=9），因此不构成修复证据。
-  \end{beamercolorbox}
+% 06 | 02:41--03:20
+\begin{frame}[label=effects]{匹配输入长度后，段落选择的平均贡献更大}
+  \small 保留共有段落，其余按长度配对截短。四种输入的\key{段落长度分布}和\key{可见正文总字符数}相同。\par
+  \normalsize
+  \medskip
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1pt]
+    \node[anchor=west,text=peking,font=\small\bfseries] at (0,3.98){阅读器};
+    \node[text=peking,font=\small\bfseries] at (6.38,3.98){平均贡献（答案 F1）};
+    \node[text=peking,font=\small\bfseries] at (12.60,3.98){选段贡献减顺序贡献};
+    \draw[peking_blue!42] (0,3.67)--(14.42,3.67) (0,1.97)--(14.42,1.97);
+    \draw[peking_blue!42] (10.72,0.24)--(10.72,4.15);
+    \draw[peking_darkblue,line width=.6pt] (4.35,.29)--(4.35,3.55);
+    \node[font=\footnotesize,text=peking_darkblue] at (4.35,.04) {0};
+    \foreach \yy/\model/\s/\o/\delta/\lo/\hi in
+      {2.84/Qwen2.5/0.075/0.004/0.079/0.052/0.106,
+       1.08/Mistral/0.072/0.006/0.078/0.050/0.107}{
+      \node[anchor=west,font=\small\bfseries] at (0,\yy){\model};
+      \node at (2.68,\yy+.32){选段};
+      \node at (2.68,\yy-.32){顺序};
+      \fill[peking] (4.35,\yy+.12) rectangle ({4.35+61*\s},\yy+.52);
+      \fill[peking_blue!65] (4.35,\yy-.12) rectangle ({4.35-61*\o},\yy-.52);
+      \node[anchor=west,text=peking,font=\small\bfseries] at ({4.45+61*\s},\yy+.32){+\s};
+      \node[anchor=west,text=peking_darkblue] at (4.45,\yy-.32){$-\o$};
+      \node[text=peking,font=\large\bfseries] at (12.61,\yy+.20){+\delta};
+      \node at (12.61,\yy-.27){[\lo, \hi]};}
+  \end{tikzpicture}
+  \par\medskip
+  \focusline{两种阅读器的贡献差均为正，校正后的 97.5\% 置信区间均高于零。}
+  \smallskip
+  \detail{同一批 657 题。两项贡献差按文档配对重采样，采用 Bonferroni 校正。}
 \end{frame}
 
-% 8. Evidence-dependence diagnostic
-\begin{frame}{诊断管线复核：替换输入是否真正改变？}
-  \begin{columns}[T,onlytextwidth]
-    \column{.48\textwidth}
-      \begin{block}{19 题缓存输出的输入审计}
-        {\scriptsize 旧规则标记 13 题；逐页比较发现 6 题上下文未变、7 题确有变化。输出不变案例中仍有拒答或其他页面支持原答案的情况。}
-      \end{block}
-      \vspace{0.05cm}
-      \begin{block}{自动筛查边界}
-        {\scriptsize 53 个候选中，24 个被答案串规则标记为重复代理（45.3\%）；16 个低冗余候选未达到 20 题门槛，CCF-lite 不估计。}
-        \begin{block}{双门有效性判据（本文提出）}
-          {\scriptsize 门1 输入实际变化 ∧ 门2 金标答案串在替换后上下文不可见。19 题上自动复现人工审计的过滤效果：v1 标记 13 例 → 双门通过 2 例。}
-        \end{block}
-      \end{block}
-      \begin{alertblock}{证据强度}
-        {\scriptsize 该分析展示可复核案例，不承担主实验效果证明；主要证据来自跨数据集定位、端到端配对评测和长文档误差分析。}
-      \end{alertblock}
-    \column{.50\textwidth}
-      \centering
-      \includegraphics[width=\linewidth,height=3.85cm,keepaspectratio]{evidence_court_preview.png}\\[-0.02cm]
-      {\scriptsize Evidence Court：四种证据条件的逐案例复核界面}
-  \end{columns}
+% 07 | 03:20--03:52
+\begin{frame}[label=order]{平均顺序贡献接近零，逐题得分有升有降}
+  \small 原始输入下，每题分别固定两组段落，各比较一次排序。每种阅读器共 \key{1,314 次}比较。\par
+  \medskip
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1pt]
+    \node[anchor=west,text=peking,font=\small\bfseries] at (0,2.93){阅读器};
+    \foreach \x/\label/\tone in {2.63/上升/peking,5.54/持平/peking_blue!13,8.45/下降/peking_blue!48}{
+      \fill[\tone] (\x,2.80) rectangle ++(.32,.28);
+      \node[anchor=west] at (\x+.42,2.93){\label};}
+    \node[font=\small\bfseries,text=peking] at (12.54,2.93){至少一次变化的题数};
+    \draw[peking_blue!40] (0,2.57)--(14.45,2.57);
+    \foreach \yy/\model/\up/\flat/\dn/\n in
+       {1.90/Qwen2.5/205/908/201/296, .73/Mistral/281/692/341/398}{
+      \node[anchor=west,font=\small\bfseries] at (0,\yy){\model};
+      \pgfmathsetmacro{\start}{2.40}
+      \pgfmathsetmacro{\endup}{2.40+8.0*(\up/1314)}
+      \pgfmathsetmacro{\endflat}{10.40-8.0*(\dn/1314)}
+      \fill[peking] (\start,\yy-.32) rectangle (\endup,\yy+.32);
+      \fill[peking_blue!13] (\endup,\yy-.32) rectangle (\endflat,\yy+.32);
+      \fill[peking_blue!48] (\endflat,\yy-.32) rectangle (10.40,\yy+.32);
+      \node[text=white,font=\small\bfseries] at ({(\start+\endup)/2},\yy){\up};
+      \node[text=peking_darkblue,font=\small\bfseries] at ({(\endup+\endflat)/2},\yy){\flat};
+      \node[text=peking_darkblue,font=\small\bfseries] at ({(\endflat+10.4)/2},\yy){\dn};
+      \node[font=\normalsize\bfseries,text=peking] at (12.54,\yy){\n\ / 657};}
+  \end{tikzpicture}\par
+  \detail{柱内为配对比较次数，右侧按题去重。平均顺序贡献分别为 $+0.0025$ 和 $-0.0107$。}
+  \smallskip
+  \begin{block}{一个换序后得分下降的案例}
+    题目要求给出分类器名称。换序后，含名称的段落从第二位移至首位，其他段落也有移动。\\
+    Qwen2.5 改为描述分类目的，F1 从 1 降至 0。
+  \end{block}
 \end{frame}
 
-% 9. Conclusion
-\begin{frame}{结论：三个发现界定公开监督重排序的适用范围}
-  \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
-    \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
-      {\color{peking}\Large\bfseries 01} & {\normalsize\bfseries 段落级监督有效} & {\scriptsize QASPER 官方 test（n=1,241）：Mixed Hit@1=0.456，较零样本 CE 高 +0.125（95\% CI [0.097, 0.153]）。}\\
-    \end{tabularx}
-  \end{beamercolorbox}
-  \vspace{0.07cm}
-  \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
-    \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
-      {\color{peking}\Large\bfseries 02} & {\normalsize\bfseries 页级迁移有限} & {\scriptsize MMLongBench strict1（n=48）：零样本 CE Hit@1=0.583，QASPER-only=0.479，Mixed=0.458；少量页级补充样本未改善结果。}\\
-    \end{tabularx}
-  \end{beamercolorbox}
-  \vspace{0.07cm}
-  \begin{beamercolorbox}[wd=\linewidth,sep=0.08cm]{block body}
-    \begin{tabularx}{.98\linewidth}{@{}p{0.75cm}p{3.25cm}X@{}}
-      {\color{peking}\Large\bfseries 03} & {\normalsize\bfseries 答案层未确认同步收益} & {\scriptsize 主评测中 Mixed Hit@5=0.785，答案差 +0.005 且区间含 0；Qwen3 同栈复核也观察到 Hit@5 +0.210、答案差 +0.005（区间含 0）。}\\
-    \end{tabularx}
-  \end{beamercolorbox}
-  \vspace{0.10cm}
-  \begin{beamercolorbox}[wd=\linewidth,sep=0.10cm]{block title}
-    \centering\scriptsize\textbf{项目贡献}
-    \quad 60,918 条监督样本
-    \quad $\vert$\quad 两数据集、两证据单位
-    \quad $\vert$\quad 200 题主评测 + 600 条同栈复核
-  \end{beamercolorbox}
-  \vspace{0.08cm}
-  \begin{center}
-    {\footnotesize\bfseries 总括：监督改善段落级定位；页级迁移收益有限，命中提升未自动转化为更好的答案。}\\[0.07cm]
-    {\scriptsize 独立复核覆盖 Qwen3 追加前的 21 行快照；当前 27 行主表另含冻结后新增的 Qwen3 结果。}\\[0.07cm]
-    {\large 谢谢大家，欢迎提问。}
-  \end{center}
+% 08 | 03:52--04:20
+\section{训练对照}
+\begin{frame}[label=supervision]{少量页级监督未带来稳定的首位命中率增益}
+  \centering
+  \frameworkpanel{0}{.622}\par
+  \smallskip
+  {\small 另行等量重训，固定更新次数。231 对页级样本中有 \key{39 个正例}，来自 \key{13 份文档}。}\par
+  \smallskip
+  {\small\renewcommand{\arraystretch}{1.25}
+    \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    \textbf{检索任务} & \textbf{题数} & \textbf{Hit@1 差值（百分点）} & \textbf{95\% 置信区间}\\
+    \midrule
+    QASPER 段落 & 1,241 & $+0.05$ & $[-0.31,\ 0.42]$\\
+    MMLongBench-Doc 页面 & 48 & $-3.47$ & $[-9.80,\ 2.33]$\\
+    \bottomrule
+    \end{tabular*}}\par
+  \smallskip
+  \detail{差值为追加页级样本组减去重复段落组。Hit@1 表示首位结果命中标注证据的比例。}
+  \smallskip
+  \focusline{页级样本仅占训练量的 1.12\%，两项区间均包含零，结论限于当前配比。}
 \end{frame}
 
-% 10. Member contributions
-\begin{frame}{成员分工}
-  \begin{columns}[T,onlytextwidth]
-    \column{.48\textwidth}
-      \begin{block}{潘雨萱（2024201433）}
-        {\scriptsize 数据管线、监督训练、多类检索与重排基线、云上训练（V100 / 910B3 NPU）、补充诊断与滑窗实验、端到端扩展及 Qwen3 同栈复核、Evidence Court、图表与报告撰写。}
-      \end{block}
-    \column{.48\textwidth}
-      \begin{block}{张轩晨（2023201244）}
-        {\scriptsize 独立复核：主表逐格重算、bootstrap 回放、扩展集抽样与文档隔离核查、诊断类数字复核；勘误清单、文献核对、误差分析章节与答辩材料。}
-      \end{block}
-  \end{columns}
-  \vspace{0.10cm}
-  \begin{alertblock}{共同}
-    {\scriptsize 评测协议冻结、结论措辞、答辩准备。全部代码、冻结协议与原始结果归档于公开仓库，主表数字由脚本从原始 JSON 自动生成。}
+% 09 | 04:20--04:35，之后停在本页进入问答。
+\section{结论与分工}
+\begin{frame}[label=summary]{结论与成员分工}
+  \begin{alertblock}{QASPER 五段输入下，既有混合系统相对 BM25 的平均增益主要来自段落选择}
+    两种阅读器的平均顺序贡献均接近零，逐题得分有升有降。\\
+    答案 F1 衡量词元重叠，无法验证回答是否忠实于证据。
   \end{alertblock}
+  \smallskip
+  \begin{columns}[T,onlytextwidth]
+    \column{.482\textwidth}
+      \begin{block}{潘雨萱 \quad 2024201433}
+        数据处理与基线、重排训练与评测、\\
+        云端推理、消融实验、图表及初稿。
+      \end{block}
+    \column{.482\textwidth}
+      \begin{block}{张轩晨 \quad 2023201244}
+        文献与标注规则复核、主表与置信区间复算、\\
+        文档隔离核查、误差分析及答辩材料。
+      \end{block}
+  \end{columns}
+  \smallskip
+  \centering
+  {\small \key{共同工作}\quad 研究问题与实验设计、结果解释、报告与答辩准备。}\par
+  \medskip
+  {\large\key{谢谢大家，欢迎提问}}\par
+  \smallskip
+  {\footnotesize
+    \key{附录}\qquad
+    \topiclink{decomp}{A1 分解}\quad
+    \topiclink{baseline}{A2 基线与评分}\quad
+    \topiclink{subgroups}{A3 分组}\quad
+    \topiclink{cutoff}{A4 段数}\quad
+    \topiclink{intervention}{A5 替换}\quad
+    \topiclink{cost}{A6 训练与开销}}
 \end{frame}
 
-% Backup slides for Q&A; excluded from the 5-minute talk.
+% 附录共 6 页，现场问答时按需展示。每页右下角可回到第 9 页。
+\renewcommand{\appendixname}{附录}
 \appendix
-\section{问答备用}
-\begin{frame}{备用 A1：核心留出集证据定位结果（95\% bootstrap CI）}
-  \scriptsize
-  \setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{0.93}
-  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.1cm}r>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}>{\centering\arraybackslash}p{3.1cm}@{}}
+\section[附录]{A1　交叉实验中的贡献与交互}
+\begin{frame}[label=decomp]{A1\quad 交叉实验中的贡献与交互}
+  \small 记 \(Y_{so}\) 为选段策略 \(s\)、排序规则 \(o\) 下的答案 F1。B 表示 BM25，M 表示混合系统。\par
+  \medskip
+  \centering
+  {\renewcommand{\arraystretch}{1.22}
+  \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
     \toprule
-    \textbf{数据集 / 方法} & \textbf{n} & \textbf{Hit@1 [95\% CI]} & \textbf{Hit@5 [95\% CI]} & \textbf{MRR [95\% CI]}\\
+    \textbf{原始输入} & \textbf{BB} & \textbf{BM} & \textbf{MB} & \textbf{MM}\\
     \midrule
-    \multicolumn{5}{@{}l}{\textbf{MMLongBench-Doc test（页级，strict1；gen 与 none 分列）}}\\
-    BM25 & 48 & 0.396 [0.271, 0.542] & 0.667 [0.521, 0.792] & 0.518 [0.397, 0.637]\\
-    Dense MiniLM & 48 & 0.333 [0.208, 0.479] & 0.688 [0.563, 0.813] & 0.490 [0.385, 0.595]\\
-    Dense BGE-M3 & 48 & 0.354 [0.229, 0.500] & 0.604 [0.479, 0.750] & 0.479 [0.369, 0.596]\\
-    RRF（BM25+TF-IDF） & 48 & 0.375 [0.250, 0.521] & 0.688 [0.563, 0.813] & 0.516 [0.397, 0.628]\\
-    Zero-shot CE（none） & 48 & 0.583 [0.438, 0.729] & 0.750 [0.625, 0.854] & 0.639 [0.517, 0.769]\\
-    BGE reranker（none） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.875] & 0.592 [0.471, 0.713]\\
-    Qwen3 reranker（none） & 48 & 0.458 [0.313, 0.604] & 0.750 [0.625, 0.875] & 0.577 [0.463, 0.693]\\
-    QASPER-only（none） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.875] & 0.590 [0.469, 0.702]\\
-    Mixed（none） & 48 & 0.458 [0.313, 0.604] & 0.729 [0.604, 0.854] & 0.573 [0.456, 0.690]\\
-    QASPER-only（gen） & 48 & 0.479 [0.333, 0.625] & 0.750 [0.625, 0.854] & 0.601 [0.486, 0.722]\\
-    Mixed（gen） & 48 & 0.479 [0.333, 0.625] & 0.729 [0.604, 0.854] & 0.585 [0.465, 0.708]\\
-    \midrule
-    \multicolumn{5}{@{}l}{\textbf{QASPER 官方 test 扩展（段落级，n=1,241）}}\\
-    BM25 & 1241 & 0.206 [0.184, 0.228] & 0.546 [0.518, 0.573] & 0.365 [0.347, 0.385]\\
-    TF-IDF proxy & 1241 & 0.210 [0.187, 0.234] & 0.544 [0.516, 0.575] & 0.366 [0.347, 0.386]\\
-    RRF（BM25+TF-IDF） & 1241 & 0.214 [0.192, 0.237] & 0.558 [0.530, 0.585] & 0.370 [0.351, 0.389]\\
-    Zero-shot CE & 1241 & 0.331 [0.307, 0.358] & 0.693 [0.667, 0.719] & 0.487 [0.466, 0.509]\\
-    BGE reranker & 1241 & 0.366 [0.338, 0.394] & 0.723 [0.698, 0.747] & 0.517 [0.494, 0.538]\\
-    Qwen3 reranker & 1241 & 0.420 [0.392, 0.448] & 0.776 [0.752, 0.799] & 0.565 [0.543, 0.586]\\
-    Mixed reranker & 1241 & 0.456 [0.430, 0.484] & 0.745 [0.720, 0.770] & 0.582 [0.559, 0.605]\\
+    Qwen2.5 & 0.3640 & 0.3651 & 0.4486 & 0.4525\\
+    Mistral & 0.3459 & 0.3297 & 0.4139 & 0.4088\\
     \bottomrule
-  \end{tabularx}
-  \vspace{0.08cm}
-  {\tiny 本页省略 QASPER-fixed 20 题开发切片；该切片仅作描述性结果，不作为独立测试证据。MMLongBench 中答案槽不同的行不可直接作公平比较。}
+  \end{tabular*}}\par
+  \smallskip
+  \begin{block}{在两条替换路径上等权平均}
+    \centering
+    \(\displaystyle C_S=\tfrac12[(Y_{MB}-Y_{BB})+(Y_{MM}-Y_{BM})]\)\par
+    \(\displaystyle C_O=\tfrac12[(Y_{BM}-Y_{BB})+(Y_{MM}-Y_{MB})]\)\par
+    \smallskip
+    选段与顺序平分交互项。贡献差 \(D=C_S-C_O=Y_{MB}-Y_{BM}\)。
+  \end{block}
+  \smallskip
+  \detail{区间直接对逐题差值 \(D\) 按文档重采样。该分解以所比较的系统、阅读器和输入段数为条件。}
+  \backlink
 \end{frame}
 
-\begin{frame}{备用 A2：端到端生成协议与 200 题结果}
-  \begin{block}{统一生成协议}
-    {\scriptsize 从 QASPER 官方 test 按证据数量分层抽取 200 题，BM25、RRF、零样本 CE、Mixed 和 Direct 配对生成，共 1,000 次请求。统一使用 Qwen2.5-7B-Instruct（华为 910B3 NPU、bf16、温度 0）；检索配置取 Top-5，提示词一致。998/1,000 条有效，覆盖率 0.990–1.000。}
-  \end{block}
-  \vspace{0.01cm}
-  \scriptsize
-  \setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{0.82}
-  \begin{tabularx}{\linewidth}{@{}lrrrrrr@{}}
+\begin{frame}[label=baseline]{A2\quad 神经重排基线与评分规则的影响}
+  \pdfbookmark[2]{A2　神经重排基线与评分规则的影响}{app-baseline}
+  \small\key{同一批 657 题}\quad 混合系统优于 BM25，和另外两种神经重排器的 F1 差异尚不明确。\par
+  \medskip
+  \centering
+  {\small\renewcommand{\arraystretch}{1.13}
+  \begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
     \toprule
-    \textbf{配置} & \textbf{覆盖率} & \textbf{作答率} & \textbf{字面拒答} & \textbf{已答 EM} & \textbf{全请求宽松命中} & \textbf{Hit@5}\\
+    \textbf{检索配置} & \textbf{Hit@5} & \textbf{Qwen2.5 F1} & \textbf{Mistral F1}\\
     \midrule
-    BM25 & 1.000 & 0.745 & 0.255 & 0.114 & 0.115 & 0.575\\
-    RRF & 1.000 & 0.715 & 0.285 & 0.126 & 0.105 & 0.570\\
-    Zero-shot CE & 1.000 & 0.830 & 0.170 & 0.120 & 0.125 & 0.690\\
-    Mixed & 1.000 & 0.825 & 0.175 & 0.121 & 0.120 & 0.785\\
-    Direct（全文） & 0.990 & 0.879 & 0.121 & 0.155 & 0.145 & —\\
+    BM25 & 0.5434 & 0.3640 & 0.3459\\
+    混合系统 & 0.7260 & 0.4525 & 0.4088\\
+    零样本 MiniLM & 0.6941 & 0.4294 & 0.3922\\
+    Qwen3-Reranker-8B & 0.7732 & 0.4652 & 0.4181\\
     \bottomrule
-  \end{tabularx}
-  \vspace{-0.07cm}
+  \end{tabular*}}\par
+  \smallskip
+  \detail{两种阅读器上，混合系统与零样本 MiniLM、Qwen3 的 F1 差值的 95\% 区间均包含零。}
+  \smallskip
+  \begin{block}{长度匹配后的贡献差 \(\boldsymbol{D}\) \quad 多参考 EM 事后复算}
+    Qwen2.5 为 \(+0.0487\ [0.0241,\,0.0745]\)，Mistral 为 \(+0.0259\ [0.0000,\,0.0527]\)。\\
+    两项点估计与 F1 同向，Mistral 的 97.5\% 校正区间包含零。
+  \end{block}
+  \detail{前期 200 题使用同一批回答。单参考宽松命中率差为 \(+0.0050\)，官方多参考 F1 差为 \(+0.1016\)。}
+  \backlink
+\end{frame}
+
+\begin{frame}[label=subgroups]{A3\quad 证据段数与换序后的得分变化频率}
+  \pdfbookmark[2]{A3　证据段数与换序后的得分变化频率}{app-subgroups}
+  \small 剔除证据映射不完整的 48 题后，保留 \key{609 题}。单段标注 410 题，多段标注 199 题。\par
+  \medskip
+  \centering
+  {\small\renewcommand{\arraystretch}{1.18}
+  \begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+    \toprule
+    \textbf{输入} & \textbf{阅读器} & \textbf{单段} & \textbf{多段} & \textbf{频率差及校正区间（百分点）}\\
+    \midrule
+    原始 & Qwen2.5 & 40.5\% & 55.8\% & \(+15.29\ [2.55,\ 28.38]\)\\
+    原始 & Mistral & 56.3\% & 72.4\% & \(+16.02\ [3.58,\ 28.15]\)\\
+    \addlinespace[2pt]
+    长度匹配 & Qwen2.5 & 41.5\% & 46.7\% & \(+5.27\ [-7.75,\ 17.81]\)\\
+    长度匹配 & Mistral & 55.4\% & 66.3\% & \(+10.97\ [-2.02,\ 23.70]\)\\
+    \bottomrule
+  \end{tabular*}}\par
+  \smallskip
+  \detail{每题至少一次 F1 变化即计入。按文档重采样，12 项比较事后校正，逐项置信水平约为 99.583\%。}
+  \smallskip
+  \begin{block}{变化频率与变化幅度}
+    原始输入下，若只统计 F1 变化幅度至少为 0.25 的题目，两项频率差缩至 1.88 和 2.58 个百分点。标注段数不能直接反映推理步数。
+  \end{block}
+  \backlink
+\end{frame}
+
+\begin{frame}[label=cutoff]{A4\quad 检索截断位置与两系统的段落重合率}
+  \pdfbookmark[2]{A4　检索截断位置与两系统的段落重合率}{app-cutoff}
+  {\small 在相同的 657 题上，使用既有混合模型权重重新计算排名。前 \(k\) 段中至少出现一段标注证据即为命中。}\par
+  \medskip
+  \centering
+  {\small\renewcommand{\arraystretch}{1.22}
+  \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+    \toprule
+    \textbf{段数 \(k\)} & \textbf{BM25 命中} & \textbf{混合系统命中} & \textbf{Hit@\(k\) 差值} & \textbf{平均重合率}\\
+    \midrule
+    1  & 132 & 291 & \(+0.2420\) & 19.8\%\\
+    5  & 357 & 477 & \(+0.1826\) & 41.4\%\\
+    10 & 471 & 550 & \(+0.1202\) & 59.9\%\\
+    20 & 576 & 577 & \(+0.0015\) & 95.9\%\\
+    \bottomrule
+  \end{tabular*}}\par
+  \smallskip
+  \detail{每题重合率等于共有段落数除以实际返回段数。626 题返回满 20 段，其余取所有可用段落。}
+  \smallskip
+  \begin{alertblock}{适用范围}
+    混合系统最多重排 20 段，取满候选池时重排只改变顺序。问答实验只输入五段，尚无 10 段或 20 段下的答案 F1 与顺序贡献估计。
+  \end{alertblock}
+  \backlink
+\end{frame}
+
+\begin{frame}[label=intervention]{A5\quad 固定位置替换与自动评分的边界}
+  \pdfbookmark[2]{A5　固定位置替换与自动评分的边界}{app-intervention}
+  \small 从混合系统的前五段中筛出 \key{207 题}，每题恰有一个完整可见的标注段。\par
+  \medskip
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm,inner sep=1pt,font=\small]
+    \foreach \yy/\what/\name in {1.18/保留证据/标注段,.32/替换证据/对照段}{
+      \node[anchor=west,font=\small\bfseries,text=peking] at (0,\yy){\what};
+      \foreach \xx/\tag in {3.50/背景一,9.12/背景二,11.93/背景三}{
+        \node[fill=peking_blue!11,text=peking_darkblue,minimum width=2.5cm,minimum height=.62cm] at (\xx,\yy){\tag};}
+      \node[fill=peking,text=white,minimum width=2.5cm,minimum height=.62cm,font=\small\bfseries] at (6.31,\yy){\name};
+    }
+  \end{tikzpicture}\par
+  \smallskip
+  \detail{示意图。固定三段背景和插入位置，换入未标注的对照段。较长段的字符数不超过较短段的 1.25 倍。}
+  \medskip
+  {\small\renewcommand{\arraystretch}{1.2}
+  \begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    \textbf{阅读器} & \textbf{标注段 F1} & \textbf{对照段 F1} & \textbf{差值及 95\% 置信区间}\\
+    \midrule
+    Qwen2.5 & 0.5462 & 0.1899 & \(+0.356\ [0.298,\ 0.413]\)\\
+    Mistral & 0.5004 & 0.1956 & \(+0.305\ [0.249,\ 0.360]\)\\
+    \bottomrule
+  \end{tabular*}}\par
+  \smallskip
+  \focusline{标注段提高了该子集的答案 F1。未开展独立人工评分，无法据此估计忠实率。}
+  \backlink
+\end{frame}
+
+\begin{frame}[label=cost]{A6\quad 等量训练对照与计算开销}
+  \pdfbookmark[2]{A6　等量训练对照与计算开销}{app-cost}
   \begin{columns}[T,onlytextwidth]
-    \column{.49\textwidth}
-      \begin{block}{检索命中没有传递为答案提升}
-        {\scriptsize Mixed Hit@5 为 0.785，较 BM25 高 0.210；全请求宽松命中为 0.120 对 0.115，差值 +0.005 [−0.036, +0.053]。}
+    \column{.482\textwidth}
+      \begin{block}{既有模型的标签核查}
+        218 个页级正例中，13 个与标注页重合。固定模型的问答增益不能归因于页级监督。
       \end{block}
-    \column{.49\textwidth}
-      \begin{block}{条件宽松命中率与分层}
-        {\scriptsize P(宽松命中\textbar Hit@5，已答)：BM25 0.208、Mixed 0.153。多证据题检索配置字面拒答率 0.267–0.467，已答 EM 均为 0；此模式不证明因果。}
+    \column{.482\textwidth}
+      \begin{block}{等量重训的控制条件}
+        严格组 39 个页级正例均来自标注页。两组均训练两轮，每轮 20,537 对样本，更新 643 次。
       \end{block}
   \end{columns}
-\end{frame}
-
-\begin{frame}{备用 A3：页码敏感性与长文档诊断}
-  \scriptsize
-  \begin{columns}[T,onlytextwidth]
-    \column{.54\textwidth}
-      \begin{block}{MMLongBench 页码口径敏感性（Hit@1）}
-        \resizebox{\linewidth}{!}{%
-        \begin{tabular}{@{}lrr@{}}
-          \toprule
-          \textbf{口径} & \textbf{Zero-shot CE} & \textbf{Mixed（none）}\\
-          \midrule
-          strict1（官方 1-based 意图） & 0.583 & 0.458\\
-          strict0（字段直接作索引） & 0.104 & 0.104\\
-          dual（官方页及前一页） & 0.604 & 0.500\\
-          \bottomrule
-        \end{tabular}}\\[0.08cm]
-        {\tiny 官方标注含页码异常；strict1 为主口径，strict0 与 dual 只作敏感性分析。}
-      \end{block}
-      \begin{block}{滑窗附加诊断（strict1）}
-        strict1 下 Mixed Hit@1 为 0.479→0.563，Δ=+0.083（95\% CI [−0.063, +0.208]）；>100 页题为 0.222→0.111（n=9）。区间含 0，不称为修复。
-      \end{block}
-    \column{.44\textwidth}
-      \begin{block}{长文档与候选召回}
-        MMLongBench test Mixed Hit@1：≤20 页 0.583（n=12）、21–100 页 0.518（n=27）、>100 页 0.222（n=9）。13/48 金标页未进 Top-5；8/48 未进 RRF Top-20。
-      \end{block}
-      \begin{block}{证据干预先导统计}
-        19 题中旧规则标记 13 题；输入复核发现 6 题上下文未变、7 题有变化。未形成干净冲突坚持案例；24/53 是自动重复代理筛查，不是人工语义标签。
-      \end{block}
-  \end{columns}
-\end{frame}
-
-\begin{frame}{备用 A4：模型成本与生成输入规模}
-  \scriptsize
-  \raggedright
-  \textbf{MiniLM Cross-Encoder CPU 微基准。} Intel Xeon Silver 4510；PyTorch 2.14.0+cpu；4 线程、batch=16、最长 512 token；100 个真实问句—段落对，预热 2 轮后测 10 轮，报告每对中位延迟；不计模型加载时间。\par
-  \vspace{0.08cm}
-  \setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{0.96}
-  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+  \smallskip
+  \centering
+  {\small\renewcommand{\arraystretch}{1.12}
+  \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
     \toprule
-    \textbf{重排序器} & \textbf{参数量} & \textbf{ms / 问段对} & \textbf{对 / s}\\
+    \textbf{配对种子} & \textbf{段落 Hit@1 差} & \textbf{页面 Hit@1 差} & \textbf{答案 F1 差}\\
     \midrule
-    零样本 MiniLM Cross-Encoder & 22.71M & 27.01 & 37.02\\
-    混合微调 MiniLM Cross-Encoder & 22.71M & 27.10 & 36.90\\
+    2024201433 & \(-0.0032\) & \(-0.0208\) & \(-0.0034\)\\
+    2024201434 & \(+0.0016\) & \(-0.0417\) & \(-0.0001\)\\
+    2024201435 & \(+0.0032\) & \(-0.0417\) & \(+0.0064\)\\
     \bottomrule
-  \end{tabularx}
-  \vspace{0.13cm}
-  \textbf{Qwen2.5-7B 生成器的证据上下文长度（200 题）}
-  \vspace{0.03cm}
-  {\scriptsize
-    \begin{tabularx}{\linewidth}{@{}Xrr@{}}
-      \toprule
-      \textbf{配置} & \textbf{平均字符数} & \textbf{中位字符数}\\
-      \midrule
-      BM25 Top-5 & 3,401 & 3,236\\
-      RRF Top-5 & 3,352 & 3,262\\
-      零样本 CE Top-5 & 3,411 & 3,283\\
-      混合微调 Top-5 & 3,272 & 3,192\\
-      Direct 全文 & 23,123 & 23,337\\
-      \bottomrule
-    \end{tabularx}
-  }
-  \vspace{0.10cm}
-  {\tiny\raggedright 字符数仅作输入规模代理；未测 BGE 延迟与 Qwen NPU 端到端耗时。}
-\end{frame}
-
-\begin{frame}{备用 A5：Qwen3 同栈答案层复核}
-  \sloppy
-  \begin{block}{配对协议}
-    {\scriptsize 冻结主评测后，在同一批 QASPER 200 题上比较 Qwen3-Reranker-8B、BM25 与 Mixed。三组均使用同一 Qwen2.5-7B-Instruct checkpoint、910B3、bf16、贪心解码和相同提示词；BM25/Mixed 控制组在同环境重跑。共 600 条输出，全部有效；此项为稳健性补充，不替换原五配置主表。}
-  \end{block}
-  \vspace{0.04cm}
-  {\scriptsize
-  \setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.0}
-  \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
-    \toprule
-    \textbf{配置} & \textbf{作答率} & \textbf{全请求 EM} & \textbf{全请求宽松命中} & \textbf{Hit@5}\\
-    \midrule
-    BM25（同栈） & 0.750 & 0.100 & 0.125 & 0.575\\
-    Mixed（同栈） & 0.830 & 0.095 & 0.110 & 0.785\\
-    Qwen3-Reranker-8B & 0.865 & 0.100 & 0.130 & 0.785\\
-    \bottomrule
-  \end{tabularx}}
-  \vspace{0.10cm}
-  {\scriptsize
-  \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.0}
-  \begin{tabularx}{\linewidth}{@{}X>{\centering\arraybackslash}p{3.9cm}>{\centering\arraybackslash}p{3.6cm}>{\centering\arraybackslash}p{3.6cm}@{}}
-    \toprule
-    \textbf{配对差值（95\% CI）} & \textbf{全请求宽松命中} & \textbf{全请求 EM} & \textbf{Hit@5}\\
-    \midrule
-    Qwen3 − BM25 & +0.005 [−0.036, +0.048] & +0.000 [−0.035, +0.036] & +0.210 [+0.141, +0.277]\\
-    Qwen3 − Mixed & +0.020 [−0.005, +0.049] & +0.005 [−0.020, +0.031] & +0.000 [−0.054, +0.055]\\
-    \bottomrule
-  \end{tabularx}}
-  \vspace{0.08cm}
-  \parbox{\linewidth}{\raggedright\tiny 95\% CI 按论文聚类 bootstrap（2,000 次，161 篇）计算。两项答案差区间均包含 0；Hit@5 提升未稳定传递至答案层。主缓存缺少完整运行栈，因此分开报告。}
+  \end{tabular*}}\par
+  \smallskip
+  \detail{表中为严格混合组减等量段落组的原量纲差值。答案 F1 来自 Qwen2.5 在主实验 657 题上的回答。}
+  \smallskip
+  \detail{20 道开发题上，各次训练第二轮的首位命中均减少 1 至 2 题。两组 Hit@5 均从 0.6333 升至 0.6667。}
+  {\footnotesize 含消融共训练 12 次，更新 15,432 次。七组新增阅读器实验去重后生成 18,243 条回答。}\par
+  \backlink
 \end{frame}
 
 \end{document}

@@ -10,7 +10,7 @@ from matplotlib.patches import FancyBboxPatch, Rectangle
 
 
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parent
+ROOT = OUT.parents[1]
 plt.rcParams.update({
     "font.family": ["Noto Sans CJK SC", "DejaVu Sans"],
     "font.size": 8,

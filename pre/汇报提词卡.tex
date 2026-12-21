@@ -1,0 +1,111 @@
+\documentclass[UTF8,scheme=plain,fontset=fandol,11pt]{ctexart}
+\usepackage[a4paper,left=15mm,right=15mm,top=14mm,bottom=14mm]{geometry}
+\usepackage{xcolor,fontspec,hyperref}
+\setmainfont{DejaVu Serif}
+\definecolor{navy}{RGB}{31,78,121}
+\definecolor{blue}{RGB}{54,105,163}
+\definecolor{deep}{RGB}{22,54,95}
+\hypersetup{hidelinks,pdftitle={长文档问答中段落选择与呈现顺序的相对贡献 · 汇报提词卡},pdfauthor={潘雨萱、张轩晨}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\fboxsep}{5pt}
+
+% 每个引用段前一行加粗文字是主讲人及计时，或附录对应的问题。
+% 按普通字符串读取 Markdown，避免把讲稿中的数学符号当作排版命令。
+\ExplSyntaxOn
+\ior_new:N \g_talk_stream
+\seq_new:N \g_talk_cues
+\seq_new:N \g_talk_headers
+\tl_new:N \l_talk_header
+\ior_open:Nn \g_talk_stream {汇报方案.md}
+\ior_str_map_inline:Nn \g_talk_stream {
+  \str_if_eq:eeT {\str_range:nnn {#1}{1}{2}} {**}
+    { \tl_set:Nx \l_talk_header {\str_range:nnn {#1}{3}{-3}} }
+  \str_if_eq:eeT {\str_range:nnn {#1}{1}{1}} {>}
+    {
+      \seq_gput_right:NV \g_talk_headers \l_talk_header
+      \seq_gput_right:Nx \g_talk_cues {\str_range:nnn {#1}{3}{-1}}
+    }
+}
+\ior_close:N \g_talk_stream
+\int_compare:nNnF {\seq_count:N \g_talk_cues} = {15}
+  { \PackageError{talk}{Expected~9~talk~and~6~appendix~paragraphs}{Check~the~quotes~in~the~Markdown~script.} }
+\NewDocumentCommand \speech {m} {\seq_item:Nn \g_talk_cues {#1}}
+\NewDocumentCommand \promptline {m} {\seq_item:Nn \g_talk_headers {#1}}
+\NewDocumentCommand \clocklabel {m} {
+  \tl_set:Nx \l_tmpa_tl {\seq_item:Nn \g_talk_headers {#1}}
+  \seq_set_split:NnV \l_tmpa_seq {　} \l_tmpa_tl
+  {\color{navy}\bfseries \seq_item:Nn \l_tmpa_seq {2}} \par
+  {\footnotesize\seq_item:Nn \l_tmpa_seq {1} \quad \seq_item:Nn \l_tmpa_seq {3}}
+}
+\ExplSyntaxOff
+
+\newcommand{\banner}[3]{%
+  {\small\color{navy}\bfseries 深度学习课程大作业\quad 潘雨萱、张轩晨\hfill #1\par}
+  \vspace{4pt}
+  {\LARGE\color{deep}\bfseries #2\par}
+  \vspace{6pt}
+  \colorbox{navy}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{white}#3}}\par}
+\newcommand{\linebetween}{\par\vfill{\color{blue!33}\hrule height .5pt}\vfill}
+\newcommand{\rowcue}[2]{%
+  \noindent\begin{minipage}[t]{.215\linewidth}
+    {\small\color{deep}\bfseries #1\quad #2\par}
+    \vspace{2pt}\clocklabel{#1}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.773\linewidth}\fontsize{10.8}{15.6}\selectfont\speech{#1}\end{minipage}\par}
+\newcommand{\qa}[4]{%
+  \noindent\begin{minipage}[t]{.19\linewidth}
+     {\large\bfseries\color{navy}A#1\par}
+     {\small\bfseries\color{deep}#2\par}
+     \smallskip{\footnotesize PDF 第 #3 页}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.797\linewidth}
+     {\bfseries\color{deep}\promptline{#3}\par}
+     \smallskip\speech{#3}\par
+     \smallskip{\small\color{navy}#4}
+  \end{minipage}\par}
+\newcommand{\closing}[1]{\colorbox{navy!7}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small\color{deep}#1}}\par}
+
+\begin{document}
+\banner{主讲提词卡 \quad 1 / 2}{长文档问答中段落选择与呈现顺序的相对贡献}%
+  {主讲 5 分钟\hfill 第 4 页讲完后交接\hfill 04:35 讲完第 9 页\hfill 预留 25 秒}
+\vfill
+\rowcue{1}{开场}
+\linebetween
+\rowcue{2}{动机与文献}
+\linebetween
+\rowcue{3}{真实案例}
+\linebetween
+\rowcue{4}{研究框架}
+\linebetween
+\rowcue{5}{总增益}
+\linebetween
+\rowcue{6}{贡献差}
+\linebetween
+\rowcue{7}{逐题变化}
+\linebetween
+\rowcue{8}{训练对照}
+\linebetween
+\rowcue{9}{结论与分工}
+\vfill
+\closing{\textbf{时间不足时}\quad 第 7 页只报两个模型分别有 296 和 398 题得分变化。第 8 页只报页面样本约占 1\%，两项区间均包含零。第 9 页讲完分工后停留，按问题点选附录。}
+\newpage
+\banner{附录提词卡 \quad 2 / 2}{附录 A1–A6　1 分钟现场问答}%
+  {听清问题 10 秒\hfill 直接回答 25 秒\hfill 补充证据或回应追问 20 秒\hfill 返回结论页 5 秒}
+\vfill
+\qa{1}{分解与交互}{10}{记住第一个字母是选段。贡献差就是 MB 减 BM，区间按论文整组重采样。}
+\linebetween
+\qa{2}{基线与评分}{11}{前期 200 题的相同回答，单参考宽松命中率差为 $+0.0050$，多参考 F1 差为 $+0.1016$。主实验使用另外 657 题。}
+\linebetween
+\qa{3}{分组分析}{12}{只统计原始输入下 F1 变化至少 0.25 的题目，差值缩至 1.88 和 2.58 个百分点。}
+\linebetween
+\qa{4}{输入段数}{13}{前 20 段是候选池的上限。检索重合率不能说明输入 20 段时回答会怎样变化。}
+\linebetween
+\qa{5}{证据替换}{14}{两组各看四段。标注段相对对照段的 F1 差分别为 $+0.356$ 和 $+0.305$，仅适用于筛选后的样本。}
+\linebetween
+\qa{6}{训练与开销}{15}{每轮 20,537 对样本、643 次更新。开发集首位命中下降，前五覆盖上升，20 题不足以判定过拟合。}
+\vfill
+\closing{\textbf{回到结论}\quad 研究贡献在于把同题的选段与排序交叉比较，量化两者各自的贡献。两种阅读器在五段输入下的平均收益主要来自选段，顺序仍然影响部分问题。}
+\end{document}
