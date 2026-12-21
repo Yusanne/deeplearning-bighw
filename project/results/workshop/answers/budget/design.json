@@ -1,0 +1,20 @@
+{
+  "questions": 657,
+  "papers": 244,
+  "methods": [
+    "bm25",
+    "bm25_by_mixed",
+    "mixed_by_bm25",
+    "mixed"
+  ],
+  "requests": 2590,
+  "requests_sha256": "72319e952f80fab70a00de3f3d9c15041000db77a33dda31e9755de12145dc52",
+  "assignments_sha256": "fa42038bfd5e5a18680782b44b00b1ebefadd939ea001143ece882d3414954aa",
+  "inputs": {
+    "configs/workshop_v1.json": "066177f9a43205f0c9c7f86b7d64aa205545aa7f19fef34e6fdc58ef69dc9594",
+    "configs/reader_budget_v1.json": "f7d830d506fb25d1c324aa1a5955dfedde70aded9c8721e27db0d1c3fb945566",
+    "results/workshop/retrieval/qasper_pool.json": "48e58c5a0dd1e5448aa47523b5d11b4232f20aceb00d326cc29230bce847bf11",
+    "results/workshop/answers/validation/assignments.jsonl": "8c3e7330c40376803173f017a03b31e2d70ce92cf68062ce2878eff13c6145ae",
+    "results/workshop/answers/validation/design.json": "1fcb0f14a8314dab17294ef58c7565c590055f36c487aa990406f5018ce3f3a7"
+  }
+}

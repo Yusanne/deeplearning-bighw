@@ -1,0 +1,554 @@
+{
+  "sha256": "76d7adf9280ea60d3449cc9e9b77278fca5e51f07d852d554ff2c6c0c92465cb",
+  "documents": 13,
+  "questions": 24,
+  "positive": 39,
+  "negative": 192,
+  "positive_strict1_overlap": 39,
+  "negative_strict1_overlap": 0,
+  "exact_set": 24,
+  "no_overlap": 0,
+  "conflicting_pairs": 0,
+  "overlapping_documents": {
+    "main": 0,
+    "unanswerable": 0,
+    "selected_audit": 0,
+    "pilot": 0
+  },
+  "labels": [
+    {
+      "qid": "mm_train_000007",
+      "doc": "Independents-Report.pdf",
+      "question_key": "aa14505f95a055f54f189faa55f305058cd3cb4541f901d2a244d091bdef105a",
+      "gold": [
+        2,
+        4
+      ],
+      "positive": [
+        2,
+        4
+      ],
+      "negative": [
+        3,
+        5,
+        7,
+        9,
+        10,
+        11,
+        18,
+        19
+      ]
+    },
+    {
+      "qid": "mm_train_000010",
+      "doc": "Independents-Report.pdf",
+      "question_key": "0608a90e8e55d3e317eba5b4210d5f307fa58567e83dc04556afc5d7e5058762",
+      "gold": [
+        2,
+        21
+      ],
+      "positive": [
+        2,
+        21
+      ],
+      "negative": [
+        3,
+        4,
+        6,
+        10,
+        11,
+        15,
+        18,
+        19
+      ]
+    },
+    {
+      "qid": "mm_train_000078",
+      "doc": "2312.10997v5.pdf",
+      "question_key": "f1256d8754a85fdb98be4740221e338e9b70df222e4a099cd251f563f7dfbd58",
+      "gold": [
+        5,
+        16
+      ],
+      "positive": [
+        5,
+        16
+      ],
+      "negative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "qid": "mm_train_000080",
+      "doc": "2312.10997v5.pdf",
+      "question_key": "07a93493677330e4f1a00c5863a453063085ecea8220f5d797d55b00c8dc54ae",
+      "gold": [
+        12
+      ],
+      "positive": [
+        12
+      ],
+      "negative": [
+        0,
+        1,
+        2,
+        6,
+        8,
+        9,
+        11,
+        13
+      ]
+    },
+    {
+      "qid": "mm_train_000081",
+      "doc": "2312.10997v5.pdf",
+      "question_key": "60d95cb31b70b21e6530136b590ddbbc545118f382ff9c31ff44a45ffddc6de9",
+      "gold": [
+        9,
+        10
+      ],
+      "positive": [
+        9,
+        10
+      ],
+      "negative": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        11,
+        13
+      ]
+    },
+    {
+      "qid": "mm_train_000082",
+      "doc": "2312.10997v5.pdf",
+      "question_key": "b71543a2dd49f646ebbb59594901c1ac6a4200dad335943732a8380a35e5a7a5",
+      "gold": [
+        8,
+        9
+      ],
+      "positive": [
+        8,
+        9
+      ],
+      "negative": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        13,
+        15,
+        17
+      ]
+    },
+    {
+      "qid": "mm_train_000096",
+      "doc": "watch_d.pdf",
+      "question_key": "127fc61dca46832f8ddf04498f427b69e655eb3d069615508963512c3f6e3a4f",
+      "gold": [
+        8,
+        9
+      ],
+      "positive": [
+        8,
+        9
+      ],
+      "negative": [
+        2,
+        3,
+        5,
+        6,
+        11,
+        13,
+        16,
+        23
+      ]
+    },
+    {
+      "qid": "mm_train_000097",
+      "doc": "watch_d.pdf",
+      "question_key": "386eec0715fcaef88dfe57fb377ae534cb6c8229371f12d1a725832a1c92318b",
+      "gold": [
+        2
+      ],
+      "positive": [
+        2
+      ],
+      "negative": [
+        3,
+        8,
+        10,
+        13,
+        18,
+        19,
+        23,
+        25
+      ]
+    },
+    {
+      "qid": "mm_train_000288",
+      "doc": "2310.07609v1.pdf",
+      "question_key": "b462084930f2c5a401e361b9df166f002290fd6c102227462b36c6fb37352c1c",
+      "gold": [
+        5
+      ],
+      "positive": [
+        5
+      ],
+      "negative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        9
+      ]
+    },
+    {
+      "qid": "mm_train_000342",
+      "doc": "welcome-to-nus.pdf",
+      "question_key": "56f13ced74366582f0dad5964e3b5766d51959fa06a443d24f03ff3ec920f2dc",
+      "gold": [
+        18,
+        19
+      ],
+      "positive": [
+        18,
+        19
+      ],
+      "negative": [
+        1,
+        3,
+        5,
+        6,
+        11,
+        14,
+        15,
+        22
+      ]
+    },
+    {
+      "qid": "mm_train_000674",
+      "doc": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "question_key": "83d711b2e476283b7c3fe5191caeda51345d77f125540393a5a18b399d8073ec",
+      "gold": [
+        4,
+        5
+      ],
+      "positive": [
+        4,
+        5
+      ],
+      "negative": [
+        2,
+        7,
+        8,
+        11,
+        12,
+        13,
+        14,
+        22
+      ]
+    },
+    {
+      "qid": "mm_train_000675",
+      "doc": "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf",
+      "question_key": "ea0105b0758b5a2b4bc9596b1f0f4e1af80c7947e85fd61b0811b3cbe07690f9",
+      "gold": [
+        4,
+        5
+      ],
+      "positive": [
+        4,
+        5
+      ],
+      "negative": [
+        3,
+        7,
+        8,
+        12,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "qid": "mm_train_000758",
+      "doc": "2306.05425v1.pdf",
+      "question_key": "57cd6c18380faa58146bcdfeb23852cc40f19ca5b11fab22b20971abcf4e3357",
+      "gold": [
+        15
+      ],
+      "positive": [
+        15
+      ],
+      "negative": [
+        1,
+        3,
+        4,
+        9,
+        14,
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "qid": "mm_train_000765",
+      "doc": "2210.02442v1.pdf",
+      "question_key": "1fa8563a9ea073831c83ba57cef0f927ec4c191c0580318c7928fd817f1db622",
+      "gold": [
+        13,
+        14
+      ],
+      "positive": [
+        13,
+        14
+      ],
+      "negative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6,
+        8,
+        17
+      ]
+    },
+    {
+      "qid": "mm_train_000782",
+      "doc": "Sinopolis-Chengdu.pdf",
+      "question_key": "c2e6fe2eb06b85edf20d8f913ee006bff12fbcd8d0080019672319e57b7d00c1",
+      "gold": [
+        37,
+        38
+      ],
+      "positive": [
+        37,
+        38
+      ],
+      "negative": [
+        33,
+        39,
+        40,
+        43,
+        44,
+        56,
+        71,
+        83
+      ]
+    },
+    {
+      "qid": "mm_train_000783",
+      "doc": "san-francisco-11-contents.pdf",
+      "question_key": "dca6a67d6cff120c5df7ed2a4836fc5cd059981dc3ed72f30e34b0136c1a7174",
+      "gold": [
+        15,
+        16
+      ],
+      "positive": [
+        15,
+        16
+      ],
+      "negative": [
+        1,
+        3,
+        4,
+        18,
+        23,
+        27,
+        38,
+        39
+      ]
+    },
+    {
+      "qid": "mm_train_000909",
+      "doc": "NYU_graduate.pdf",
+      "question_key": "ac6a69811917fd938fd611a03ba4afc5f7a3685c55923a2a762968fb765aa9c2",
+      "gold": [
+        20
+      ],
+      "positive": [
+        20
+      ],
+      "negative": [
+        2,
+        3,
+        9,
+        15,
+        21,
+        22,
+        23,
+        25
+      ]
+    },
+    {
+      "qid": "mm_train_000911",
+      "doc": "NYU_graduate.pdf",
+      "question_key": "58c535873be37bdaf4651b2f33fc9fbc1d39031ac1215e9f86469248145fda32",
+      "gold": [
+        17
+      ],
+      "positive": [
+        17
+      ],
+      "negative": [
+        4,
+        5,
+        8,
+        9,
+        10,
+        15,
+        18,
+        19
+      ]
+    },
+    {
+      "qid": "mm_train_000965",
+      "doc": "2310.09158v1.pdf",
+      "question_key": "3cbb39c1eedd05f140824f1e1a60cce01067c8d77fae201181afd37446e92bdc",
+      "gold": [
+        0,
+        1,
+        2
+      ],
+      "positive": [
+        0,
+        1,
+        2
+      ],
+      "negative": [
+        3,
+        4,
+        5,
+        7,
+        10,
+        11,
+        20,
+        22
+      ]
+    },
+    {
+      "qid": "mm_train_000967",
+      "doc": "2310.09158v1.pdf",
+      "question_key": "567c3e426e79ab0c4854bd9819f632685fdfb00d34485725c704052ba181eb42",
+      "gold": [
+        7
+      ],
+      "positive": [
+        7
+      ],
+      "negative": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ]
+    },
+    {
+      "qid": "mm_train_001078",
+      "doc": "3M_2018_10K.pdf",
+      "question_key": "166e692caeba54cbae33973631fc950792839e22780fca5e9a8c660f2c4c8d2b",
+      "gold": [
+        59
+      ],
+      "positive": [
+        59
+      ],
+      "negative": [
+        40,
+        42,
+        45,
+        48,
+        65,
+        82,
+        87,
+        98
+      ]
+    },
+    {
+      "qid": "mm_train_001079",
+      "doc": "3M_2018_10K.pdf",
+      "question_key": "f8468ac3b3801e43a70d4e371bbeff643be8a5c85052198e91be92f6a3d9de66",
+      "gold": [
+        3,
+        4
+      ],
+      "positive": [
+        3,
+        4
+      ],
+      "negative": [
+        5,
+        31,
+        40,
+        66,
+        75,
+        123,
+        124,
+        125
+      ]
+    },
+    {
+      "qid": "mm_train_001080",
+      "doc": "3M_2018_10K.pdf",
+      "question_key": "f8fe3cbbd6709965d91282b4a77680d0d9dbb64a3b1a1744cc377d311b6d41b5",
+      "gold": [
+        103
+      ],
+      "positive": [
+        103
+      ],
+      "negative": [
+        65,
+        66,
+        98,
+        101,
+        105,
+        106,
+        107,
+        108
+      ]
+    },
+    {
+      "qid": "mm_train_001081",
+      "doc": "3M_2018_10K.pdf",
+      "question_key": "51ca0fa613fdbae5d2d15ba781f5dcbe0fba986a15022b926ce3301bd5a285ce",
+      "gold": [
+        63
+      ],
+      "positive": [
+        63
+      ],
+      "negative": [
+        25,
+        30,
+        39,
+        46,
+        68,
+        93,
+        100,
+        118
+      ]
+    }
+  ]
+}

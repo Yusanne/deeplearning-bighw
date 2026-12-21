@@ -6,38 +6,27 @@ The frozen 20-question slice remains the place where the generated-answer
 slot is reported; this expanded run measures evidence ranking at scale.
 """
 import argparse
-import glob
 import json
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
+from reranker_core import gold_indices, hit_metrics, latest_epoch, rank
 
-
-MAX_CHARS = 3500
-
-
-def hit_metrics(order, gold):
-    return (
-        int(any(p in gold for p in order[:1])),
-        int(any(p in gold for p in order[:5])),
-        next((1.0 / i for i, p in enumerate(order, 1) if p in gold), 0.0),
-    )
 
 
 def load_model(checkpoint, base_model, device):
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    if os.path.isdir(checkpoint):
-        candidates = glob.glob(os.path.join(checkpoint, "epoch*.pt"))
-        if candidates:
-            checkpoint = max(candidates, key=lambda p: int(re.search(r"epoch(\d+)", p).group(1)))
+    checkpoint = latest_epoch(checkpoint)
     tok = AutoTokenizer.from_pretrained(base_model, local_files_only=True)
     net = AutoModelForSequenceClassification.from_pretrained(base_model, local_files_only=True)
-    state = torch.load(checkpoint, map_location="cpu")
+    state = torch.load(checkpoint, map_location="cpu", weights_only=True)
     if isinstance(state, dict) and "state_dict" in state:
         state = state["state_dict"]
     net.load_state_dict(state)
@@ -52,25 +41,14 @@ def main():
     ap.add_argument("pages_dir")
     ap.add_argument("outdir")
     ap.add_argument("--base-model", default="cross-encoder/ms-marco-MiniLM-L6-v2")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="npu")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--topk", type=int, default=20)
     args = ap.parse_args()
+    runtime_limits.configure_device(args.device)
 
-    import torch
-    torch.set_num_threads(min(8, os.cpu_count() or 1))
     net, tok, resolved = load_model(args.checkpoint, args.base_model, args.device)
-
-    @torch.no_grad()
-    def score(pairs):
-        values = []
-        for start in range(0, len(pairs), args.batch_size):
-            batch = tok(pairs[start:start + args.batch_size], padding=True,
-                        truncation=True, max_length=args.max_length,
-                        return_tensors="pt").to(args.device)
-            values.extend(net(**batch).logits.squeeze(-1).detach().cpu().tolist())
-        return values
 
     ev = json.load(open(args.eval_path, encoding="utf-8"))
     questions = ev["test"]
@@ -80,12 +58,11 @@ def main():
         pages = L.load_pages(args.pages_dir, r["doc_id"])
         if not pages or not L.corpus_pages(pages):
             continue
-        gold = [int(p) for p in r["evidence_pages"] if int(p) in pages]
+        gold, _ = gold_indices(pages, r, True)
         bm, tf, rrf = L.retrieve(pages, r["question"])
         cand = rrf[:args.topk]
-        q = f"Question: {r['question']}\nAnswer: [NO_ANSWER]"
-        scores = score([(q, pages[p][:MAX_CHARS]) for p in cand])
-        order = [cand[i] for i in sorted(range(len(cand)), key=lambda j: -scores[j])]
+        order = rank(net, tok, pages, cand, r["question"], args.device,
+                     args.max_length, args.batch_size)
         orders = {"bm25": bm, "tfidf_proxy": tf, "rrf": rrf,
                   "finetuned_none": order}
         metrics = {name: hit_metrics(value, gold) for name, value in orders.items()}

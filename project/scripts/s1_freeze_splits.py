@@ -11,6 +11,7 @@ Usage: python -I s1_freeze_splits.py <samples.json> <outdir> [pilot_selected20.j
 """
 import ast
 import json
+import os
 import random
 import re
 import sys
@@ -99,6 +100,7 @@ def stratified_sample(pool, n, rng, cap=CAP_PER_DOC):
 
 
 def main(samples_path, outdir, pilot_path=None):
+    os.makedirs(outdir, exist_ok=True)
     data = json.load(open(samples_path, encoding="utf-8"))
     items = data["samples"] if isinstance(data, dict) and "samples" in data else data
     pilot_qs, pilot_docs = {}, set()

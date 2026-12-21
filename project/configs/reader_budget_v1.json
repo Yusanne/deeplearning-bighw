@@ -1,0 +1,12 @@
+{
+  "status": "Retrospective follow-up, defined after both original reader comparisons and before running any balanced prompts.",
+  "population": "All 657 questions in validation. No filtering by success, scores, reference labels, or available evidence.",
+  "cells": ["bm25", "bm25_by_mixed", "mixed_by_bm25", "mixed"],
+  "chars_per_paragraph": 1500,
+  "procedure": "Cap each paragraph to the initial visible prefix. Retain common paragraphs identically. Within each set, sort the remaining paragraphs by visible length then original index. Pair corresponding ranks and trim each pair to the shorter prefix. Render the four published orders with position labels starting at one. Match the entire multiset of visible character lengths, not only the sum.",
+  "primary": "Direct intermediate-cell comparison mixed_by_bm25 minus bm25_by_mixed in official Answer F1 in each reader. Apply a two-way Bonferroni correction across the two readers for this comparison.",
+  "secondary": "Mixed versus BM25, average path contributions of membership and order, their interaction, and the within-question change in the direct contrast compared with the original protocol.",
+  "token_sensitivity": "All four formatted inputs have longest/shortest token count <=1.10 within both readers. Select once without answer outcomes. Report the same diagnostic subset for the balanced and original prompts separately.",
+  "max_prompt_ratio": 1.10,
+  "limitations": "Unicode character budgets are matched exactly. Token counts and content can still differ. Clipping can remove evidence and renumbering hides document position. The difference from the original experiment combines those changes and another generation run."
+}

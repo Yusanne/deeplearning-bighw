@@ -58,6 +58,12 @@ class OfflineRecomputeTestCase(unittest.TestCase):
 
 
 class FixedKimiSliceTests(OfflineRecomputeTestCase):
+    def test_conservative_integer_sensitivity(self):
+        support.run_script("s36_score_answer_quality.py", FIXED / "aq_manifest.jsonl",
+                           FIXED / "aq_answers_kimi_cached.jsonl", self.out, "--single-integer")
+        for name in ("answer_quality.csv", "answer_quality.md"):
+            self.assert_same(self.out / name, support.RESULTS / "workshop/scoring" / name)
+
     def test_archived_scoring_is_reproducible(self):
         self.score_quality(FIXED / "aq_manifest.jsonl", FIXED / "aq_answers_kimi_cached.jsonl",
                            FIXED, ("answer_quality.md", "answer_quality.csv"))

@@ -1,0 +1,13 @@
+# Preserve hashes of published byte streams, including CSV files with CRLF.
+project/results/** -text
+project/data_splits/** -text
+project/archive/week1_pilot/data/*.json -text
+project/archive/week1_pilot/results/worlds/*.json -text
+project/archive/course_20261218/** text eol=lf
+project/*.md text eol=lf
+project/scripts/*.md text eol=lf
+project/configs/** text eol=lf
+project/scripts/*.py text eol=lf
+project/scripts/*.sh text eol=lf
+project/tests/*.py text eol=lf
+project/requirements*.txt text eol=lf

@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "066177f9a43205f0c9c7f86b7d64aa205545aa7f19fef34e6fdc58ef69dc9594",
+  "run_dir": "workshop_v1_ascend",
+  "backend": "npu",
+  "host_threads": 2,
+  "precision": "float32",
+  "note": "Run every seed and both arms from the same base revision on Ascend. Exclude all earlier interrupted CPU runs. No automatic device fallback."
+}

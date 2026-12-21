@@ -21,6 +21,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
 
 TOPK = 20
@@ -51,6 +54,7 @@ def main():
     ap.add_argument("pages_dir")
     ap.add_argument("model_dir")
     ap.add_argument("out_path")
+    ap.add_argument("--device", default="npu")
     ap.add_argument("--base-model", default="cross-encoder/ms-marco-MiniLM-L6-v2",
                     help="tokenizer/config source when model_dir only holds epoch*.pt")
     ap.add_argument("--batch-size", type=int, default=32)
@@ -58,12 +62,12 @@ def main():
     ap.add_argument("--gamma", type=float, default=None,
                     help="force a pre-selected gamma (test-only transfer runs)")
     args = ap.parse_args()
+    runtime_limits.configure_device(args.device)
 
     import glob
     import re
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    torch.set_num_threads(os.cpu_count() or 8)
 
     tok = AutoTokenizer.from_pretrained(args.base_model)
     net = AutoModelForSequenceClassification.from_pretrained(args.base_model)
@@ -75,20 +79,20 @@ def main():
         if not cands:
             raise FileNotFoundError(f"no epoch*.pt or config.json in {args.model_dir}")
         pt = max(cands, key=lambda p: int(re.search(r"epoch(\d+)", p).group(1)))
-        state = torch.load(pt, map_location="cpu")
+        state = torch.load(pt, map_location="cpu", weights_only=True)
         if isinstance(state, dict) and "state_dict" in state:
             state = state["state_dict"]
         net.load_state_dict(state)
         resolved = pt
-    net.to("cpu").eval()
+    net.to(args.device).eval()
 
     @torch.no_grad()
     def score(pairs):
         out = []
         for i in range(0, len(pairs), args.batch_size):
             batch = tok(pairs[i:i + args.batch_size], padding=True, truncation=True,
-                        max_length=512, return_tensors="pt")
-            out.extend(torch.sigmoid(net(**batch).logits.squeeze(-1)).tolist())
+                        max_length=512, return_tensors="pt").to(args.device)
+            out.extend(torch.sigmoid(net(**batch).logits.squeeze(-1)).cpu().tolist())
         return out
 
     ev = json.load(open(args.eval_path, encoding="utf-8"))
@@ -97,7 +101,7 @@ def main():
                          "gamma_grid": list(GRID),
                          "selection": "dev Hit@1, tie-break MRR",
                          "note": "v1 used raw logits; negative logits inverted the gamma discount (gamma-insensitivity exposed it); v2 scales scores to [0,1] with sigmoid before smoothing. Both runs archived.",
-                         "model": resolved},
+                         "model": resolved, "device": args.device},
             "eval_path": args.eval_path, "splits": {}}
     rows_all = {}
     for split in [s for s in args.splits.split(",") if s]:

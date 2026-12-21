@@ -1,0 +1,101 @@
+{
+  "slots": {
+    "none": 20537
+  },
+  "questions": 2120,
+  "examples": 20537,
+  "sources": {
+    "qasper": 20306,
+    "mmlongbench_doc": 231
+  },
+  "positives": 3607,
+  "pairs_sha256": "4c3eb0dd1c057b5740975791d587b6c2a30b53556db37e4d23d37c89ab669915",
+  "torch_npu": "2.1.0.rc1",
+  "accelerator": "Ascend910B3",
+  "base": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "inputs": [
+    "input_ids",
+    "token_type_ids",
+    "attention_mask"
+  ],
+  "pos_weight": 4.6936512337122265,
+  "torch": "2.1.0",
+  "transformers": "4.51.3",
+  "max_chars": 3500,
+  "seed": 2024201435,
+  "gold_mode": "strict1",
+  "runtime_slot": "none",
+  "code_sha256": {
+    "s16_train_formal.py": "6bc4b95772257e0c12a9e2fa5a3fd82190c621d493562a87a49de5c19f19ac58",
+    "reranker_core.py": "1708294552bd39532e047db3205c19e2989763289d5b2f44b6b1b7fa4a7d2d6c",
+    "lib_cf.py": "7aba0b309548f3b597fc88313bd98ff2e15c61003834b4cda33e8b83d3e79cec",
+    "workshop_common.py": "4d8ce409f75fcba113fc795c263c702107420bd594330cee31f604f3a63280aa"
+  },
+  "args": {
+    "pairs": "work/workshop/mixed_train_pairs.jsonl",
+    "gen": null,
+    "manifest": null,
+    "slots": "none",
+    "out": "models/workshop_v1_ascend/mixed_strict/2024201435",
+    "base_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "epochs": 2,
+    "max_length": 512,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "device": "npu",
+    "threads": 2,
+    "seed": 2024201435,
+    "resume": false,
+    "source_filter": "",
+    "max_questions": 0,
+    "expected_rows": 20537,
+    "extra_qasper": 0,
+    "checkpoint_steps": 200,
+    "skip_eval": false,
+    "preflight": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.026203,
+      "dev": {
+        "mm_dev": {
+          "n": 17,
+          "hit1": 0.470588,
+          "hit5": 0.882353,
+          "mrr": 0.644118
+        },
+        "qasper_dev": {
+          "n": 20,
+          "hit1": 0.4,
+          "hit5": 0.65,
+          "mrr": 0.497455
+        }
+      },
+      "steps": 643,
+      "sha256": "a0da8461ca3b2525197e2da27db7f4f7e99ebe6c4b3f511c47ab6c31212670b7"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.773859,
+      "dev": {
+        "mm_dev": {
+          "n": 17,
+          "hit1": 0.411765,
+          "hit5": 0.882353,
+          "mrr": 0.617227
+        },
+        "qasper_dev": {
+          "n": 20,
+          "hit1": 0.35,
+          "hit5": 0.7,
+          "mrr": 0.488427
+        }
+      },
+      "steps": 643,
+      "sha256": "86157b296781284e03b6b02edd345d5ba58f2ddcc1f78fae4e1376c0c60daf6a"
+    }
+  ]
+}

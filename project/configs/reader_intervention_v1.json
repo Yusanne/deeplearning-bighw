@@ -1,0 +1,17 @@
+{
+  "status": "Exploratory reader intervention. Designed from input coverage, conditional on the original mixed ranking. Interpretation is limited to the selected contexts.",
+  "population": "workshop_v1.answer",
+  "ranking": "mixed",
+  "top_k": 5,
+  "chars_per_paragraph": 1500,
+  "evidence": "Union of all mapped answerable annotations. Require exactly one retrieved annotated paragraph and no truncation of that paragraph.",
+  "control": "The closest length among the four unannotated retrieved paragraphs. Break ties by rank distance, then original rank. Exclude a pair if the longer visible text is more than 1.25 times the shorter.",
+  "max_length_ratio": 1.25,
+  "unit_positions": "Remove the matched control from the top five. Use the remaining position of the annotated paragraph as a slot for either passage. Renumber all positions from 1. The third condition deletes the slot.",
+  "methods": ["annotated", "control", "background"],
+  "primary": ["annotated", "control"],
+  "secondary": [["annotated", "background"], ["control", "background"]],
+  "outcome": "Official all-reference Answer F1 on all requests, paired within question, resample papers",
+  "surface_diagnostic": "At least one non-boolean, non-abstaining reference visible with the annotated passage, and none visible with the control. All eligible questions stay in the main analysis.",
+  "limitations": "Unannotated passages may provide legitimate support. Length matching is by characters, not tokens. This contrast does not establish that a reader follows every piece of evidence."
+}

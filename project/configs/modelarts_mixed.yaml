@@ -1,3 +1,4 @@
+# Archived course settings. See workshop_v1.json for the new strict-label study.
 # Second formal run, only after qasper_only_v1 is evaluated.
 run_name: qasper_mmlongbench_mixed_v1
 base_model: cross-encoder/ms-marco-MiniLM-L6-v2

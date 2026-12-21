@@ -24,7 +24,8 @@ def load_pages(pages_dir, doc_id):
     p = os.path.join(pages_dir, doc_id + ".json")
     if not os.path.exists(p):
         return None
-    return {int(k): v for k, v in json.load(open(p, encoding="utf-8")).items()}
+    with open(p, encoding="utf-8") as handle:
+        return {int(k): v for k, v in json.load(handle).items()}
 
 
 def parse_maybe_list(v):
@@ -196,7 +197,8 @@ def build_swap(page_text, answer):
 
     core_tokens = re.findall(r"[A-Za-z0-9]+", a)
     e_minus, replaced, used = page_text, [], set()
-    for t in sorted(set(core_tokens), key=len, reverse=True):
+    # Preserve text order for equal lengths, independent of PYTHONHASHSEED.
+    for t in sorted(dict.fromkeys(core_tokens), key=len, reverse=True):
         if len(t) < 2:
             continue
         if len(t) >= 4 and t.isdigit():

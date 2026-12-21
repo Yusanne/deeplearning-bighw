@@ -1,0 +1,150 @@
+{
+  "protocol": "3d9a246ea72f91a53feb43627a96389c36214b33bc20580222537c1fffb81304",
+  "family": {
+    "tests": 6,
+    "nominal_family_level": 0.95,
+    "per_contrast_level": 0.9916666666666667,
+    "groups": {
+      "validation": {
+        "n": 657,
+        "papers": 244,
+        "effects": {
+          "qwen": {
+            "mixed - bm25": {
+              "adjusted": [
+                0.088441,
+                0.052405,
+                0.125561
+              ],
+              "paper_mean": 0.090149,
+              "omit_one_paper": [
+                0.084599,
+                0.09085
+              ]
+            },
+            "membership - order": {
+              "adjusted": [
+                0.083527,
+                0.047699,
+                0.122224
+              ],
+              "paper_mean": 0.084965,
+              "omit_one_paper": [
+                0.080333,
+                0.087112
+              ]
+            }
+          },
+          "mistral": {
+            "mixed - bm25": {
+              "adjusted": [
+                0.062857,
+                0.029821,
+                0.098607
+              ],
+              "paper_mean": 0.049159,
+              "omit_one_paper": [
+                0.059236,
+                0.064799
+              ]
+            },
+            "membership - order": {
+              "adjusted": [
+                0.084227,
+                0.052755,
+                0.116039
+              ],
+              "paper_mean": 0.088768,
+              "omit_one_paper": [
+                0.081454,
+                0.087292
+              ]
+            }
+          }
+        }
+      },
+      "intervention": {
+        "n": 207,
+        "papers": 142,
+        "effects": {
+          "qwen": {
+            "annotated - control": {
+              "adjusted": [
+                0.35628,
+                0.278158,
+                0.432727
+              ],
+              "paper_mean": 0.358179,
+              "omit_one_paper": [
+                0.349428,
+                0.365877
+              ]
+            }
+          },
+          "mistral": {
+            "annotated - control": {
+              "adjusted": [
+                0.304726,
+                0.231572,
+                0.378838
+              ],
+              "paper_mean": 0.291934,
+              "omit_one_paper": [
+                0.297933,
+                0.31106
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "repeated": {
+    "bm25": {
+      "same_input": {
+        "questions": 657,
+        "papers": 244,
+        "raw_changed": 46,
+        "answer_changed": 46,
+        "score_changed": 40,
+        "mean_absolute_f1_change": 0.015399,
+        "f1_difference": [
+          0.002902,
+          -0.004403,
+          0.010664
+        ]
+      },
+      "changed_input": {
+        "questions": 0
+      }
+    },
+    "zero": {
+      "same_input": {
+        "questions": 652,
+        "papers": 243,
+        "raw_changed": 60,
+        "answer_changed": 58,
+        "score_changed": 49,
+        "mean_absolute_f1_change": 0.013291,
+        "f1_difference": [
+          0.001749,
+          -0.003845,
+          0.007471
+        ]
+      },
+      "changed_input": {
+        "questions": 5,
+        "papers": 5,
+        "raw_changed": 1,
+        "answer_changed": 1,
+        "score_changed": 1,
+        "mean_absolute_f1_change": 0.04,
+        "f1_difference": [
+          -0.04,
+          -0.12,
+          0.0
+        ]
+      }
+    }
+  }
+}

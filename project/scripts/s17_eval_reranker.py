@@ -11,25 +11,18 @@ Usage:
       --answers results/raw/gen_answers_eval.jsonl --device cuda
 """
 import argparse
-import glob
 import json
 import os
-import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
+from reranker_core import gold_indices, hit_metrics, latest_epoch, rank
 
 TOPK = 20
-MAX_CHARS = 3500
-
-
-def hit_metrics(order, gold):
-    h1 = int(any(p in gold for p in order[:1]))
-    h5 = int(any(p in gold for p in order[:5]))
-    mrr = next((1.0 / i for i, p in enumerate(order, 1) if p in gold), 0.0)
-    return h1, h5, mrr
-
 
 def eval_qid(dataset, split, row):
     if dataset == "mmlongbench_doc":
@@ -60,15 +53,10 @@ def load_model(checkpoint, base_model, device):
         net = AutoModelForSequenceClassification.from_pretrained(checkpoint)
         resolved = checkpoint
     else:
-        pt = checkpoint
-        if os.path.isdir(checkpoint):
-            candidates = glob.glob(os.path.join(checkpoint, "epoch*.pt"))
-            if not candidates:
-                raise FileNotFoundError(f"no epoch*.pt checkpoint in {checkpoint}")
-            pt = max(candidates, key=lambda p: int(re.search(r"epoch(\d+)", p).group(1)))
+        pt = latest_epoch(checkpoint)
         tok = AutoTokenizer.from_pretrained(base_model)
         net = AutoModelForSequenceClassification.from_pretrained(base_model)
-        state = torch.load(pt, map_location="cpu")
+        state = torch.load(pt, map_location="cpu", weights_only=True)
         if isinstance(state, dict) and "state_dict" in state:
             state = state["state_dict"]
         net.load_state_dict(state)
@@ -87,61 +75,47 @@ def main():
     ap.add_argument("--answers", default="",
                     help="optional gen_answers_eval.jsonl for the runtime gen slot")
     ap.add_argument("--base-model", default="cross-encoder/ms-marco-MiniLM-L6-v2")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="npu")
     ap.add_argument("--batch-size", type=int, default=32)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--topk", type=int, default=TOPK)
     ap.add_argument("--max-questions", type=int, default=0,
                     help="smoke-test limit per split; 0 means all")
     args = ap.parse_args()
+    runtime_limits.configure_device(args.device)
 
-    import torch
-    torch.set_num_threads(min(8, os.cpu_count() or 1))
     net, tok, resolved = load_model(args.checkpoint, args.base_model, args.device)
     generated = load_generated_answers(args.answers)
 
-    @torch.no_grad()
-    def score(pairs):
-        scores = []
-        for i in range(0, len(pairs), args.batch_size):
-            batch = tok(pairs[i:i + args.batch_size], padding=True,
-                        truncation=True, max_length=args.max_length,
-                        return_tensors="pt").to(args.device)
-            scores.extend(net(**batch).logits.squeeze(-1).detach().cpu().tolist())
-        return scores
-
     ev = json.load(open(args.eval_path, encoding="utf-8"))
-    dataset = "qasper" if "qasper" in os.path.basename(args.eval_path) else "mmlongbench_doc"
+    dataset = "qasper" if ev.get("strict_evidence") else "mmlongbench_doc"
     rows, agg = [], {}
     for split in ("dev", "test"):
-        questions = ev.get(split) or ev.get("questions") or []
+        questions = ev.get(split, ev.get("questions", []) if split == "test" else [])
+        if not questions:
+            continue
         if args.max_questions:
             questions = questions[:args.max_questions]
-        bucket = {"bm25": [], "tfidf_proxy": [], "rrf": [],
-                  "finetuned_none": [], "finetuned_gen": []}
+        bucket = {"bm25": [], "tfidf_proxy": [], "rrf": [], "finetuned_none": []}
+        if args.answers:
+            bucket["finetuned_gen"] = []
         for r in questions:
             pages = L.load_pages(args.pages_dir, r["doc_id"])
             if not pages or not L.corpus_pages(pages):
                 continue
-            if ev.get("strict_evidence"):
-                gold = [int(p) for p in r["evidence_pages"] if int(p) in pages]
-                gold_src = "strict-field"
-            else:
-                gold, gold_src = L.gold_pages_by_answer(
-                    pages, r["answer"], r.get("evidence_pages", []))
+            gold, gold_src = gold_indices(pages, r, ev.get("strict_evidence"))
             bm, tf, rrf = L.retrieve(pages, r["question"])
             cand = rrf[:args.topk]
-            q_none = f"Question: {r['question']}\nAnswer: [NO_ANSWER]"
-            gen = generated.get(eval_qid(dataset, split, r), "[NO_ANSWER]")
-            q_gen = f"Question: {r['question']}\nAnswer: {gen}"
-            none_scores = score([(q_none, pages[p][:MAX_CHARS]) for p in cand])
-            gen_scores = score([(q_gen, pages[p][:MAX_CHARS]) for p in cand])
-            order_none = [cand[i] for i in sorted(range(len(cand)),
-                                                    key=lambda j: -none_scores[j])]
-            order_gen = [cand[i] for i in sorted(range(len(cand)),
-                                                  key=lambda j: -gen_scores[j])]
+            inputs = (net, tok, pages, cand, r["question"], args.device,
+                      args.max_length, args.batch_size)
+            order_none = rank(*inputs)
             orders = {"bm25": bm, "tfidf_proxy": tf, "rrf": rrf,
-                      "finetuned_none": order_none, "finetuned_gen": order_gen}
+                      "finetuned_none": order_none}
+            gen = generated.get(eval_qid(dataset, split, r))
+            if args.answers:
+                if not gen:
+                    raise ValueError(f"Missing generated answer for {eval_qid(dataset, split, r)}")
+                orders["finetuned_gen"] = rank(*inputs, answer=gen)
             metrics = {name: hit_metrics(order, gold) for name, order in orders.items()}
             for name in bucket:
                 bucket[name].append(metrics[name])
@@ -151,7 +125,7 @@ def main():
                          "generated_answer": gen,
                          "metrics": metrics,
                          "finetuned_none_top5": order_none[:5],
-                         "finetuned_gen_top5": order_gen[:5]})
+                         "finetuned_gen_top5": orders.get("finetuned_gen", [])[:5]})
         agg[split] = {
             name: {"hit1": round(sum(x[0] for x in vals) / max(len(vals), 1), 3),
                    "hit5": round(sum(x[1] for x in vals) / max(len(vals), 1), 3),

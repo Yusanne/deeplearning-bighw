@@ -1,0 +1,14 @@
+{
+  "qasper_test_sha256": "6e29ad410e6e39aa1936017fb965b30a20eb2e7751997f55b97c9d281aa884e5",
+  "evaluator_sha256": "781aba7cd8e524bef4f0a1b4bf3504e5b02cb1d8d5bf32a8f0a89dfa83e86bfe",
+  "primary": "QASPER v0.3 evaluator Answer F1 across all requests, max over all official references. Failed outputs score zero.",
+  "secondary": "Keep S36 EM and lenient on the selected first answerable reference. Vary the number of references and the overlap metric separately. Show a refusal-zero sensitivity.",
+  "components": "Order by fields in scores.json. A null Hit@5 means retrieval is undefined for the direct reader.",
+  "pairing": "Subtract by question before sampling whole papers, retaining their full question counts.",
+  "multiplicity": "Each cohort has one primary contrast. Other comparisons, strata and diagnostic decompositions are exploratory. Intervals are pointwise.",
+  "contrasts": {
+    "historical": [["mixed","bm25"],["mixed","zs_ce"],["mixed","rrf"],["mixed","direct"]],
+    "matched": [["qwen3_reranker","bm25"],["qwen3_reranker","mixed"],["mixed","bm25"]],
+    "validation": [["mixed","bm25"],["mixed","zero"],["mixed","qwen3"],["qwen3","bm25"],["mixed_by_bm25","bm25"],["bm25_by_mixed","bm25"],["mixed","mixed_by_bm25"],["mixed","bm25_by_mixed"]]
+  }
+}

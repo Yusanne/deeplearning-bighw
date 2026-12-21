@@ -1,0 +1,14 @@
+{
+  "status": "Exploratory mechanism study motivated by the gap between the historical and new runs. Defined after the initial retrieval analysis.",
+  "base_protocol_sha256": "066177f9a43205f0c9c7f86b7d64aa205545aa7f19fef34e6fdc58ef69dc9594",
+  "arms": ["control", "privileged"],
+  "source": "mixed_strict",
+  "seeds": [2024201433, 2024201434, 2024201435],
+  "epochs": 2,
+  "train": "Each question appears with all its candidates in both epochs. Alternate the gold view by question across epochs in the privileged arm. Keep the no-answer marker in both epochs of the control. The randomly chosen first half is complemented at the second epoch.",
+  "matching": "Same base weights, batches, optimizer, labels, class weight, update count and padding widths. Length buckets use the no-answer input. Shared padding uses the longer of the two potential tokenizations. Padding is masked.",
+  "test": "Frozen RRF@20. Use epoch 2 only. Neither arm receives answer or evidence labels in its query.",
+  "primary": "privileged minus control Hit@1 on the 1241 QASPER questions, averaged over paired seeds",
+  "secondary": "Hit@5 and MRR@20, 48 native-text page questions and 60 questions including OCR",
+  "limits": "Additional answer text can change passage truncation. This isolates training-time access to the reference string in one schedule. It cannot explain all changes from historical training with generated answers."
+}

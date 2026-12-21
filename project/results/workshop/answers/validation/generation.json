@@ -1,0 +1,85 @@
+{
+  "requests_sha256": "b08b7beecec9ad6fcb1d1b9bf647f4bbd86f683af8594cb0a6f6fdb25d832655",
+  "requests": 3887,
+  "scripts": {
+    "workshop_generate.py": "595953c71f9157db989c7bb94ee8e00d16dbde1c3aecf589dd15d3c834b80c75",
+    "s40_gen_local_qwen_npu.py": "7c9cd461adadaad4b319179d93b90ab2a170dc88ed6c48c5ad4e6732a1e77298",
+    "workshop_common.py": "4d8ce409f75fcba113fc795c263c702107420bd594330cee31f604f3a63280aa"
+  },
+  "reader": {
+    "files": {
+      "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+      "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+      "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+      "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+      "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+      "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "repo": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "python": "3.9.10",
+  "torch": "2.1.0",
+  "torch_npu": "2.1.0.rc1",
+  "transformers": "4.51.3",
+  "device": "Ascend910B3",
+  "cann": "7.0.RC1",
+  "batch_size": 8,
+  "padding": "left",
+  "dtype": "bf16",
+  "sdpa": true,
+  "system": "You are a careful document QA assistant. Read the provided document pages and answer the question. Reply with ONLY a JSON object: {\"answer\": \"<short answer>\"}; if the pages do not contain the answer, reply {\"answer\": \"insufficient information\"}.",
+  "do_sample": false,
+  "max_new_tokens": 1500,
+  "min_width": 1024,
+  "fill_last_batch": true,
+  "template_special_tokens": "template_only",
+  "prefix": {
+    "metadata": {
+      "requests_sha256": "b08b7beecec9ad6fcb1d1b9bf647f4bbd86f683af8594cb0a6f6fdb25d832655",
+      "requests": 3887,
+      "scripts": {
+        "workshop_generate.py": "ecd474dea6b1156f814975acbdbbd8a5ec2398a25fe99ebee7e38da31da2f8b2",
+        "s40_gen_local_qwen_npu.py": "7c9cd461adadaad4b319179d93b90ab2a170dc88ed6c48c5ad4e6732a1e77298",
+        "workshop_common.py": "4d8ce409f75fcba113fc795c263c702107420bd594330cee31f604f3a63280aa"
+      },
+      "reader": {
+        "files": {
+          "config.json": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c",
+          "generation_config.json": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f",
+          "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+          "model-00001-of-00004.safetensors": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+          "model-00002-of-00004.safetensors": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+          "model-00003-of-00004.safetensors": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+          "model-00004-of-00004.safetensors": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+          "model.safetensors.index.json": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+          "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+          "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        "repo": "Qwen/Qwen2.5-7B-Instruct",
+        "revision": "a09a35458c702b33eeacc393d103063234e8bc28"
+      },
+      "python": "3.9.10",
+      "torch": "2.1.0",
+      "torch_npu": "2.1.0.rc1",
+      "transformers": "4.51.3",
+      "device": "Ascend910B3",
+      "cann": "7.0.RC1",
+      "batch_size": 8,
+      "padding": "left",
+      "dtype": "bf16",
+      "sdpa": true,
+      "system": "You are a careful document QA assistant. Read the provided document pages and answer the question. Reply with ONLY a JSON object: {\"answer\": \"<short answer>\"}; if the pages do not contain the answer, reply {\"answer\": \"insufficient information\"}.",
+      "do_sample": false,
+      "max_new_tokens": 1500
+    },
+    "count": 3880,
+    "sha256": "2121f8393f8d69b0dae41ed33b711eeaa1011beed4737911a71a6be3fe5a2917"
+  }
+}

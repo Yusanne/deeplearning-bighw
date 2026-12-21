@@ -16,6 +16,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
 
 
@@ -57,17 +60,17 @@ def main():
     ap.add_argument("pages_dir")
     ap.add_argument("outdir")
     ap.add_argument("--model", default="sentence-transformers/all-MiniLM-L6-v2")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="npu")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-length", type=int, default=256)
     ap.add_argument("--topk", type=int, default=TOPK)
     ap.add_argument("--max-questions", type=int, default=0)
     args = ap.parse_args()
+    runtime_limits.configure_device(args.device)
 
     import torch
     from transformers import AutoModel, AutoTokenizer
 
-    torch.set_num_threads(min(8, os.cpu_count() or 1))
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     model = AutoModel.from_pretrained(args.model).to(args.device)
     model.eval()

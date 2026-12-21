@@ -1,8 +1,10 @@
 # Evidence Court · 证据法庭
 
-终版前端是一个答辩展示优先的离线证据审计工作台：打开页面即可进入内置演示案例，也可以导入真实 `worlds` JSON 文件夹进行案例浏览和标注。它保留本地自动保存、标注人切换、案例搜索、模型输出导入和 JSON 导出功能。
+这里保留课程先导实验的离线工作台，用于查看原始、删除、替换和增补四种输入。内置案例仅供演示。对 19 个历史样本重新检查后，有 7 个实际改变了输入，3 个通过了[原金标字符串移除检查](../project/results/raw/ablation_a2_a3_a6/s51_replacement_gate.md)。通过字面筛查仍需人工核对语义。
 
-## 推荐方式：直接发 Excel
+当前研究的 120 题双人评审使用[独立盲评工作表](../project/HUMAN_REVIEW.md)。请将这两套任务的样本和导出文件分开保存。最新检索与问答图表见[实验结果页](../project/results/workshop/index.html)。
+
+## 课程先导实验的工作表
 
 这是一个用于查看证据干预条件的离线前端。主实验不要求完成 20 题人工标注；已有 Excel/JSON 只作为 pilot 素材和可选案例抽查。
 
@@ -28,16 +30,16 @@ CiteFaith_Pilot20_简易标注表.xlsx
 
 ## 使用方法
 
-推荐在项目根目录运行：
+可直接在浏览器打开 `app/index.html`。如浏览器限制本地文件，在项目根目录运行下面的命令，只在回环地址提供前端目录。
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1 --directory app
 ```
 
-然后打开：
+在同一台机器打开以下地址。
 
 ```text
-http://localhost:8000/app/
+http://127.0.0.1:8000/
 ```
 
 打开页面后可以先点击“打开演示案例”查看完整展示效果；正式使用时点击“导入证据包”，选择：
@@ -46,7 +48,7 @@ http://localhost:8000/app/
 project/archive/week1_pilot/results/worlds/
 ```
 
-如果需要同时查看模型输出，再点击“导入模型输出”，选择：
+如另有本地先导实验的模型输出，可通过“导入模型输出”选取相应文件夹。以下历史目录由使用者自行保留，干净副本不含这些文件。
 
 ```text
 project/archive/week1_pilot/results/llm/

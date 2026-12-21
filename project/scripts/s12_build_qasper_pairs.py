@@ -45,6 +45,8 @@ def evidence_indices(paras, evidence):
     normed = [clean(x).lower() for x in paras]
     for ev in evidence or []:
         e = clean(ev).lower()
+        if not e:
+            continue
         hits = [i for i, p in enumerate(normed) if e == p or e in p or p in e]
         if hits:
             out.append(hits[0])
@@ -97,7 +99,8 @@ def main(raw_path, out_path, stats_path):
                     rows.append({**base, "answer_slot": slot, "answer_text": val,
                                  "page": p, "label": 0,
                                  "page_text": paras[p][:4000]})
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    for path in (out_path, stats_path):
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

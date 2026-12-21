@@ -1,0 +1,25 @@
+{
+  "questions": 657,
+  "documents": 244,
+  "cells": {
+    "bm25": 657,
+    "bm25_by_mixed": 657,
+    "mixed_by_bm25": 657,
+    "mixed": 657,
+    "zero": 657,
+    "qwen3": 657
+  },
+  "requests": 3887,
+  "assignments_sha256": "8c3e7330c40376803173f017a03b31e2d70ce92cf68062ce2878eff13c6145ae",
+  "requests_sha256": "b08b7beecec9ad6fcb1d1b9bf647f4bbd86f683af8594cb0a6f6fdb25d832655",
+  "checkpoint_sha256": "22bce1e97d6b5d13f290fc02690b29931fd1d659a62a7fedb1ab27df4c5f3600",
+  "inputs": {
+    "configs/workshop_v1.json": "066177f9a43205f0c9c7f86b7d64aa205545aa7f19fef34e6fdc58ef69dc9594",
+    "configs/answer_controls_v1.json": "779c881180d5b47b4947b6edf11205fb8bde3647494479f4763697f433ae7718",
+    "results/raw/aq_expanded_200/aq_manifest_expanded.jsonl": "1653d13999aa8887588d34ddcabf593f3ec860f2769bb60b13c2ad57f3309d1c",
+    "data_splits/eval_qasper_test1241.json": "bdb29bd178dcbfecedb8b6df1b79f0aa217eb1247cf80826b07df2eb64d314b8",
+    "results/raw/formal_mixed_qasper_test1241_eval/expanded_reranker_eval.json": "b23cff3385983d23c58595646eae624bced697757427d35734e359b9f1077e02",
+    "results/raw/zeroshot_current_qasper_test1241/expanded_zeroshot_rerank.json": "de600f8a2b509145d8d634924db6e2e9adb7492332d9988d3fbc6923ad411bdb",
+    "results/raw/qwen3_reranker_qasper_test1241/expanded_zeroshot_rerank.json": "9e5e160c8f56d35a5bc53fcbef963e4d589c186845dd48eeb7b96110cba24aa1"
+  }
+}

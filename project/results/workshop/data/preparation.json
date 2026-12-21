@@ -1,0 +1,71 @@
+{
+  "data_sha256": "02b8bb51f6a9f81a3975a1ffadfadf8bd250f87b0217abb5b96c48c93ffb0201",
+  "split_sha256": {
+    "audit_pool.json": "1ba94f8642fa8ad162120861b22941a1e957b1cb2fc4276cf8292fc0ebb3a69c",
+    "eval_main80.json": "a5868601d9a080846bb64d8ee2add8b547c9acbe54fc26af97b74f55c1edd7f4",
+    "eval_qasper40.json": "5d38ede81905a876937045ae3348dc5fd10249febfa95baa052030ec248ea49f",
+    "eval_qasper_test1241.json": "bdb29bd178dcbfecedb8b6df1b79f0aa217eb1247cf80826b07df2eb64d314b8",
+    "eval_unans40.json": "39874e18dd1d6c32389324c7b554eb3ea64bde92badef02e8a309a92c404a9c7",
+    "splits_summary.json": "3a80158c382ad8811183b9f7d16e40881d594b4ed9aac1e25f778334c1cd2ef0"
+  },
+  "qasper_documents": {
+    "train": 888,
+    "dev": 281,
+    "test": 416
+  },
+  "qasper_document_overlap": 0,
+  "question_keys": 2096,
+  "multiple_ids_per_key": 1,
+  "qasper": {
+    "questions_seen": 2593,
+    "questions_with_pairs": 2097,
+    "pairs": 40630,
+    "positive": 7138,
+    "negative": 33492,
+    "skipped": {
+      "unanswerable": 271,
+      "no_evidence_mapping": 225,
+      "no_negatives": 0
+    },
+    "source": "QASPER v0.3 official train",
+    "unit": "paragraph"
+  },
+  "mm": {
+    "label_source": "official_strict1",
+    "questions": 24,
+    "documents": 13,
+    "pairs": 231,
+    "pos": 39,
+    "neg": 192,
+    "blocked_docs": 101,
+    "document_overlap": {
+      "main": 0,
+      "unanswerable": 0,
+      "selected_audit": 0,
+      "pilot": 0
+    },
+    "skipped": {
+      "held_out_document": 855,
+      "modality": 196,
+      "no_complete_indexed_strict1_gold": 7
+    }
+  },
+  "combined": {
+    "pairs": 40861,
+    "questions": 2121,
+    "by_source": {
+      "qasper": 40630,
+      "mmlongbench_doc": 231
+    },
+    "by_label": {
+      "1": 7177,
+      "0": 33684
+    },
+    "note": "mixed training only; evaluation remains source-specific"
+  },
+  "audit": {
+    "valid_candidates": 16,
+    "pass_ge20": false,
+    "selected": 16
+  }
+}

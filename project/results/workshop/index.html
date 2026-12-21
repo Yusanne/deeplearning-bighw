@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CiteFaith · 实验复核</title><style>
+*{box-sizing:border-box}
+:root{--ink:#102f40;--teal:#006a68;--line:#d8e1e4;--quiet:#4b6570;--wash:#f1f5f5}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.62 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(1100px,94%);margin:0 auto 48px}
+header{background:#102e3c;color:white;padding:36px 0 33px;border-top:5px solid #56d2bd}
+header>div{width:min(1100px,94%);margin:auto}
+.kicker{font-size:14px;letter-spacing:.1em;color:#94e4d4;font-weight:700}
+h1{font-size:clamp(26px,3.6vw,43px);letter-spacing:-.02em;line-height:1.3;margin:13px 0}
+h2{font-size:21px;margin:0 0 7px;line-height:1.44}
+header p{margin:0;color:#d7e6eb;max-width:850px}
+p{margin:0;color:var(--quiet)}
+a{color:var(--teal);text-underline-offset:4px}
+nav{display:flex;gap:5px;margin:24px 0 20px;padding:5px;background:#e0e9eb;border-radius:12px}
+label{padding:10px 8px;border-radius:8px;cursor:pointer;text-align:center;flex:1;font-weight:600;color:var(--quiet)}
+input{position:absolute;width:1px;height:1px;opacity:0}
+label:hover{background:#f6f9fa}
+#read:checked~nav [for=read],#fit:checked~nav [for=fit],#pool:checked~nav [for=pool]{
+background:white;box-shadow:0 1px 3px #19364824;color:var(--ink)}
+#read:focus-visible~nav [for=read],#fit:focus-visible~nav [for=fit],#pool:focus-visible~nav [for=pool]{
+outline:3px solid #078594}
+section{display:none}
+#read:checked~#reading,#fit:checked~#training,#pool:checked~#retrieval{display:block}
+article{padding:25px 29px;background:white;border:1px solid var(--line);border-radius:14px;margin:15px 0}
+.cap{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.03em;margin-bottom:7px}
+.compare,.axis{display:grid;align-items:center;grid-template-columns:31% 1fr 220px;column-gap:18px}
+.axis{margin-top:19px;color:var(--quiet);font-size:13px}
+.compare{min-height:46px;border-top:1px solid #e7eff0;font-size:15px}
+.compare:last-of-type{border-bottom:1px solid #e7eff0}
+.chart{display:block;position:relative;align-self:stretch;background:linear-gradient(90deg,transparent calc(50% - 1px),#afbdc0 calc(50% - 1px),#afbdc0 calc(50% + 1px),transparent calc(50% + 1px))}
+.line{position:absolute;top:calc(50% - 1.5px);height:3px;background:currentColor}
+.line:before,.line:after{content:"";position:absolute;height:10px;top:-3.5px;width:2px;background:currentColor}
+.line:before{left:0}.line:after{right:0}
+.dot{background:currentColor;position:absolute;top:calc(50% - 5.5px);height:11px;width:11px;margin-left:-5.5px;border-radius:50%;box-shadow:0 0 0 1.5px white}
+.axis span:nth-child(2){display:flex;justify-content:space-between}
+.num,.axis span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.num{white-space:nowrap;font-size:14px}
+.num strong{font-size:16px;display:inline-block;margin-right:6px}
+.coverage{height:14px;border-radius:4px;align-self:center;background:linear-gradient(90deg,var(--teal) var(--full),#9accce var(--full),#9accce var(--any),#e1e8ed var(--any))}
+.key{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.key:before{content:"";width:10px;height:10px;border-radius:2px;background:var(--swatch)}
+details{padding:14px 0 0}summary{cursor:pointer;width:fit-content;color:var(--teal);font-size:14px;font-weight:600}
+details p{margin-top:8px;font-size:14px}footer{padding:14px 0 0;font-size:14px;color:var(--quiet)}
+footer a{display:inline-block;margin:5px 14px 5px 0}
+@media(max-width:790px){
+article{padding:19px 15px}.compare,.axis{grid-template-columns:1fr 1fr;column-gap:6px}
+.compare{padding:8px 0}.chart{grid-column:1/3;grid-row:2;height:26px}.num{font-size:12px}.num strong{font-size:14px}
+.axis span:nth-child(2){grid-row:2;grid-column:1/3}.compare>span:first-child,label{font-size:14px}}
+@media(max-width:485px){.compare{grid-template-columns:1fr}.compare>.num{grid-column:1;text-align:left}
+.chart{grid-column:1;grid-row:3}.axis{font-size:11px}label{font-size:13px}h2{font-size:19px}}
+@media print{nav,input{display:none}section{display:block}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><header><div><div class="kicker">CITEFAITH　 /　 实验复核</div>
+<h1>检索如何影响最终回答？</h1>
+<p>圆点是同题配对差值，横线是按文档重采样 10,000 次的 95% 区间。差值均乘以 100，区间跨零时以蓝灰色显示。每张图独立定标。</p></div></header>
+<main><input type="radio" name="view" id="read" checked><input type="radio" name="view" id="fit"><input type="radio" name="view" id="pool">
+<nav aria-label="选择实验"><label for="read">回答与证据</label><label for="fit">训练对照</label><label for="pool">候选与粒度</label></nav>
+<section id="reading"><article><div class="cap">Answer F1　/　657 题 · 244 篇论文</div><h2>原混合重排器相对不同基线的变化</h2><p>每次只替换检索配置，保持阅读器和问题不变。正值表示原混合模型得分更高。</p>
+<div class="axis"><span>配对差值</span><span><b>−15</b><b>0</b><b>+15</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>Qwen2.5 · 相对 BM25</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:70.4567%;width:18.2160%"></i><i class="dot" style="left:79.4803%"></i></span><span class="num"><strong style="color:#006a68">+8.84</strong> [+6.14, +11.60]</span></div>
+<div class="compare"><span>Mistral · 相对 BM25</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:62.6570%;width:16.8437%"></i><i class="dot" style="left:70.9523%"></i></span><span class="num"><strong style="color:#006a68">+6.29</strong> [+3.80, +8.85]</span></div>
+<div class="compare"><span>Qwen2.5 · 相对零样本</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:49.4990%;width:16.0747%"></i><i class="dot" style="left:57.6967%"></i></span><span class="num"><strong style="color:#455e79">+2.31</strong> [-0.15, +4.67]</span></div>
+<div class="compare"><span>Mistral · 相对零样本</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:48.1730%;width:15.0153%"></i><i class="dot" style="left:55.5163%"></i></span><span class="num"><strong style="color:#455e79">+1.65</strong> [-0.55, +3.96]</span></div>
+<div class="compare"><span>Qwen2.5 · 相对 Qwen3 重排器</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:38.2743%;width:14.9737%"></i><i class="dot" style="left:45.7450%"></i></span><span class="num"><strong style="color:#455e79">-1.28</strong> [-3.52, +0.97]</span></div>
+<div class="compare"><span>Mistral · 相对 Qwen3 重排器</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:39.6447%;width:14.6483%"></i><i class="dot" style="left:46.8753%"></i></span><span class="num"><strong style="color:#455e79">-0.94</strong> [-3.11, +1.29]</span></div>
+<details><summary>设计与局限</summary><p>原混合模型是课程阶段的历史权重。新增论文与原 200 题生成样本隔离，检索阶段曾用过这些题。词元重叠不能直接判定事实正确。</p></details></article><article><div class="cap">原混合模型减 BM25　/　固定输出</div><h2>同一批回答，评分规则会改变分差吗？</h2><p>原规则按一个参考答案给出二值分数。官方 F1 衡量词元重叠，对每题取所有参考中的最高分。</p>
+<div class="axis"><span>配对差值</span><span><b>−20</b><b>0</b><b>+20</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>旧 200 题 · 单参考宽松</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:40.3370%;width:22.1645%"></i><i class="dot" style="left:51.2500%"></i></span><span class="num"><strong style="color:#455e79">+0.50</strong> [-3.87, +5.00]</span></div>
+<div class="compare"><span>旧 200 题 · 官方 F1</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:63.3785%;width:24.1847%"></i><i class="dot" style="left:75.3895%"></i></span><span class="num"><strong style="color:#006a68">+10.16</strong> [+5.35, +15.03]</span></div>
+<div class="compare"><span>Qwen2.5 · 单参考宽松</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:53.4350%;width:9.2377%"></i><i class="dot" style="left:57.9907%"></i></span><span class="num"><strong style="color:#006a68">+3.20</strong> [+1.37, +5.07]</span></div>
+<div class="compare"><span>Qwen2.5 · 官方 F1</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:65.3425%;width:13.6620%"></i><i class="dot" style="left:72.1103%"></i></span><span class="num"><strong style="color:#006a68">+8.84</strong> [+6.14, +11.60]</span></div>
+<div class="compare"><span>Mistral · 单参考宽松</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:48.1287%;width:11.2645%"></i><i class="dot" style="left:53.8053%"></i></span><span class="num"><strong style="color:#455e79">+1.52</strong> [-0.75, +3.76]</span></div>
+<div class="compare"><span>Mistral · 官方 F1</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:59.4928%;width:12.6328%"></i><i class="dot" style="left:65.7142%"></i></span><span class="num"><strong style="color:#006a68">+6.29</strong> [+3.80, +8.85]</span></div>
+<details><summary>设计与局限</summary><p>旧样本与两个阅读器的新增 657 题按论文隔离。评分量表的含义不同，不能将分差变化当成新增答对的题数。评分分歧表单列参考数量、评分规则和拒答处理的影响。</p></details></article><article><div class="cap">Answer F1　/　657 题 · 四种交叉配置</div><h2>选段与顺序各贡献多少</h2><p>分别交叉改变前五段的集合和展示顺序。两条变更路径取平均，选段与顺序的贡献相加等于总变化。</p>
+<div class="axis"><span>配对差值</span><span><b>−15</b><b>0</b><b>+15</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>Qwen2.5 · 选段</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:70.8260%;width:15.9020%"></i><i class="dot" style="left:78.6613%"></i></span><span class="num"><strong style="color:#006a68">+8.60</strong> [+6.25, +11.02]</span></div>
+<div class="compare"><span>Mistral · 选段</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:67.3787%;width:14.3327%"></i><i class="dot" style="left:74.5140%"></i></span><span class="num"><strong style="color:#006a68">+7.35</strong> [+5.21, +9.51]</span></div>
+<div class="compare"><span>Qwen2.5 · 顺序</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:46.2263%;width:8.9860%"></i><i class="dot" style="left:50.8190%"></i></span><span class="num"><strong style="color:#455e79">+0.25</strong> [-1.13, +1.56]</span></div>
+<div class="compare"><span>Mistral · 顺序</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:42.4180%;width:8.0053%"></i><i class="dot" style="left:46.4383%"></i></span><span class="num"><strong style="color:#455e79">-1.07</strong> [-2.27, +0.13]</span></div>
+<div class="compare"><span>Qwen2.5 · 交互</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:43.8573%;width:14.0850%"></i><i class="dot" style="left:50.9287%"></i></span><span class="num"><strong style="color:#455e79">+0.28</strong> [-1.84, +2.38]</span></div>
+<div class="compare"><span>Mistral · 交互</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:48.0060%;width:11.4650%"></i><i class="dot" style="left:53.7063%"></i></span><span class="num"><strong style="color:#455e79">+1.11</strong> [-0.60, +2.84]</span></div>
+<details><summary>设计与局限</summary><p>选段变化也会改变上下文总长度。交互项单独报告，不再加入两个贡献项之和。净变化接近零时，得分上升与下降可能抵消。</p></details></article><article><div class="cap">Answer F1　/　657 题 · 平均 2,759 个字符</div><h2>四种输入的段落长度相同时</h2><p>相同段落保留相同的原文。把两侧独有的段落按可见长度配对并截到较短长度，再按展示位置重新编号。</p>
+<div class="axis"><span>配对差值</span><span><b>−15</b><b>0</b><b>+15</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>Qwen2.5 · 选段</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:67.8850%;width:13.9620%"></i><i class="dot" style="left:74.8630%"></i></span><span class="num"><strong style="color:#006a68">+7.46</strong> [+5.37, +9.55]</span></div>
+<div class="compare"><span>Mistral · 选段</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:67.1427%;width:14.1573%"></i><i class="dot" style="left:74.0933%"></i></span><span class="num"><strong style="color:#006a68">+7.23</strong> [+5.14, +9.39]</span></div>
+<div class="compare"><span>Qwen2.5 · 顺序</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:44.5023%;width:8.1147%"></i><i class="dot" style="left:48.6400%"></i></span><span class="num"><strong style="color:#455e79">-0.41</strong> [-1.65, +0.79]</span></div>
+<div class="compare"><span>Mistral · 顺序</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:43.5057%;width:9.2190%"></i><i class="dot" style="left:48.0093%"></i></span><span class="num"><strong style="color:#455e79">-0.60</strong> [-1.95, +0.82]</span></div>
+<div class="compare"><span>Qwen2.5 · 选段减顺序</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:68.4917%;width:15.7673%"></i><i class="dot" style="left:76.2230%"></i></span><span class="num"><strong style="color:#006a68">+7.87</strong> [+5.55, +10.28]</span></div>
+<div class="compare"><span>Mistral · 选段减顺序</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:67.8327%;width:16.7340%"></i><i class="dot" style="left:76.0840%"></i></span><span class="num"><strong style="color:#006a68">+7.83</strong> [+5.35, +10.37]</span></div>
+<details><summary>设计与局限</summary><p>字符数相同仍可能有不同的词元数量。裁剪可能删去证据。下方的等长对照表另列经过多重比较校正的直接差值。</p></details></article><article><div class="cap">Answer F1　/　207 题 · 142 篇论文</div><h2>只替换同一位置的一段文字</h2><p>其余三段保持相同，对照段来自同一篇论文，与标注段的可见字符数之比不超过 1.25。</p>
+<div class="axis"><span>配对差值</span><span><b>−45</b><b>0</b><b>+45</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>Qwen2.5 · 标注段减对照段</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:83.1256%;width:12.8127%"></i><i class="dot" style="left:89.5867%"></i></span><span class="num"><strong style="color:#006a68">+35.63</strong> [+29.81, +41.34]</span></div>
+<div class="compare"><span>Mistral · 标注段减对照段</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:77.6126%;width:12.4150%"></i><i class="dot" style="left:83.8584%"></i></span><span class="num"><strong style="color:#006a68">+30.47</strong> [+24.85, +36.02]</span></div>
+<div class="compare"><span>Qwen2.5 · 对照段减背景</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:47.7282%;width:6.6560%"></i><i class="dot" style="left:51.0201%"></i></span><span class="num"><strong style="color:#455e79">+0.92</strong> [-2.04, +3.95]</span></div>
+<div class="compare"><span>Mistral · 对照段减背景</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:51.1643%;width:6.0116%"></i><i class="dot" style="left:54.0031%"></i></span><span class="num"><strong style="color:#006a68">+3.60</strong> [+1.05, +6.46]</span></div>
+<details><summary>设计与局限</summary><p>样本要满足标注可映射、前五中仅一段命中、该段未截断且能找到匹配对照。未标注段也可能含答案。</p></details></article></section><section id="training"><article><div class="cap">Hit@1　/　3 对随机种子</div><h2>加入页级样本是否改善定位</h2><p>每组每轮 20,537 个训练样本。混合组加入 231 个严格页标注样本，对照组增加等量的段落样本。</p>
+<div class="axis"><span>配对差值</span><span><b>−40</b><b>0</b><b>+40</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>论文段落 · 混合减等量对照</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:49.6099%;width:0.9164%"></i><i class="dot" style="left:50.0671%"></i></span><span class="num"><strong style="color:#455e79">+0.05</strong> [-0.31, +0.42]</span></div>
+<div class="compare"><span>原生文本页 · 混合减等量对照</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:37.7451%;width:15.1619%"></i><i class="dot" style="left:45.6598%"></i></span><span class="num"><strong style="color:#455e79">-3.47</strong> [-9.80, +2.33]</span></div>
+<div class="compare"><span>论文段落 · 混合减零样本</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:50.3558%;width:7.3795%"></i><i class="dot" style="left:54.0290%"></i></span><span class="num"><strong style="color:#006a68">+3.22</strong> [+0.28, +6.19]</span></div>
+<div class="compare"><span>原生文本页 · 混合减零样本</span><span class="chart" aria-hidden="true" style="color:#ac5021"><i class="line" style="left:6.3492%;width:30.6878%"></i><i class="dot" style="left:22.2222%"></i></span><span class="num"><strong style="color:#ac5021">-22.22</strong> [-34.92, -10.37]</span></div>
+<details><summary>设计与局限</summary><p>论文段落包含 1,241 题，原生文本页包含 48 题。两种证据单位、文档和问题不同，不合并样本。</p></details></article><article><div class="cap">Hit@1　/　配对训练</div><h2>训练时可见参考答案的影响</h2><p>比较一轮提供训练答案与两轮都隐藏答案的模型。评测时两组都不接收答案。</p>
+<div class="axis"><span>配对差值</span><span><b>−20</b><b>0</b><b>+20</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>论文段落</span><span class="chart" aria-hidden="true" style="color:#ac5021"><i class="line" style="left:42.8608%;width:5.5645%"></i><i class="dot" style="left:45.6352%"></i></span><span class="num"><strong style="color:#ac5021">-1.75</strong> [-2.86, -0.63]</span></div>
+<div class="compare"><span>原生文本页</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:40.7407%;width:46.2963%"></i><i class="dot" style="left:62.1527%"></i></span><span class="num"><strong style="color:#455e79">+4.86</strong> [-3.70, +14.81]</span></div>
+<div class="compare"><span>含 OCR 全部页级题</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:37.7037%;width:46.9142%"></i><i class="dot" style="left:59.7223%"></i></span><span class="num"><strong style="color:#455e79">+3.89</strong> [-4.92, +13.85]</span></div>
+<details><summary>设计与局限</summary><p>训练标签、批次顺序、更新次数和填充宽度相同。额外答案内容可能挤占模型输入中的原文。</p></details></article><article><div class="cap">Answer F1　/　657 题 · Qwen2.5</div><h2>重新训练后，最终回答的变化</h2><p>每次训练分别生成答案。对同一道题的三个种子取平均后再计算区间。</p>
+<div class="axis"><span>配对差值</span><span><b>−10</b><b>0</b><b>+10</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>严格混合减等量对照</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:47.8860%;width:5.2305%"></i><i class="dot" style="left:50.4655%"></i></span><span class="num"><strong style="color:#455e79">+0.09</strong> [-0.42, +0.62]</span></div>
+<div class="compare"><span>严格混合减零样本</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:29.0015%;width:26.3850%"></i><i class="dot" style="left:42.0915%"></i></span><span class="num"><strong style="color:#455e79">-1.58</strong> [-4.20, +1.08]</span></div>
+<div class="compare"><span>严格混合减 BM25</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:59.2280%;width:29.6655%"></i><i class="dot" style="left:74.0315%"></i></span><span class="num"><strong style="color:#006a68">+4.81</strong> [+1.85, +7.78]</span></div>
+<details><summary>设计与局限</summary><p>使用官方多参考 Answer F1。区间以实际的训练运行为条件，不能涵盖全部训练随机性。</p></details></article></section><section id="retrieval"><article><div class="cap">多段证据　/　360 题 · 235 篇论文</div>
+<h2>前五段能否找全证据？</h2><p>每题至少有两个标注段落。横条表示题目占比，整条为 100%。任一命中包含找全和部分命中。</p><div class="axis"><span>检索方法</span><span><b class="key" style="--swatch:#006a68">找全</b><b class="key" style="--swatch:#9accce">部分</b><b class="key" style="--swatch:#e1e8ed">未命中</b></span><span>找全　/　任一命中</span></div>
+<div class="compare"><span>BM25</span><span class="coverage chart" aria-hidden="true" style="--full:12.2222%;--any:58.3333%"></span><span class="num"><strong>12.2%</strong> /　58.3%</span></div>
+<div class="compare"><span>零样本 MiniLM</span><span class="coverage chart" aria-hidden="true" style="--full:20.0000%;--any:70.2778%"></span><span class="num"><strong>20.0%</strong> /　70.3%</span></div>
+<div class="compare"><span>原混合模型</span><span class="coverage chart" aria-hidden="true" style="--full:23.6111%;--any:78.3333%"></span><span class="num"><strong>23.6%</strong> /　78.3%</span></div>
+<div class="compare"><span>Qwen3 重排器</span><span class="coverage chart" aria-hidden="true" style="--full:25.2778%;--any:78.3333%"></span><span class="num"><strong>25.3%</strong> /　78.3%</span></div>
+<div class="compare"><span>等量段落对照</span><span class="coverage chart" aria-hidden="true" style="--full:21.5741%;--any:77.3148%"></span><span class="num"><strong>21.6%</strong> /　77.3%</span></div>
+<div class="compare"><span>严格混合</span><span class="coverage chart" aria-hidden="true" style="--full:21.5741%;--any:77.4074%"></span><span class="num"><strong>21.6%</strong> /　77.4%</span></div>
+<details><summary>哪些问题在候选阶段就无法找全？</summary><p>按首个可答标注统计。47 题超过五段上限，另有 3 题缺少可索引的段落。再有 145 题在稀疏前 20 名中遗漏标注，剩余 165 题有机会找全。将 TF-IDF 换为 Qwen3 嵌入后，有机会找全的题数变为 187。图中各重排器仍使用稀疏候选，仅衡量段落编号的覆盖情况。</p></details></article><article><div class="cap">命中率　/　1,241 题 · 最多 20 个候选</div><h2>将 TF-IDF 替换为 Qwen3 嵌入</h2><p>两组都保留 BM25，通过倒数排名融合另一条检索结果。重排模型固定为原混合模型。</p>
+<div class="axis"><span>配对差值</span><span><b>−10</b><b>0</b><b>+10</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>候选命中率 Hit@20</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:64.6220%;width:16.8775%"></i><i class="dot" style="left:72.9655%"></i></span><span class="num"><strong style="color:#006a68">+4.59</strong> [+2.92, +6.30]</span></div>
+<div class="compare"><span>重排后 Hit@5</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:57.8555%;width:16.7870%"></i><i class="dot" style="left:66.1160%"></i></span><span class="num"><strong style="color:#006a68">+3.22</strong> [+1.57, +4.93]</span></div>
+<div class="compare"><span>重排后 Hit@1</span><span class="chart" aria-hidden="true" style="color:#455e79"><i class="line" style="left:40.5065%;width:14.3325%"></i><i class="dot" style="left:47.5825%"></i></span><span class="num"><strong style="color:#455e79">-0.48</strong> [-1.90, +0.97]</span></div>
+<details><summary>设计与局限</summary><p>嵌入接口未提供部署的不可变版本。仓库保存了逐题排序，缓存向量独立存放。</p></details></article><article><div class="cap">组级 Hit@1　/　1,241 题</div><h2>连续三段如何计分</h2><p>同一篇论文使用相同的候选组。正值表示分别打分再取最大值更高，负值表示拼接后打分更高。</p>
+<div class="axis"><span>配对差值</span><span><b>−10</b><b>0</b><b>+10</b></span><span>估计值和 95% 区间</span></div>
+<div class="compare"><span>原混合模型</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:63.1055%;width:26.4100%"></i><i class="dot" style="left:76.1885%"></i></span><span class="num"><strong style="color:#006a68">+5.24</strong> [+2.62, +7.90]</span></div>
+<div class="compare"><span>零样本模型</span><span class="chart" aria-hidden="true" style="color:#006a68"><i class="line" style="left:53.2465%;width:26.7060%"></i><i class="dot" style="left:66.5190%"></i></span><span class="num"><strong style="color:#006a68">+3.30</strong> [+0.65, +5.99]</span></div>
+<details><summary>设计与局限</summary><p>组内任一段被标注即算命中。两种方法的总计算量和截断程度不同，组级命中不能换算成段落精确定位。</p></details></article></section><footer>各区间未经多重比较校正。相同问题不会因更换阅读器或训练种子而变成独立观测。<br>
+<a href="sensitivity/metric_choices.md">评分分歧</a>
+<a href="replication/metrics.md">阅读器比较</a><a href="budget/metrics.md">等长对照</a><a href="budget/changes.md">得分上升与下降</a><a href="sensitivity/metrics.md">多重比较与重复生成</a><a href="retrieval/qasper_summary.md">段落检索</a><a href="retrieval/mm_summary.md">页级检索</a><a href="answers/trained/metrics.md">新模型问答</a><a href="slots/metrics.md">训练答案对照</a><a href="controls/qasper_summary.md">候选对照</a><a href="../../WORKSHOP.md">实验说明</a></footer></main></body></html>

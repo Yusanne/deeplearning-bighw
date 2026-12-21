@@ -1,0 +1,39 @@
+{
+  "questions": 717,
+  "methods": [
+    "bm25",
+    "zero",
+    "qasper_matched_2024201433",
+    "qasper_matched_2024201434",
+    "qasper_matched_2024201435",
+    "mixed_strict_2024201433",
+    "mixed_strict_2024201434",
+    "mixed_strict_2024201435"
+  ],
+  "requests": 4047,
+  "requests_sha256": "d1340e9458dace8b517559d7df04ab11da781b31bdbd72a59b35f1583be2ad49",
+  "inputs": {
+    "configs/workshop_v1.json": "066177f9a43205f0c9c7f86b7d64aa205545aa7f19fef34e6fdc58ef69dc9594",
+    "configs/trained_reader_v1.json": "f04620e3216983d0fec940a9e7e36a66337186f37a08c9f94840087f844a63e3",
+    "data_splits/eval_qasper_test1241.json": "bdb29bd178dcbfecedb8b6df1b79f0aa217eb1247cf80826b07df2eb64d314b8",
+    "data_splits/eval_main80.json": "a5868601d9a080846bb64d8ee2add8b547c9acbe54fc26af97b74f55c1edd7f4",
+    "results/raw/aq_expanded_200/aq_manifest_expanded.jsonl": "1653d13999aa8887588d34ddcabf593f3ec860f2769bb60b13c2ad57f3309d1c",
+    "results/workshop/retrieval/qasper_pool.json": "48e58c5a0dd1e5448aa47523b5d11b4232f20aceb00d326cc29230bce847bf11",
+    "results/workshop/retrieval/qasper_zero.json": "6e30818a22b1e7d4b564305f96f60f84cde8f96cc4e8fbcee818d6344738243c",
+    "results/workshop/retrieval/qasper_qasper_matched_2024201433.json": "66337fb6ea12e3554cb7b5c6c45bd92296cca47d0617dbb2e71b10a3e0d95d1d",
+    "results/workshop/retrieval/qasper_qasper_matched_2024201434.json": "bb88b5f3659ffeecba60e5ed2250fe24eb41d26008d4187149e962b9187cbe8c",
+    "results/workshop/retrieval/qasper_qasper_matched_2024201435.json": "79c5c8b6dc4dc735c99c5861bfa13037bd4d44432cb0958100373679f2d678a2",
+    "results/workshop/retrieval/qasper_mixed_strict_2024201433.json": "5baad5b4ca187cbf18bbf9f1bb019e4833760d0c97f1551863a9f484dcd15964",
+    "results/workshop/retrieval/qasper_mixed_strict_2024201434.json": "86b6dff51229f517b7577f69058b053b2a1be5599ab3756b0bad55ed571ab137",
+    "results/workshop/retrieval/qasper_mixed_strict_2024201435.json": "e8b3f1d61350bbe795e51a6f805210354ab1915f66bbe4c25621a793d9132c1e",
+    "results/workshop/retrieval/mm_pool.json": "be1e7aa6d1789fed2321d2cd879e6eee14eecc5ce6525f78d99294d3215d70ac",
+    "results/workshop/retrieval/mm_zero.json": "32303a3eab52f12c361e63f0c950d7fda8f26255bb53a3c60ec0fd213c01d346",
+    "results/workshop/retrieval/mm_qasper_matched_2024201433.json": "55f242102547e5e4acc3b3672f205a998e8fa616d4aabf4bd3480684781646c6",
+    "results/workshop/retrieval/mm_qasper_matched_2024201434.json": "e6b216159fb9d55739258dc9bff39325793ffbd0df0ff32c3169f3891e8f60bb",
+    "results/workshop/retrieval/mm_qasper_matched_2024201435.json": "22f4a8f42a047665e46c859066f6fbad50fc8b5e7a963f71bd5eeb24342e6f46",
+    "results/workshop/retrieval/mm_mixed_strict_2024201433.json": "bd99e836c6c9711682dfb2dcd887875767761cb398e6f7f1247c588e30ab2a81",
+    "results/workshop/retrieval/mm_mixed_strict_2024201434.json": "8dc30e5d78110009808a091635713e0b6552f2f5d0b9e29eea8b4f679418b9a0",
+    "results/workshop/retrieval/mm_mixed_strict_2024201435.json": "88b98ad4b01c840490e7f8df12fa7f667541a52f1771d4995a3b82c94f4863cd"
+  },
+  "assignments_sha256": "2bc17c62b278409f2bbf81df73dd0bd9981ee7bc0b6d7985809be13abcaf1a99"
+}

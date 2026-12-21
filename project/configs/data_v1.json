@@ -1,0 +1,562 @@
+{
+  "qasper": {
+    "raw_test": {
+      "archive": "qasper-test-and-evaluator-v0.3.tgz",
+      "sha256": "72a52a41193e2838b8074f80ac074b94f956b84886c36a61c58a7df4171bdd72",
+      "files": {
+        "qasper-test-v0.3.json": "6e29ad410e6e39aa1936017fb965b30a20eb2e7751997f55b97c9d281aa884e5",
+        "qasper_evaluator.py": "781aba7cd8e524bef4f0a1b4bf3504e5b02cb1d8d5bf32a8f0a89dfa83e86bfe"
+      }
+    },
+    "raw_train_dev": {
+      "archive": "qasper-train-dev-v0.3.tgz",
+      "sha256": "a28fdf966db827bcee3d873107d6b6669864fb7ca8fbf73a192f5e39191bdb5a",
+      "files": {
+        "qasper-train-v0.3.json": "9458bfe76074a8fa8d1685af02bcc73537aa6d338ad20591dfaff1946bc88bf4",
+        "qasper-dev-v0.3.json": "2ae7ee62a65b1c4225791c70de80c2aad4e8998cf1fd4f09a53103db4f21af93"
+      }
+    }
+  },
+  "mmlongbench": {
+    "05-03-18-political-release.pdf": {
+      "sha256": "a1d9fc716060605412a10127c4e158febc9e2ae13af04cbcf88bcc789c474d49",
+      "pages_sha256": "3ee4ea3abd10cd5fcf22e7f4815a40f712c9a30ec7f649417fbb8856ae62943f"
+    },
+    "0b85477387a9d0cc33fca0f4becaa0e5.pdf": {
+      "sha256": "004b6c63f504f3868b678e04339be94361434e405ff2cf54fbf84e894a71183c",
+      "pages_sha256": "0eb3722ee71677ce95ec372a1bebdd9944f137be53cf4f524b366295c3097bb3"
+    },
+    "0e94b4197b10096b1f4c699701570fbf.pdf": {
+      "sha256": "13ff22623b747d1facbb405369001c6d3793322b24a56365bb8cef89db2f903e",
+      "pages_sha256": "5d48e1ba32a468023dab43d269257e0f6fc6b276d10ad7c7c2a65886732a8156"
+    },
+    "11-21-16-Updated-Post-Election-Release.pdf": {
+      "sha256": "8f49f93f1665fd5ff604e66ffed9649d8b18ce7f114ab43463aeac46cd3d00cb",
+      "pages_sha256": "32b55caa345d21ed8c58ff1a39c7b935f0164d4921015fb0673afc9f81af4d3b"
+    },
+    "12-15-15-ISIS-and-terrorism-release-final.pdf": {
+      "sha256": "67a67fe7666cc3ffdf8517220eed96b1f6b180b25bea2f2761f9d957d460a619",
+      "pages_sha256": "6356d86463e083588865048d40dc0238eaa5817db73545303effee22aa09a2b2"
+    },
+    "2005.12872v3.pdf": {
+      "sha256": "d4b846bd44896e1d21527f48eddc422c263c9a4f8a3fa4be249750956882698d",
+      "pages_sha256": "daa0ceee6122994c6c9068d2ea7ff206eac342e1b8c5474f7dbb4ea77f969382"
+    },
+    "2021-Apple-Catalog.pdf": {
+      "sha256": "6ec3f43d9efb3df34e3ee3f0f72c2a3497892bdaf960fc0e6ce6a507bbc08425",
+      "pages_sha256": "d1c378dd44da0b517be4b5c451d0734fcb9d063f2ffba57312aa8527f4d81ab9"
+    },
+    "2023.acl-long.386.pdf": {
+      "sha256": "0928396891b1b209c34dcc16f44f334beaec69cc18c8d15d4d411239d5e40e26",
+      "pages_sha256": "08370913b0b5861f006cbae096e6f54dbd2382751bf3d70eea7ca097befbcd57"
+    },
+    "2023.findings-emnlp.248.pdf": {
+      "sha256": "9c76e97f3009dac27c830f31c9f126f8650691919b711eab7658f4c1ea9c74b0",
+      "pages_sha256": "d38d8d455ff0c05a75c99456d7c6122fed13dffe6064c6d36e27cd39daabf2a5"
+    },
+    "2024.ug.eprospectus.pdf": {
+      "sha256": "c99d936c7f64f74a7d62b99120eae3c005e0f3dc69d67a07569cc1730570cadc",
+      "pages_sha256": "be2feede0b617de92b8e14f5ae3136133aaf9fdcac28b99497e19baf9773a3fd"
+    },
+    "2210.02442v1.pdf": {
+      "sha256": "d21971c4900736af848def300a03954f54a5827c3d14dfef77b5abcd0819555d",
+      "pages_sha256": "8978d93a38598d273539f078c3494cb28e44a9a767aea763ef92a4092b1c5b03"
+    },
+    "2303.05039v2.pdf": {
+      "sha256": "d12d658bde0b32460f392b15b75a5b3fa18b0d2528884909de1de34760cd84bc",
+      "pages_sha256": "9d0ef64306aa00b4a209c103b57ff006871883aca0939f280ba1107f8615b5ae"
+    },
+    "2303.08559v2.pdf": {
+      "sha256": "14cbe24bdb2c54bc82811e9a0984780032ecbfd27a9b9871fb8e12921dcd159d",
+      "pages_sha256": "5d92f68c828179712dfb8c7e7d36c515b92321b3950b00dd1decd155ebe7a70d"
+    },
+    "2305.13186v3.pdf": {
+      "sha256": "84d0c4afccf1b776b7a3c752c9f4b18580d199ccdbadc67a27f1fc02e9ea77ac",
+      "pages_sha256": "c146808a3a60f248db45ac57166aff0e4da84e99e7bf0d15a61deea19990ae78"
+    },
+    "2305.14160v4.pdf": {
+      "sha256": "035b1659c5305a0c8157594cf41446fe72ade8d48efa99eb036dfa522d3431c4",
+      "pages_sha256": "793a9077b18d1e330b650d72b010927cf74eab787199fdfb17b2f8992bb3d7aa"
+    },
+    "2306.05425v1.pdf": {
+      "sha256": "570cc7bda7a340972d3d74f30de647039f3edca3fce42f992bca5ca7bf894579",
+      "pages_sha256": "6be279f3fef86b766f40b0563bd79aed13ba372a527d063844d9991cb6e8c1cd"
+    },
+    "2307.09288v2.pdf": {
+      "sha256": "1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+      "pages_sha256": "305cd0d7716b5782ade1a4edf926e3dd682ed2b0ceb974f1c1db3378321e2de6"
+    },
+    "2309.17421v2.pdf": {
+      "sha256": "0789456681582c1bf7bbb3e03c47c022476d4bb723cfe840ed8a183fb67ef198",
+      "pages_sha256": "a68bced9d75335fd86572c1711b5cca4cf21431210cdffadd2556106c25ce429"
+    },
+    "2310.05634v2.pdf": {
+      "sha256": "7cb9c5f18f753325319d7cacf5d5a53d39ce1cf368c28fc85455388955cf0dfe",
+      "pages_sha256": "40b791a6c5ab9ffd72991f0dafa1b07a18c61888d50183565fbf1b231c49c269"
+    },
+    "2310.07609v1.pdf": {
+      "sha256": "d42888b4f18c3838dddf1d72e977fb500fea77354246b2f8d1c0a62f92b46bd2",
+      "pages_sha256": "f8f98878ffebc64ea5406a6d936c324414cd58aaad847becd8471cc4426d5d80"
+    },
+    "2310.09158v1.pdf": {
+      "sha256": "45e8a907fb0c10450be68cd1711548df85f806d66a8bfea9eb7adf51f4a3e227",
+      "pages_sha256": "478261f02868ef9af0191dd9229372aa556a4cc9fca8fddd590e39a89ccd3afb"
+    },
+    "2311.16502v3.pdf": {
+      "sha256": "48d87afcb1770e273491f946193f339c3e86ae85b46064e6e322ec732d42f2d1",
+      "pages_sha256": "2ec70d6e026b0a484edc92c4e1d079c8a8d9dd6295a5304761e63aff28730072"
+    },
+    "2312.04350v3.pdf": {
+      "sha256": "6020ba90c4f16fb632cae4f698e565b25f713a58f13ebbdbd330ca5943b2fc24",
+      "pages_sha256": "c1be1c8441465f1849d5463e4b1264976c17d5e87391210211ddd43e89892521"
+    },
+    "2312.09390v1.pdf": {
+      "sha256": "720656b49d4c00dac26d6ebe10dad0d8482d3bcc87640a66b73867730b89515f",
+      "pages_sha256": "ee478be01cd50c446bd9796b67226235b118c13be489c5bb19a75e1fe8d33042"
+    },
+    "2312.10997v5.pdf": {
+      "sha256": "396a0fadeb4cd40f5c8ccc36b73a0815f6cb4d7f6bfa53b6c48c1f9aba7c7e02",
+      "pages_sha256": "8d094934e8961ab98bc6dc6bbaf293b6eba98b930218ea2d8df1c3466e2fd779"
+    },
+    "2401.18059v1.pdf": {
+      "sha256": "01319e2e6e6ecfd504ee1bbda41d023f9e060bd3505ab3c161baa1d6d696cf75",
+      "pages_sha256": "610b81c7f9d3734d1d80ddc581da62c8be6a4515525cbb401e303f6d9a4e7a25"
+    },
+    "2405.09818v1.pdf": {
+      "sha256": "60cc0caec7637ebd490e927f861500a9e191582f5babf1686d08ac454201ab6c",
+      "pages_sha256": "a8e4da1c85c34ce31fb584b21bb4ed98330576a9ed78cfa5204c6e60b729c1d5"
+    },
+    "3276a5b991c49cf5f9a4af0f7d6fce67.pdf": {
+      "sha256": "03708bc596d91f8d0000bc44b0794b1300fffa24ab96419e361e483d0d47be93",
+      "pages_sha256": "6c7ea03bf8e6e7507edcf7412e7f456e041da5281b026dfbfee57fe8ff8ae248"
+    },
+    "379f44022bb27aa53efd5d322c7b57bf.pdf": {
+      "sha256": "08408fea6869f71b8bb85b86143ded39b28fc8b32a9090ceb64211febd446a67",
+      "pages_sha256": "303e55d72104aa4dbee562f2143b3cf563f386504f13ef02c03bc28b85d61573"
+    },
+    "3M_2018_10K.pdf": {
+      "sha256": "faf10c53fc6f1a8aa346ec3db79145e3ae6fbb3753c8064924e174d0a973934d",
+      "pages_sha256": "a6ef5805a2d1140324927f063afbe6bea2a4aa8739b1211a16c06005ee6e06fe"
+    },
+    "52b3137455e7ca4df65021a200aef724.pdf": {
+      "sha256": "b59a69ee9d61996ffb62e8c3db5f8ad41934c803f827f11d6b7da50f7e5026c4",
+      "pages_sha256": "6a876c1610e02a30b59fbd242fd31a9e0c1faab525e40aded7bbff6026651ffa"
+    },
+    "698bba535087fa9a7f9009e172a7f763.pdf": {
+      "sha256": "be8b8e31e4804cd3a8dc5e67f4cf877b0295ded30f9db250a5694c3264acbbe0",
+      "pages_sha256": "a5aa24db335ef08af9f6dba6657433e8072b51bfcfc43384fc660440e4b86147"
+    },
+    "7c3f6204b3241f142f0f8eb8e1fefe7a.pdf": {
+      "sha256": "c6cca153a7681b0af2b51f06f2528affe5b4198e3a3990a64cb0f62eb928f860",
+      "pages_sha256": "b10f2c0147da5da06bcb637a326134d6fb6c1c0f9761f552df9cd888a8711057"
+    },
+    "8dfc21ec151fb9d3578fc32d5c4e5df9.pdf": {
+      "sha256": "b38932583846e5de2daadcf65376621de643541ad2ec54f37ec205e4ebfc8b80",
+      "pages_sha256": "25a6dc959b2347d7bd737732383a166a53d1b530b800e44404ec7f8e14aaa16d"
+    },
+    "8e7c4cb542ad160f80fb3d795ada35d8.pdf": {
+      "sha256": "b5c5a7769d5fbcaf0ffc5bd7d67df17ce0c6c92dcadfa60cf34fff6d2c9161b0",
+      "pages_sha256": "50ce3e25d27439c454217b6ec6fd5f1c6097e06cc29ceb0a27e2d84172397cb5"
+    },
+    "91521110100M_4K_UHD_Display_User_Manual_V1.1.pdf": {
+      "sha256": "a3dfbac95e5c99ea9aa9fb830bd5f338d3278c7df28a775bc314acedc22b20d5",
+      "pages_sha256": "ded71bec035e0b8206ba9b2e08ac86586d94fc3c3739c80424ddcc90347cda78"
+    },
+    "936c0e2c2e6c8e0c07c51bfaf7fd0a83.pdf": {
+      "sha256": "c340ba25ac7d837244e99d7bd692ae79fd3280682287874eaf0748da60e03171",
+      "pages_sha256": "7ecd2124de04e81b960b830b7df003b56d3ef000d80715147e3a4fb068d6b775"
+    },
+    "ACTIVISIONBLIZZARD_2019_10K.pdf": {
+      "sha256": "017f1bbc1e37f2945a41fa2b5cf39d822e1e9d435a2c2b9c6b1cc76cd114a2df",
+      "pages_sha256": "1ef2084248b942adddbf1d8b3bd63908a310662b80269a51e17a40e85b52115c"
+    },
+    "ADOBE_2015_10K.pdf": {
+      "sha256": "f9ddba652f19e20752d98b1b4cedcebcb1a9a6d11dd23ab2e2f00f009a164c24",
+      "pages_sha256": "02aab33dbe4fa56e4c7a41d10111fb1db696d85a7194046618cfa4075e823bb5"
+    },
+    "AMAZON_2017_10K.pdf": {
+      "sha256": "f8af08ff6c4147351ec3a6e5e2c74e104678ce68fb0d6d476b1e43f685c09a3f",
+      "pages_sha256": "72ae56b6df81c90fdba62d21ace9af66f43dc225dc8e1f3a8a98616e9ce1d266"
+    },
+    "BESTBUY_2023_10K.pdf": {
+      "sha256": "7ca465d31a08be29e8c08d756644d33d818c7254a1215720f265227005cda696",
+      "pages_sha256": "9e42a1dda75dd2842a0b12d353e3f6ce1694c5de5ecd504551aff8c6fb8420ad"
+    },
+    "BRO-GL-MMONEY.pdf": {
+      "sha256": "5967410aa6e7e69f0b8dfbcf1dcd15e4ffda0a7f4b87b406c48d73755a19cfeb",
+      "pages_sha256": "66a05909629a36e58f95321965ed81fab4cbf96595e3c0b31a9d705ee8cff5aa"
+    },
+    "Bergen-Brochure-en-2022-23.pdf": {
+      "sha256": "f1c950b0504468709292128095a0f7b503b8f4107a42e1258cda7bc01192de7d",
+      "pages_sha256": "59dca7ca8ad12e91a5e7f88571a306d854fb27a4001f2480b6ba6ef55a3ef075"
+    },
+    "COSTCO_2021_10K.pdf": {
+      "sha256": "29e05b3862cf6ffa6cfda34ac82a9fa0fe76b67338c5924da3325c2ee3b08748",
+      "pages_sha256": "8f74c1da2b9aa82d0bb4f526bf0f295db8319a0b5719bb4d8e36461dc860572c"
+    },
+    "Campaign_038_Introducing_AC_Whitepaper_v5e.pdf": {
+      "sha256": "185095809183fcc58ed8dee7eac4da1011e042639ffa1bf1bdd817ed5049e4a0",
+      "pages_sha256": "abc4a2b20cac04959dad5200c9fca9beb9d8d3b061c7d392b566a8e9589fb67f"
+    },
+    "DSA-278777.pdf": {
+      "sha256": "d7c46ad196d20c276142f7b7615beee9afc38b1f267c244440d1c0f76ee4d03b",
+      "pages_sha256": "a595e4748bb99a9cb6ba39df057dd0b10a54d0a4e7c3dea18997757ef51d2b44"
+    },
+    "GPL-Graduate-Studies-Professional-Learning-Brochure-Jul-2021.pdf": {
+      "sha256": "83424ce04cc38c567e121a1f6827e370a878917a8d8b5b7743e05f1c49042f5b",
+      "pages_sha256": "0eaea523ddad7d36120b881021bd89bf283bcb2bdd658edda2a904d9cf67f78b"
+    },
+    "Guide-for-international-students-web.pdf": {
+      "sha256": "19be7df5dce477f643b627e6ecb61f400acda0f9e7394a50b7a7a0730d0fbd2f",
+      "pages_sha256": "44bfcd7fdf2c728ac511ab2902c44c504a00a016251c2baca3ee532c722775c5"
+    },
+    "ISEP_student_handbook_2020.pdf": {
+      "sha256": "27163e80a71d12f267592d87c1112413ac85ed432c766f45e9558a47e6f9cb80",
+      "pages_sha256": "676e7fa3b3c7ff6a97b425abaf6ea1aec9b485ae78e46c983bc07ad5b1c89f50"
+    },
+    "Independents-Report.pdf": {
+      "sha256": "bc1d3a07194f0423b4c2771bbb9bea45f80863518734fff7dab0930a6b467858",
+      "pages_sha256": "095d874213e000cb2bd71b9bdaf99f5e4fcbfa31296994fa62f5608ce8fc1eeb"
+    },
+    "Macbook_air.pdf": {
+      "sha256": "d99de99131b4d8a5471d3e3d96befaa1e6152560d12a93f854c5dd95e54225aa",
+      "pages_sha256": "a11f1c5bc063b9f4855af748421a7442d20fed30ff80b7407afc199faa3cc983"
+    },
+    "NETFLIX_2015_10K.pdf": {
+      "sha256": "b22ca874ef08f383bd0b1071677d44f4a242af668f855f00dc9c6d4ac94148e2",
+      "pages_sha256": "194dc3ab75bd935186922d4b43109d4d8d678c294e6a19fdc8196a55739e12cc"
+    },
+    "NIKE_2021_10K.pdf": {
+      "sha256": "73b54e5e0b1b0b33e51ac314f6d9a9db0bcc286269feb24a3445a5f1ff0f7789",
+      "pages_sha256": "a3a40e2dfce1b43bc89a45a6142beb78a62bc64bdf129c382510678b739b9dd6"
+    },
+    "NUS-Business-School-BBA-Brochure-2024.pdf": {
+      "sha256": "482a559e9e2cae5a831c11565786ac274d67e0f5b1096927e7fdf1c25152358e",
+      "pages_sha256": "ab7d6ae21a707b333b3b1bba2d9522081e32bbce9d2dfa0a91407ef0dc373091"
+    },
+    "NUS-FASS-Graduate-Guidebook-2021-small.pdf": {
+      "sha256": "8e7802bfbb70e4126bcc6a5f4d06bcc1c549dd24cf4c90a143eab8971abe66a8",
+      "pages_sha256": "b6d5c62930d1de42e0a3aac2f53bee4b1103cc5efdba9027497437561fea433a"
+    },
+    "NYU_graduate.pdf": {
+      "sha256": "16ee1cfbd58f9c6a3793c66ff5f4ec38dd864ac9fd7a9b7186f8af7db53f870b",
+      "pages_sha256": "5d651a806570be75309451ea9d1a44dda4e3ee171038d46740af6c951aff1cb0"
+    },
+    "PG_20.07.30_U.S.-Views-China_final.pdf": {
+      "sha256": "a529a14b12bfa3986b6b86c5ad26622f50e688332c03d4670ec9fe1b7076eb10",
+      "pages_sha256": "cf563910e8f80c8d52f51b687c67420992e06e3901fae885906f5d1ffdd6a305"
+    },
+    "PG_2020.03.09_US-Germany_FINAL.pdf": {
+      "sha256": "538faebdf5ff106946523de5cf66c2a55dfd5f5cf1fa77558bf8bfad88ba4a86",
+      "pages_sha256": "b88c30bc2b5cf1fe6616d15d16a703977830170008b94ea189d4e1a20cf774ec"
+    },
+    "PG_2020.05.21_International-Cooperation-COVID_FINAL.pdf": {
+      "sha256": "7b4ecd097f7fcb980c8cdcc1771915bcd0ff548de2de02194769d1c8c39d163c",
+      "pages_sha256": "b9ed66859cda0e125751acec27dff0d4e6a2181589326bb036f890244737a42c"
+    },
+    "PG_2021.03.04_US-Views-on-China_FINAL.pdf": {
+      "sha256": "a1d2be648c1752c4ec86c398ae3e199fd0976a61c4fcd4060a5497750425b461",
+      "pages_sha256": "639d72db1c2777e4f691e04e84db8b492144b209ffe63d0f8a682f223ab72a41"
+    },
+    "PH_2016.06.08_Economy-Final.pdf": {
+      "sha256": "10e57152f44d1a2b2d5325c4aafec4970b573b672ab253fb233731f327e7856c",
+      "pages_sha256": "9f3a6f3e346f4b6e4f9144008b269289a29615f21c526037d16f8cf74e6b16cf"
+    },
+    "PIP_Seniors-and-Tech-Use_040314.pdf": {
+      "sha256": "11fc8671985f4a810ed635ba2df7ae29c2fc0632de230b2a02386b2fbad08103",
+      "pages_sha256": "e63b80903328ffdb25399706987e04ad9a7f1cd701011150d1530b735ee0aaaa"
+    },
+    "PI_2017.10.04_Automation_FINAL.pdf": {
+      "sha256": "9c60be28b53db3b25cb758c7c50285f1ce475f94f926b77e53f59633f26c589c",
+      "pages_sha256": "0dc96b47ac79b94ca457f6bbf267546e339cf261518f2e0f3c8c4a02d99bae8a"
+    },
+    "PI_2018.11.19_algorithms_FINAL.pdf": {
+      "sha256": "4f8f9048760c3ef36fd08737cdf925628b6401a38164655571ac7ac1ce5f2450",
+      "pages_sha256": "20f24a31427261980161c3bd9969681f8a4b11e1e03ad833fda60c732a71a0cd"
+    },
+    "PP_2019.01.17_Trump-economy_FINAL2.pdf": {
+      "sha256": "35450aabe044f8af225c0ef26cb770a4e36e87623ed1185aed25853bc3ba90bb",
+      "pages_sha256": "5baafd30955033b76602789017695b9fdbcfa524b847f84119c88b76ad84ae4b"
+    },
+    "PP_2020.08.06_COVID-19-Restrictions_FINAL-1.pdf": {
+      "sha256": "db945aff713c1b81938db35a35cb27e3630c31c9f0a5c77d435df2d82e2d6ecf",
+      "pages_sha256": "23b4b2c82cd5df0ac4cd7f94b7428ef274cdec4ffaa010732ad3497b1cbef856"
+    },
+    "PP_2021.04.22_voting-access_REPORT.pdf": {
+      "sha256": "192f585da0105856e0b56f286049fa5a23ae36b81bf54ae87ed2bb08b6f9778f",
+      "pages_sha256": "44a0c88ebc540017455c3fde8f9805a850bafe0421b9b76978c8c3ec9bf96e19"
+    },
+    "PRE_2022.09.29_NSL-politics_REPORT.pdf": {
+      "sha256": "e04912074ec706c890bae376722b87b6cb626b2b53b33d43bc029d5a17ac7601",
+      "pages_sha256": "156231beff42f704dad3f591ccc4d7e8781d63d51f3b31e5048a29129b69ca1e"
+    },
+    "PS_2018.01.09_STEM_FINAL.pdf": {
+      "sha256": "6fff1e95a1b944a416a0b4e5d9d4112b9716106cfdd16c3b2b21d9bca8b6bafa",
+      "pages_sha256": "438b70654dee7e54bd3be4473516344cca1aa1d5dd7ac6f634d4bf7ade5459d5"
+    },
+    "PWC_opportunity_of_lifetime.pdf": {
+      "sha256": "ba92752271eac6db634d84d9ae29840f08e252b71a7e2ab0dc068e9e91a4ba4b",
+      "pages_sha256": "99e8ab2533a762bea6de6664e95db84de61f661054dde614b44463f33f2a3854"
+    },
+    "Pew-Research-Center_Hispanic-Identity-Report_12.20.2017.pdf": {
+      "sha256": "29502cf5dbeeed56204d62786c9a6e8c55579d72bce57b84d370c9fff503d164",
+      "pages_sha256": "90163a2b25749c66c1e389073ed7e10d76969b4ee105e5449bc0a64a0bbf051e"
+    },
+    "RAR.pdf": {
+      "sha256": "154b7ddf558e01be8b11ded9aec5645b5a8db1052877e2c0aa6909cf9596377c",
+      "pages_sha256": "8729a4ffc42acc8c0710429547a14e438f8ec7cd89fe72f00085ee3f6e3dd5b5"
+    },
+    "SAO-StudentSupport_Guidebook-Content.pdf": {
+      "sha256": "7515cd264f0a33a782169d938a291e9ec4fc81a094a30a4ecf951d4cfa7ff336",
+      "pages_sha256": "1a006702c05f6ab7c08a26df384592c75e6a8ce5a84e8821339a48b7f5aadf05"
+    },
+    "STEPBACK.pdf": {
+      "sha256": "1068e568b292ce57a6e980eab659fd084eb8a3c03bcedb2164cafc35337b5ad2",
+      "pages_sha256": "6ff1c5d863a730a3a5b1d3f1f8dee352bfeeef52fd9450a6585d9e3bcb6d3c37"
+    },
+    "Sinopolis-Chengdu.pdf": {
+      "sha256": "850436eff14422e68332c66ad72c58232afe8983ce15dfb04a848a742ca4f0db",
+      "pages_sha256": "0fefa2334290b04d308277751c77088a61800901c48febb966b0c43ec6b1d447"
+    },
+    "SnapNTell.pdf": {
+      "sha256": "595241adee0bb0612dc89c287240b8c8b59d1c7f15fe6c15b04e7e43d722a1b9",
+      "pages_sha256": "38c6fbe179acfd4e1b335d8797aecce887684fddd178e168eb2e072159427ed4"
+    },
+    "StudentSupport_Guidebook.pdf": {
+      "sha256": "7515cd264f0a33a782169d938a291e9ec4fc81a094a30a4ecf951d4cfa7ff336",
+      "pages_sha256": "1a006702c05f6ab7c08a26df384592c75e6a8ce5a84e8821339a48b7f5aadf05"
+    },
+    "User_Manual_1500S_Classic_EN.pdf": {
+      "sha256": "ba6a07e262b070f963cf1f4ef3372074d08e5820a833f130e67d597af211359c",
+      "pages_sha256": "139b2973319388d9547bb2e8e3a869b1a03d870c5d3ff5e49f5eed88e9084c9f"
+    },
+    "a4f3ced0696009fec3179f493e4f28c4.pdf": {
+      "sha256": "702351312f3241cc51d140064ba02ac63ec50581c3a8a664c9249908d8c0c30b",
+      "pages_sha256": "7783e73b38025a035d71958ea73ae9415e0f846991bb291dcad5ec35b2bc4f59"
+    },
+    "a5879805d70c854ea4361e43a84e3bb2.pdf": {
+      "sha256": "b49aac986f8b13cdca3c429013ab668304e64eca8c72e85f9961acf3616d793e",
+      "pages_sha256": "75c424cc3bfbf8c6d41db5d762c10a6212ad4d1586d09ea7c0f719536c1a25ce"
+    },
+    "afe620b9beac86c1027b96d31d396407.pdf": {
+      "sha256": "a7b0ae685a743a0acedd57477fd20e3ad0a09e15ec73203b83ea531facb4e5d9",
+      "pages_sha256": "0acf59952a14c639e81eddd3d5e15381dbb5b26d80a3a7a67d2ca696ac9d1937"
+    },
+    "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf": {
+      "sha256": "181c9f34668397c8ff0e5e0ca7ceed59f2ec023a7fb51ee204983a57e2af779c",
+      "pages_sha256": "893ac75dd618d2e0b143438b0ba13b5c2e4ac2b833190ba33e47fa1caa415b54"
+    },
+    "asdaaburson-marstellerarabyouthsurvey2014-140407100615-phpapp01_95.pdf": {
+      "sha256": "737e16a1aaac8ba108e7dc92d542960b93c07fe723593920b528557394e4986b",
+      "pages_sha256": "33bd8e63bf024e54f9527367a912ff07726145c1c9adbf84b18abb48c51dad8b"
+    },
+    "avalaunchpresentationsthatkickasteriskv3copy-150318114804-conversion-gate01_95.pdf": {
+      "sha256": "40e8219add5c83ebe97ce47a3a8e4bce3dd1c27ecc592f897dba0f3a4a6ec831",
+      "pages_sha256": "e8500efb486e87cdd46063568d6e7b45f9c95fc8ddd23f5d18d1d492eb0aca86"
+    },
+    "b3m5kaeqm2w8n4bwcesw-140602121350-phpapp02_95.pdf": {
+      "sha256": "43be9592854c7da10bf011335faec017b726ff2e23bb4ccae7e8fe88d7801f22",
+      "pages_sha256": "f5f86c4485bdab6f07cf530d439ea1aa85745a0e8fb4850a8f62781d3a5a8f2f"
+    },
+    "bariumswallowpresentation-090810084400-phpapp01_95.pdf": {
+      "sha256": "8fc1f4121b4fa69f2f87b37a6236bc40578b0a93e5c94fa886cfef751e0f11b6",
+      "pages_sha256": "345e16c515c3125dabb3a1ac3c5bd1ee28785759afcd5bf4e3a316a5852c20f9"
+    },
+    "bdf54dxa.pdf": {
+      "sha256": "d012fa4f6b35eab5507789709b08101d05c0993cc43ac9495165ef896620018b",
+      "pages_sha256": "6338348b02e96d271d3a3489bfd219f931b74c21ff31d2f236972018d00d7414"
+    },
+    "bigdatatrends-120723191058-phpapp02_95.pdf": {
+      "sha256": "8cbcce574c75ffb1e78905910616493ad88242e98047aa93ec648a798a64ece3",
+      "pages_sha256": "fba6f53c4348f7498fd5f05319221cdf629313efcef9ea68bf6b0eb8d051743f"
+    },
+    "c31e6580d0175ab3f9d99d1ff0bfa000.pdf": {
+      "sha256": "972056ce39de67fc3eef402099a8f58fa3388a5142b4314a286968e7999bbc74",
+      "pages_sha256": "f4faa3f1271878e7f833bc12bf32b15e22f2a0ded308c1d6162438b5d41e7a00"
+    },
+    "caltraincapacitymountainview1-150701205750-lva1-app6891_95.pdf": {
+      "sha256": "ebe07324dff37acdb4f322bcea916736ce911a4b9e0678099a4e4a0ce2e0f418",
+      "pages_sha256": "b6d5c62930d1de42e0a3aac2f53bee4b1103cc5efdba9027497437561fea433a"
+    },
+    "camry_ebrochure.pdf": {
+      "sha256": "d3f8049bc0c48b735b7c4e0d6399ed9e8188afd332f58829f44e1c39cfb13528",
+      "pages_sha256": "c5d55a857c8663509bd247bca1cb0663b2732faf2c70144e305dd85737ec54a8"
+    },
+    "catvsdogdlpycon15se-150512122612-lva1-app6891_95.pdf": {
+      "sha256": "40a74d3fc5e73c81465206a4043c19b850daf66fc5617756f5894d25ad054b4b",
+      "pages_sha256": "bedc70307dd939cf3e91075fac966377c40cbf10b8d481db235ffa84f58d5c6e"
+    },
+    "chapter8-geneticscompatibilitymode-141214140247-conversion-gate02_95.pdf": {
+      "sha256": "c4955415e7229ad3460f572dc7a4eac9c82ccdab0156cf22069f52046e5cb914",
+      "pages_sha256": "40d852fc4d58c586422b1052cb5f841ade40901a640b7671675a297724f6797c"
+    },
+    "competitiveoutcomes-091006065143-phpapp01_95.pdf": {
+      "sha256": "964fc4748a7698dd5af398a714f97cf430ff93f8646b75021c43bfb392fae870",
+      "pages_sha256": "0b4a1ed26b898ebc6269bd1cdd0e815be7962c98c9c999e6e90546ade8d3c26a"
+    },
+    "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf": {
+      "sha256": "68edff324f440da6f72a5372bc622f0f81ae3a243b921c6798912402368303df",
+      "pages_sha256": "8d905d5c370ac3ef799142c90f68d90c38213f6e9de83cf893105b86266b2119"
+    },
+    "ddoseattle-150627210357-lva1-app6891_95.pdf": {
+      "sha256": "2495123a46df51c4c552350d7bdaefc5a3f0dfb5f16d5b741b65b9bd7126f547",
+      "pages_sha256": "f4f66a005f7892a9e6b1c3e710c7560e79af33d94383f5fd440c441711558416"
+    },
+    "digitalmeasurementframework22feb2011v6novideo-110221233835-phpapp01_95.pdf": {
+      "sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+      "pages_sha256": "8dacfd09a2b1e4f03bc83046b6c4941834b8e89c2cd42435f55c9944d87d6d5b"
+    },
+    "disciplined-agile-business-analysis-160218012713_95.pdf": {
+      "sha256": "1d2c0cb82cb55ae00a8121bc6fa476cb16057bd7c291cdd34323852ba125736c",
+      "pages_sha256": "893ac75dd618d2e0b143438b0ba13b5c2e4ac2b833190ba33e47fa1caa415b54"
+    },
+    "dr-vorapptchapter1emissionsources-121120210508-phpapp02_95.pdf": {
+      "sha256": "13562992665a0bcb5b7ae43f633c32005b03a78f189db00890cefdd4db862ba8",
+      "pages_sha256": "8dacfd09a2b1e4f03bc83046b6c4941834b8e89c2cd42435f55c9944d87d6d5b"
+    },
+    "e639029d16094ea71d964e2fb953952b.pdf": {
+      "sha256": "773e1fc44166300d1473853e48b2b0c3f16164e3e125b52db8c616a34fdf8ea7",
+      "pages_sha256": "f7d3c7416e8420d21903c5966f174419bb31c5db00e1f9c5a9b22a33cb835b74"
+    },
+    "e79deb02a0c0e87511080836c5d4347b.pdf": {
+      "sha256": "ca33492fafca0831b1a248f5ce5e8015cbe1f858100e8ebce55c7224f32a175e",
+      "pages_sha256": "371aeee4cc7cc10bca1cf809e1defe80d9d5e5d117c033d5ce7bf39376bd2f24"
+    },
+    "earlybird-110722143746-phpapp02_95.pdf": {
+      "sha256": "5d2e813c9f5ff982ed03b16f925fa9b493e788941dbeb2569d83d82e40f9d904",
+      "pages_sha256": "893ac75dd618d2e0b143438b0ba13b5c2e4ac2b833190ba33e47fa1caa415b54"
+    },
+    "earthlinkweb-150213112111-conversion-gate02_95.pdf": {
+      "sha256": "9548d570d5a26812882f7e4a9d022b00dd993fe9f11479d540a189b85ac93d75",
+      "pages_sha256": "52ae8cd9727547552ca458077510f40526658a79448695154009847932a49141"
+    },
+    "ecommerceopportunityindia-141124010546-conversion-gate01_95.pdf": {
+      "sha256": "711e018acdc5c26fb0847bf98296d4f3935080d72bc959d7104a183ee376618f",
+      "pages_sha256": "303a171541095141a5f4226e998fcfc4e49727463f0d27e09636fa68452a4e50"
+    },
+    "edb88a99670417f64a6b719646aed326.pdf": {
+      "sha256": "c7ff0cf6af8e08ec6075f7bae1c4272e170058ac308bb43faa64194a38c6369f",
+      "pages_sha256": "01c4acd962293a537fa37568fcba4f330d0101968d18d50c7cc3d59e05080c72"
+    },
+    "efd88e41c5f2606c57929cac6c1c0605.pdf": {
+      "sha256": "6c5b29bf0cba703de3ce7baa19aaf61771596e906d388cee5fb40a1bda740d18",
+      "pages_sha256": "2766938f37d2d9462eca458eff8019a91543ada9c329b3a3e87a1ff8b41f776b"
+    },
+    "efis-140411041451-phpapp01_95.pdf": {
+      "sha256": "fedeac3e243be354fc875321e5f168441f2032e88ccadb9875267cb7cf7d67d6",
+      "pages_sha256": "ec8a940cb4dd63d0957e9e9996f25110df2fa3111bb74fc7deb6c6ee0c3d4473"
+    },
+    "f1f5242528411b262be447e61e2eb10f.pdf": {
+      "sha256": "120054270633261077812b834bf62fe3d60d812adcd750c9f082e71a12725622",
+      "pages_sha256": "6abefe647a8f249d990af4b3afd4554f3165fb76011b65bf25f488d9c708adf5"
+    },
+    "f86d073b0d735ac873a65d906ba82758.pdf": {
+      "sha256": "712e7090d0c3e1001c184ce23f7c371e3b706a0d1bda4e6de09147160875e0e4",
+      "pages_sha256": "b975d30f81834d781f030056f1d89e7fa38f4899db0fb5c81cfdcddbdd9a272c"
+    },
+    "f8d3a162ab9507e021d83dd109118b60.pdf": {
+      "sha256": "f2eb17a3ad57b7cf547da596a67f71b00c00d4c7e93d03a5ad9ec2d16c5618dd",
+      "pages_sha256": "5f074f7133ed4e50c96f0911e0a3e33a0f056f34209020c13efeb0a3dfe81665"
+    },
+    "fd76bbefe469561966e5387aa709c482.pdf": {
+      "sha256": "3fc1c32fe534bc49d025c8699be4421a2abba60c71bdc360121c1f974e36a819",
+      "pages_sha256": "9ed618a6dd1f03f9c4fe18fca7f858faadcbf67fe5c97b8567ed23352f82ae78"
+    },
+    "fdac8d1e9ef56519371df7e6532df27d.pdf": {
+      "sha256": "df65695cae4e30afe465edf187d334d55fa9a2c0ac7d72269cef09b38d2d39f1",
+      "pages_sha256": "8c5ec5270a2b7678a3ad5465c41ac44f5998323912f486f973a6b07ebceeddd2"
+    },
+    "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf": {
+      "sha256": "e63ef520ce513cb19132f57d6efe8a59cf180a5a2aee4bbff1c4718804b06caa",
+      "pages_sha256": "52ae8cd9727547552ca458077510f40526658a79448695154009847932a49141"
+    },
+    "finalpresentationdeck-whatwhyhowofcertificationsocial-160324220748_95.pdf": {
+      "sha256": "68e5cabd0df9afe788abadb337e5666e9dbfd458a777d25df370d3ff4a52a863",
+      "pages_sha256": "48a3287ecf698c2efc5c9cefd1ae325d52ead03b5f965e745a95dd3e8ad5f550"
+    },
+    "formwork-150318073913-conversion-gate01_95.pdf": {
+      "sha256": "7eefebebdb9c5b0f6ba96e7e0e493123e58955ad60f380e0f2bbe3c7427ab366",
+      "pages_sha256": "430e40612275e4a6b97d7e45c9c946f06edbad112d0e16f484e35fce59f2de97"
+    },
+    "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf": {
+      "sha256": "9304adb2d85ad6065e05f832a6f315ea4f74bb4c30080fd103a0a0e014ae7111",
+      "pages_sha256": "2f7f9ec56094300570da14e5b4d5dc7717fead63adf36e7304c23d125ce3f3fb"
+    },
+    "guojixueshengshenghuozhinanyingwen9.1.pdf": {
+      "sha256": "b82471e5adf0c53bfeebddedf382cf81ee4ee2e3d8f4b21829adf525e7374463",
+      "pages_sha256": "98996cad5d2448426dbe84cecb3408fdcd0163feda85300e1b459f3b0b366411"
+    },
+    "honor_watch_gs_pro.pdf": {
+      "sha256": "2d5559e514dc54f616ffea8d8e054117e32da672bdbf9797883dd815fa990ee5",
+      "pages_sha256": "f4272629414ec10aa9123cba29b38133103e09eda3e6316af5413420d548089e"
+    },
+    "indonesiamobilemarketresearch-ag-150106055934-conversion-gate02_95.pdf": {
+      "sha256": "a0635f60d506ec1acaed5f331de89dec23e47c2184fd8f52e802def3540a81be",
+      "pages_sha256": "e90cb4660d6b9a96a115a3f206c569f591fb5f7cf85dcabf2b4a24bd891cfda6"
+    },
+    "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf": {
+      "sha256": "8d5e3496c76816158c84abc2155284bae16f713c7501bf8da10e58a2bf871374",
+      "pages_sha256": "869e829bd372de7550efb3ae8c41a7cb125751c3d9c947451868795b74457fc6"
+    },
+    "mi_phone.pdf": {
+      "sha256": "c5feec13dc1033920affd4fb6dff558d265f917fd19aaa21fe39ce15b31a1712",
+      "pages_sha256": "8a81940295f9087868e1173edad04911b9d729dff6c454e663caf9fe82499be9"
+    },
+    "mmdetection-readthedocs-io-en-v2.18.0.pdf": {
+      "sha256": "8d7fccbf5690ad72fadcffda6f4a7aa808a79853398addf89f765e5f34ab8d9b",
+      "pages_sha256": "2334fc3e591cf730100a11f55cacc6b918f3a53c792bb750665b62069c3ac4bd"
+    },
+    "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf": {
+      "sha256": "10adef9ab39eba5eb3679669e323145147d121892b1d3efd65407be301b40c97",
+      "pages_sha256": "a24150ab6d6d557a5d6f7c8f7b018dd54955e99a91e69d33be1fa722cdc83dfe"
+    },
+    "nova_y70.pdf": {
+      "sha256": "1d645b8b4b035ca54e197309d3d0db23e89cfc406066f030db44ee2cd0e536a5",
+      "pages_sha256": "bdb57f36cc11e316ed3309e3996c917d7e27621e6adff720fdbaae0004785e39"
+    },
+    "obs-productdesc-en.pdf": {
+      "sha256": "67356c31d3733fc786b769a585ee7a2e8aae4e98b0dc113e8511d45832c099e9",
+      "pages_sha256": "42dee4fcced182032b864ecbe1b93c8111c055162f350ee80ebd010a197e6ca4"
+    },
+    "owners-manual-2170416.pdf": {
+      "sha256": "91e70aaf49192b4deb640154a50d0b14976c831be11a7f858f9e953a761b8681",
+      "pages_sha256": "b64a21d3df739e6ddecefcd5a9191f9bdb2b84a2704e1012e30519f89aa0265d"
+    },
+    "q1-2023-bilibili-inc-investor-presentation.pdf": {
+      "sha256": "6371f5760d51eef3ff66d6c4217ed8d3613e30cc59800c262511bc641db8d8c5",
+      "pages_sha256": "bed56b2214278320afd28a998230f73e5f2df0a6c296a23587f1f9ee9e2f0112"
+    },
+    "reportq32015-151009093138-lva1-app6891_95.pdf": {
+      "sha256": "2c9691d3a9dcd6bf400d3b20d2fc7a24bdf01bf0195b6e1ac602997847e2d021",
+      "pages_sha256": "15e281a7eb69e09defbc5c1deadb8ee0d827628e2f3943b76be2453754925863"
+    },
+    "san-francisco-11-contents.pdf": {
+      "sha256": "e538e1e713684742ce5d6686efefc8e5c182e6f62f1a79f59ed0b2f0bc1e7e80",
+      "pages_sha256": "409352a1786f5ff6c02647759dc2caf900f1046c2586d7c8912fb9e744ba46db"
+    },
+    "stereo_headset.pdf": {
+      "sha256": "d17cde8229847cb53926e578d70410cf46f9dbfb8a0d62cf675e18c3625507e3",
+      "pages_sha256": "71f68e29df60d76d4a937c9463fa65603dcd267e8560ed2e30c991d17803cb29"
+    },
+    "t480_ug_en.pdf": {
+      "sha256": "ee0393dadb951a955032b56dc4ac1a0b34a1ad425814b9f301c1b8f483b5f675",
+      "pages_sha256": "81ef583f0227dce7614bf49ae7a2dff44737ba711c4c9913bd2636b9b924a15e"
+    },
+    "tacl_a_00660.pdf": {
+      "sha256": "40b3ef43cd3a003e5f9ed00426ee681d6d83cfa9c4a175f676d80b8fafd8c0cf",
+      "pages_sha256": "04b65d03c0d378dd87612f58996324a16adc950793b0025d5b9f4b87c915814f"
+    },
+    "transform-software-delivery-with-valueedge-brochure.pdf": {
+      "sha256": "659e609bbae0bd631b18a1f20e58cbcaab083a4e99b5475797e95958308cdb85",
+      "pages_sha256": "780149e8d1c85864de27e394d0e308ac233b19e80dcab1baeb83d29a0c295b37"
+    },
+    "watch_d.pdf": {
+      "sha256": "bb5fd3576ac080c867f200ddc90311cdb351fb8240c70c9468dc433936c136e6",
+      "pages_sha256": "c63f5096138f4d1d5b72fae58524394a17c91a1d55448417279ac32a65102de7"
+    },
+    "welcome-to-nus.pdf": {
+      "sha256": "7dea5266e6c8eaa3e3549c6796dfab684cc7fa808e14386d6cf1e413479a61b3",
+      "pages_sha256": "a87063c7c0536437b650f94d66cee1fbecb1bcb26c2536546b5dc9d6a45a03ca"
+    }
+  }
+}

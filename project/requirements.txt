@@ -1,11 +1,11 @@
 # 深度学习大作业复现环境（Python 3.11）
-# 版本为本机实测版本；torch 为 CPU 版，GPU 训练见 MODELARTS_STEPS.md
+# 历史课程环境。复算见 requirements-replay.txt，昇腾实验见 MODELARTS_STEPS.md。
 torch==2.14.0
 transformers==4.57.1
 numpy==2.4.6
 httpx==0.28.1
 pymupdf==2.1
-rank_bm25
+rank_bm25==0.2.2
 openpyxl==3.1.5
 huggingface_hub==0.36.2
 requests==2.34.2

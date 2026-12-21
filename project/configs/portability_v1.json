@@ -1,0 +1,10 @@
+{
+  "status": "Exploratory analysis prompted by different candidate orders after replaying the data pipeline on Ascend",
+  "primary": "Keep the original NumPy 2.4.6 x86 candidate files for comparison to the historical baselines",
+  "replay": "Recompute BM25 and TF-IDF with the unchanged legacy helper on aarch64 with NumPy 1.26.4",
+  "alternative": "Recompute BM25 and cosine TF-IDF with deterministic tie handling. Round each score to 12 decimals, break ties by ascending paragraph or page index, fuse with reciprocal rank constant 60 and use BM25 order for equal fused scores.",
+  "caution": "Library version, architecture, floating point arithmetic and tie ordering may all affect candidate lists. This comparison does not isolate a single cause.",
+  "sets": ["mm", "qasper", "later"],
+  "decimals": 12,
+  "rrf_constant": 60
+}

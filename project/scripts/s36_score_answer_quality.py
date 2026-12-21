@@ -10,12 +10,14 @@ Behavior tiers: empty / literal_refusal / substantive_abstain / answered.
 
 Usage: python -I s36_score_answer_quality.py <aq_manifest> <aq_answers> <outdir>
 """
+import argparse
 import json
 import os
 import re
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 PUNCT = re.compile(r"[^\w]+", re.UNICODE)
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 from answer_labels import classify_answer
@@ -28,7 +30,7 @@ def norm(s):
 
 def norm_answer(s):
     """Normalize text while preserving decimal points and token boundaries."""
-    text = str(s or "").lower()
+    text = ("" if s is None else str(s)).lower()
     text = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", text)
     text = re.sub(r"(?<=\d)\.(?=\d)", " decimalpoint ", text)
     return " ".join(PUNCT.sub(" ", text).split())
@@ -45,7 +47,7 @@ def extract_answer(raw):
     """Accept plain answers and JSON strings emitted by different providers."""
     if isinstance(raw, dict):
         return str(raw.get("answer", "")).strip()
-    text = str(raw or "").strip()
+    text = "" if raw is None else str(raw).strip()
     if text.startswith("```"):
         text = text.replace("```json", "", 1).replace("```", "", 1).strip()
     try:
@@ -68,20 +70,25 @@ def tier_of(a):
 
 
 def _first_number(value):
-    cleaned = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", str(value or ""))
+    cleaned = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", "" if value is None else str(value))
     values = NUM.findall(cleaned)
     return float(values[0]) if values else None
 
 
-def score(gold, fmt, out):
-    a = (out or "").strip()
+def score(gold, fmt, out, single_integer=False):
+    a = "" if out is None else str(out).strip()
     g = norm_answer(gold)
     na = norm_answer(a)
     em = int(na == g and bool(g))
     fl = fmt.lower()
+    if em and _first_number(a) != _first_number(gold) and (
+            fl in ("int", "float") or re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*", str(gold))):
+        em = 0  # punctuation normalization alone can hide a sign change
     if fl == "int":
         actual, expected = _first_number(a), _first_number(gold)
-        ok = actual is not None and expected is not None and int(actual) == int(expected)
+        cleaned = re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", a)
+        ok = (actual is not None and expected is not None and (not single_integer or len(NUM.findall(cleaned)) == 1)
+              and expected.is_integer() and actual == expected)
         return int(ok), em
     if fl == "float":
         actual, expected = _first_number(a), _first_number(gold)
@@ -89,14 +96,14 @@ def score(gold, fmt, out):
               and abs(actual - expected) <= max(0.01, abs(expected) * 0.005))
         return int(ok), em
     if fl == "list":
-        return int(parse_list(a) == parse_list(gold)), em
+        expected = parse_list(gold)
+        return int(bool(expected) and parse_list(a) == expected), em
     # Numeric-only answers use a numeric comparison, never substring matching
     # (e.g. 3 must not match 13, and 1.9 must not match 19).
-    gold_num = _first_number(gold) if re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*", str(gold or "")) else None
+    gold_num = _first_number(gold) if re.fullmatch(r"\s*-?\d+(?:\.\d+)?\s*", str(gold)) else None
     if gold_num is not None:
         answer_nums = NUM.findall(re.sub(r"(?<=\d),(?=\d{3}(?:\D|$))", "", a))
-        if len(answer_nums) == 1:
-            return int(float(answer_nums[0]) == gold_num), em
+        return int(len(answer_nums) == 1 and float(answer_nums[0]) == gold_num), em
     # Lenient text hit requires token/phrase boundaries. Very short answers
     # are exact-match only because words such as "yes" often occur in
     # contradictory sentences.
@@ -112,8 +119,9 @@ def score(gold, fmt, out):
 def load_gold_by_key():
     """doc_id + 归一化问题前缀 → (gold_answer, answer_format)；键与 s35 manifest 一致。"""
     out = {}
-    ev_mm = json.load(open("data_splits/eval_main80.json", encoding="utf-8"))["test"]
-    ev_q = json.load(open("data_splits/eval_qasper40.json", encoding="utf-8"))["test"]
+    splits = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data_splits")
+    ev_mm = json.load(open(os.path.join(splits, "eval_main80.json"), encoding="utf-8"))["test"]
+    ev_q = json.load(open(os.path.join(splits, "eval_qasper40.json"), encoding="utf-8"))["test"]
     for ds, ev in (("mm", ev_mm), ("qasper", ev_q)):
         for r in ev:
             key = f"{ds}::{r['doc_id']}::{norm(r['question'])[:40]}"
@@ -121,7 +129,7 @@ def load_gold_by_key():
     return out
 
 
-def main(manifest_path, answers_path, outdir):
+def main(manifest_path, answers_path, outdir, single_integer=False):
     os.makedirs(outdir, exist_ok=True)
     manifest = {}
     for line in open(manifest_path, encoding="utf-8"):
@@ -183,7 +191,7 @@ def main(manifest_path, answers_path, outdir):
                 sst["sub"] += 1
             continue
         st["n_ans"] += 1
-        h, e = score(g, fmt, a)
+        h, e = score(g, fmt, a, single_integer=single_integer)
         st["ans_em"] += e
         st["ans_len"] += h
         st["all_request_em"] += e
@@ -243,4 +251,11 @@ def main(manifest_path, answers_path, outdir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "results/tables")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest")
+    parser.add_argument("answers")
+    parser.add_argument("output", nargs="?", default="results/tables")
+    parser.add_argument("--single-integer", action="store_true",
+                        help="Sensitivity only: require exactly one number for integer targets")
+    args = parser.parse_args()
+    main(args.manifest, args.answers, args.output, args.single_integer)

@@ -40,6 +40,18 @@ class NumericScoringTests(unittest.TestCase):
         self.assertEqual(score("1000", "float", "1004")[0], 1)
         self.assertEqual(score("1000", "float", "1010")[0], 0)
 
+    def test_no_fractional_truncation_sign_loss_or_zero_loss(self):
+        self.assertEqual(score("3", "int", "3.9"), (0, 0))
+        self.assertEqual(score("3", "int", "3 of 10", single_integer=True), (0, 0))
+        self.assertEqual(score("3", "int", "3 (5 minus 2)"), (1, 0))
+        self.assertEqual(score("3", "int", "13 of 3"), (0, 0))
+        self.assertEqual(score("-3", "int", "3"), (0, 0))
+        self.assertEqual(score("3", "Str", "-3"), (0, 0))
+        self.assertEqual(score(0, "Int", 0), (1, 1))
+
+    def test_two_unparseable_lists_are_not_a_match(self):
+        self.assertEqual(score("red, green", "List", "other"), (0, 0))
+
     def test_normalization_keeps_decimal_points_and_drops_grouping_commas(self):
         self.assertNotEqual(norm_answer("1.9"), norm_answer("19"))
         self.assertEqual(norm_answer("1,234"), "1234")

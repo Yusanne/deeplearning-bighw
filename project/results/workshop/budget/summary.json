@@ -1,0 +1,564 @@
+{
+  "protocol_sha256": "f7d830d506fb25d1c324aa1a5955dfedde70aded9c8721e27db0d1c3fb945566",
+  "n": 657,
+  "papers": 244,
+  "mean_original_chars": {
+    "bm25": 3252.69,
+    "mixed": 3031.54
+  },
+  "mean_matched_chars": 2758.73,
+  "cells": {
+    "validation": {
+      "qwen": {
+        "bm25": {
+          "mean_prompt_tokens": 777.11,
+          "f1": 0.364027,
+          "failed": 3
+        },
+        "bm25_by_mixed": {
+          "mean_prompt_tokens": 777.11,
+          "f1": 0.365091,
+          "failed": 5
+        },
+        "mixed_by_bm25": {
+          "mean_prompt_tokens": 748.64,
+          "f1": 0.448618,
+          "failed": 5
+        },
+        "mixed": {
+          "mean_prompt_tokens": 748.64,
+          "f1": 0.452468,
+          "failed": 3
+        }
+      },
+      "mistral": {
+        "bm25": {
+          "mean_prompt_tokens": 852.66,
+          "f1": 0.345897,
+          "failed": 7
+        },
+        "bm25_by_mixed": {
+          "mean_prompt_tokens": 852.66,
+          "f1": 0.329652,
+          "failed": 11
+        },
+        "mixed_by_bm25": {
+          "mean_prompt_tokens": 823.1,
+          "f1": 0.41388,
+          "failed": 12
+        },
+        "mixed": {
+          "mean_prompt_tokens": 823.1,
+          "f1": 0.408754,
+          "failed": 17
+        }
+      }
+    },
+    "budget": {
+      "qwen": {
+        "bm25": {
+          "mean_prompt_tokens": 674.53,
+          "f1": 0.359186,
+          "failed": 4
+        },
+        "bm25_by_mixed": {
+          "mean_prompt_tokens": 674.53,
+          "f1": 0.355563,
+          "failed": 5
+        },
+        "mixed_by_bm25": {
+          "mean_prompt_tokens": 687.51,
+          "f1": 0.434232,
+          "failed": 5
+        },
+        "mixed": {
+          "mean_prompt_tokens": 687.51,
+          "f1": 0.429695,
+          "failed": 4
+        }
+      },
+      "mistral": {
+        "bm25": {
+          "mean_prompt_tokens": 740.42,
+          "f1": 0.334416,
+          "failed": 6
+        },
+        "bm25_by_mixed": {
+          "mean_prompt_tokens": 740.42,
+          "f1": 0.316196,
+          "failed": 6
+        },
+        "mixed_by_bm25": {
+          "mean_prompt_tokens": 756.35,
+          "f1": 0.394448,
+          "failed": 12
+        },
+        "mixed": {
+          "mean_prompt_tokens": 756.35,
+          "f1": 0.400723,
+          "failed": 8
+        }
+      }
+    }
+  },
+  "effects": {
+    "qwen": {
+      "membership": [
+        0.074589,
+        0.053655,
+        0.095541
+      ],
+      "order": [
+        -0.00408,
+        -0.016493,
+        0.007851
+      ],
+      "interaction": [
+        -0.000915,
+        -0.024736,
+        0.023694
+      ],
+      "mixed - bm25": [
+        0.070508,
+        0.045859,
+        0.095127
+      ],
+      "membership - order": [
+        0.078669,
+        0.055475,
+        0.102777
+      ],
+      "adjusted": [
+        0.078669,
+        0.052034,
+        0.105959
+      ],
+      "change_from_original": [
+        -0.004858,
+        -0.025045,
+        0.014874
+      ]
+    },
+    "mistral": {
+      "membership": [
+        0.07228,
+        0.051428,
+        0.0939
+      ],
+      "order": [
+        -0.005972,
+        -0.019483,
+        0.008174
+      ],
+      "interaction": [
+        0.024495,
+        0.004969,
+        0.043834
+      ],
+      "mixed - bm25": [
+        0.066308,
+        0.040665,
+        0.092454
+      ],
+      "membership - order": [
+        0.078252,
+        0.053498,
+        0.1037
+      ],
+      "adjusted": [
+        0.078252,
+        0.049698,
+        0.107406
+      ],
+      "change_from_original": [
+        -0.005975,
+        -0.023796,
+        0.011574
+      ]
+    }
+  },
+  "token_matched": {
+    "validation": {
+      "n": 241,
+      "papers": 158,
+      "max_ratio": 1.1,
+      "direct": {
+        "qwen": [
+          0.095662,
+          0.055602,
+          0.140534
+        ],
+        "mistral": [
+          0.083226,
+          0.044797,
+          0.122487
+        ]
+      }
+    },
+    "budget": {
+      "n": 604,
+      "papers": 238,
+      "max_ratio": 1.1,
+      "direct": {
+        "qwen": [
+          0.07257,
+          0.048432,
+          0.098124
+        ],
+        "mistral": [
+          0.076076,
+          0.051402,
+          0.100567
+        ]
+      }
+    }
+  },
+  "path_changes": {
+    "validation": {
+      "qwen": {
+        "membership": {
+          "pairs": 1314,
+          "different_inputs": 1300,
+          "questions_with_score_change": 371,
+          "gains": 401,
+          "losses": 201,
+          "ties": 712,
+          "positive": 0.134606,
+          "negative": -0.048623,
+          "net": 0.085984,
+          "mean_absolute_change": [
+            0.183229,
+            0.162575,
+            0.204668
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 883,
+              "contribution": 0.028247
+            },
+            "started": {
+              "pairs": 185,
+              "contribution": 0.069237
+            },
+            "stopped": {
+              "pairs": 52,
+              "contribution": -0.01273
+            },
+            "both_refused": {
+              "pairs": 180,
+              "contribution": 0.000182
+            },
+            "invalid": {
+              "pairs": 14,
+              "contribution": 0.001049
+            }
+          }
+        },
+        "order": {
+          "pairs": 1314,
+          "different_inputs": 1290,
+          "questions_with_score_change": 296,
+          "gains": 205,
+          "losses": 201,
+          "ties": 908,
+          "positive": 0.045171,
+          "negative": -0.042714,
+          "net": 0.002457,
+          "mean_absolute_change": [
+            0.087884,
+            0.076229,
+            0.099881
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 957,
+              "contribution": 0.003911
+            },
+            "started": {
+              "pairs": 39,
+              "contribution": 0.009867
+            },
+            "stopped": {
+              "pairs": 44,
+              "contribution": -0.010522
+            },
+            "both_refused": {
+              "pairs": 259,
+              "contribution": -5.1e-05
+            },
+            "invalid": {
+              "pairs": 15,
+              "contribution": -0.000747
+            }
+          }
+        }
+      },
+      "mistral": {
+        "membership": {
+          "pairs": 1314,
+          "different_inputs": 1300,
+          "questions_with_score_change": 446,
+          "gains": 495,
+          "losses": 301,
+          "ties": 518,
+          "positive": 0.122241,
+          "negative": -0.048699,
+          "net": 0.073542,
+          "mean_absolute_change": [
+            0.17094,
+            0.152546,
+            0.189913
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 835,
+              "contribution": 0.022892
+            },
+            "started": {
+              "pairs": 197,
+              "contribution": 0.059915
+            },
+            "stopped": {
+              "pairs": 44,
+              "contribution": -0.009538
+            },
+            "both_refused": {
+              "pairs": 195,
+              "contribution": -0.000167
+            },
+            "invalid": {
+              "pairs": 43,
+              "contribution": 0.00044
+            }
+          }
+        },
+        "order": {
+          "pairs": 1314,
+          "different_inputs": 1290,
+          "questions_with_score_change": 398,
+          "gains": 281,
+          "losses": 341,
+          "ties": 692,
+          "positive": 0.038502,
+          "negative": -0.049188,
+          "net": -0.010685,
+          "mean_absolute_change": [
+            0.08769,
+            0.077084,
+            0.098504
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 921,
+              "contribution": -0.003287
+            },
+            "started": {
+              "pairs": 32,
+              "contribution": 0.005525
+            },
+            "stopped": {
+              "pairs": 47,
+              "contribution": -0.011411
+            },
+            "both_refused": {
+              "pairs": 277,
+              "contribution": -0.001659
+            },
+            "invalid": {
+              "pairs": 37,
+              "contribution": 0.000147
+            }
+          }
+        }
+      }
+    },
+    "budget": {
+      "qwen": {
+        "membership": {
+          "pairs": 1314,
+          "different_inputs": 1300,
+          "questions_with_score_change": 332,
+          "gains": 363,
+          "losses": 187,
+          "ties": 764,
+          "positive": 0.117457,
+          "negative": -0.042869,
+          "net": 0.074589,
+          "mean_absolute_change": [
+            0.160326,
+            0.141692,
+            0.178887
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 874,
+              "contribution": 0.022751
+            },
+            "started": {
+              "pairs": 168,
+              "contribution": 0.061145
+            },
+            "stopped": {
+              "pairs": 40,
+              "contribution": -0.009909
+            },
+            "both_refused": {
+              "pairs": 217,
+              "contribution": 0.0
+            },
+            "invalid": {
+              "pairs": 15,
+              "contribution": 0.000602
+            }
+          }
+        },
+        "order": {
+          "pairs": 1314,
+          "different_inputs": 1290,
+          "questions_with_score_change": 275,
+          "gains": 194,
+          "losses": 193,
+          "ties": 927,
+          "positive": 0.038745,
+          "negative": -0.042825,
+          "net": -0.00408,
+          "mean_absolute_change": [
+            0.081571,
+            0.070518,
+            0.09319
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 933,
+              "contribution": 0.000944
+            },
+            "started": {
+              "pairs": 39,
+              "contribution": 0.008648
+            },
+            "stopped": {
+              "pairs": 49,
+              "contribution": -0.013744
+            },
+            "both_refused": {
+              "pairs": 278,
+              "contribution": 0.0
+            },
+            "invalid": {
+              "pairs": 15,
+              "contribution": 7.1e-05
+            }
+          }
+        }
+      },
+      "mistral": {
+        "membership": {
+          "pairs": 1314,
+          "different_inputs": 1300,
+          "questions_with_score_change": 406,
+          "gains": 434,
+          "losses": 255,
+          "ties": 625,
+          "positive": 0.11355,
+          "negative": -0.04127,
+          "net": 0.07228,
+          "mean_absolute_change": [
+            0.15482,
+            0.137855,
+            0.172283
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 801,
+              "contribution": 0.017159
+            },
+            "started": {
+              "pairs": 194,
+              "contribution": 0.061929
+            },
+            "stopped": {
+              "pairs": 32,
+              "contribution": -0.005633
+            },
+            "both_refused": {
+              "pairs": 256,
+              "contribution": 3e-06
+            },
+            "invalid": {
+              "pairs": 31,
+              "contribution": -0.001178
+            }
+          }
+        },
+        "order": {
+          "pairs": 1314,
+          "different_inputs": 1290,
+          "questions_with_score_change": 383,
+          "gains": 274,
+          "losses": 311,
+          "ties": 729,
+          "positive": 0.041972,
+          "negative": -0.047945,
+          "net": -0.005972,
+          "mean_absolute_change": [
+            0.089917,
+            0.078458,
+            0.101974
+          ],
+          "transitions": {
+            "both_answered": {
+              "pairs": 864,
+              "contribution": -0.0007
+            },
+            "started": {
+              "pairs": 45,
+              "contribution": 0.009312
+            },
+            "stopped": {
+              "pairs": 61,
+              "contribution": -0.014199
+            },
+            "both_refused": {
+              "pairs": 320,
+              "contribution": -0.001586
+            },
+            "invalid": {
+              "pairs": 24,
+              "contribution": 0.001201
+            }
+          }
+        }
+      }
+    }
+  },
+  "failure_bounds": {
+    "validation": {
+      "qwen": {
+        "complete": 647,
+        "shared_failure": 0,
+        "minimum": 0.075916,
+        "maximum": 0.091137
+      },
+      "mistral": {
+        "complete": 635,
+        "shared_failure": 0,
+        "minimum": 0.067485,
+        "maximum": 0.102492
+      }
+    },
+    "budget": {
+      "qwen": {
+        "complete": 648,
+        "shared_failure": 0,
+        "minimum": 0.071059,
+        "maximum": 0.086279
+      },
+      "mistral": {
+        "complete": 640,
+        "shared_failure": 0,
+        "minimum": 0.06912,
+        "maximum": 0.096517
+      }
+    }
+  }
+}

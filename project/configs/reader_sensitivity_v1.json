@@ -1,0 +1,14 @@
+{
+  "status": "Retrospective sensitivity analysis added after Qwen validation and the first intervention comparisons. No changes to the locked pointwise tables or original estimands.",
+  "family": {
+    "readers": ["qwen", "mistral"],
+    "contrasts": {
+      "validation": ["mixed - bm25", "membership - order"],
+      "intervention": ["annotated - control"]
+    },
+    "method": "Two-sided document-cluster percentile bootstrap, Bonferroni allocation of the 0.05 tail probability across these six correlated contrasts. This covers this family only, subject to bootstrap approximation."
+  },
+  "sensitivity": "Report equally weighted paper means and the min/max mean after omitting one paper, with question weights retained for the other papers. Neither sensitivity range is an interval estimate.",
+  "direct_comparison": "membership minus order equals mixed_by_bm25 minus bm25_by_mixed on every question, with the same reader. It compares the two intermediate cells, not the significance of the two individual effects.",
+  "repeatability": "Compare validation and trained Qwen runs for BM25 and zero by question, splitting identical request hashes from changed context. Retain failures. Do not pool or replace either run. Changes can include batch shape or non-deterministic device effects."
+}

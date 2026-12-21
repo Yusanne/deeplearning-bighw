@@ -1,0 +1,33 @@
+{
+  "requests": 1416,
+  "complete": 2590,
+  "runtime": {
+    "python": [
+      "3.9.10",
+      "3.11.10"
+    ],
+    "cann": [
+      "7.0.RC1",
+      "8.3.RC1"
+    ],
+    "torch_npu": [
+      "2.1.0.rc1",
+      "2.1.0.post17"
+    ]
+  },
+  "min_tokens": 701,
+  "max_tokens": 1594,
+  "raw_changed": 165,
+  "both_valid": 1393,
+  "answer_changed_when_valid": 152,
+  "valid_to_failed": 3,
+  "failed_to_valid": 5,
+  "both_failed": 15,
+  "inputs": {
+    "results/workshop/restart/saved_run.json": "7a04b134587ce9523184d25376898c42b462b2580ca32e5a0b88ddeaea8fca67",
+    "results/workshop/restart/saved_prefix.jsonl": "b49599d7e9697ee3e3c6fcdeeb8237ae571ac144bc8975f31711fff1314d3705",
+    "results/workshop/replication/budget/generation.json": "a013b551b22e3933d580d9684c0a0e4a784b654c76b3d32ef5ab632adf4445ac",
+    "results/workshop/replication/budget/predictions.jsonl": "474314a589f48542896755d71c2cfef7d29ea2564a253b2c482abe6973b4d5ad",
+    "results/workshop/answers/budget/design.json": "befe432d417979eb0eba16f5b74fbe4b3b78a78624aa3862167094b178b4787c"
+  }
+}

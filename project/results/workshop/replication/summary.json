@@ -1,0 +1,305 @@
+{
+  "validation": {
+    "n": 657,
+    "papers": 244,
+    "effects": {
+      "mixed - bm25": {
+        "qwen": [
+          0.088441,
+          0.06137,
+          0.116018
+        ],
+        "mistral": [
+          0.062857,
+          0.037971,
+          0.088502
+        ],
+        "mistral_minus_qwen": [
+          -0.025584,
+          -0.05488,
+          0.00361
+        ]
+      },
+      "mixed - zero": {
+        "qwen": [
+          0.02309,
+          -0.001503,
+          0.046721
+        ],
+        "mistral": [
+          0.016549,
+          -0.005481,
+          0.039565
+        ],
+        "mistral_minus_qwen": [
+          -0.006541,
+          -0.03223,
+          0.019935
+        ]
+      },
+      "mixed - qwen3": {
+        "qwen": [
+          -0.012765,
+          -0.035177,
+          0.009744
+        ],
+        "mistral": [
+          -0.009374,
+          -0.031066,
+          0.012879
+        ],
+        "mistral_minus_qwen": [
+          0.003391,
+          -0.021865,
+          0.029178
+        ]
+      },
+      "membership": {
+        "qwen": [
+          0.085984,
+          0.062478,
+          0.110184
+        ],
+        "mistral": [
+          0.073542,
+          0.052136,
+          0.095134
+        ],
+        "mistral_minus_qwen": [
+          -0.012442,
+          -0.034368,
+          0.009289
+        ]
+      },
+      "order": {
+        "qwen": [
+          0.002457,
+          -0.011321,
+          0.015637
+        ],
+        "mistral": [
+          -0.010685,
+          -0.022746,
+          0.00127
+        ],
+        "mistral_minus_qwen": [
+          -0.013142,
+          -0.030374,
+          0.004812
+        ]
+      },
+      "interaction": {
+        "qwen": [
+          0.002786,
+          -0.018428,
+          0.023827
+        ],
+        "mistral": [
+          0.011119,
+          -0.005982,
+          0.028413
+        ],
+        "mistral_minus_qwen": [
+          0.008333,
+          -0.019626,
+          0.035837
+        ]
+      }
+    },
+    "qwen": {
+      "failures": {
+        "bm25": 3,
+        "bm25_by_mixed": 5,
+        "mixed_by_bm25": 5,
+        "mixed": 3,
+        "zero": 6,
+        "qwen3": 5
+      },
+      "sensitivity": {
+        "mixed - bm25": {
+          "complete_pairs": 651,
+          "complete_difference": 0.089268,
+          "invalid_score_bounds": [
+            0.083875,
+            0.093007
+          ]
+        },
+        "mixed - zero": {
+          "complete_pairs": 649,
+          "complete_difference": 0.020734,
+          "invalid_score_bounds": [
+            0.013958,
+            0.027657
+          ]
+        },
+        "mixed - qwen3": {
+          "complete_pairs": 649,
+          "complete_difference": -0.014929,
+          "invalid_score_bounds": [
+            -0.020376,
+            -0.008199
+          ]
+        }
+      }
+    },
+    "mistral": {
+      "failures": {
+        "bm25": 7,
+        "bm25_by_mixed": 11,
+        "mixed_by_bm25": 12,
+        "mixed": 17,
+        "zero": 8,
+        "qwen3": 10
+      },
+      "sensitivity": {
+        "mixed - bm25": {
+          "complete_pairs": 635,
+          "complete_difference": 0.064375,
+          "invalid_score_bounds": [
+            0.052202,
+            0.088732
+          ]
+        },
+        "mixed - zero": {
+          "complete_pairs": 635,
+          "complete_difference": 0.018573,
+          "invalid_score_bounds": [
+            0.004373,
+            0.042425
+          ]
+        },
+        "mixed - qwen3": {
+          "complete_pairs": 634,
+          "complete_difference": -0.003041,
+          "invalid_score_bounds": [
+            -0.024595,
+            0.016501
+          ]
+        }
+      }
+    }
+  },
+  "intervention": {
+    "n": 207,
+    "papers": 142,
+    "effects": {
+      "annotated - control": {
+        "qwen": [
+          0.35628,
+          0.29813,
+          0.413444
+        ],
+        "mistral": [
+          0.304726,
+          0.248513,
+          0.360248
+        ],
+        "mistral_minus_qwen": [
+          -0.051554,
+          -0.104579,
+          -3e-06
+        ]
+      },
+      "annotated - background": {
+        "qwen": [
+          0.365461,
+          0.306598,
+          0.424393
+        ],
+        "mistral": [
+          0.340754,
+          0.287012,
+          0.395366
+        ],
+        "mistral_minus_qwen": [
+          -0.024707,
+          -0.073376,
+          0.022095
+        ]
+      },
+      "control - background": {
+        "qwen": [
+          0.009181,
+          -0.020446,
+          0.039458
+        ],
+        "mistral": [
+          0.036028,
+          0.010479,
+          0.064583
+        ],
+        "mistral_minus_qwen": [
+          0.026847,
+          -0.006788,
+          0.06113
+        ]
+      }
+    },
+    "qwen": {
+      "failures": {
+        "annotated": 0,
+        "control": 1,
+        "background": 0
+      },
+      "sensitivity": {
+        "annotated - control": {
+          "complete_pairs": 206,
+          "complete_difference": 0.355744,
+          "invalid_score_bounds": [
+            0.351449,
+            0.35628
+          ]
+        },
+        "annotated - background": {
+          "complete_pairs": 207,
+          "complete_difference": 0.365461,
+          "invalid_score_bounds": [
+            0.365461,
+            0.365461
+          ]
+        },
+        "control - background": {
+          "complete_pairs": 206,
+          "complete_difference": 0.010304,
+          "invalid_score_bounds": [
+            0.009181,
+            0.014012
+          ]
+        }
+      }
+    },
+    "mistral": {
+      "failures": {
+        "annotated": 2,
+        "control": 6,
+        "background": 5
+      },
+      "sensitivity": {
+        "annotated - control": {
+          "complete_pairs": 200,
+          "complete_difference": 0.300422,
+          "invalid_score_bounds": [
+            0.275741,
+            0.314388
+          ]
+        },
+        "annotated - background": {
+          "complete_pairs": 201,
+          "complete_difference": 0.346188,
+          "invalid_score_bounds": [
+            0.3166,
+            0.350416
+          ]
+        },
+        "control - background": {
+          "complete_pairs": 199,
+          "complete_difference": 0.03593,
+          "invalid_score_bounds": [
+            0.011874,
+            0.065014
+          ]
+        }
+      }
+    }
+  }
+}

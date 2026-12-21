@@ -17,7 +17,7 @@ def main(out_path, *specs):
             r["source_dataset"] = source
             r.setdefault("source_unit", "page" if source == "mmlongbench_doc" else "paragraph")
             rows.append(r)
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

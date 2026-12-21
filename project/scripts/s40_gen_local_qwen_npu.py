@@ -12,10 +12,6 @@ import os
 import sys
 import time
 
-import torch
-import torch_npu  # noqa: F401  (registers the npu device)
-from transformers import AutoModelForCausalLM, AutoTokenizer
-
 SYSTEM = ("You are a careful document QA assistant. Read the provided document pages and answer "
           'the question. Reply with ONLY a JSON object: {"answer": "<short answer>"}; if the '
           'pages do not contain the answer, reply {"answer": "insufficient information"}.')
@@ -24,6 +20,10 @@ MAX_NEW = 1500  # matches the s6b API protocol bound (truncation-only effect)
 
 
 def main(manifest_path, out_path, model_dir, batch=8):
+    import torch
+    import torch_npu  # noqa: F401  (registers the npu device)
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     rows = [json.loads(l) for l in open(manifest_path, encoding="utf-8")]
     done = set()
     if os.path.exists(out_path):

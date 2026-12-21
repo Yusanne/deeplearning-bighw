@@ -1,3 +1,4 @@
+# Historical course configuration. See workshop_v1.json for the matched controls.
 # Formal first run: QASPER-only supervision.
 # Do this before mixing MMLongBench pairs so transfer can be measured cleanly.
 run_name: qasper_only_v1

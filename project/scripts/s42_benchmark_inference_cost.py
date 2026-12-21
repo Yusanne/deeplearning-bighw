@@ -11,10 +11,11 @@ import os
 import platform
 import re
 import statistics
+import sys
 import time
 
-import torch
-from transformers import AutoModelForSequenceClassification, AutoTokenizer
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
 
 
 BASE = "cross-encoder/ms-marco-MiniLM-L6-v2"
@@ -71,6 +72,7 @@ def prompt_size_summary(manifest):
 
 
 def benchmark(model, tok, pairs, batch_size, repeats):
+    import torch
     encoded = tok([p[0] for p in pairs], [p[1] for p in pairs],
                   padding=True, truncation=True, max_length=512,
                   return_tensors="pt")
@@ -108,7 +110,9 @@ def main():
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--threads", type=int, default=4)
     args = ap.parse_args()
-    torch.set_num_threads(args.threads)
+    runtime_limits.configure_device("cpu", args.threads)
+    import torch
+    from transformers import AutoModelForSequenceClassification, AutoTokenizer
     pairs = load_pairs(args.manifest, args.pairs)
     if not pairs:
         raise SystemExit("No question/paragraph pairs found in manifest")

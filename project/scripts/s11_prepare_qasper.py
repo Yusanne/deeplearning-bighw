@@ -60,6 +60,8 @@ def load(path):
 
 
 def main(train_path, dev_path, test_path, pages_dir, eval_path, stats_path):
+    os.makedirs(pages_dir, exist_ok=True)
+    os.makedirs(os.path.dirname(stats_path) or ".", exist_ok=True)
     all_counts = {}
     records = []
     for split, path in (("train", train_path), ("dev", dev_path), ("test", test_path)):
@@ -119,7 +121,7 @@ def main(train_path, dev_path, test_path, pages_dir, eval_path, stats_path):
            "source": "QASPER v0.3 official evidence annotations",
            "unit": "paragraph (not PDF page)",
            "strict_evidence": True}
-    os.makedirs(os.path.dirname(eval_path), exist_ok=True)
+    os.makedirs(os.path.dirname(eval_path) or ".", exist_ok=True)
     json.dump(out, open(eval_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     stats = {"source": "QASPER v0.3 official S3 release", "splits": all_counts,
              "external_slice": {"questions": len(chosen),

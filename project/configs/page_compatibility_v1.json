@@ -1,0 +1,11 @@
+{
+  "scope": "Observed with PyMuPDF 2.1 and MuPDF 1.28.6 on aarch64. Only this exact native extraction is recognized. Original PDF and canonical JSON hashes are pinned by data_v1.json.",
+  "variants": {
+    "camry_ebrochure.pdf": {
+      "alternate_sha256": "105ff412384bd8e61d61357496b224c46fbb2be87675719d6e0a54d62719892b",
+      "page_index": 1,
+      "character_offset": 99,
+      "difference": "One extra ASCII space within the stylized year on the second page. Preserve the native JSON separately and remove this space only if the result exactly matches the frozen reference."
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "software": {
+    "tesseract": "tesseract 5.3.4",
+    "pymupdf": "2.1",
+    "mupdf": "1.28.6"
+  },
+  "protocol_sha256": "024a989b820a445aaa65b2275eedc0bd1e4a70f6db525a522582b240f8c82f40",
+  "questions": {
+    "dev": 3,
+    "test": 12
+  },
+  "documents": [
+    {
+      "doc": "NUS-FASS-Graduate-Guidebook-2021-small.pdf",
+      "pdf_sha256": "8e7802bfbb70e4126bcc6a5f4d06bcc1c549dd24cf4c90a143eab8971abe66a8",
+      "ocr_sha256": "6ed9935a90dd8880bdf510300c906d0ae945cf871d5c36a573dceebbe76e7a09",
+      "pages": 31,
+      "indexed": 30
+    },
+    {
+      "doc": "amb-siteaudits-ds15-150204174043-conversion-gate01_95.pdf",
+      "pdf_sha256": "181c9f34668397c8ff0e5e0ca7ceed59f2ec023a7fb51ee204983a57e2af779c",
+      "ocr_sha256": "b9a6ce175a979787caa5c1227a6de0e333050f1b169d7ca17666beca3c357ec1",
+      "pages": 41,
+      "indexed": 41
+    },
+    {
+      "doc": "bariumswallowpresentation-090810084400-phpapp01_95.pdf",
+      "pdf_sha256": "8fc1f4121b4fa69f2f87b37a6236bc40578b0a93e5c94fa886cfef751e0f11b6",
+      "ocr_sha256": "d3b46ba7a8a7dadb4766aa7407ede3e0294a0558c21af54e36c4e580365d40e4",
+      "pages": 77,
+      "indexed": 70
+    },
+    {
+      "doc": "csewt7zsecmmbzjufbyx-signature-24d91a254426c21c3079384270e1f138dc43a271cfe15d6d520d68205855b2a3-poli-150306115347-conversion-gate01_95.pdf",
+      "pdf_sha256": "68edff324f440da6f72a5372bc622f0f81ae3a243b921c6798912402368303df",
+      "ocr_sha256": "c27d4d05fd7f120a39c8c75a5ec3080089cb9e1f298c2b3c202734aedd3b2bf9",
+      "pages": 65,
+      "indexed": 39
+    },
+    {
+      "doc": "ddoseattle-150627210357-lva1-app6891_95.pdf",
+      "pdf_sha256": "2495123a46df51c4c552350d7bdaefc5a3f0dfb5f16d5b741b65b9bd7126f547",
+      "ocr_sha256": "6b7fd8a3acd3461e9f71e9fd4e3ed3bb47e49ed7b04ad1a5d3306307763ef296",
+      "pages": 63,
+      "indexed": 54
+    },
+    {
+      "doc": "earthlinkweb-150213112111-conversion-gate02_95.pdf",
+      "pdf_sha256": "9548d570d5a26812882f7e4a9d022b00dd993fe9f11479d540a189b85ac93d75",
+      "ocr_sha256": "09b8e4ca7b96107c7161a1ec74f131f98589b3cc6c5adb173e364ec9080f5362",
+      "pages": 44,
+      "indexed": 36
+    },
+    {
+      "doc": "finalmediafindingspdf-141228031149-conversion-gate02_95.pdf",
+      "pdf_sha256": "e63ef520ce513cb19132f57d6efe8a59cf180a5a2aee4bbff1c4718804b06caa",
+      "ocr_sha256": "5ff5f72010d47f1f94b806941c3195a50879ffaa605a852901984ac32e2bf3e7",
+      "pages": 44,
+      "indexed": 29
+    },
+    {
+      "doc": "germanwingsdigitalcrisisanalysis-150403064828-conversion-gate01_95.pdf",
+      "pdf_sha256": "9304adb2d85ad6065e05f832a6f315ea4f74bb4c30080fd103a0a0e014ae7111",
+      "ocr_sha256": "814962b2a0fe2bd3006fc49b44660189f6b95a9f8b884efc0600ed0becce8086",
+      "pages": 23,
+      "indexed": 22
+    },
+    {
+      "doc": "measuringsuccessonfacebooktwitterlinkedin-160317142140_95.pdf",
+      "pdf_sha256": "8d5e3496c76816158c84abc2155284bae16f713c7501bf8da10e58a2bf871374",
+      "ocr_sha256": "a4ce1efce8c2fa1fdd42979b6404b438fed7c80c8826900003dad7556e9da9a5",
+      "pages": 25,
+      "indexed": 17
+    },
+    {
+      "doc": "nielsen2015musicbizpresentation-final-150526143534-lva1-app6891_95.pdf",
+      "pdf_sha256": "10adef9ab39eba5eb3679669e323145147d121892b1d3efd65407be301b40c97",
+      "ocr_sha256": "d6c5ca4f8ed07a7a4cb844491ad28eeb18cd1be5ac1df28daa6a548426bc794b",
+      "pages": 36,
+      "indexed": 24
+    }
+  ]
+}

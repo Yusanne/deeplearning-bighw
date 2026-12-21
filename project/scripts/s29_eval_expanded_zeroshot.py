@@ -7,6 +7,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
 
 
@@ -22,15 +25,15 @@ def main():
     ap.add_argument("pages_dir")
     ap.add_argument("outdir")
     ap.add_argument("--model", default=os.environ.get("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L6-v2"))
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="npu")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--topk", type=int, default=20)
     args = ap.parse_args()
+    runtime_limits.configure_device(args.device)
 
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
-    torch.set_num_threads(os.cpu_count() or 8)
     tok = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     net = AutoModelForSequenceClassification.from_pretrained(args.model, local_files_only=True)
     net.to(args.device).eval()

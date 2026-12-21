@@ -1,0 +1,16 @@
+{
+  "status": "Exploratory downstream follow-up defined after the historical reader comparisons, before new test rankings were computed",
+  "training_plan_sha256": "066177f9a43205f0c9c7f86b7d64aa205545aa7f19fef34e6fdc58ef69dc9594",
+  "reader": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "sets": {"qasper": 657, "mm": 60},
+  "baselines": ["bm25", "zero"],
+  "arms": ["qasper_matched", "mixed_strict"],
+  "contrasts": [["mixed_strict","qasper_matched"], ["mixed_strict","zero"], ["qasper_matched","zero"], ["mixed_strict","bm25"], ["zero","bm25"]],
+  "top_k": 5,
+  "chars_per_unit": 1500,
+  "qasper": "Same paper-disjoint questions as the six historical retrieval configurations. Score by official max-reference Answer F1.",
+  "mm": "All 60 held-out questions, divided into native-text and OCR subsets. Use single-reference normalized exact match as a conservative diagnostic, without an LLM judge. This is not the official MMLongBench-Doc metric.",
+  "aggregation": "Use all three training seeds. Average per-question metrics, then bootstrap documents. Report individual seed score deltas separately. Do not pool datasets or treat seeds as extra observations.",
+  "decoding": "Generate the complete new manifest, including both baselines, on one stack. Deduplicate byte-identical question/context pairs within this manifest. All malformed responses count as failures."
+}

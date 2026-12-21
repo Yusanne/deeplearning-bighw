@@ -1,158 +1,196 @@
-#!/usr/bin/env python
-"""Unrun Qwen3-Embedding-8B dense retrieval prototype (not part of the results).
+#!/usr/bin/env python3
+"""Full-document Qwen3 embedding and BM25 fusion with a resumable local vector cache.
 
-Mirrors s18 exactly (standalone dense ranking over the full corpus, same gold
-logic, same skip rules, same text cap) so the row is comparable with the
-Dense MiniLM / Dense BGE-M3 baselines.  Embeddings are cached on disk per
-document so an interrupted run resumes without re-billing.
-
-Env: IAH_BASE_URL (default https://llm.ruciah.com/v1), IAH_API_KEY.
-
-Status: the API attempt on 2026-12-18 returned HTTP 502; no benchmark result was produced.
-This script is retained as an optional prototype and is not required by the pipeline.
-
-Usage:
-  python -I s46_embed_qwen3.py data_splits/eval_main80.json data/pages \
-      results/raw/qwen3_embed_mm_eval
+Run from project/ with IAH_API_KEY in the environment. Use --offline to forbid requests.
+Only test questions and passage text are submitted. No labels or answer slots are sent.
 """
 import argparse
-import base64
-import json
+from collections import defaultdict
+from contextlib import closing, contextmanager
 import os
-import pickle
+from pathlib import Path
+import sqlite3
+import ssl
 import sys
 import time
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import lib_cf as L
-
 import httpx
+import numpy as np
 
-TOPK = 20
-MAX_CHARS = 3500
-CA = os.path.expanduser("~/.config/iah/ca-bundle.crt")
-BATCH = 8
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lib_cf as L
+from reranker_core import gold_indices
+from workshop_common import (CFG, MM, QASPER, RESULTS, WORK, content_id, index, load,
+                             question_id, save, sha256)
 
-
-def hit_metrics(order, gold):
-    h1 = int(any(p in gold for p in order[:1]))
-    h5 = int(any(p in gold for p in order[:5]))
-    mrr = next((1.0 / i for i, p in enumerate(order, 1) if p in gold), 0.0)
-    return h1, h5, mrr
+DENSE = Path("configs/dense_v1.json")
+DEFAULT_URL = "https://llm.ruciah.com/v1"
 
 
-def embed(client, base, model, texts, cache, ckey):
-    """Return list of vectors for `texts`; cached per (doc, text-index)."""
-    todo = [i for i, t in enumerate(texts) if cache.get(f"{ckey}:{i}") is None]
-    for start in range(0, len(todo), BATCH):
-        idx = todo[start:start + BATCH]
-        payload = [texts[i] or " " for i in idx]
-        for attempt in range(4):
-            try:
-                r = client.post(f"{base}/embeddings",
-                                json={"model": model, "input": payload},
-                                timeout=120)
-                r.raise_for_status()
-                data = r.json()["data"]
-                # some gateways return sorted-by-index; map explicitly
-                for item in data:
-                    i = idx[item["index"]]
-                    cache[f"{ckey}:{i}"] = item["embedding"]
-                break
-            except Exception as exc:
-                if attempt == 3:
-                    raise
-                print(f"embed retry {attempt+1}: {exc}", flush=True)
-                time.sleep(3 * (attempt + 1))
-    return [cache[f"{ckey}:{i}"] for i in range(len(texts))]
+@contextmanager
+def open_cache(path, offline):
+    """Read-only replay must neither initialize a missing cache nor change its schema."""
+    if offline:
+        if not path.is_file():
+            raise FileNotFoundError(f"Missing offline embedding cache: {path}")
+        database = path.resolve().as_uri() + "?mode=ro"
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        database = path
+    with closing(sqlite3.connect(database, uri=offline)) as db:
+        if not offline:
+            db.execute("CREATE TABLE IF NOT EXISTS embeddings (k TEXT PRIMARY KEY, v BLOB NOT NULL)")
+        yield db
 
 
-def cosine_top(pages_corpus, vecs, qvec):
-    import math
-    qn = math.sqrt(sum(x * x for x in qvec)) or 1.0
-    scored = []
-    for p, v in zip(pages_corpus, vecs):
-        vn = math.sqrt(sum(x * x for x in v)) or 1.0
-        scored.append((sum(a * b for a, b in zip(v, qvec)) / (vn * qn), p))
-    scored.sort(key=lambda t: -t[0])
-    return [p for _, p in scored]
+def validate(data, count, dims):
+    """The provider may return rows in any order. Fail closed on partial responses."""
+    output = np.empty((count, dims), dtype="<f4")
+    seen = set()
+    for row in data:
+        i = row["index"]
+        if type(i) is not int or not 0 <= i < count or i in seen:
+            raise ValueError("Duplicate or invalid embedding index")
+        vector = np.asarray(row["embedding"], dtype=np.float64)
+        if vector.shape != (dims,) or not np.isfinite(vector).all():
+            raise ValueError("Incorrect shape or non-finite embedding")
+        norm = np.linalg.norm(vector)
+        if not np.isfinite(norm) or norm <= 0:
+            raise ValueError("Invalid embedding norm")
+        output[i] = vector / norm
+        seen.add(i)
+    if len(seen) != count:
+        raise ValueError("Incomplete embedding response")
+    return output
+
+
+def request(client, url, cfg, texts):
+    for attempt in range(5):
+        try:
+            r = client.post(url + "/embeddings", json={"model": cfg["model"], "input": texts})
+            if r.status_code in (400, 413, 422) and len(texts) > 1:
+                k = len(texts) // 2
+                return np.vstack([request(client, url, cfg, texts[:k]),
+                                  request(client, url, cfg, texts[k:])])
+            if r.status_code in (408, 429) or r.status_code >= 500:
+                reason = f"HTTP {r.status_code}"
+            elif not r.is_success:
+                raise RuntimeError(f"Embedding request rejected (HTTP {r.status_code})")
+            else:
+                return validate(r.json()["data"], len(texts), cfg["dimensions"])
+        except httpx.TransportError as exc:
+            reason = type(exc).__name__
+        if attempt == 4:
+            raise RuntimeError(f"Embedding service unavailable ({reason}). Resume from cache.")
+        print(f"Retry {attempt + 1}: {reason}", flush=True)
+        time.sleep(2 ** (attempt + 1))
+
+
+def vectors(db, client, url, cfg, texts, batch):
+    keys = [content_id(url, cfg["model"], cfg["dimensions"], x) for x in texts]
+    by_key = dict(zip(keys, texts))
+    found, todo = {}, []
+    for k in by_key:
+        saved = db.execute("SELECT v FROM embeddings WHERE k=?", (k,)).fetchone()
+        if saved:
+            value = np.frombuffer(saved[0], dtype="<f4")
+            if value.shape != (cfg["dimensions"],) or not np.isclose(np.linalg.norm(value), 1.0):
+                raise ValueError("Invalid cached vector")
+            found[k] = value
+        else:
+            todo.append(k)
+    if todo and client is None:
+        raise ValueError(f"Offline cache is missing {len(todo)} vectors in this document")
+    for i in range(0, len(todo), batch):
+        group = todo[i:i + batch]
+        matrix = request(client, url, cfg, [by_key[k] for k in group])
+        with db:
+            for key, vec in zip(group, matrix):
+                db.execute("INSERT OR IGNORE INTO embeddings VALUES (?, ?)", (key, vec.tobytes()))
+                found[key] = vec
+    return np.stack([found[k] for k in keys])
+
+
+def run(ds, db, client, url, cfg, batch, out, *, ranker=None, decimals=None):
+    stable = ranker is not None
+    if stable != (decimals is not None):
+        raise ValueError("Stable dense and sparse ranking must be selected together")
+    qa = ds == "qasper"
+    path, folder = (QASPER, "data/qasper_pages") if qa else (MM, "data/pages")
+    rows, groups, skipped, inputs = [], defaultdict(list), [], {}
+    for row in load(path)["test"]:
+        groups[row["doc_id"]].append(row)
+    for n, (doc, questions) in enumerate(groups.items(), 1):
+        pages = L.load_pages(folder, doc)
+        corpus = L.corpus_pages(pages, cfg["min_chars"]) if pages else []
+        if not corpus:
+            skipped.extend(question_id(r) for r in questions)
+            continue
+        texts = [cfg["passage_prefix"] + pages[p][:cfg["max_chars"]] for p in corpus]
+        queries = [cfg["query_format"].format(question=r["question"]) for r in questions]
+        inputs[doc] = content_id(corpus, texts, queries)
+        vecs = vectors(db, client, url, cfg, texts + queries, batch)
+        if stable:
+            scores = np.einsum("ik,jk->ij", vecs[len(corpus):], vecs[:len(corpus)],
+                               dtype=np.float64, optimize=False)
+        else:
+            scores = vecs[len(corpus):] @ vecs[:len(corpus)].T
+        for q, sims in zip(questions, scores):
+            if stable:
+                dense = [p for _, p in sorted(zip(sims, corpus),
+                         key=lambda pair: (-round(float(pair[0]), decimals), pair[1]))]
+            else:
+                dense = [corpus[i] for i in np.argsort(-sims, kind="stable")]
+            bm25, _, _ = (ranker or L.retrieve)(pages, q["question"])
+            hybrid = L.rrf_fuse([bm25, dense], cfg["rrf_k0"])
+            gold, _ = gold_indices(pages, q, qa)
+            rows.append({"qid": question_id(q), "doc": doc, "gold": gold,
+                         "qwen_dense": dense[:cfg["top_k"]], "qwen_hybrid": hybrid[:cfg["top_k"]]})
+        if n % 5 == 0 or n == len(groups):
+            print(f"{ds} docs={n}/{len(groups)}, scored={len(rows)}, excluded={len(skipped)}", flush=True)
+    index(rows)
+    if len(rows) != load(CFG)["retrieval"]["sets"][ds]:
+        raise ValueError(f"Incomplete {ds} data, found {len(rows)} eligible questions")
+    result = {"spec_sha256": sha256(DENSE), "split_sha256": sha256(path),
+          "inputs_sha256": content_id(inputs), "deployment": cfg["model"],
+          "revision": None, "excluded": skipped, "rows": rows}
+    if stable:
+        result["numeric_policy"] = {"precision": "float64", "decimals": decimals, "tie": "ascending_unit"}
+    save(out / f"{ds}_dense.json", result, compact=True)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("eval_path")
-    ap.add_argument("pages_dir")
-    ap.add_argument("outdir")
-    ap.add_argument("--model", default="Qwen3-Embedding-8B")
-    ap.add_argument("--splits", default="dev,test")
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--dataset", nargs="+", choices=["mm", "qasper"], default=["mm", "qasper"])
+    ap.add_argument("--batch", type=int, default=24)
+    ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--cache", type=Path, default=WORK / "qwen3.sqlite")
+    ap.add_argument("--out", type=Path, default=RESULTS / "retrieval")
     args = ap.parse_args()
-
-    base = os.environ.get("IAH_BASE_URL", "https://llm.ruciah.com/v1")
-    key = os.environ.get("IAH_API_KEY")
-    if not key:
-        sys.exit("IAH_API_KEY not set")
-    client = httpx.Client(headers={"Authorization": f"Bearer {key}",
-                                   "Content-Type": "application/json"},
-                          verify=CA if os.path.exists(CA) else True)
-
-    os.makedirs(args.outdir, exist_ok=True)
-    cache_path = os.path.join(args.outdir, "embed_cache.pkl")
-    cache = pickle.load(open(cache_path, "rb")) if os.path.exists(cache_path) else {}
-
-    ev = json.load(open(args.eval_path, encoding="utf-8"))
-    rows, agg = [], {}
-    for split in [s for s in args.splits.split(",") if s]:
-        questions = ev.get(split) or ev.get("questions") or []
-        bucket = {"bm25": [], "tfidf_proxy": [], "rrf_tfidf": [],
-                  "dense": [], "rrf_dense": []}
-        rows_split = []
-        for idx, r in enumerate(questions, 1):
-            pages = L.load_pages(args.pages_dir, r["doc_id"])
-            if not pages or not L.corpus_pages(pages):
-                continue
-            if ev.get("strict_evidence"):
-                gold = [int(p) for p in r["evidence_pages"] if int(p) in pages]
-                gold_src = "strict-field"
-            else:
-                gold, gold_src = L.gold_pages_by_answer(
-                    pages, r["answer"], r.get("evidence_pages", []))
-            corpus = L.corpus_pages(pages)
-            ckey = f"{args.pages_dir}:{r['doc_id']}"
-            texts = [pages[p][:MAX_CHARS] for p in corpus]
-            vecs = embed(client, base, args.model, texts, cache, ckey)
-            with open(cache_path, "wb") as f:
-                pickle.dump(cache, f)
-            qvec = embed(client, base, args.model,
-                         [r["question"]], cache, f"{ckey}:q:{idx}")[0]
-            dense = cosine_top(corpus, vecs, qvec)
-            bm, tf, rrf_tfidf = L.retrieve(pages, r["question"])
-            rrf_dense = L.rrf_fuse([bm, dense])
-            orders = {"bm25": bm, "tfidf_proxy": tf, "rrf_tfidf": rrf_tfidf,
-                      "dense": dense, "rrf_dense": rrf_dense}
-            metrics = {name: hit_metrics(order, gold) for name, order in orders.items()}
-            for name in bucket:
-                bucket[name].append(metrics[name])
-            rows_split.append({"split": split,
-                               "dataset": "qasper" if "qasper" in os.path.basename(args.eval_path) else "mmlongbench_doc",
-                               "qid": f"{r['doc_id']}|{r['question'][:40]}",
-                               "gold": gold, "gold_src": gold_src, "metrics": metrics,
-                               "dense_top5": dense[:5], "rrf_dense_top5": rrf_dense[:5]})
-            if idx % 10 == 0:
-                print(f"{split}: {idx}/{len(questions)}", flush=True)
-        agg[split] = {name: {"hit1": round(sum(x[0] for x in v) / max(len(v), 1), 3),
-                             "hit5": round(sum(x[1] for x in v) / max(len(v), 1), 3),
-                             "mrr": round(sum(x[2] for x in v) / max(len(v), 1), 3),
-                             "n": len(v)}
-                      for name, v in bucket.items()}
-        rows.extend(rows_split)
-        print(split, json.dumps(agg[split], ensure_ascii=False), flush=True)
-
-    result = {"model": args.model, "eval_path": args.eval_path,
-              "pages_dir": args.pages_dir, "metrics": agg, "rows": rows,
-              "note": "dense = standalone Qwen3-Embedding cosine ranking over full corpus; mirrors s18"}
-    with open(os.path.join(args.outdir, "dense_rerank.json"), "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False, indent=1)
-    print("written", os.path.join(args.outdir, "dense_rerank.json"))
+    if args.batch < 1 or L.GOLD_BASE_MODE != "strict1":
+        ap.error("Positive batch and GOLD_BASE_MODE=strict1 required")
+    base = os.getenv("IAH_BASE_URL", DEFAULT_URL).rstrip("/")
+    if base != DEFAULT_URL:
+        ap.error("Unexpected IAH_BASE_URL. Use the configured IAH service.")
+    client = None
+    cfg = load(DENSE)
+    if not args.offline:
+        token = os.environ.get("IAH_API_KEY")
+        if not token:
+            ap.error("Set IAH_API_KEY or specify --offline")
+        context = ssl.create_default_context()
+        bundle = Path.home() / ".config/iah/ca-bundle.crt"
+        if bundle.exists():
+            context.load_verify_locations(cafile=str(bundle))
+        client = httpx.Client(headers={"Authorization": f"Bearer {token}"},
+                              timeout=120, verify=context, follow_redirects=False)
+    try:
+        with open_cache(args.cache, args.offline) as db:
+            for ds in args.dataset:
+                run(ds, db, client, base, cfg, args.batch, args.out)
+    finally:
+        if client is not None:
+            client.close()
 
 
 if __name__ == "__main__":

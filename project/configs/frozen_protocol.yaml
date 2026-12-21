@@ -113,3 +113,19 @@ post_freeze_amendments:
       qasper: results/raw/qwen3_reranker_qasper_test1241/
       paired_qasper_comparison: results/raw/qwen3_vs_mixed_q1241_ci.json
     reporting_scope: supplemental_baseline; not_listwise_reranking
+  - id: workshop_reproducibility_v1
+    date: 2026-12-20
+    status: retrospective
+    reason: Correct historical page labels, isolate documents and match training exposure.
+    impact: New isolated results. No changes to course reports, slides, splits or original reader responses.
+    plan: configs/workshop_v1.json
+    amendments: [ascend_execution_v1, data_v1, answer_controls_v1, answer_metrics_v1,
+                 reader_intervention_v1, reader_replication_v1, reader_sensitivity_v1, reader_budget_v1,
+                 trained_reader_v1, slot_study_v1,
+                 candidate_controls_v1, dense_v1, portability_v1, ocr_sensitivity, page_compatibility_v1,
+                 human_review_v1]
+    selection: epoch_2_all_paired_seeds
+    runtime_answer: none
+    historical_inputs: configs/historical_inputs.json
+    release: results/workshop
+    review_status: blank_forms_only

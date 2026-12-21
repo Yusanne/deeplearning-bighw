@@ -9,12 +9,18 @@ supervised dataset.
 Usage:
   python -I train_reranker_pilot_legacy.py <train_pairs.jsonl> <out_model_dir> [epochs]
 """
+import argparse
 import json
 import os
 import sys
 
 
-def main(pairs_path, out_dir, epochs=2):
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+
+
+def main(pairs_path, out_dir, epochs=2, device="npu"):
+    device = runtime_limits.configure_device(device)
     import torch
     from torch.utils.data import DataLoader
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
@@ -28,8 +34,6 @@ def main(pairs_path, out_dir, epochs=2):
         raise SystemExit("no training pairs")
 
     torch.manual_seed(2024201433)
-    torch.set_num_threads(min(8, os.cpu_count() or 1))
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = AutoTokenizer.from_pretrained(model_name)
     net = AutoModelForSequenceClassification.from_pretrained(model_name)
     net.to(device)
@@ -96,4 +100,9 @@ def main(pairs_path, out_dir, epochs=2):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 2)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("pairs_path")
+    parser.add_argument("out_dir")
+    parser.add_argument("epochs", nargs="?", type=int, default=2)
+    parser.add_argument("--device", default="npu")
+    main(**vars(parser.parse_args()))

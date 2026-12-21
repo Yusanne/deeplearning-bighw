@@ -1,0 +1,12 @@
+{
+  "model": "Qwen3-Embedding-8B",
+  "dimensions": 4096,
+  "query_format": "Instruct: Given a question, retrieve passages that answer the question\nQuery: {question}",
+  "passage_prefix": "",
+  "max_chars": 3500,
+  "min_chars": 50,
+  "top_k": 20,
+  "rrf_k0": 60,
+  "metric": "normalized dot product over the full document",
+  "use": "additional test-only baseline, with and without BM25 rank fusion, no model selection"
+}

@@ -1,0 +1,119 @@
+{
+  "slots": {
+    "none": 20537
+  },
+  "questions": 2120,
+  "examples": 20537,
+  "sources": {
+    "qasper": 20306,
+    "mmlongbench_doc": 231
+  },
+  "positives": 3607,
+  "pairs_sha256": "4c3eb0dd1c057b5740975791d587b6c2a30b53556db37e4d23d37c89ab669915",
+  "slot_study": "privileged",
+  "question_schedule_sha256": "2f61cf63e40aa65d2c5c1a795f6a08db50b85071b770704d03424f81f2b3a670",
+  "slots_by_epoch": [
+    {
+      "none": 10211,
+      "gold": 10326
+    },
+    {
+      "none": 10326,
+      "gold": 10211
+    }
+  ],
+  "torch_npu": "2.1.0.rc1",
+  "accelerator": "Ascend910B3",
+  "padding_sha256": "bea8aad0b66ba669a95e9d5045e5650fa8198664fcfb85e64e9a84a8e72d1620",
+  "batch_sha256": [
+    "e5f4c785f0f746f0b5b404d580b0e4dc7ffc34e61033d636f09dd7c1bf1e95e7",
+    "40975946805530b1cf2a1b5d2f19b5aedb584bb06159ac87a9c09a1be9a742ba"
+  ],
+  "base": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "inputs": [
+    "input_ids",
+    "token_type_ids",
+    "attention_mask"
+  ],
+  "pos_weight": 4.6936512337122265,
+  "torch": "2.1.0",
+  "transformers": "4.51.3",
+  "max_chars": 3500,
+  "seed": 2024201435,
+  "gold_mode": "strict1",
+  "runtime_slot": "none",
+  "code_sha256": {
+    "s16_train_formal.py": "09550f4466a7659ecbb72db9cdf05a33366d675c74c8576ba885a6dfeaf063fc",
+    "reranker_core.py": "1708294552bd39532e047db3205c19e2989763289d5b2f44b6b1b7fa4a7d2d6c",
+    "lib_cf.py": "38fb9f5ad3e3e7d286386bb425ada2bc22ad8dc4020b14e79090c07a47782134",
+    "workshop_common.py": "4d8ce409f75fcba113fc795c263c702107420bd594330cee31f604f3a63280aa"
+  },
+  "args": {
+    "pairs": "work/workshop/mixed_train_pairs.jsonl",
+    "gen": null,
+    "manifest": null,
+    "slots": "none",
+    "out": "models/workshop_slot_v1_ascend/privileged/2024201435",
+    "base_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+    "revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+    "epochs": 2,
+    "max_length": 512,
+    "batch_size": 32,
+    "lr": 2e-05,
+    "device": "npu",
+    "threads": 2,
+    "slot_study": "privileged",
+    "seed": 2024201435,
+    "resume": false,
+    "source_filter": "",
+    "max_questions": 0,
+    "expected_rows": 20537,
+    "extra_qasper": 0,
+    "checkpoint_steps": 200,
+    "skip_eval": false,
+    "preflight": false
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.950147,
+      "dev": {
+        "mm_dev": {
+          "n": 17,
+          "hit1": 0.529412,
+          "hit5": 0.882353,
+          "mrr": 0.699346
+        },
+        "qasper_dev": {
+          "n": 20,
+          "hit1": 0.4,
+          "hit5": 0.6,
+          "mrr": 0.502475
+        }
+      },
+      "steps": 643,
+      "sha256": "644dc5ad7002bb80909d74dc8b340f8724138fe3cf970a08d8dc6eb8ed99f51e"
+    },
+    {
+      "epoch": 2,
+      "loss": 0.728334,
+      "dev": {
+        "mm_dev": {
+          "n": 17,
+          "hit1": 0.705882,
+          "hit5": 0.882353,
+          "mrr": 0.789449
+        },
+        "qasper_dev": {
+          "n": 20,
+          "hit1": 0.4,
+          "hit5": 0.6,
+          "mrr": 0.503743
+        }
+      },
+      "steps": 643,
+      "sha256": "acb9e40cf6c2c53c824f64c69d1a558cb752144f18c2f0f5bca3fb51d1498c6f"
+    }
+  ]
+}

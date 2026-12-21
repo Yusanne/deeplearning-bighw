@@ -1,0 +1,28 @@
+{
+  "status": "Exploratory controls after inspecting native split coverage. Hyperparameters are fixed for all questions.",
+  "secondary_evidence": {
+    "primary": "First answerable reference, retain if at least one evidence string maps",
+    "union_same_questions": 1241,
+    "union_later_only": 69,
+    "union_all_eligible": 1310,
+    "mapping": "Apply the frozen S21 substring rule separately to every non-abstaining annotation",
+    "models": ["zero", "mixed", "qasper_only", "qasper_matched", "mixed_strict"]
+  },
+  "candidate_pool": {
+    "full_ranking": "bm25 plus tfidf_proxy vs bm25 plus qwen_dense, reciprocal rank fusion k=60",
+    "reranked": "20 candidates, same model and query in each arm",
+    "models": ["zero", "mixed"],
+    "datasets": ["mm", "qasper"]
+  },
+  "granularity": {
+    "dataset": "qasper",
+    "block_size": 3,
+    "partition": "disjoint blocks starting at paragraph zero, including an incomplete final block",
+    "candidates": "distinct blocks touched by sparse RRF top 20, in order of first occurrence",
+    "unit_gold": "any first-reference gold paragraph in a block",
+    "methods": ["first_occurrence", "max_member", "concatenated"],
+    "members": "all indexed paragraphs in each selected block",
+    "models": ["zero", "mixed"],
+    "note": "Same questions, block candidates and block labels. Concatenation incurs truncation. Max aggregation scores more inputs. Block hits do not imply paragraph hits."
+  }
+}

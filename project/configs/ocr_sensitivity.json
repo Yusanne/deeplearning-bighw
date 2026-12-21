@@ -1,0 +1,12 @@
+{
+  "split": "data_splits/eval_main80.json",
+  "policy": "apply OCR only to PDFs with no eligible native text pages, for all pages regardless of evidence labels",
+  "language": "eng",
+  "traineddata_sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+  "tesseract": "5.3.4",
+  "page_segmentation_mode": 3,
+  "long_edge_pixels": 2200,
+  "corpus_min_chars": 50,
+  "evaluation": "Sensitivity only. Keep the native subset unchanged. Include retrieval failures in the denominator.",
+  "expected_missing": {"dev": 3, "test": 12}
+}

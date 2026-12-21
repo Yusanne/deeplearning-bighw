@@ -1,0 +1,14 @@
+{
+  "status": "Protocol and blank forms only. No human outcomes are imputed.",
+  "source": "results/workshop/answers/validation",
+  "reader": "Qwen/Qwen2.5-7B-Instruct",
+  "arms": ["bm25", "mixed"],
+  "strata": ["01", "10", "11", "00"],
+  "stratification": "First-reference Hit@5 transition from bm25 to mixed, before looking at human judgments",
+  "per_stratum": 30,
+  "selection_seed": "citefaith-human-v1-20261220",
+  "estimand": "Question-weighted paired difference in factual correctness and contextual support across the 657-question cohort",
+  "procedure": "Two independent reviewers see the same sampled answers in independent shuffled orders. Hide method, automatic scores and stratum. Each codes correctness and support separately. A blinded adjudicator resolves disagreements. Preserve undecidables and report conservative score bounds.",
+  "labels": {"Y": "yes", "N": "no", "U": "undecidable", "R": "no substantive answer"},
+  "weighting": "Use population size divided by sample size within each stratum. Weighted Cohen kappa here uses inverse sampling probabilities and nominal agreement, not ordinal disagreement penalties."
+}

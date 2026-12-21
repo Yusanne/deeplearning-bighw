@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """S3: extract per-page text for every downloaded PDF into data/pages/*.json.
 
-Usage: python -I s3_extract_docs.py <documents_dir> <pages_dir>
+Usage: python -I s3_extract_all.py <documents_dir> <pages_dir>
 """
 import json
 import os
@@ -11,6 +11,7 @@ import pymupdf
 
 
 def main(docs_dir, pages_dir):
+    os.makedirs(pages_dir, exist_ok=True)
     ok, poor, fail = 0, 0, []
     for fn in sorted(os.listdir(docs_dir)):
         if not fn.lower().endswith(".pdf"):
@@ -28,7 +29,9 @@ def main(docs_dir, pages_dir):
                 if len(t.strip()) < 50:
                     n_poor += 1
             doc.close()
-            json.dump(pages, open(dest, "w", encoding="utf-8"), ensure_ascii=False)
+            with open(dest + ".part", "w", encoding="utf-8") as f:
+                json.dump(pages, f, ensure_ascii=False)
+            os.replace(dest + ".part", dest)
             ok += 1
             poor += n_poor
             if n_poor > page_count * 0.5:
@@ -38,6 +41,7 @@ def main(docs_dir, pages_dir):
     print(f"extracted={ok} thin_pages_total={poor} fail={len(fail)}")
     if fail:
         print(json.dumps(fail, ensure_ascii=False))
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

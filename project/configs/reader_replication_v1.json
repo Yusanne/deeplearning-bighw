@@ -1,0 +1,12 @@
+{
+  "status": "Exploratory second-reader replication with a different model family",
+  "answer": {
+    "reader": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+  },
+  "cohorts": ["validation", "intervention"],
+  "protocol": "Use the identical label-free requests, original instruction, native chat template, greedy decoding, per-request JSON validation and all-reference scoring. Compare paired effects within each reader. Do not combine the questions across readers.",
+  "primary_contrasts": ["mixed - bm25", "annotated - control"],
+  "missing_data": "Malformed JSON and empty outputs stay in the denominator with zero credit. Show failure counts for each configuration.",
+  "uncertainty": "Re-use document draws across arms and readers, retaining the entire paired sample."
+}

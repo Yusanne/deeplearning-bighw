@@ -15,6 +15,9 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
 
 
@@ -51,7 +54,7 @@ def main():
     ap.add_argument("pages_dir")
     ap.add_argument("baseline_json")
     ap.add_argument("outdir")
-    ap.add_argument("--device", default="cpu")
+    ap.add_argument("--device", default="npu")
     ap.add_argument("--batch-size", type=int, default=64)
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--topk", type=int, default=20)
@@ -60,11 +63,11 @@ def main():
     ap.add_argument("--baseline-method", default="finetuned_gen",
                     help="method key used in baseline_json for paired comparison")
     args = ap.parse_args()
+    runtime_limits.configure_device(args.device)
 
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
-    torch.set_num_threads(min(8, os.cpu_count() or 1))
     checkpoint = args.checkpoint
     if os.path.isdir(checkpoint) and os.path.exists(os.path.join(checkpoint, "config.json")):
         # Also support a plain local HF directory for the zero-shot control.
@@ -76,7 +79,7 @@ def main():
     if os.path.isdir(checkpoint) and not os.path.exists(os.path.join(checkpoint, "config.json")):
         pts = glob.glob(os.path.join(checkpoint, "epoch*.pt"))
         checkpoint = max(pts, key=lambda p: int(re.search(r"epoch(\d+)", p).group(1)))
-        state = torch.load(checkpoint, map_location="cpu")
+        state = torch.load(checkpoint, map_location="cpu", weights_only=True)
         if isinstance(state, dict) and "state_dict" in state:
             state = state["state_dict"]
         net.load_state_dict(state)

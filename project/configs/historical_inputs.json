@@ -1,0 +1,106 @@
+{
+  "source": "b7683e8",
+  "scope": "Optional local result files from the archived experiment, excluded from the release manifest",
+  "files": {
+    "project/results/raw/aq_answers.jsonl": {
+      "sha256": "5f6a2351f2ec3a88886ecd2fbde94b0212c847cbc72eef9fdb8446260c3db46a",
+      "bytes": 203328
+    },
+    "project/results/raw/aq_answers_kimi.jsonl": {
+      "sha256": "044415739cceca9a8adeae44995b0d6d4edd029703ec0fe2d2dfc44be9ce5502",
+      "bytes": 252136
+    },
+    "project/results/raw/aq_answers_v2.jsonl": {
+      "sha256": "902c40e2b2a0622364d50906cba13f7b492dcb1f186d6030f467f6a5ea0a2609",
+      "bytes": 216316
+    },
+    "project/results/raw/aq_answers_v3.jsonl": {
+      "sha256": "0be8a57151e3319bd38fe51d79c37e9f62970c87eec794954d6e63bebf3ba136",
+      "bytes": 140706
+    },
+    "project/results/raw/aq_manifest.jsonl": {
+      "sha256": "0498f13816a4469aa77275ea661e79f61ba2e58260472076d55d0dd9b06f2f3a",
+      "bytes": 7329085
+    },
+    "project/results/raw/finetuned/zeroshot_rerank.json": {
+      "sha256": "28ea46a36e935ec55f1a4f9df0346e9f8a1de4bf9ccb44569fb699865ba6f6a7",
+      "bytes": 26795
+    },
+    "project/results/raw/gen_answers_eval.jsonl": {
+      "sha256": "086c9db51c01b2884f56c0c9b01b4b16a557bb31ba4af559b910e06a57661eaf",
+      "bytes": 25100
+    },
+    "project/results/raw/gen_answers_train.jsonl": {
+      "sha256": "df79b043f1e7c05651daa412ba6551a24b0856540f23b9efa290c7e48f92c1ef",
+      "bytes": 528776
+    },
+    "project/results/raw/gen_manifest.jsonl": {
+      "sha256": "26d0cd9db22bc5710d6edc8d8c11577d16311ceb23c5b3475fe2c6f09cdbd75e",
+      "bytes": 742652
+    },
+    "project/results/raw/gen_manifest_eval.jsonl": {
+      "sha256": "0a9fa4b6a50eb5377b6b37e2b837b8c6ae3954471bb2a62e58bc245485234355",
+      "bytes": 533117
+    },
+    "project/results/raw/gen_manifest_train.jsonl": {
+      "sha256": "33e4254aa087b1bfbe543af0b5883e6c8286cf2bfd6c7368c007a9f7bb1cfd5d",
+      "bytes": 1833082
+    },
+    "project/results/raw/mixed_train_pairs.jsonl": {
+      "sha256": "a6657c6b65104cc964968beb17d6a5b42f942ab83479a06aaa536129af914879",
+      "bytes": 54517460
+    },
+    "project/results/raw/qasper_train_pairs.jsonl": {
+      "sha256": "2faf87256d2f904c56d9239b3db2fd63041699bb93148b299c397a9c8ce40194",
+      "bytes": 51217484
+    },
+    "project/results/raw/train_pairs.jsonl": {
+      "sha256": "dd82af81a94b37d853ce1a934939887bf84934f6ddb94297a7f5b981993a6df4",
+      "bytes": 2122736
+    },
+    "project/results/tables/answer_quality.csv": {
+      "sha256": "2a2915a2ce8ab744436e8b3f520879fc9e9d733712f90f124b222ac3c6dfd1e0",
+      "bytes": 1095
+    },
+    "project/results/tables/answer_quality.md": {
+      "sha256": "a5682b2778860fae833d7194b852b049c371b2da4db8ce6cc834f1db51037254",
+      "bytes": 1519
+    },
+    "project/results/tables/answer_quality_expanded/answer_quality.csv": {
+      "sha256": "7df2e6af7f04be96986a4a7ac1731cb1b7fa254d8192a9161e4bca682b062806",
+      "bytes": 479
+    },
+    "project/results/tables/answer_quality_expanded/answer_quality.md": {
+      "sha256": "ceabdba9e23485ba0c80b184a7b0bce05caa5c7f8963a7219006072d6d21dfc8",
+      "bytes": 727
+    },
+    "project/results/tables/answer_quality_expanded/answer_quality_by_stratum.csv": {
+      "sha256": "495ce94588feb8d4c2514822df697cc782a978b7c03e99731f7418fc478e5a0d",
+      "bytes": 1076
+    },
+    "project/results/tables/answer_quality_recheck/answer_quality.csv": {
+      "sha256": "2a2915a2ce8ab744436e8b3f520879fc9e9d733712f90f124b222ac3c6dfd1e0",
+      "bytes": 1095
+    },
+    "project/results/tables/answer_quality_recheck/answer_quality.md": {
+      "sha256": "a5682b2778860fae833d7194b852b049c371b2da4db8ce6cc834f1db51037254",
+      "bytes": 1519
+    },
+    "project/results/tables/answer_quality_v3_partial/answer_quality.csv": {
+      "sha256": "7a49c57408c6d3dabfeeaa230598ffbf9ff86f70cbbb77058132e44fa2fd7cde",
+      "bytes": 1095
+    },
+    "project/results/tables/answer_quality_v3_partial/answer_quality.md": {
+      "sha256": "e4bf954958fd97f539567a3d04fa54735b60a4bbcd38fece74d7776e4d183d47",
+      "bytes": 1519
+    },
+    "project/results/tables/answer_retrieval_linkage_expanded.csv": {
+      "sha256": "0cf1f8c54b032ed03accc40a503ca1c81de7426e8579870c44d646830a91139a",
+      "bytes": 745
+    },
+    "project/results/tables/answer_retrieval_linkage_expanded.md": {
+      "sha256": "09cbb82c6f37e9c23bc382f57a106a9c077c931edba2f4958e6f35e3d32373dd",
+      "bytes": 900
+    }
+  }
+}

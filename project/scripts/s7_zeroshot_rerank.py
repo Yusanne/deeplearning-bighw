@@ -3,33 +3,24 @@
 Scores RRF top-20 candidates per eval question with two answer slots (oracle-gold / none) and
 reports Hit@1/Hit@5/MRR for BM25 / TF-IDF / RRF / ZeroShot(oracle) / ZeroShot(no-answer).
 
-NOTE: TF-IDF stands in for Dense until the DashScope text-embedding pass is wired in; label
-outputs accordingly (dense_tfidf_proxy).
+This historical script reports the TF-IDF proxy. See S46 for actual Qwen3 embeddings.
 
 Env: RERANK_MODEL (default cross-encoder/ms-marco-MiniLM-L6-v2), HF_ENDPOINT for mirrors.
 Usage: python -I s7_zeroshot_rerank.py <eval_main80.json> <pages_dir> <outdir>
 """
+import argparse
 import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import runtime_limits
+if __name__ == "__main__":
+    runtime_limits.prepare_host()
 import lib_cf as L
+from reranker_core import MAX_CHARS, gold_indices, hit_metrics
 
 TOPK = 20
-MAX_CHARS = 3500
-
-
-def hit_metrics(order, gold):
-    def hit(k):
-        return int(any(p in gold for p in order[:k]))
-    mrr = 0.0
-    for i, p in enumerate(order, 1):
-        if p in gold:
-            mrr = 1.0 / i
-            break
-    return hit(1), hit(5), mrr
-
 
 def eval_qid(ev, split, row):
     """Use the same stable question IDs as the formal evaluator (S17)."""
@@ -38,13 +29,14 @@ def eval_qid(ev, split, row):
     return f"gen_ev::mm::{split}::{row['doc_id']}::{L.norm(row['question'])[:40]}"
 
 
-def main(eval_path, pages_dir, outdir):
+def main(eval_path, pages_dir, outdir, device="npu"):
+    runtime_limits.configure_device(device)
     import torch
     from transformers import AutoModelForSequenceClassification, AutoTokenizer
     model_name = os.environ.get("RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L6-v2")
     tok = AutoTokenizer.from_pretrained(model_name)
     net = AutoModelForSequenceClassification.from_pretrained(model_name)
-    net.eval()
+    net.to(device).eval()
 
     @torch.no_grad()
     def score(pairs):
@@ -52,9 +44,9 @@ def main(eval_path, pages_dir, outdir):
         B = 16
         for i in range(0, len(pairs), B):
             batch = tok(pairs[i:i + B], padding=True, truncation=True, max_length=512,
-                        return_tensors="pt")
+                        return_tensors="pt").to(device)
             logits = net(**batch).logits.squeeze(-1)
-            out.extend(torch.sigmoid(logits).tolist())
+            out.extend(torch.sigmoid(logits).cpu().tolist())
         return out
 
     ev = json.load(open(eval_path, encoding="utf-8"))
@@ -72,11 +64,7 @@ def main(eval_path, pages_dir, outdir):
                 skipped += 1
                 continue
             corpus = L.corpus_pages(pages)
-            if ev.get("strict_evidence"):
-                gold = [int(p) for p in r["evidence_pages"] if int(p) in pages]
-                src = "strict-field"
-            else:
-                gold, src = L.gold_pages_by_answer(pages, r["answer"], r["evidence_pages"])
+            gold, src = gold_indices(pages, r, ev.get("strict_evidence"))
             bm, tf, rrf = L.retrieve(pages, r["question"])
             cand = rrf[:TOPK]
             q_oracle = f"Question: {r['question']}\nAnswer: {r['answer']}"
@@ -104,7 +92,7 @@ def main(eval_path, pages_dir, outdir):
         if "questions" in ev and "dev" not in ev:
             break
     os.makedirs(outdir, exist_ok=True)
-    json.dump({"model": model_name, "note": "tfidf = dense proxy until embedding API wired",
+    json.dump({"model": model_name, "device": device, "note": "TF-IDF proxy only. See S46 for embeddings.",
                "metrics": agg, "rows": rows},
               open(os.path.join(outdir, "zeroshot_rerank.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
@@ -112,4 +100,9 @@ def main(eval_path, pages_dir, outdir):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2], sys.argv[3])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("eval_path")
+    parser.add_argument("pages_dir")
+    parser.add_argument("outdir")
+    parser.add_argument("--device", default="npu")
+    main(**vars(parser.parse_args()))

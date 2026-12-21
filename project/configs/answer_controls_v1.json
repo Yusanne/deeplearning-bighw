@@ -1,0 +1,20 @@
+{
+  "status": "Exploratory within-question control, specified before the additional reader runs",
+  "cohort": "workshop_v1.answer",
+  "cells": {
+    "bm25": ["bm25", "bm25"],
+    "bm25_by_mixed": ["bm25", "mixed"],
+    "mixed_by_bm25": ["mixed", "bm25"],
+    "mixed": ["mixed", "mixed"]
+  },
+  "axes": ["chosen paragraph set", "presentation order"],
+  "rescoring": "Use historical mixed epoch 2, none slot, to order the frozen BM25 top five, including members outside RRF@20. Break ties by BM25 order.",
+  "estimands": {
+    "membership": "0.5 * ((mixed_by_bm25 - bm25) + (mixed - bm25_by_mixed))",
+    "order": "0.5 * ((bm25_by_mixed - bm25) + (mixed - mixed_by_bm25))",
+    "interaction": "mixed - mixed_by_bm25 - bm25_by_mixed + bm25"
+  },
+  "limits": "Membership changes can also change context length. Order-only contrasts preserve the exact paragraph multiset and truncation. Attribution is relative to the two chosen policies and this reader.",
+  "other_orders": ["zero", "qwen3"],
+  "reuse": "Generate each byte-identical question and context once within a run. Join a score back to every assigned question and method. Preserve clustering by paper."
+}

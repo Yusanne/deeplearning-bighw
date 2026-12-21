@@ -1,34 +1,20 @@
 #!/usr/bin/env python3
-"""Build a read-only reproducibility manifest for the published result artifacts.
+"""Build or check a portable release manifest from the actual files on disk.
 
-Scope: every file under ``project/results/`` (tracked or local-only), excluding
-the two manifest outputs themselves.  For each file the manifest records size,
-SHA-256, git blob id, category, generating script and — only where it can be
-stated without guessing — the exact command that produced it.
-
-Hash rule: tracked files are hashed over the committed git blob, so the value
-does not depend on ``core.autocrlf`` or on the checkout platform.  Files that
-are not in git (``project/results/tables/`` is git-ignored) are hashed from the
-working tree and flagged ``local_only``.
-
-Nothing under ``project/results/`` is modified; only the two manifest files are
-written.
-
-Usage (from ``project/``):
-  python scripts/zhang_build_artifact_manifest.py
-  python scripts/zhang_build_artifact_manifest.py --check
-  python scripts/zhang_build_artifact_manifest.py --git "D:/Git/cmd/git.exe"
+The manifest can be checked without Git. To verify optional archived inputs as
+well, use --check-local. Run from project/ with --check for read-only validation.
 """
 import argparse
 import ast
 import fnmatch
 import hashlib
 import json
-import subprocess
-import sys
+import re
+from functools import lru_cache
 from collections import Counter
-from datetime import datetime
 from pathlib import Path
+import tempfile
+import zipfile
 
 REPO = Path(__file__).resolve().parents[2]
 PROJECT = REPO / "project"
@@ -36,7 +22,7 @@ SCOPE = PROJECT / "results"
 DEFAULT_OUTDIR = SCOPE / "reproducibility"
 MANIFEST_JSON = "artifact_manifest.json"
 MANIFEST_MD = "artifact_manifest.md"
-SCHEMA = "citefaith-artifact-manifest/1"
+SCHEMA = "citefaith-artifact-manifest/2"
 
 CATEGORY_LABELS = {
     "final_table": "报告用最终表",
@@ -49,6 +35,7 @@ CATEGORY_LABELS = {
     "result_json": "评测与统计 JSON",
     "review_worksheet": "人工复核工作表",
     "note": "说明性 Markdown",
+    "viewer": "交互式结果浏览器",
     "log": "运行日志",
     "other": "其他",
 }
@@ -67,6 +54,15 @@ REVIEW_WORKSHEETS = {
     "results/raw/review_task_zhang.xlsx",
 }
 
+# Only these two unchanged, empty legacy templates belong in a replay ZIP.
+TEMPLATES = {
+    "project/results/raw/review_task_pan.xlsx": "77076533be129a280cda1e6c21f560f1401574922c4a260a2d4d9fdc0ee8e926",
+    "project/results/raw/review_task_zhang.xlsx": "5eea00a268be2a451b1cbe55ce4636858a8f997065bf471a5db8c3cd03626b58",
+}
+SECRET_MARKER = re.compile(
+    rb"\bsk-(?:iah-|proj-)?[A-Za-z0-9_-]{25,}|-----BEGIN (?:OPENSSH |RSA |EC |DSA )?PRIVATE KEY-----"
+    rb"|\bBearer\s+[A-Za-z0-9_.-]{30,}|\bapi[_-]?key[\"']?\s*[:=]\s*[\"'][A-Za-z0-9_.-]{25,}", re.I)
+
 SCORING_TABLE_PREFIXES = ("answer_quality", "answer_retrieval_linkage",
                           "answer_sentence_visibility", "answer_evidence_visibility",
                           "qwen3_e2e", "unanswerable_risk")
@@ -75,6 +71,19 @@ SCORING_TABLE_PREFIXES = ("answer_quality", "answer_retrieval_linkage",
 def categorize(rel):
     """rel is project-relative and uses forward slashes."""
     name = rel.rsplit("/", 1)[-1]
+    if rel.startswith("results/workshop/"):
+        if name == "index.html":
+            return "viewer"
+        if name.endswith(".csv"):
+            return "scoring_table"
+        if name in ("assignments.jsonl", "design.json", "generation.json", "saved_run.json"):
+            return "manifest"
+        if name == "saved_prefix.jsonl":
+            return "answer_stream"
+        if name == "scores.json" or name.endswith("_pool.json"):
+            return "per_question"
+        if name.endswith("_summary.md") or name == "metrics.md":
+            return "scoring_table"
     if rel in PER_QUESTION:
         return "per_question"
     if rel in REVIEW_WORKSHEETS:
@@ -119,7 +128,117 @@ S38 = "scripts/s38_answer_retrieval_linkage.py"
 S48 = "scripts/s48_answer_sentence_visibility.py"
 S51 = "scripts/s51_qwen3_e2e_paired_analysis.py"
 
-RULES = [
+WORKSHOP_RULES = [
+    rule("results/workshop/restart/saved_*", "scripts/workshop_generate.py", offline="no",
+         requires=("reader", "ascend", "label_free_manifest"),
+         note="仅用于检查相同请求的输出变化。中断运行的前缀不参加评分。"),
+    rule("results/workshop/restart/*", "scripts/workshop_restart.py",
+         "python -I scripts/workshop_restart.py", VERIFIED, "yes"),
+    rule("results/workshop/budget/*", "scripts/workshop_budget.py",
+         "python -I scripts/workshop_budget.py summarize", VERIFIED, "yes"),
+    *[rule("results/workshop/answers/budget/" + name, "scripts/workshop_budget.py",
+           "python -I scripts/workshop_budget.py prepare", "workshop", "no", ("datasets",))
+      for name in ("assignments.jsonl", "design.json")],
+    *[rule("results/workshop/" + group + "/budget/scores.json", "scripts/workshop_budget.py",
+           "python -I scripts/workshop_budget.py score", "workshop", "no", ("official_test",))
+      for group in ("answers", "replication")],
+    rule("results/workshop/sensitivity/*", "scripts/workshop_sensitivity.py",
+         "python -I scripts/workshop_sensitivity.py", VERIFIED, "yes"),
+    rule("results/workshop/index.html", "scripts/workshop_dashboard.py",
+         "python -I scripts/workshop_dashboard.py", VERIFIED, "yes"),
+    rule("results/workshop/scoring/answer_quality.*", S36,
+         "python -I scripts/s36_score_answer_quality.py results/reproducibility/aq_fixed_kimi/aq_manifest.jsonl "
+         "results/reproducibility/aq_fixed_kimi/aq_answers_kimi_cached.jsonl results/workshop/scoring --single-integer",
+         VERIFIED, "yes"),
+    rule("results/workshop/human/design.json", "scripts/workshop_human.py",
+         "python -I scripts/workshop_human.py sample", VERIFIED, "yes",
+         note="仅重新生成分层抽样设计。独立评审的填写和裁决结果不进公开清单。"),
+    rule("results/workshop/portability/stable/controls/*", "scripts/workshop_controls.py",
+         "bash scripts/workshop_ascend.sh controls --stable", "workshop", "no", ("datasets", "models", "ascend")),
+    *[rule("results/workshop/portability/" + name, "scripts/workshop_portability.py",
+           "python -I scripts/workshop_portability.py dense", "workshop", "no",
+           ("datasets", "cached_vectors", "numpy_1.26.4"))
+      for name in ("*_numpy126_dense.json", "stable/*_dense.json")],
+    rule("results/workshop/portability/*_numpy126_pool.json", "scripts/workshop_portability.py",
+         "python -I scripts/workshop_portability.py numpy126", "workshop", "no", ("datasets", "numpy_1.26.4")),
+    rule("results/workshop/portability/stable/*_pool.json", "scripts/workshop_portability.py",
+         "python -I scripts/workshop_portability.py stable", "workshop", "no", ("datasets", "ocr_pages")),
+    rule("results/workshop/portability/stable/*", "scripts/workshop_retrieval.py",
+         "bash scripts/workshop_ascend.sh rank --out results/workshop/portability/stable",
+         "workshop", "no", ("datasets", "models", "ascend")),
+    rule("results/workshop/portability/*", "scripts/workshop_portability.py",
+         "python -I scripts/workshop_portability.py summarize", VERIFIED, "yes"),
+    rule("results/workshop/slots/training/*", "scripts/workshop_train.py",
+         "bash scripts/workshop_ascend.sh train --slot-study", "workshop", "no", ("training_streams", "ascend")),
+    *[rule("results/workshop/slots/" + name, "scripts/workshop_slots.py",
+           "python -I scripts/workshop_slots.py", VERIFIED, "yes") for name in ("metrics.md", "summary.json")],
+    rule("results/workshop/slots/*.json", "scripts/workshop_retrieval.py",
+         "bash scripts/workshop_ascend.sh rank --slot-study", "workshop", "no", ("datasets", "models", "ascend")),
+    *[rule("results/workshop/replication/*/" + name, "scripts/workshop_generate.py",
+           offline="no", requires=("reader", "ascend", "label_free_manifest"))
+      for name in ("predictions.jsonl", "generation.json")],
+    rule("results/workshop/replication/*/scores.json", "scripts/workshop_replication.py",
+         "python -I scripts/workshop_replication.py --score", "workshop", "no", ("official_test",)),
+    rule("results/workshop/replication/*", "scripts/workshop_replication.py",
+         "python -I scripts/workshop_replication.py", VERIFIED, "yes"),
+    rule("results/raw/ablation_a2_a3_a6/s51_replacement_gate.*",
+         "scripts/s51_replacement_validity_gate.py",
+         "python -I scripts/s51_replacement_validity_gate.py results/review/a3_input_validity_audit.json "
+         "results/raw/ablation_a2_a3_a6/s51_replacement_gate.json", VERIFIED, "yes"),
+    rule("results/workshop/data/qasper_evidence.json", "scripts/workshop_evidence.py",
+         "python -I scripts/workshop_evidence.py", "workshop", "no", ("official_test",)),
+    rule("results/workshop/data/historical_labels.json", "scripts/workshop_data.py",
+         "python -I scripts/workshop_data.py --historical results/raw/train_pairs.jsonl",
+         "workshop", "no", ("archived_page_pairs", "datasets")),
+    rule("results/workshop/data/*", "scripts/workshop_data.py",
+         "python -I scripts/workshop_data.py", "workshop", "no", ("datasets",)),
+    rule("results/workshop/retrieval/ocr_provenance.json", "scripts/workshop_ocr.py",
+         "python -I scripts/workshop_ocr.py", "workshop", "no", ("pdfs", "tesseract")),
+    rule("results/workshop/retrieval/*_dense.json", "scripts/s46_embed_qwen3.py",
+         "python -I scripts/s46_embed_qwen3.py", "workshop", "no", ("datasets", "IAH_or_vector_cache")),
+    rule("results/workshop/retrieval/*_pool.json", "scripts/workshop_retrieval.py",
+         "python -I scripts/workshop_retrieval.py prepare", "workshop", "no", ("datasets", "ocr_pages")),
+    rule("results/workshop/retrieval/*_summary.*", "scripts/workshop_tables.py",
+         "python -I scripts/workshop_tables.py", VERIFIED, "yes"),
+    rule("results/workshop/retrieval/training/*", "scripts/workshop_train.py",
+         "bash scripts/workshop_ascend.sh train", "workshop", "no", ("training_streams", "base_model", "ascend"),
+         "训练记录由 workshop_retrieval.py predict 核对权重后复制到发布目录。"),
+    rule("results/workshop/retrieval/*.json", "scripts/workshop_retrieval.py",
+         "bash scripts/workshop_ascend.sh rank", "workshop", "no", ("datasets", "models", "ascend")),
+    rule("results/workshop/controls/*_summary.*", "scripts/workshop_controls.py",
+         "python -I scripts/workshop_controls.py summarize", VERIFIED, "yes"),
+    rule("results/workshop/controls/*.json", "scripts/workshop_controls.py",
+         "bash scripts/workshop_ascend.sh controls", "workshop", "no", ("datasets", "models", "ascend")),
+    rule("results/workshop/answers/*/predictions.jsonl", "scripts/workshop_generate.py",
+         offline="no", requires=("ascend", "reader", "label_free_manifest")),
+    rule("results/workshop/answers/*/generation.json", "scripts/workshop_generate.py",
+         offline="no", requires=("ascend", "reader", "label_free_manifest")),
+    *[rule("results/workshop/answers/trained/" + name, "scripts/workshop_trained_reader.py",
+           "python -I scripts/workshop_trained_reader.py summarize", VERIFIED, "yes")
+      for name in ("metrics.md", "summary.json")],
+    rule("results/workshop/answers/trained/scores.json", "scripts/workshop_trained_reader.py",
+         "python -I scripts/workshop_trained_reader.py score", "workshop", "no", ("official_test",)),
+    rule("results/workshop/answers/trained/*", "scripts/workshop_trained_reader.py",
+         "python -I scripts/workshop_trained_reader.py prepare", "workshop", "no", ("datasets", "ocr_pages")),
+    rule("results/workshop/answers/intervention/summary.json", "scripts/workshop_intervention.py",
+         "python -I scripts/workshop_intervention.py summarize", VERIFIED, "yes"),
+    rule("results/workshop/answers/intervention/metrics.md", "scripts/workshop_intervention.py",
+         "python -I scripts/workshop_intervention.py summarize", VERIFIED, "yes"),
+    rule("results/workshop/answers/intervention/scores.json", "scripts/workshop_intervention.py",
+         "python -I scripts/workshop_intervention.py score", "workshop", "no", ("official_test",)),
+    rule("results/workshop/answers/intervention/*", "scripts/workshop_intervention.py",
+         "python -I scripts/workshop_intervention.py prepare", "workshop", "no", ("official_test",)),
+    rule("results/workshop/answers/*/summary.json", "scripts/workshop_answers.py",
+         "python -I scripts/workshop_answers.py", VERIFIED, "yes"),
+    rule("results/workshop/answers/*/metrics.md", "scripts/workshop_answers.py",
+         "python -I scripts/workshop_answers.py", VERIFIED, "yes"),
+    rule("results/workshop/answers/*/scores.json", "scripts/workshop_answers.py",
+         "python -I scripts/workshop_answers.py --score", "workshop", "no", ("official_test",)),
+    rule("results/workshop/answers/validation/*", "scripts/workshop_reader_inputs.py",
+         "bash scripts/workshop_ascend.sh inputs", "workshop", "no", ("datasets", "archived_weights", "ascend")),
+]
+
+RULES = WORKSHOP_RULES + [
     # --- artifacts whose regeneration was re-run and compared in this phase ---
     rule("results/reproducibility/aq_fixed_kimi/answer_quality.*", S36,
          "python scripts/s36_score_answer_quality.py "
@@ -469,6 +588,7 @@ def lookup(rel):
     return None
 
 
+@lru_cache(maxsize=None)
 def docstring_usage(generator):
     """Best-effort extraction of the documented usage block of a script."""
     if not generator:
@@ -493,275 +613,199 @@ def docstring_usage(generator):
     return None
 
 
-def run_git(git, args, cwd=REPO):
-    try:
-        proc = subprocess.run([git] + args, cwd=str(cwd), capture_output=True)
-    except OSError as exc:
-        return 127, b"", str(exc).encode()
-    return proc.returncode, proc.stdout, proc.stderr
-
-
-def git_info(git):
-    info = {"available": False, "version": None, "head": None, "head_subject": None,
-            "dirty": None, "dirty_paths": []}
-    code, out, _ = run_git(git, ["--version"])
-    if code != 0:
-        return info
-    info["available"] = True
-    info["version"] = out.decode(errors="replace").strip()
-    code, out, _ = run_git(git, ["rev-parse", "HEAD"])
-    if code == 0:
-        info["head"] = out.decode().strip()
-    code, out, _ = run_git(git, ["log", "-1", "--pretty=%s"])
-    if code == 0:
-        info["head_subject"] = out.decode(errors="replace").strip()
-    code, out, _ = run_git(git, ["status", "--porcelain"])
-    if code == 0:
-        paths = [line[3:].strip() for line in out.decode(errors="replace").splitlines() if line.strip()]
-        info["dirty"] = bool(paths)
-        info["dirty_paths"] = sorted(paths)
-    return info
-
-
-def tracked_blobs(git):
-    code, out, err = run_git(git, ["ls-tree", "-r", "HEAD", "--", "project/results"])
-    if code != 0:
-        raise RuntimeError("git ls-tree 失败（可用 --git 指定可用的 git 可执行文件）："
-                           + err.decode(errors="replace"))
-    blobs = {}
-    for line in out.decode(errors="replace").splitlines():
-        if not line.strip():
-            continue
-        meta, path = line.split("\t", 1)
-        parts = meta.split()
-        if len(parts) >= 3 and parts[1] == "blob":
-            blobs[path.strip()] = parts[2]
-    return blobs
-
-
-def blob_contents(git, oids):
-    if not oids:
-        return {}
-    payload = ("\n".join(oids) + "\n").encode()
-    proc = subprocess.run([git, "cat-file", "--batch"], cwd=str(REPO), input=payload,
-                          capture_output=True)
-    if proc.returncode != 0:
-        raise RuntimeError("git cat-file --batch failed: "
-                           + proc.stderr.decode(errors="replace"))
-    out = proc.stdout
-    contents = {}
-    position = 0
-    for oid in oids:
-        newline = out.index(b"\n", position)
-        header = out[position:newline].decode().split()
-        if len(header) < 3 or header[1] != "blob":
-            raise RuntimeError(f"unexpected cat-file header for {oid}: {header}")
-        size = int(header[2])
-        start = newline + 1
-        contents[oid] = out[start:start + size]
-        position = start + size + 1
-    return contents
-
-
 def sha256_hex(data):
     return hashlib.sha256(data).hexdigest()
 
 
 def iter_scope_files(outdir):
+    outputs = {(folder / name).resolve() for folder in (DEFAULT_OUTDIR, Path(outdir))
+               for name in (MANIFEST_JSON, MANIFEST_MD)}
     for path in sorted(SCOPE.rglob("*")):
-        if not path.is_file():
+        relative = path.relative_to(SCOPE)
+        if not path.is_file() or path.resolve() in outputs:
             continue
-        if path.parent == outdir and path.name in {MANIFEST_JSON, MANIFEST_MD}:
+        if (relative.parts[0] == "tables" or
+                relative.parts[:2] in (("raw", "finetuned"), ("raw", "longdocurl_check")) or
+                (relative.parent.as_posix() == "raw" and path.suffix == ".jsonl")):
             continue
+        if path.is_symlink():
+            raise ValueError(f"Result symlinks cannot be exported: {relative}")
         yield path
 
 
-def collect_entries(git="git", outdir=DEFAULT_OUTDIR):
-    info = git_info(git)
-    if not info["available"]:
-        raise RuntimeError("git 不可用，无法按 blob 计算哈希；请用 --git 指定可用的 git 可执行文件。")
-    blobs = tracked_blobs(git)
-    wanted = {}
-    for path in iter_scope_files(outdir):
-        repo_rel = path.relative_to(REPO).as_posix()
-        oid = blobs.get(repo_rel)
-        if oid:
-            wanted.setdefault(oid, []).append(path)
-    contents = blob_contents(git, list(wanted)) if wanted else {}
+def file_record(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(2**20), b""):
+            digest.update(block)
+    return {"path": path.relative_to(REPO).as_posix(), "sha256": digest.hexdigest(), "bytes": path.stat().st_size}
 
+
+def build_payload(git=None, outdir=DEFAULT_OUTDIR):
+    # Keep the legacy positional argument so callers can upgrade without Git.
     entries = []
     for path in iter_scope_files(outdir):
-        repo_rel = path.relative_to(REPO).as_posix()
-        project_rel = path.relative_to(PROJECT).as_posix()
-        oid = blobs.get(repo_rel)
-        if oid:
-            data = contents[oid]
-            hash_source = "git_blob"
-        else:
-            data = path.read_bytes()
-            hash_source = "worktree"
-        worktree_data = path.read_bytes() if hash_source == "git_blob" else None
-        entry = {
-            "path": repo_rel,
-            "category": categorize(project_rel),
-            "tracked": bool(oid),
-            "hash_source": hash_source,
-            "sha256": sha256_hex(data),
-            "bytes": len(data),
-            "git_blob_oid": oid,
-            "worktree_sha256": None,
-            "worktree_bytes": None,
-        }
-        if worktree_data is not None and worktree_data != data:
-            entry["worktree_sha256"] = sha256_hex(worktree_data)
-            entry["worktree_bytes"] = len(worktree_data)
-        item = lookup(project_rel)
-        entry["generator"] = item["generator"] if item else None
-        entry["command"] = item["command"] if item else None
-        entry["command_source"] = item["command_source"] if item else None
-        entry["reproducible_offline"] = item["offline"] if item else "unverified"
-        entry["requires"] = item["requires"] if item else []
-        entry["note"] = item["note"] if item else "未登记生成脚本。"
-        entry["usage"] = docstring_usage(entry["generator"])
+        rel = path.relative_to(PROJECT).as_posix()
+        item = lookup(rel) or rule(rel, note="未登记生成脚本。")
+        entry = file_record(path)
+        entry.update(category=categorize(rel), generator=item["generator"],
+                     command=item["command"], command_source=item["command_source"],
+                     reproducible_offline=item["offline"], requires=item["requires"],
+                     note=item["note"], usage=docstring_usage(item["generator"]))
         entries.append(entry)
-    return entries, info
-
-
-def build_payload(git="git", outdir=DEFAULT_OUTDIR):
-    entries, info = collect_entries(git, outdir)
-    self_paths = set()
-    for name in (MANIFEST_JSON, MANIFEST_MD):
-        try:
-            self_paths.add((Path(outdir) / name).resolve().relative_to(REPO).as_posix())
-        except ValueError:
-            pass
-    if info["dirty_paths"]:
-        excluded = sorted(path for path in info["dirty_paths"] if path in self_paths)
-        info["dirty_paths"] = [path for path in info["dirty_paths"] if path not in self_paths]
-        info["dirty"] = bool(info["dirty_paths"])
-        info["self_paths_excluded_from_dirty_check"] = excluded
-    by_category = Counter(entry["category"] for entry in entries)
-    payload = {
-        "schema": SCHEMA,
-        "generated_at": datetime.now().astimezone().isoformat(timespec="seconds"),
-        "generated_by": "scripts/zhang_build_artifact_manifest.py",
-        "scope": "project/results/**（不含本清单自身）",
-        "hash_rule": "已入库文件按 git blob 内容计算 SHA-256；未入库文件按工作区字节计算并标记 local_only。",
-        "command_rule": "command 仅在已离线重算核对，或脚本默认值/docstring/工件自身记录了完整参数时填写；"
-                        "否则为 null，并在 note 中说明原因。",
-        "git": info,
-        "python": sys.version.split()[0],
-        "counts": {
-            "total": len(entries),
-            "tracked": sum(1 for e in entries if e["tracked"]),
-            "local_only": sum(1 for e in entries if not e["tracked"]),
-            "with_generator": sum(1 for e in entries if e["generator"]),
-            "with_command": sum(1 for e in entries if e["command"]),
-            "verified_offline": sum(1 for e in entries if e["command_source"] == VERIFIED),
-            "by_category": dict(sorted(by_category.items())),
-        },
-        "artifacts": entries,
-    }
-    return payload
+    sources = sorted(p for pattern in ("scripts/*.py", "scripts/*.sh", "configs/*.json", "configs/*.yaml",
+                                        "configs/provenance/*.txt", "requirements*.txt", "data_splits/*.json",
+                                        "tests/*.py", "README.md", "WORKSHOP.md", "HUMAN_REVIEW.md",
+                                        "MODELARTS_STEPS.md", "scripts/README.md", "archive/course_20261218/**/*.md",
+                                        "archive/week1_pilot/data/doc_list.json", "archive/week1_pilot/data/samples.json",
+                                        "archive/week1_pilot/data/selected20.json", "archive/week1_pilot/results/worlds/cfw1_*.json")
+                     for p in PROJECT.glob(pattern))
+    return {"schema": SCHEMA, "generated_by": "scripts/zhang_build_artifact_manifest.py",
+            "scope": "project/results 中可发布的结果文件，排除清单本身及本地缓存",
+            "hash_rule": "按工作目录文件的实际字节计算 SHA-256，包含尚未提交的修改。",
+            "counts": {"total": len(entries), "source_files": len(sources),
+                       "with_generator": sum(bool(e["generator"]) for e in entries),
+                       "with_command": sum(bool(e["command"]) for e in entries),
+                       "verified_offline": sum(e["command_source"] == VERIFIED for e in entries),
+                       "by_category": dict(sorted(Counter(e["category"] for e in entries).items()))},
+            "source_files": [file_record(p) for p in sources], "artifacts": entries}
 
 
 def diff_payloads(old, new):
     problems = []
-    old_map = {e["path"]: e for e in old.get("artifacts", [])}
-    new_map = {e["path"]: e for e in new.get("artifacts", [])}
-    for path in sorted(set(old_map) - set(new_map)):
-        problems.append(f"missing now: {path}")
-    for path in sorted(set(new_map) - set(old_map)):
-        problems.append(f"new file: {path}")
-    for path in sorted(set(old_map) & set(new_map)):
-        before, after = old_map[path], new_map[path]
-        for field in ("sha256", "bytes", "git_blob_oid", "category", "tracked"):
-            if before.get(field) != after.get(field):
-                problems.append(f"changed {field}: {path} ({before.get(field)} -> {after.get(field)})")
+    for key in ("schema", "generated_by", "scope", "hash_rule", "counts"):
+        if old.get(key) != new.get(key):
+            problems.append(f"changed manifest field: {key}")
+    for group in ("artifacts", "source_files"):
+        before, after = [{e["path"]: e for e in data.get(group, [])} for data in (old, new)]
+        if len(before) != len(old.get(group, [])) or len(after) != len(new.get(group, [])):
+            problems.append(f"duplicate paths in {group}")
+        for path in sorted(before.keys() - after.keys()):
+            problems.append(f"missing now: {path}")
+        for path in sorted(after.keys() - before.keys()):
+            problems.append(f"new file: {path}")
+        for path in sorted(before.keys() & after.keys()):
+            for field in sorted(before[path].keys() | after[path].keys()):
+                if before[path].get(field) != after[path].get(field):
+                    problems.append(f"changed {field}: {path}")
+    return problems
+
+
+def check_local():
+    problems = []
+    spec = json.loads((PROJECT / "configs/historical_inputs.json").read_text(encoding="utf-8"))
+    for name, expected in spec["files"].items():
+        path = REPO / name
+        if not path.is_file():
+            problems.append(f"missing archived input: {name}")
+        elif file_record(path) != dict(path=name, **expected):
+            problems.append(f"changed archived input: {name}")
     return problems
 
 
 def render_markdown(payload):
-    git = payload["git"]
     counts = payload["counts"]
-    lines = [
-        "# 结果工件可复现清单", "",
-        f"- 生成时间：{payload['generated_at']}",
-        f"- 生成脚本：`{payload['generated_by']}`",
-        f"- 代码提交：`{git['head']}`（{git['head_subject']}）",
-        f"- git：{git['version']}",
-        f"- python：{payload['python']}",
-        f"- 工作区状态：{'clean' if git['dirty'] is False else ('dirty' if git['dirty'] else '未知')}"
-        f"（{len(git['dirty_paths'])} 个路径；本清单自身不计入）",
-        f"- 范围：{payload['scope']}，共 {counts['total']} 个文件"
-        f"（已入库 {counts['tracked']}，仅本地 {counts['local_only']}）",
-        f"- 哈希口径：{payload['hash_rule']}",
-        f"- 命令口径：{payload['command_rule']}",
-        "- 本清单自身在生成之后的提交中入库，不改变任何工件内容。", "",
-        "## 汇总", "",
-        "| 类别 | 文件数 | 已入库 | 仅本地 | 有生成脚本 | 有可执行命令 |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
-    ]
+    lines = ["# 可复现结果清单", "",
+             f"包含 {counts['total']} 个结果文件和 {counts['source_files']} 个源码、配置、说明、测试及数据文件。",
+             payload["hash_rule"], "在 project 目录运行 `python -I scripts/zhang_build_artifact_manifest.py --check`。"
+             "完整路径与源码校验值见同目录的 JSON 文件。忽略的原始训练流和历史缓存由 "
+             "`configs/historical_inputs.json` 单列，有这些本地文件时可加 `--check-local`。",
+             "", "离线可复算表示能用仓库缓存重新计算对应派生表。重新训练或调用阅读器仍需相应数据与算力。",
+             "", "| 类别 | 数量 | 有生成脚本 | 有命令 |", "|---|---:|---:|---:|"]
     for category, total in counts["by_category"].items():
         subset = [e for e in payload["artifacts"] if e["category"] == category]
-        lines.append(
-            f"| {CATEGORY_LABELS.get(category, category)} | {total} | "
-            f"{sum(1 for e in subset if e['tracked'])} | {sum(1 for e in subset if not e['tracked'])} | "
-            f"{sum(1 for e in subset if e['generator'])} | {sum(1 for e in subset if e['command'])} |")
-    lines += ["", f"其中 {counts['verified_offline']} 个文件的生成命令已在本阶段离线重算并逐字节核对。", ""]
-
+        lines.append(f"| {CATEGORY_LABELS.get(category, category)} | {total} | "
+                     f"{sum(bool(e['generator']) for e in subset)} | {sum(bool(e['command']) for e in subset)} |")
     for category in counts["by_category"]:
-        subset = [e for e in payload["artifacts"] if e["category"] == category]
-        lines += [f"## {CATEGORY_LABELS.get(category, category)}（{len(subset)}）", "",
-                  "| 路径 | 字节 | SHA-256 | 生成脚本 | 生成命令 | 离线可重算 | 说明 |",
-                  "| --- | ---: | --- | --- | --- | --- | --- |"]
-        for entry in subset:
-            command = entry["command"] or "—"
-            if entry["usage"] and not entry["command"]:
-                command = f"（docstring）{entry['usage']}"
-            note = entry["note"] or ""
-            if entry["worktree_sha256"]:
-                note = (note + " 工作区字节因换行转换与 blob 不同："
-                        f"{entry['worktree_bytes']} 字节 / {entry['worktree_sha256']}。").strip()
-            if entry["requires"]:
-                note = (note + " 需要：" + "、".join(entry["requires"]) + "。").strip()
-            lines.append(
-                f"| `{entry['path']}` | {entry['bytes']} | `{entry['sha256']}` | "
-                f"{('`' + entry['generator'] + '`') if entry['generator'] else '—'} | "
-                f"{command} | {entry['reproducible_offline']} | {note} |")
-        lines.append("")
-    return "\n".join(lines)
+        lines += ["", f"## {CATEGORY_LABELS.get(category, category)}", "",
+                  "| 文件 | 字节 | SHA-256 | 脚本或命令 | 离线可复算 |",
+                  "|---|---:|---|---|---|"]
+        for e in payload["artifacts"]:
+            if e["category"] != category:
+                continue
+            source = (e["command"] or e["generator"] or "—").replace("|", "&#124;")
+            lines.append(f"| `{e['path']}` | {e['bytes']} | `{e['sha256']}` | "
+                         f"`{source}` | {e['reproducible_offline']} |")
+    return "\n".join(lines) + "\n"
+
+
+def write_bundle(target, records, root=REPO):
+    """Export exactly the verified files, with stable ordering and no workstation metadata."""
+    target = target.resolve()
+    if target.suffix != ".zip" or SCOPE.resolve() in target.parents:
+        raise ValueError("Choose a .zip destination outside the release results tree")
+    if target.exists():
+        raise FileExistsError(f"Choose a new archive path: {target}")
+    target.parent.mkdir(exist_ok=True, parents=True)
+    seen = set()
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        archive = Path(tmp) / target.name
+        with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            for item in sorted(records, key=lambda x: x["path"]):
+                name = item["path"]
+                path = root / name
+                if (not name.startswith("project/") or name in seen or ".." in Path(name).parts
+                        or "\\" in name or Path(name).as_posix() != name or path.resolve() != path
+                        or name.startswith(("project/work/", "project/data/", "project/models/"))
+                        or any(p.startswith(".") for p in Path(name).parts)
+                        or (name.startswith("project/results/workshop/human/")
+                            and name != "project/results/workshop/human/design.json")
+                        or path.suffix.lower() in {".key", ".pem", ".pt", ".pth", ".sqlite", ".env", ".pkl",
+                                                   ".xls", ".xlsm", ".safetensors", ".pdf", ".zip"}
+                        or (path.suffix.lower() == ".xlsx" and TEMPLATES.get(name) != item["sha256"])):
+                    raise ValueError(f"Unexpected archive entry: {name}")
+                raw = path.read_bytes()
+                if len(raw) != item["bytes"] or sha256_hex(raw) != item["sha256"]:
+                    raise ValueError(f"File changed during packaging: {name}")
+                if SECRET_MARKER.search(raw):
+                    raise ValueError(f"Possible embedded credential in {name}. Archive not written.")
+                info = zipfile.ZipInfo(name)
+                info.create_system = 3
+                info.external_attr = 0o100644 << 16
+                z.writestr(info, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+                seen.add(name)
+        with zipfile.ZipFile(archive) as z:
+            if not seen or z.testzip() is not None or set(z.namelist()) != seen:
+                raise ValueError("Incomplete or damaged archive")
+        archive.replace(target)
+    return len(seen)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--git", default="git", help="git 可执行文件（默认从 PATH 解析）")
-    parser.add_argument("--outdir", default=str(DEFAULT_OUTDIR),
-                        help="清单输出目录（默认 results/reproducibility）")
-    parser.add_argument("--check", action="store_true",
-                        help="只比对现有清单与当前工件，不写文件；有差异时退出码为 1")
+    parser.add_argument("--outdir", type=Path, default=DEFAULT_OUTDIR)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check-local", action="store_true", help="Also require the archived local inputs")
+    parser.add_argument("--bundle", type=Path, help="Check the existing release, then write a new offline replay ZIP")
     args = parser.parse_args(argv)
-    outdir = Path(args.outdir).resolve()
-
-    payload = build_payload(args.git, outdir)
-    json_path = outdir / MANIFEST_JSON
-    if args.check:
-        if not json_path.exists():
-            print(f"missing manifest: {json_path}")
+    outdir = args.outdir.resolve()
+    if args.bundle and outdir != DEFAULT_OUTDIR.resolve():
+        parser.error("Only the published manifest can be bundled")
+    payload = build_payload(outdir=outdir)
+    json_path, md_path = outdir / MANIFEST_JSON, outdir / MANIFEST_MD
+    markdown = render_markdown(payload)
+    if args.check or args.check_local or args.bundle:
+        if not json_path.exists() or not md_path.exists():
+            print("Missing release manifest")
             return 1
         existing = json.loads(json_path.read_text(encoding="utf-8"))
         problems = diff_payloads(existing, payload)
+        if md_path.read_text(encoding="utf-8") != markdown:
+            problems.append("changed Markdown manifest")
+        if args.check_local:
+            problems.extend(check_local())
         if problems:
-            print(f"{len(problems)} 处差异：")
-            for problem in problems:
-                print("  " + problem)
+            print("\n".join(problems))
             return 1
-        print(f"清单与当前工件一致（{payload['counts']['total']} 个文件）。")
+        print(f"已验证 {payload['counts']['total']} 个结果及 {payload['counts']['source_files']} 个关联文件。")
+        if args.bundle:
+            records = payload["artifacts"] + payload["source_files"] + [file_record(p) for p in (json_path, md_path)]
+            count = write_bundle(args.bundle, records)
+            print(f"已导出 {count} 个文件到 {args.bundle}")
         return 0
-
     outdir.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    (outdir / MANIFEST_MD).write_text(render_markdown(payload) + "\n", encoding="utf-8")
+    md_path.write_text(markdown, encoding="utf-8")
     print(json.dumps(payload["counts"], ensure_ascii=False, indent=2))
     return 0
 
