@@ -8,7 +8,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| [pre/](pre/) | [逐页讲稿](pre/汇报方案.md)、[分人排练材料](pre/分人汇报/)、蓝色汇报及提词卡的 PDF 与源码 |
+| [pre/](pre/) | [逐页讲稿](pre/汇报方案.md)、蓝色汇报及双人提词卡的 PDF 与源码 |
 | [figures/](figures/) | 论文插图、[框架图制作记录](figures/report_framework_prompt.md)与[绘图脚本](figures/make_report_figures.py) |
 | [project/](project/) | [实验复核](project/WORKSHOP.md)、[运行脚本](project/scripts/README.md)、[配置](project/configs/)、[测试](project/tests/)和[逐题结果](project/results/workshop/) |
 | [analysis/](analysis/) | 论文的分组分析、截断实验、评分敏感性和训练记录复核 |
@@ -51,7 +51,7 @@ xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error 报告.tex
 
 [蓝色简约汇报 PDF](pre/深度学习学术汇报_蓝色简约.pdf)沿用原模板，主讲 9 页，附录 6 页。张轩晨先讲第 1–4 页的研究问题、数据集和方法框架，潘雨萱接讲第 5–9 页的实验结果、结论及成员分工。预计用时 4 分 55 秒，含 5 秒交接。放映到第 9 页结束。
 
-[双人提词卡 PDF](pre/汇报提词卡.pdf)可单面打印，每人一张。单独排练可使用[张轩晨的提词卡](pre/分人汇报/张轩晨_提词卡.pdf)和[潘雨萱的提词卡](pre/分人汇报/潘雨萱_提词卡.pdf)。另有[逐页讲稿与编译方法](pre/汇报方案.md)和 [Beamer 源码](pre/深度学习学术汇报_蓝色简约.tex)。
+[双人提词卡 PDF](pre/汇报提词卡.pdf)按发言顺序排成两页，第 1 页供张轩晨使用，第 2 页供潘雨萱使用。单面打印即可每人一张。另有[逐页讲稿与编译方法](pre/汇报方案.md)和 [Beamer 源码](pre/深度学习学术汇报_蓝色简约.tex)。
 
 ## 历史版本
 
