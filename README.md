@@ -1,6 +1,6 @@
 # CiteFaith · 长文档问答中段落选择与呈现顺序的相对贡献
 
-[论文 PDF](报告.pdf) ｜ [汇报 PDF](pre/深度学习学术汇报_蓝色简约.pdf) ｜ [双面提词卡](pre/汇报提词卡.pdf) ｜ [复现指南](project/README.md) ｜ [成员分工与 AI 使用](AI_USAGE.md)
+[论文 PDF](报告.pdf) ｜ [汇报 PDF](pre/深度学习学术汇报_蓝色简约.pdf) ｜ [双人提词卡](pre/汇报提词卡.pdf) ｜ [复现指南](project/README.md) ｜ [成员分工与 AI 使用](AI_USAGE.md)
 
 在 QASPER 的 657 道题上，我们固定阅读器每次看到的段落数为 5，交叉组合 BM25 和原混合重排器的选段与排序结果，再用双因素 Shapley 分解估计两者对答案 F1 的贡献。两种阅读器的平均增益都主要来自选段。另一个等量训练实验检验少量页级监督能否改善证据定位。
 
@@ -8,7 +8,7 @@
 
 | 目录 | 内容 |
 |---|---|
-| [pre/](pre/) | [逐页讲稿](pre/汇报方案.md)、[答辩速查](pre/答辩问答预案.md)、蓝色汇报及提词卡的 PDF 与源码 |
+| [pre/](pre/) | [逐页讲稿](pre/汇报方案.md)、[分人排练材料](pre/分人汇报/)、蓝色汇报及提词卡的 PDF 与源码 |
 | [figures/](figures/) | 论文插图、[框架图制作记录](figures/report_framework_prompt.md)与[绘图脚本](figures/make_report_figures.py) |
 | [project/](project/) | [实验复核](project/WORKSHOP.md)、[运行脚本](project/scripts/README.md)、[配置](project/configs/)、[测试](project/tests/)和[逐题结果](project/results/workshop/) |
 | [analysis/](analysis/) | 论文的分组分析、截断实验、评分敏感性和训练记录复核 |
@@ -49,9 +49,9 @@ xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error 报告.tex
 
 ## 课堂汇报
 
-[蓝色简约汇报 PDF](pre/深度学习学术汇报_蓝色简约.pdf)沿用原模板，主讲 9 页，附录 6 页。第 4 页和第 8 页分别展示论文图 1 的交叉实验与等量训练流程。按 5 分钟展示、1 分钟问答准备，主讲结束时停在第 9 页，可点击 A1–A6 查阅附录。
+[蓝色简约汇报 PDF](pre/深度学习学术汇报_蓝色简约.pdf)沿用原模板，主讲 9 页，附录 6 页。张轩晨先讲第 1–4 页的研究问题、数据集和方法框架，潘雨萱接讲第 5–9 页的实验结果、结论及成员分工。预计用时 4 分 55 秒，含 5 秒交接。放映到第 9 页结束。
 
-[双面提词卡 PDF](pre/汇报提词卡.pdf)供排练和现场查阅。[逐页讲稿与编译方法](pre/汇报方案.md)包含建议分工、时间安排和答辩要点。演示源文件见 [Beamer 源码](pre/深度学习学术汇报_蓝色简约.tex)。
+[双人提词卡 PDF](pre/汇报提词卡.pdf)可单面打印，每人一张。单独排练可使用[张轩晨的提词卡](pre/分人汇报/张轩晨_提词卡.pdf)和[潘雨萱的提词卡](pre/分人汇报/潘雨萱_提词卡.pdf)。另有[逐页讲稿与编译方法](pre/汇报方案.md)和 [Beamer 源码](pre/深度学习学术汇报_蓝色简约.tex)。
 
 ## 历史版本
 

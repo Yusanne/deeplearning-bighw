@@ -77,15 +77,16 @@
 
 \begin{document}
 
-% 01 | 00:00--00:12
+% 第 1 至 4 页由张轩晨主讲。
+% 01 | 00:00--00:15
 \begin{frame}[label=cover]
   \titlepage
 \end{frame}
 
-% 02 | 00:12--00:44
+% 02 | 00:15--00:55
 \section{研究动机}
 \begin{frame}[label=motivation]{证据重排同时影响段落选择与呈现顺序}
-  本实验让阅读器每次只看论文中的五段原文。重排可能带来两种变化。\par
+  \key{QASPER 论文问答数据集}\quad 主实验含 244 篇论文、657 道题。每题只读五段原文。\par
   \medskip
   \begin{columns}[T,onlytextwidth]
     \column{.482\textwidth}
@@ -102,15 +103,15 @@
       \end{block}
   \end{columns}
   \smallskip
-  \begin{alertblock}{本文的研究问题}
-    对同一道题，混合重排系统相对 BM25 的答案得分增益中，段落选择与呈现顺序各贡献多少？
+  \begin{alertblock}{研究目标}
+    在同一道题上比较 BM25 与混合重排系统，分别估计选段和排序对答案 F1 增益的贡献。
   \end{alertblock}
 \end{frame}
 
-% 03 | 00:44--01:21
+% 03 | 00:55--01:30
 \section{交叉设计}
 \begin{frame}[label=example]{同一问题的四种输入与回答}
-  \key{QASPER 论文问答实例}\quad Phoenix 事件数据集使用哪种语言？\par
+  \key{QASPER 实例}\quad 识别 Phoenix 事件数据集使用的语言\par
   \smallskip
   {\small \href{https://arxiv.org/abs/1612.00866}{原论文}中编号为 \key{30} 的段落提到 450 家英文新闻网站。该段在 BM25 中排第 11 位。}\par
   \medskip
@@ -141,7 +142,7 @@
   \focusline{本例中，换序未改变回答。换用混合系统选出的段落后，两种阅读器都答对了。}
 \end{frame}
 
-% 04 | 01:21--02:08
+% 04 | 01:30--02:20
 \begin{frame}[label=method]{研究框架与双因素 Shapley 分解}
   \centering
   \frameworkpanel{.483}{.097}\par
@@ -164,7 +165,8 @@
   \focusline{同一因素在两条路径上的 F1 变化取平均，两项贡献之和等于系统总增益。}
 \end{frame}
 
-% 05 | 02:08--02:41
+% 02:20--02:25 交接。第 5 至 9 页由潘雨萱主讲。
+% 05 | 02:25--03:00
 \section{实验结果}
 \begin{frame}[label=raw]{原始输入下，两种阅读器的答案 F1 均有提升}
   \key{QASPER}\quad 244 篇论文，657 道问题。每题输入五段，固定阅读器和提示词。\par
@@ -201,7 +203,7 @@
   \end{block}
 \end{frame}
 
-% 06 | 02:41--03:20
+% 06 | 03:00--03:35
 \begin{frame}[label=effects]{匹配输入长度后，段落选择的平均贡献更大}
   \small 保留共有段落，其余按长度配对截短。四种输入的\key{段落长度分布}和\key{可见正文总字符数}相同。\par
   \normalsize
@@ -234,7 +236,7 @@
   \detail{同一批 657 题。两项贡献差按文档配对重采样，采用 Bonferroni 校正。}
 \end{frame}
 
-% 07 | 03:20--03:52
+% 07 | 03:35--04:05
 \begin{frame}[label=order]{平均顺序贡献接近零，逐题得分有升有降}
   \small 原始输入下，每题分别固定两组段落，各比较一次排序。每种阅读器共 \key{1,314 次}比较。\par
   \medskip
@@ -268,7 +270,7 @@
   \end{block}
 \end{frame}
 
-% 08 | 03:52--04:20
+% 08 | 04:05--04:35
 \section{训练对照}
 \begin{frame}[label=supervision]{少量页级监督未带来稳定的首位命中率增益}
   \centering
@@ -291,7 +293,7 @@
   \focusline{页级样本仅占训练量的 1.12\%，两项区间均包含零，结论限于当前配比。}
 \end{frame}
 
-% 09 | 04:20--04:35，之后停在本页进入问答。
+% 09 | 04:35--04:55，主讲在本页结束。
 \section{结论与分工}
 \begin{frame}[label=summary]{结论与成员分工}
   \begin{alertblock}{QASPER 五段输入下，既有混合系统相对 BM25 的平均增益主要来自段落选择}
@@ -308,14 +310,14 @@
     \column{.482\textwidth}
       \begin{block}{张轩晨 \quad 2023201244}
         文献与标注规则复核、主表与置信区间复算、\\
-        文档隔离核查、误差分析及答辩材料。
+        文档隔离核查、误差分析及汇报材料。
       \end{block}
   \end{columns}
   \smallskip
   \centering
-  {\small \key{共同工作}\quad 研究问题与实验设计、结果解释、报告与答辩准备。}\par
+  {\small \key{共同工作}\quad 研究问题与实验设计、结果解释、论文撰写与汇报准备。}\par
   \medskip
-  {\large\key{谢谢大家，欢迎提问}}\par
+  {\large\key{谢谢大家}}\par
   \smallskip
   {\footnotesize
     \key{附录}\qquad
@@ -327,7 +329,7 @@
     \topiclink{cost}{A6 训练与开销}}
 \end{frame}
 
-% 附录共 6 页，现场问答时按需展示。每页右下角可回到第 9 页。
+% 附录共 6 页，保留补充实验与统计细节。每页右下角可回到第 9 页。
 \renewcommand{\appendixname}{附录}
 \appendix
 \section[附录]{A1　交叉实验中的贡献与交互}
