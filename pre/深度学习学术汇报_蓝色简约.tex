@@ -51,7 +51,7 @@
 \title[段落选择与呈现顺序]{长文档问答中段落选择与呈现顺序的相对贡献}
 \subtitle{基于 QASPER 的双因素交叉实验}
 \author[潘雨萱、张轩晨]{潘雨萱 \and 张轩晨}
-\institute{深度学习课程大作业\quad 中国人民大学}
+\institute{中国人民大学}
 \date{2026 年秋季学期}
 
 \newcommand{\key}[1]{{\color{peking}\bfseries #1}}
@@ -86,20 +86,16 @@
 % 02 | 00:15--00:55
 \section{研究动机}
 \begin{frame}[label=motivation]{证据重排同时影响段落选择与呈现顺序}
-  \key{QASPER 论文问答数据集}\quad 主实验含 244 篇论文、657 道题。每题只读五段原文。\par
+  模型在阅读长文档时，往往不是阅读全文，实际流程是：检索重排系统对全篇论文段落排序 → 只给阅读器展示排序前几名的段落 → 阅读器模型根据展示段落生成答案。\par
   \medskip
   \begin{columns}[T,onlytextwidth]
     \column{.482\textwidth}
       \begin{block}{段落选择改变可用信息}
-        原来漏掉的关键段落进入前五，阅读器获得了新的作答依据。\par\medskip
-        \href{https://aclanthology.org/2025.acl-long.861/}{Lee 等（ACL 2025）}\par
-        SetR 从整体信息需求出发选择段落集合。
+        关键段落未被选中，阅读器可能拒答。
       \end{block}
     \column{.482\textwidth}
       \begin{block}{呈现顺序改变信息位置}
-        五段原文保持不变，关键证据从中间移到开头，回答也可能变化。\par\medskip
-        \href{https://aclanthology.org/2024.tacl-1.9/}{Liu 等（TACL 2024）}\par
-        关键信息的位置会影响长上下文问答表现。
+        选中段落不变，但段落排序也会影响回答质量。
       \end{block}
   \end{columns}
   \smallskip
@@ -111,9 +107,10 @@
 % 03 | 00:55--01:30
 \section{交叉设计}
 \begin{frame}[label=example]{同一问题的四种输入与回答}
-  \key{QASPER 实例}\quad 识别 Phoenix 事件数据集使用的语言\par
+  \key{QASPER 论文问答数据集}\quad 主实验含 244 篇论文、657 道题。每题只读五段原文。\par
+  \key{实例}：识别 Phoenix 事件数据集使用的语言\par
   \smallskip
-  {\small \href{https://arxiv.org/abs/1612.00866}{原论文}中编号为 \key{30} 的段落提到 450 家英文新闻网站。该段在 BM25 中排第 11 位。}\par
+  {\small \href{https://arxiv.org/abs/1612.00866}{原论文}中编号为 \key{30} 的段落提到 450 家英文新闻网站。该段在 BM25 中排第 11 位（未选中），在混合系统中排第 4 位（选中）。}\par
   \medskip
   \centering
   \begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=0pt,
@@ -122,9 +119,11 @@
     \draw[peking_darkblue,semithick] (0,2.61)--(14.25,2.61) (0,0)--(14.25,0);
     \draw[peking_blue!42] (0,1.94)--(14.25,1.94) (0,.97)--(14.25,.97)
       (2.45,0)--(2.45,2.61) (8.35,0)--(8.35,2.61);
-    \node[text=peking, font=\small\bfseries] at (1.225,2.27) {选段策略};
-    \node[text=peking, font=\small\bfseries] at (5.4,2.27) {BM25 排序};
-    \node[text=peking, font=\small\bfseries] at (11.30,2.27) {混合系统排序};
+    \draw[peking_blue!42] (0,2.61)--(2.45,1.94);
+    \node[text=peking, font=\scriptsize\bfseries] at (.75,2.13) {选段};
+    \node[text=peking, font=\scriptsize\bfseries] at (1.70,2.42) {排序};
+    \node[text=peking, font=\small\bfseries] at (5.4,2.27) {BM25};
+    \node[text=peking, font=\small\bfseries] at (11.30,2.27) {混合系统};
     \node[font=\small\bfseries] at (1.225,1.455) {BM25};
     \node[font=\small\bfseries] at (1.225,.485) {混合系统};
     \passages{2.98}{1.455}{0,45,33,5,2}
@@ -137,8 +136,6 @@
     \checkanswer{12.00}{.485}{English}
   \end{tikzpicture}\par
   \smallskip
-  \detail{原文段号从 0 起计，深蓝色标出证据段。每格列出 Qwen2.5 与 Mistral 的共同回答。}
-  \smallskip
   \focusline{本例中，换序未改变回答。换用混合系统选出的段落后，两种阅读器都答对了。}
 \end{frame}
 
@@ -146,8 +143,7 @@
 \begin{frame}[label=method]{研究框架与双因素 Shapley 分解}
   \centering
   \frameworkpanel{.483}{.097}\par
-  \smallskip
-  {\small \key{B} 使用 BM25。\key{M} 融合 BM25 与 TF-IDF，用既有 MiniLM 重排前 20 段。\key{本实验固定权重。}}\par
+  \detail{注：交叉设计第一个字母表示选段策略，第二个字母表示排序策略，例如 BM 表示用 BM25 选段后用混合系统排序。}
   \smallskip
   \begin{tikzpicture}[x=1cm,y=1cm,inner sep=1pt, font=\small,
     state/.style={minimum width=1.50cm,minimum height=.65cm,font=\normalsize\bfseries},
