@@ -95,7 +95,7 @@
       \end{block}
     \column{.482\textwidth}
       \begin{block}{呈现顺序改变信息位置}
-        选中段落不变，但段落排序也会影响回答质量。
+        选中段落排序不同也会影响模型回答。
       \end{block}
   \end{columns}
   \smallskip
@@ -107,7 +107,7 @@
 % 03 | 00:55--01:30
 \section{交叉设计}
 \begin{frame}[label=example]{同一问题的四种输入与回答}
-  \key{QASPER 论文问答数据集}\quad 主实验含 244 篇论文、657 道题。每题只读五段原文。\par
+  \key{QASPER 论文问答数据集}\quad 主实验含 244 篇论文、657 道题。每题只选 5 个段落。\par
   \key{实例}：识别 Phoenix 事件数据集使用的语言\par
   \smallskip
   {\small \href{https://arxiv.org/abs/1612.00866}{原论文}中编号为 \key{30} 的段落提到 450 家英文新闻网站。该段在 BM25 中排第 11 位（未选中），在混合系统中排第 1 位（选中）。}\par
@@ -145,20 +145,29 @@
   \frameworkpanel{.483}{.097}\par
   \detail{注：交叉设计第一个字母表示选段策略，第二个字母表示排序策略，例如 BM 表示用 BM25 选段后用混合系统排序。}
   \smallskip
-  \begin{tikzpicture}[x=1cm,y=1cm,inner sep=1pt, font=\small,
-    state/.style={minimum width=1.50cm,minimum height=.65cm,font=\normalsize\bfseries},
-    arrow/.style={-{Stealth[length=5pt]},semithick,peking_blue}]
-    \node[state,fill=peking,text=white] (bb) at (.80,0){BB};
-    \node[state,draw=peking_blue,fill=peking_blue!9,text=peking] (mb) at (6.45,.55) {MB};
-    \node[state,draw=peking_blue,fill=peking_blue!9,text=peking] (bm) at (6.45,-.55){BM};
-    \node[state,fill=peking,text=white] (mm) at (12.10,0){MM};
-    \draw[arrow] (bb.east)--node[above=1pt]{先换选段} (mb.west);
-    \draw[arrow] (mb.east)--node[above=1pt]{再换排序} (mm.west);
-    \draw[arrow] (bb.east)--node[below=1pt]{先换排序} (bm.west);
-    \draw[arrow] (bm.east)--node[below=1pt]{再换选段} (mm.west);
-  \end{tikzpicture}\par
-  \smallskip
-  \focusline{同一因素在两条路径上的 F1 变化取平均，两项贡献之和等于系统总增益。}
+  \begin{columns}[T,onlytextwidth]
+    \column{.52\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1cm,y=1cm,inner sep=1pt, font=\small,
+        state/.style={minimum width=1.25cm,minimum height=.60cm,font=\small\bfseries},
+        arrow/.style={-{Stealth[length=5pt]},semithick,peking_blue}]
+        \node[state,fill=peking,text=white] (bb) at (.70,0){BB};
+        \node[state,draw=peking_blue,fill=peking_blue!9,text=peking] (mb) at (3.75,.52){MB};
+        \node[state,draw=peking_blue,fill=peking_blue!9,text=peking] (bm) at (3.75,-.52){BM};
+        \node[state,fill=peking,text=white] (mm) at (6.85,0){MM};
+        \draw[arrow] (bb.east)--node[above=1pt]{先换选段} (mb.west);
+        \draw[arrow] (mb.east)--node[above=1pt]{再换排序} (mm.west);
+        \draw[arrow] (bb.east)--node[below=1pt]{先换排序} (bm.west);
+        \draw[arrow] (bm.east)--node[below=1pt]{再换选段} (mm.west);
+      \end{tikzpicture}\par
+    \column{.44\textwidth}
+      \begin{block}{选段贡献}
+        \centering \(C_S=\tfrac12\times\big[(\mathrm{MB}-\mathrm{BB})+(\mathrm{MM}-\mathrm{BM})\big]\)
+      \end{block}
+      \begin{block}{顺序贡献}
+        \centering \(C_O=\tfrac12\times\big[(\mathrm{BM}-\mathrm{BB})+(\mathrm{MM}-\mathrm{MB})\big]\)
+      \end{block}
+  \end{columns}
 \end{frame}
 
 % 02:20--02:25 交接。第 5 至 9 页由潘雨萱主讲。
